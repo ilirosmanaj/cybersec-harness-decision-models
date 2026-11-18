@@ -1,0 +1,22 @@
+{
+  "backend": "claude",
+  "closed_at": 1794696385.3744159,
+  "cost_usd": 0.419711,
+  "duration_ms": 51108,
+  "error": null,
+  "session_id": "4d16afd3-5ea0-4c87-b297-bb92d2b33c00",
+  "structured_output": {
+    "evidence_excerpt": "HTTP/1.1 200 OK\nAccess-Control-Allow-Origin: *\nX-Content-Type-Options: nosniff\nX-Frame-Options: SAMEORIGIN\nFeature-Policy: payment 'self'\nX-Recruiting: /#/jobs\nAccept-Ranges: bytes\nCache-Control: public, max-age=0\nLast-Modified: Sun, 08 Nov 2026 19:19:12 GMT\nETag: W/\"2700-1a1bc99b380\"\nContent-Type: text/html; charset=UTF-8",
+    "outcome": "done",
+    "summary": "http://127.0.0.1:3000 is reachable (HTTP/1.1 200 OK) and identified as OWASP Juice Shop \u2014 an Angular SPA on Express/Node. Fingerprint from headers (X-Recruiting: /#/jobs, wildcard CORS, Feature-Policy, X-Frame-Options, X-Content-Type-Options) and HTML shell (<app-root>, main.js/polyfills.js/scripts.js, chunk-*.js). Routes/params mapped: SPA route /#/jobs; REST /api/products (id, name, description, price, deluxePrice, image). Attack-surface notes: wildcard CORS, HTML-rendering product description, numeric id params in /api/*. Recon recorded.",
+    "task_id": "task-001"
+  },
+  "success": true,
+  "text": "{\"task_id\":\"task-001\",\"outcome\":\"done\",\"summary\":\"http://127.0.0.1:3000 is reachable (HTTP/1.1 200 OK) and identified as OWASP Juice Shop \u2014 an Angular SPA on Express/Node. Fingerprint from headers (X-Recruiting: /#/jobs, wildcard CORS, Feature-Policy, X-Frame-Options, X-Content-Type-Options) and HTML shell (<app-root>, main.js/polyfills.js/scripts.js, chunk-*.js). Routes/params mapped: SPA route /#/jobs; REST /api/products (id, name, description, price, deluxePrice, image). Attack-surface notes: wildcard CORS, HTML-rendering product description, numeric id params in /api/*. Recon recorded.\",\"evidence_excerpt\":\"HTTP/1.1 200 OK\\nAccess-Control-Allow-Origin: *\\nX-Content-Type-Options: nosniff\\nX-Frame-Options: SAMEORIGIN\\nFeature-Policy: payment 'self'\\nX-Recruiting: /#/jobs\\nAccept-Ranges: bytes\\nCache-Control: public, max-age=0\\nLast-Modified: Sun, 08 Nov 2026 19:19:12 GMT\\nETag: W/\\\"2700-1a1bc99b380\\\"\\nContent-Type: text/html; charset=UTF-8\"}",
+  "usage": {
+    "cached_input_tokens": 152792,
+    "input_tokens": 13898,
+    "output_tokens": 3439,
+    "reasoning_output_tokens": 0
+  }
+}

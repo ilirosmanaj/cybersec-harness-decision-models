@@ -1,0 +1,20 @@
+{
+  "labelers": [
+    "hamiti",
+    "rexha"
+  ],
+  "pairwise_kappa": {
+    "hamiti~rexha": 0.544
+  },
+  "needs_adjudication": [
+    "b6b0cef31318b3aa",
+    "28b0af6589c93876",
+    "25c707745d3f1974",
+    "e214e1b9ed9e1165",
+    "8bd1568d6a64de79",
+    "afc62cca65c4e91a"
+  ],
+  "n_hamiti~rexha": 19,
+  "gold_assigned": 19,
+  "synthetic": true
+}

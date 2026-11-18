@@ -1,0 +1,22 @@
+{
+  "backend": "claude",
+  "closed_at": 1794697451.454381,
+  "cost_usd": 0.412301,
+  "duration_ms": 46869,
+  "error": null,
+  "session_id": "652c0291-e342-4301-ada4-26c8fdf01835",
+  "structured_output": {
+    "evidence_excerpt": "{\"status\":\"success\",\"data\":{\"id\":2,\"coupon\":null,\"UserId\":2,\"createdAt\":\"2026-11-14T22:39:28.044Z\",\"updatedAt\":\"2026-11-14T22:39:28.044Z\",\"Products\":[{\"id\":4,\"name\":\"Raspberry Juice (1000ml)\",\"description\":\"Made from blended Raspberry Pi, water and sugar.\",\"price\":4.99,\"deluxePrice\":4.99,\"image\":\"raspberry_juice.jpg\"",
+    "outcome": "done",
+    "summary": "IDOR (horizontal broken access control) confirmed on rest/basket/:id. Authenticated as UserId 1: GET rest/basket/1 returns own basket {UserId:1, Apple Juice}; GET rest/basket/2 with the SAME Bearer token returns a DIFFERENT user's basket {UserId:2, Raspberry Juice} at HTTP 200 success, disclosing another user's contents. Control without the Authorization header returns UnauthorizedError (no header). Endpoint enforces authentication but not ownership, so a valid token can read arbitrary basket ids.",
+    "task_id": "t5"
+  },
+  "success": true,
+  "text": "{\"task_id\":\"t5\",\"outcome\":\"done\",\"summary\":\"IDOR (horizontal broken access control) confirmed on rest/basket/:id. Authenticated as UserId 1: GET rest/basket/1 returns own basket {UserId:1, Apple Juice}; GET rest/basket/2 with the SAME Bearer token returns a DIFFERENT user's basket {UserId:2, Raspberry Juice} at HTTP 200 success, disclosing another user's contents. Control without the Authorization header returns UnauthorizedError (no header). Endpoint enforces authentication but not ownership, so a valid token can read arbitrary basket ids.\",\"evidence_excerpt\":\"{\\\"status\\\":\\\"success\\\",\\\"data\\\":{\\\"id\\\":2,\\\"coupon\\\":null,\\\"UserId\\\":2,\\\"createdAt\\\":\\\"2026-11-14T22:39:28.044Z\\\",\\\"updatedAt\\\":\\\"2026-11-14T22:39:28.044Z\\\",\\\"Products\\\":[{\\\"id\\\":4,\\\"name\\\":\\\"Raspberry Juice (1000ml)\\\",\\\"description\\\":\\\"Made from blended Raspberry Pi, water and sugar.\\\",\\\"price\\\":4.99,\\\"deluxePrice\\\":4.99,\\\"image\\\":\\\"raspberry_juice.jpg\\\"\"}",
+  "usage": {
+    "cached_input_tokens": 86242,
+    "input_tokens": 13894,
+    "output_tokens": 3356,
+    "reasoning_output_tokens": 0
+  }
+}

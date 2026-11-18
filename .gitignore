@@ -218,3 +218,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Vendored PentestGPT clone (re-clone pinned: see SESSION-HANDOFF.md)
+code/pentestgpt/
+__pycache__/
