@@ -12,9 +12,9 @@ FINER check: Feasible (single harness, lab targets, 5 arms operational) · Inter
 
 ## What Stage 1 established with evidence
 
-1. Decision models are a real, multi-vendor category as of Sep–Oct 2026 (Jev, OpenAI Decisions, Microsoft Decision-1 — primary sources verified); all three answer offensive-security decisions with calibrated probabilities at $0.00001–0.0001/call and 0.2–0.5 s latency — versus ~$0.9–2.8 and minutes for LLM Supervisor episodes producing the same bounded choices.
+1. Decision models are a real, multi-vendor category as of Sep–Oct 2026 (Jev, OpenAI Decisions, Microsoft Decision-1 — primary sources verified); the archives contain probability outputs and timing measurements. Two providers supplied per-call prices. Calibration requires an independently validated reference, and the control lacks matched per-call timing and price. See the [pilot audit](experiments/pilot-audit/RESULTS.md).
 2. PentestGPT's current Supervisor/Executor architecture exposes three swappable decision points (DP-1 next-task, DP-2 finish/continue, DP-5 outcome classification) behind strict schemas; DP-1 is rare in practice because the Supervisor serializes work.
-3. The full measurement pipeline works end-to-end on real runs: live trials (Juice Shop; a confirmed SQLi auth-bypass among them) → decontextualized decision instances → 5-arm replay → blind labelling with κ → calibration/error-cost-sensitivity analysis.
+3. The full measurement pipeline works end-to-end on real runs: live trials (Juice Shop; a confirmed SQLi auth-bypass among them) → decision instances → 5-arm replay. Synthetic fixtures exercised the label ingestion and analysis code. The real human answer sheets were blank at the November 20 audit.
 4. Early (pre-gold) structure: decision arms concur with the LLM on finish/continue but systematically dissent on outcome classification ("progress" vs self-reported "done") — the study's sharpest open question, resolvable only by expert labels.
 
 ## Methodology (one paragraph)

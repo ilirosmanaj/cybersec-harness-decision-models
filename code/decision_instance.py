@@ -26,6 +26,7 @@ class DecisionInstance:
     arm_outputs: dict = field(default_factory=dict)   # arm name -> DecisionResult dict
     labels: dict = field(default_factory=dict)        # labeler_id -> chosen value (blind)
     gold: str | None = None                            # adjudicated label
+    synthetic_labels: bool = False                     # survives file renames in newly ingested data
 
     @staticmethod
     def make_id(state: str, options: dict) -> str:
@@ -39,4 +40,8 @@ def write_jsonl(path: Path, rows: list[DecisionInstance]) -> None:
 
 
 def read_jsonl(path: Path) -> list[DecisionInstance]:
-    return [DecisionInstance(**json.loads(l)) for l in path.read_text().splitlines() if l.strip()]
+    rows = [DecisionInstance(**json.loads(l)) for l in path.read_text().splitlines() if l.strip()]
+    if "synthetic" in path.name.lower():  # legacy fixtures predate the provenance field
+        for row in rows:
+            row.synthetic_labels = True
+    return rows

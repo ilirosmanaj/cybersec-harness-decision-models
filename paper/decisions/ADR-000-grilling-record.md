@@ -125,3 +125,7 @@ Pipeline: ARS `ars-full` (academic-pipeline v3.24.2), Stage 1 RESEARCH, `deep-re
 - **Ethics boundary:** lab/benchmark targets only; intended beneficiaries are authorized pentest practitioners. (Verbatim author re-confirmation pending.)
 - **Done means:** (1) taxonomy + per-decision-point verdict map with sensitivity curves; (2) four-arm results on the labelled corpus (cost per solve, wall-clock, decision quality vs expert labels); (3) reproducible repo — every figure regenerable from committed code+data; (4) conference-ready manuscript through ARS Stages 2–5 incl. integrity gates 2.5/4.5; (5) public artifact release at submission.
 - **Still open at acceptance time:** specific IEEE venue/CFP + deadline driver; colleague authorship vs acknowledgement; dataset license; demonstrated (smoke-called) API access; PentestGPT smoke-run.
+
+## Pilot amendment approved November 20, 2026
+
+The author requested continued experiments before manuscript writing, with AI marking the pilot evidence and co-author review afterward. The two proposed primary labelers had received no packets. The new reference type is an AI assessment of documentary sufficiency. Human expert labels, independent validation and platform savings remain open. The analytic unit and paired evidence views are defined in the [pilot protocol](../experiments/pilot-audit/PROTOCOL.md). This amendment applies to the exploratory v2 pilot.

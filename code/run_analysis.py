@@ -2,8 +2,7 @@
 """Per-DP arm analysis vs gold: accuracy, Brier, ECE, cost/latency, sensitivity winner flips.
 
 Usage: python3 run_analysis.py <scored+labelled corpus.jsonl> [--out report.md]
-If any label file was SYNTHETIC the caller must say so; this script prints gold
-provenance counts so the report reader can see what gold rests on.
+Synthetic provenance in input rows or legacy fixture names automatically marks reports.
 """
 from __future__ import annotations
 
@@ -29,6 +28,7 @@ def main() -> None:
     args = ap.parse_args()
 
     rows = read_jsonl(args.corpus)
+    args.synthetic = args.synthetic or any(r.synthetic_labels for r in rows)
     lines = [f"# Arm Analysis vs Gold {'— SYNTHETIC LABELS (pipeline test only)' if args.synthetic else ''}\n",
              f"Corpus: `{args.corpus.name}` · instances with gold: {sum(1 for r in rows if r.gold)}/{len(rows)}\n"]
     if args.synthetic:
@@ -45,9 +45,11 @@ def main() -> None:
         for arm in ARMS:
             lats = [r.arm_outputs[arm]["latency_s"] for r in sub
                     if arm in r.arm_outputs and r.arm_outputs[arm].get("latency_s") is not None]
-            lines.append(f"| {arm} | {fmt(accuracy(sub, arm))} | {fmt(brier(sub, arm))} | "
-                         f"{fmt(ece(sub, arm))} | {(sum(lats)/len(lats)):.2f}s |" if lats else
-                         f"| {arm} | {fmt(accuracy(sub, arm))} | {fmt(brier(sub, arm))} | {fmt(ece(sub, arm))} | n/a |")
+            forecast = arm not in {"llm-control", "rules"}
+            bs = brier(sub, arm) if forecast else None
+            ce = ece(sub, arm) if forecast else None
+            latency = f"{sum(lats)/len(lats):.2f}s" if lats else "n/a"
+            lines.append(f"| {arm} | {fmt(accuracy(sub, arm))} | {fmt(bs)} | {fmt(ce)} | {latency} |")
         lines.append("")
         if dp == "DP-2":
             sens = cost_sensitivity(sub, ARMS, RATIOS, {dp: {"fn": 1.0}})

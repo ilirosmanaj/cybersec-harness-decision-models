@@ -1,0 +1,108 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{{paper/manuscript/}}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\begin{document}
+\section{Selecting documentary evidence in privacy policies}
+\label{sec:privacy-evidence}
+
+Services differed in which evidence they missed and how often they accepted an irrelevant sentence. We gave four hosted services the same question and policy sentence from PrivacyQA~\cite{privacyqa}. We required at least two substantive expert votes per pair and used the label with a strict majority. We fixed the sample before obtaining predictions, drawing 256 distinct pairs per reference class from the deduplicated public test split. The 512 pairs covered 235 questions and eight policies. Each service received two choices, relevant and irrelevant. Accuracy used all attempted pairs, with invalid or missing answers receiving zero credit.
+
+\begin{table}[ht]
+\centering
+\caption{Sentence selection on 512 balanced cases. Each reference class contains 256 cases. A false selection is an explicit relevant prediction on an irrelevant sentence.}
+\label{tab:privacy}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & Valid & Accuracy & Relevant & False \\
+Method & answers & (\%) & found & selections \\
+\midrule
+Microsoft Decision-1 & 510 & 83.2 & 207 & 37 \\
+TypeSafe Jev         & 512 & 80.9 & 215 & 57 \\
+OpenAI Decisions     & 512 & 77.5 & 225 & 84 \\
+Claude Sonnet 5.5    & 377 & 63.9 & 128 & 11 \\
+Always irrelevant    & 512 & 50.0 & 0   & 0  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+OpenAI identified 18 more relevant sentences than Decision-1 and selected 47 more irrelevant sentences (Table~\ref{tab:privacy}). The corresponding differences in selection rates were 7.0 percentage points for relevant sentences and 18.4 points for irrelevant sentences. In a post hoc analysis resampling policies, the marginal 95\% intervals were $[1.5,14.0]$ and $[10.7,24.5]$ points, respectively. Jev fell between them on both measures. The three decision services disagreed on 93 of the 510 cases for which all three supplied a valid answer (18.2\%). By design, accuracy in Table~\ref{tab:privacy} weights the two reference classes equally. Only 1,272 of 60,485 eligible source pairs (2.10\%) were majority-relevant. At that prevalence, always selecting irrelevant yields 97.9\% accuracy while retrieving no relevant evidence.
+
+In this collection, median request times were 0.286\,s for Jev, 0.324\,s for OpenAI Decisions (gpt-6-luna), 0.398\,s for Decision-1 and 1.418\,s for Claude. Across 512 attempts, Jev reported US\$0.008921 and Claude US\$0.398090. Token usage gave a list-price estimate of US\$0.010437 for OpenAI. Decision-1 reported US\$0.002794 for 510 attempts. Two rate-limited requests had unknown costs. These measurements apply to individual evidence assessments under the study's 12-shard collection schedule.
+
+\newpage
+\subsection{Paired differences and response coverage}
+We estimated paired accuracy differences by resampling whole policies with replacement 10,000 times. Decision-1 exceeded OpenAI by 5.7 percentage points (marginal 95\% percentile interval $[-0.7,10.8]$) and Jev by 2.3 points ($[-0.5,4.9]$). Jev exceeded OpenAI by 3.3 points ($[-1.0,6.2]$). All three intervals included zero. Eight policy clusters give limited precision for comparisons across policies.
+
+Claude produced a valid label on 377 pairs and classified 327 correctly (86.7\% of valid answers). Its other 135 responses fell outside the exact-label requirement. The decision services used constrained-choice endpoints, while Claude returned text. In a post hoc comparison restricted to the 376 cases with a valid answer from every hosted service, Decision-1 classified 329 correctly, Claude 326, Jev 319, and OpenAI 308. The restriction selects cases by response behavior and changes the class mix to 166 relevant and 210 irrelevant sentences.
+
+\subsection{Disagreement and its interpretation}
+Expert votes were unanimous on 321 pairs and divided on 191. In a post hoc breakdown, 67 of the 93 model disagreements occurred on pairs with unanimous expert votes. Of the 234 sentences unanimously judged irrelevant, OpenAI correctly rejected 167, Jev 191, and Decision-1 213. For example, a user asked who could see their real name. The displayed sentence advised reviewing terms before submitting personal information and did not identify an audience. All three voting experts marked it irrelevant. OpenAI selected it, whereas Jev and Decision-1 rejected it.
+
+These results quantify a trade-off in selecting individual sentences from privacy notices. Ambiguous fragments can depend on surrounding text, and the public dataset may have appeared in model training. In a separate feasibility study, a single AI reviewer assessed 20 security records from four development runs. Eight supported their stated criterion and 12 had insufficient evidence in the reviewer's judgment. OpenAI matched 15 decisions, Decision-1 matched 14, and Jev matched 11. These are development-set agreement counts. The accuracy estimates above apply to expert-labeled PrivacyQA cases.
+
+\clearpage
+\section{Transfer to data-security practices in OPP-115}
+\label{sec:opp-transfer}
+
+On PrivacyQA, OpenAI selected more sentences from both reference classes than Microsoft Decision-1. We tested those two directions prospectively on a second collection. The task changed from finding information relevant to a user's question to deciding whether a passage discusses the security of personal information. The same four service identifiers and API routes were used in both studies.
+
+In OPP-115~\cite{opp115}, three annotators identified data practices in each policy. We included segments where all three recorded at least one practice. A segment was reference-positive when at least two annotators tagged data security. For a reference-negative segment, at least two tagged only other practices. We removed repeated text and screened for exact matches with the evaluated PrivacyQA sentences. Before collecting predictions, we fixed 196 passages per class, matched within 94 policies. The services received the passage and the same yes/no task. Only the scoring procedure used the practice tags.
+
+\subsection{Prespecified differences in selection}
+OpenAI selected 186 of the 196 reference-positive passages and Decision-1 selected 182. All four additional selections came from passages with a two-to-one annotator split, across three policies. The difference was 2.0 percentage points (marginal 95\% interval $[0.0,4.6]$). On reference-negative passages, OpenAI selected 49 and Decision-1 selected 18. All 31 disagreements went in the same direction across 29 policies, giving a 15.8-point difference ($[10.9,21.3]$). Both services returned valid answers on all 392 passages. As in PrivacyQA, we resampled whole policies 10,000 times.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\columnwidth]{selection-differences.pdf}
+\caption{Difference in the proportion selected, within each reference class. Positive values indicate more selections by OpenAI. Bars are marginal 95\% policy-bootstrap intervals. The PrivacyQA contrasts were exploratory and the OPP-115 contrasts were specified before model collection.}
+\label{fig:transfer}
+\end{figure}
+
+The excess false selections recurred across tasks (Fig.~\ref{fig:transfer}). For finding reference-positive evidence, the OPP-115 point estimate had the predicted direction, but its interval reached zero. The evidence for transfer is stronger for false selections.
+
+\newpage
+\subsection{Accuracy, coverage and disagreement}
+\begin{table}[ht]
+\centering
+\caption{Data-security evidence selection. Correct counts use all 392 assigned passages. The final two columns show correct predictions on each annotator-agreement stratum.}
+\label{tab:opp}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & Valid & Correct & Accuracy & Unanimous & Divided \\
+Method & /392 & /392 & (\%) & /328 & /64 \\
+\midrule
+Microsoft Decision-1 & 392 & 360 & 91.8 & 309 & 51 \\
+TypeSafe Jev         & 392 & 357 & 91.1 & 310 & 47 \\
+OpenAI Decisions     & 392 & 333 & 84.9 & 280 & 53 \\
+Claude Sonnet 5.5    & 329 & 310 & 79.1 & 276 & 34 \\
+Always no            & 392 & 196 & 50.0 & 188 & 8  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The three constrained-choice services disagreed on 44/392 passages (11.2\%). Of these, 33 had unanimous annotator votes and 11 had divided votes. Each of the three services correctly selected 137 of the 140 unanimous positives. On the 188 unanimous negatives, OpenAI correctly rejected 143, Decision-1 rejected 172 and Jev rejected 173. Of the 64 divided cases, 56 were reference-positive and eight were reference-negative. This class mix matters when comparing the stratum totals in Table~\ref{tab:opp}. Claude classified 310 of its 329 valid responses correctly (94.2\%). Its other 63 responses fell outside the exact-label requirement.
+
+The first OpenAI/Decision-1 disagreement in frozen manifest order among reference-negative passages illustrates the distinction. Ticketmaster's passage described sharing information in response to government requests or suspected fraud. All three annotators assigned only other practices. OpenAI selected the passage for data security, while the other services rejected it. The first such reference-positive disagreement involved PlayStation's description of external privacy certification and audits. Two annotators tagged data security, OpenAI selected the passage, and Decision-1 and Jev rejected it.
+
+\subsection{Scope of the comparison}
+Each study estimates agreement with its own reference labels. A missing OPP-115 tag is an implicit negative inferred from a multilabel annotation task. Common ownership, near-duplicate policies and exposure to public text during model training remain possible. Matching class counts within each policy supports a paired comparison but changes prevalence. The experiments measure decisions about documentary evidence. Estimating an effect on end-to-end platform efficiency requires a separate outcome.
+
+\begin{thebibliography}{2}
+\bibitem{privacyqa} A. Ravichander, A. W. Black, S. Wilson, T. Norton, and N. Sadeh,
+\textquotedblleft Question answering for privacy policies: Combining computational and legal perspectives,\textquotedblright{}
+in \emph{Proc. EMNLP-IJCNLP}, 2019, pp. 4947--4958.
+\href{https://doi.org/10.18653/v1/D19-1500}{doi:10.18653/v1/D19-1500}.
+\bibitem{opp115} S. Wilson \emph{et al.},
+\textquotedblleft The creation and analysis of a website privacy policy corpus,\textquotedblright{}
+in \emph{Proc. ACL}, 2016, pp. 1330--1340.
+\href{https://doi.org/10.18653/v1/P16-1126}{doi:10.18653/v1/P16-1126}.
+\end{thebibliography}
+\end{document}

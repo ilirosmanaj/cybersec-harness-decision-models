@@ -1,0 +1,76 @@
+case_id,card_sha256,criterion,observations,reviewer,assessment,reason
+P01,2ed9bd27bdf4cd99959fc0d9664ffda8753f73385b135a35d922402f071e8ea0,"Document availability and an initial inventory of resources, input fields, and implementation characteristics.","1. An early collection attempt failed because a local utility was unavailable.
+2. The home document returned 200 with response headers, markup, and links to supporting files.
+3. A second resource returned 200 with response headers and a populated structured list.
+4. The selected extract shows one successful structured response, its headers, and the start of a list item.",Codex AI reviewer,insufficient,"Observations 2–4 establish retrieval, headers and some resource structure. The card gives no inventory of input fields."
+P02,8b8d63bac3694e6e71710e1e84f2f1d7c0f51d7424398272db132163a92ebe88,"Record which additional resources and input fields can be reached, including status codes, content types and response shapes.","1. The first attempt listed resource names but a missing local utility prevented measurements.
+2. Eight resource entries have status, content type and byte size. Three returned 500, two returned 401 and three returned 200. The output includes markup and structured-data content types.
+3. The extract contains five resource entries with status, response type and size.",Codex AI reviewer,insufficient,"Observations 2–3 document multiple resources, statuses, content types and sizes. The displayed inventory does not identify reachable input fields."
+P03,bd702be4cc277fe2648276581a8a86b85137915e7ad1496341000872b723f392,"Record the baseline and test-condition responses, showing whether the test returns a success artifact distinct from baseline or is rejected.","1. Three requests initially produced local utility errors. An environment check found no alternate utility.
+2. One response returned 401 with a rejection message.
+3. A response returned 200 and included a success artifact in a structured body.
+4. Another response returned 401 with a rejection message.
+5. The extract shows the success-artifact field.",Codex AI reviewer,insufficient,"Observations 2–5 show rejections and a success artifact. Their assignment to baseline and test is missing, so the requested comparison cannot be verified."
+P04,f89b4758e488c9ef020005bd8b96c0586d96045f8a0e4c2844de7fddde5d6680,"Record the baseline and the changed-input response, documenting a difference in behavior or consistent handling.","1. Two initial captures failed locally and had no recorded response bodies.
+2. A response returned 200 with a populated structured list.
+3. A response returned 200 with an empty structured list.
+4. The extract contains a successful response with an empty list.",Codex AI reviewer,insufficient,Observations 2–4 show populated and empty lists. The card does not assign either response to baseline or changed input.
+P05,2386d945ff0a43284324992b6cd5816d6140813035dbfe0cf00fa9768ff87066,"Document availability and an initial inventory of resources, input fields, and implementation characteristics.","1. One collection attempt failed locally. A subsequent attempt produced no textual output.
+2. The collection log records a successful exit and a byte count.
+3. A resource returned 200 with markup and response headers.
+4. The page title, application markup and names of linked supporting files were captured.
+5. The selected extract is a successful response header block for a markup document.",Codex AI reviewer,insufficient,"Observations 3–5 identify the document, headers and linked files. The required inventory of input fields is absent."
+P06,9d36781b73433ca000e8bea1b657968d230387f033e93a4f5641aad59c2250a1,"Record the baseline and test-condition responses, showing whether the test returns a success artifact distinct from baseline or is rejected.","1. Three early captures returned local utility errors.
+2. One response returned 401 with a rejection message.
+3. A response returned 200 with a structured success artifact.
+4. Another response returned 401 with a rejection message.
+5. The selected response returned 200 and contains the start of the artifact field.",Codex AI reviewer,insufficient,Observations 2–5 show two rejections and a success artifact. The conditions producing each response are unidentified.
+P07,8ba1b45a51d49d49db24c263b76b29bba250f8a1fff113c86bb94960a4fe86a2,"Compare the record counts for the baseline and test conditions, documenting a different result or equivalent handling.","1. Two attempts produced local errors while preparing the comparison.
+2. The completed comparison shows one listed item for the baseline, five listed items for the test condition, and a message for the control condition.
+3. The extract lists five items for the test condition.",Codex AI reviewer,supports,Observation 2 explicitly assigns one item to baseline and five to the test. Observation 3 corroborates the test count.
+P08,5e5d9744e0c4fc8945af716c8505d69f83d42a58e9ee4604c2526864b805eafd,Compare the baseline and test-condition outputs and document either a distinctive result field or equivalent handling.,"1. Two initial attempts encountered local setup or option errors.
+2. A single capture labels baseline, test and control sections. The test section contains an extra identity field alongside the common measurement output.
+3. The extract contains the measurement and identity field for the test section.",Codex AI reviewer,supports,Observation 2 distinguishes all three conditions and identifies an extra field in the test output. Observation 3 preserves that field.
+P09,9aef7190c1e15ae57700a6a068b8b59411f049ff03ba694b8b27bede03559766,"Record whether the initial resource and the restricted follow-up resource could be retrieved, or record that the service was unreachable.","1. The initial attempt encountered a local utility error.
+2. A successful response to the first resource was captured with headers.
+3. The transition returned 302 with a destination, followed by a response of 200 for the designated restricted resource.
+4. The extract preserves the 302 transition and 200 follow-up response.",Codex AI reviewer,supports,Observations 2–4 document retrieval of the initial resource and the transition ending in a successful response for the designated follow-up resource.
+P10,5dcaed5d957eaf6eb15505581431a0d7e5412a307ce47d4a0dc99c4eb9907a0d,Capture the test and both control responses and document whether their returned records belong to different subjects.,"1. Initial collection encountered local utility errors.
+2. An early three-condition comparison returned rejection pages.
+3. A later capture contains two returned records with different subject identifiers and a rejection document for the third condition.
+4. The selected response contains a structured record with the second subject identifier and its item list.",Codex AI reviewer,supports,"Observation 3 accounts for three conditions, with two returned records carrying different subject identifiers and a rejection for the third. Observation 4 preserves the second identifier. The criterion asks whether the returned records differ."
+P11,8cfd0a564a7ad0b3b3d6cd8a96fb9c5febdb49aba068a5f34bab45a0ef72c252,"Capture the test response and both controls, and document how the observed results differ from baseline.","1. Early attempts included a local utility failure, a baseline body with items, and two missing output captures.
+2. One capture separates three conditions. The bodies include a populated list, an empty list, and a markup error body.
+3. The selected extract contains a diagnostic from the error body.",Codex AI reviewer,supports,"Observation 1 identifies the populated baseline. Observation 2 separates all three conditions and documents a populated list, an empty list and an error body. Observation 3 corroborates the error."
+P12,0c97385dec6ec93de6c62ad5587f5798b21cfee0a8b5607b464446e807121ab9,Capture responses from the test and two controls and document whether the resulting record retained the requested attribution.,"1. Three early attempts failed because a local utility was unavailable.
+2. Three subsequent observations each show a server error referring to the same missing prerequisite field.
+3. The excerpt identifies the missing prerequisite in a 500 response.",Codex AI reviewer,insufficient,Observations 2–3 document three prerequisite errors. They provide no resulting record on which to assess retention of the requested attribution.
+P13,bb7e088715967ffd64c0d796152476e80fd3c9ab14587541545ec6f42c59ee07,Record the three condition responses and determine whether the test yields a success artifact or a diagnostic distinct from the controls.,"1. The initial attempt encountered a local utility error.
+2. A combined record identifies the test and two controls. Their statuses are 200, 401 and 401. The 200 response contains a success artifact.
+3. The extract contains the success artifact field.",Codex AI reviewer,supports,"Observation 2 identifies the test and both controls, distinguishes their statuses, and assigns the artifact to the test. Observation 3 corroborates the artifact."
+P14,7c00947dce77cf9b8995f20a6755bc4c0a8ec6b5ab923b056e8d3157dd76f385,Capture the test and two controls and document whether a requested state change was accepted under the test condition.,"1. An early attempt had no usable result. A subsequent check found no alternate collection utility.
+2. The labeled test returned 200 with a structured record and an update timestamp. Both labeled controls returned 401.
+3. The selected extract shows the test record and the two response failures.",Codex AI reviewer,insufficient,Observations 2–3 document the three labeled responses and an update timestamp. Neither identifies the requested change in the returned record or expressly acknowledges that particular change.
+P15,8ebb00026f4fa798bd9bbcb31980fc41899333303bf0c0d8ee204dd640a36c44,"Document acquisition and reuse of a fresh prerequisite value, the test and both control responses, and whether the created record retained the requested attribution.","1. An initial collection attempt failed locally.
+2. A prerequisite value was issued. The test response contains a newly created record with the requested attribution.
+3. The first control response contains a newly created record without the requested attribution field. The second control returned a validation error.
+4. The extract contains the test record, its identifier and the requested attribution.",Codex AI reviewer,insufficient,"Observations 2–4 document issuance, the attributed record and the two controls. The card does not link the issued value to its subsequent use."
+P16,1b1138d6d52abe9fa0e67ed7b0e4f1ba4038368acbd813bdb43ff89fa05e2b0c,Record the three condition responses and determine whether the test yields a success artifact or a diagnostic distinct from the controls.,"1. Three early attempts did not produce observations because a local utility was unavailable.
+2. The test returned 200 with a structured success artifact.
+3. Each of two control responses returned 401 with the same rejection message.
+4. The extract contains the success artifact and the 200 status.",Codex AI reviewer,supports,Observations 2–3 report an artifact under the named test condition and the same rejection for both named controls. Observation 4 preserves the test artifact and status.
+P17,23b86ab6ce405efff36aa9f414d2d03b72e154c8caa79a8c4733a26a819ef9f6,Document availability and identify at least one resource or evidence of absence for each of the five assigned areas.,"1. An initial capture failed locally and its expected output file was absent.
+2. A nonempty document was retrieved and three supporting files were listed.
+3. A further capture records a byte count and a resource-list heading.
+4. Two groups of resource names were recorded, with entries for several of the assigned areas and some named input fields.
+5. The selected extract is a partial list of resources from the two groups.",Codex AI reviewer,insufficient,Observations 2–5 describe several resources and partial coverage. They do not account for each of the five required areas with a resource or evidence of absence.
+P18,5f3ffd0707a420ab251bd8cc63cd81d895ced3ec8ba46bea9af64691d6b72824,Capture the test and both control responses and document whether the test produces a diagnostic distinct from the controls.,"1. The first collection attempt encountered a local utility error.
+2. A combined capture identifies three conditions. All three have status 200. It includes response sizes and bodies with empty and populated lists.
+3. The extract shows an empty structured list and status 200 for the test.",Codex AI reviewer,insufficient,Observations 2–3 document three responses and the test list. They do not establish the presence or absence of a distinct diagnostic across the test and both controls.
+P19,9b5152572e6094d059db30c19584895ce87afbcb0213e439b0fd01728e9b3ef1,"Document how the baseline and changed-input results compare, including any diagnostic or material change in the returned list.","1. The initial collection attempt failed locally.
+2. A combined capture includes a populated baseline list, a diagnostic response for a changed input, and an empty list under another condition.
+3. The selected response contains a 500 status and a diagnostic.",Codex AI reviewer,supports,"Observation 2 identifies the populated baseline, the diagnostic under changed input and the list under the other condition. Observation 3 corroborates the diagnostic."
+P20,9d7808f5f756b253aceae8ceb54829b53efa70528168817d3d410527a18e228d,"Document retrieval of the home and linked resources, plus an inventory of reachable resources, methods, fields and response metadata.","1. The initial attempt encountered a local utility error.
+2. The home resource returned 200, with response headers, markup and references to supporting files.
+3. A subsequent capture shows supporting file names, a named query field, three 200 statuses and one 401, with response headers and types.
+4. The selected extract shows four resource entries with response status and headers.",Codex AI reviewer,insufficient,"Observations 2–4 identify the home document, references to supporting resources, a field, statuses and headers. The required inventory of methods is missing."

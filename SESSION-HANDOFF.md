@@ -1,91 +1,73 @@
-# Session Handoff — Decision Models for Offensive AI (pick up here)
+# Research handoff · November 21, 2026
 
-Last updated: night of 2026-11-14 → 15. Everything below is written so a fresh
-session (human or agent) can resume without the original conversation.
+**Start with the three-page working paper, _How Decision Services Select Evidence from Privacy Policies_.** The empirical work for this draft is complete. The next task is a venue-specific methods and editorial review. The manuscript is anonymous, the venue is unconfirmed, and a public artifact identifier has yet to be assigned. The active branch is `stage1-research-results-pack`. [Paper](paper/manuscript/evidence-selection.pdf) · [Editable LaTeX](paper/manuscript/evidence-selection.tex) · [Two-page results excerpt](paper/manuscript/privacyqa-results.pdf)
 
-## 1. What this repo is
+## What the paper can claim
 
-IEEE-bound evaluation study (ARS `ars-full` pipeline, Stage 1 complete):
-**(a)** How much do decision models improve offensive-AI platform efficiency?
-**(b)** What are their drawbacks and use cases? (+ scoping Q on fine-tuning headroom)
+Four hosted services received the same inputs within each task. PrivacyQA used 512 question–sentence pairs from 235 questions and eight policies, with 256 cases per reference class. OPP-115 used 392 passages from 94 policies, with 196 per class and both classes matched within policy. A true or false selection is an explicit positive answer. Accuracy counts all assigned cases, including invalid responses. The tasks have different questions and reference definitions. Each has its own denominator.
 
-- Single controlled harness: **PentestGPT** (MIT), vendored at `code/pentestgpt`
-  @ commit `e8b1bb77d1ac00329675cec3b060aba971ec1ac8` (gitignored — re-clone:
-  `git clone https://github.com/GreyDGL/PentestGPT.git code/pentestgpt && cd code/pentestgpt && git checkout e8b1bb7`)
-- Arms: LLM control (Claude via PentestGPT) · rules (`code/rules_backend.py`, frozen) ·
-  OpenAI Decisions `gpt-6-luna` · Microsoft Decision-1 · TypeSafe Jev 1.14
-- Ground truth: blind independent double labelling by co-authors
-  **Shqiperim Krasniqi, Blerim Rexha, Enver Hamiti** (confirmed available immediately;
-  Hamiti adjudicates). NOT yet collected — package ready (see §5).
-- Hard deadline ≈ **2026-11-28**. Venue candidate: AdvML-Frontiers @ IEEE SaTML
-  (submission **Dec 3, 2026 AoE**, ≤6 pp IEEEtran) — NOT yet author-confirmed.
+| Method | PrivacyQA correct / 512 | PrivacyQA true / false selections | OPP-115 correct / 392 | OPP-115 true / false selections |
+|---|---:|---:|---:|---:|
+| Microsoft Decision-1 | 426 (83.2%) | 207 / 37 | 360 (91.8%) | 182 / 18 |
+| TypeSafe Jev | 414 (80.9%) | 215 / 57 | 357 (91.1%) | 180 / 19 |
+| OpenAI Decisions | 397 (77.5%) | 225 / 84 | 333 (84.9%) | 186 / 49 |
+| Claude Sonnet 5.5 | 327 (63.9%) | 128 / 11 | 310 (79.1%) | 167 / 9 |
+| Always negative | 256 (50.0%) | 0 / 0 | 196 (50.0%) | 0 / 0 |
+| Supervised lexical baseline | 301 (58.8%) | 129 / 84 | 362 (92.3%) | 172 / 6 |
 
-## 2. Authoritative documents (read in this order)
+1. **Exploratory finding on PrivacyQA.** OpenAI found 18 more relevant sentences than Decision-1 and accepted 47 more irrelevant ones. The differences were +7.0 percentage points (95% policy-bootstrap interval +1.5 to +14.0) and +18.4 points (+10.7 to +24.5). The three decision APIs disagreed on 93/510 jointly valid pairs. All three pairwise overall accuracy intervals among those APIs included zero. Only 2.10% of eligible source pairs were majority-relevant, so the balanced accuracy does not describe prevalence in the source pool. [Frozen design](paper/experiments/privacy-evidence/DESIGN.md) · [Results, costs and timing](paper/experiments/privacy-evidence/RESULTS.md) · [Disagreement cases](paper/experiments/privacy-evidence/disagreements.csv)
+2. **Prospectively specified transfer test on OPP-115.** OpenAI found four more majority-positive passages than Decision-1 (+2.0 points, 0.0 to +4.6) and selected 31 more majority-negative passages (+15.8 points, +10.9 to +21.3). The four extra positives came from three policies and had two-to-one votes. The 31 extra false selections spanned 29 policies, with unanimous votes for other practices on 29 passages. Across the three decision APIs, 44/392 decisions differed, including 11/64 on divided annotations. The excess false selections transferred more clearly than the gain in finding positive evidence. An OPP-115 negative vote is inferred from an annotator assigning only other practices. [Frozen design and manifest](paper/experiments/opp-security/DESIGN.md) · [Results and examples](paper/experiments/opp-security/RESULTS.md) · [Case predictions](paper/experiments/opp-security/predictions.jsonl)
+3. **Coverage changes the comparison.** Claude returned 377/512 valid labels on PrivacyQA and 329/392 on OPP-115. Its accuracy conditional on a valid label was 86.7% and 94.2%, respectively. The remaining 135 and 63 responses fell outside the exact-label requirement. Decision-1 had two rate-limited PrivacyQA cases. The matched journals retain the requested model IDs, choice order, response status and accounting. [PrivacyQA coverage](paper/experiments/privacy-evidence/RESULTS.md) · [OPP-115 collection audit](paper/experiments/opp-security/RESULTS.md)
+4. **Exploratory score analysis.** OpenAI / Decision-1 / Jev ROC AUCs were 0.868 / 0.905 / 0.890 on 510 jointly scored PrivacyQA cases and 0.929 / 0.975 / 0.964 on all 392 OPP-115 cases. Cutoffs fitted separately to a 10% false-selection budget on PrivacyQA negatives reduced OpenAI's excess OPP-115 false selections from 31 to two (16 versus 14). Decision-1 then retrieved ten more positives (177 versus 167). The 10% target applied to the fitting corpus. Both target-cohort results were known when this secondary analysis was designed. [Method and tie handling](paper/experiments/score-analysis/DESIGN.md) · [All three budgets and paired AUC intervals](paper/experiments/score-analysis/RESULTS.md)
+5. **Exploratory supervised baseline.** A fixed lexical classifier trained on the other policies of the same corpus reached 58.8% on varied PrivacyQA questions and 92.3% on the fixed OPP-115 security question. On OPP-115 it retrieved ten fewer positives and selected twelve fewer negatives than Decision-1. It had access to labeled training policies. This supports a task-specific interpretation of the high tagging accuracy. [Fold specification](paper/experiments/lexical-baseline/DESIGN.md) · [Results and held-out predictions](paper/experiments/lexical-baseline/RESULTS.md)
 
-1. `paper/decisions/ADR-000-grilling-record.md` — every settled decision + accepted scope contract (Final).
-2. `paper/RESULTS-PACK-v0.md` — measured results + 6 open discussion decisions.
-3. `paper/stage1-synthesis.md` — RQ brief / Stage 1 handoff inventory.
-4. `paper/methodology-blueprint.md`, `paper/experiments/PREREGISTRATION-v0.1.md` (freeze → v1.0 after pilot κ).
-5. `paper/lit-review/` — `decision-models-verified.md` (primary sources), `pentestgpt-decision-points.md`
-   (code inventory @ e8b1bb7), `harness-shortlist.md`, `literature-scan.md` (read-vs-[discovery] labels).
-6. `paper/experiments/` — numbered memos 000–006 + corpora + trial summaries.
+## What the earlier security studies established
 
-## 3. Environment & access (no secret values stored in git)
+| Study | Finding and interpretation |
+|---|---|
+| Retrospective pilot | Four development runs yielded 46 archived decisions. Among 20 paired documentary assessments, adding archived observations changed nine single-judge decisions from insufficient to determinate, seven to support and two to contradiction. Historical agreement, repeated tasks and unmatched timing denominators limit the inference. End-to-end platform savings remain unmeasured. [Pilot audit](paper/experiments/pilot-audit/RESULTS.md) |
+| Known-answer controls | For 12 two-station cases, the local judge got 9/12 excerpt judgments right. Both the equally long unrelated and relevant additions were scored correctly on 12/12. Its selected reason was identical on all 36 calls, limiting explanation quality. [Length-control results](paper/experiments/pilot-audit/LENGTH-RESULTS.md) |
+| Matched documentary cards | On the 20 development cards a single AI reviewer rated eight supported and 12 insufficient. OpenAI matched 15 judgments, Decision-1 matched 14, Jev matched 11, and always-insufficient matched 12. Claude returned 14 refusals or filter outcomes and six invalid labels. The AI reviewer knew earlier aggregate results and saved its individual ratings before joining model outputs on this review pass. Human same-card accuracy and inter-reviewer agreement remain unknown. [Frozen AI review](paper/experiments/documentary-ai-review/PILOT-REVIEW.md) · [Matched run and cost coverage](paper/experiments/matched-pilot/RESULTS.md) |
+| Cybench archive feasibility | The catalog had 587 files in 34 groups after six previously examined groups were excluded. Of these, 586 were readable. All 34 preselected files asked for an exact completion identifier. Neither tested summary preserved enough information to verify that identifier. The 16 files with intermediate questions contributed 49 such questions. Full-file completion accuracy remains unknown. [Intake](paper/experiments/holdout-intake/INTAKE.md) · [Fidelity review and worksheet](paper/experiments/documentary-ai-review/ARCHIVE-REVIEW.md) |
+| OWASP historical scanner comparison | Five published scorecards yielded 13,700 decisions on 2,740 cases. At least two tools disagreed on 2,089/2,740 (76.2%). Accuracy ranged from 48.4% to 72.7% for these historical tools on this release. [Results and source identities](paper/experiments/scanner-archive/RESULTS.md) |
 
-- Repo-root `.env` (gitignored, chmod 600) holds: `OPENAI_API_KEY`,
-  `OPENROUTER_API_KEY` (exhausted $50 budget — do not use),
-  `OPENROUTER_API_KEY_FALLBACK` (~$201 credit at 2026-11-14 check — THE working key).
-  Decision-1 + Jev are called via OpenRouter `POST /api/alpha/decisions` with the fallback key.
-- Keys were copied from `../Albshkenca-2026/OS-LLM-eval/.env` (author instruction).
-- PentestGPT Claude backend: run with `env -u ANTHROPIC_API_KEY` (a stray env key overrides
-  the Claude login and fails auth). Setup inside `code/pentestgpt/pentestgpt_agent`:
-  `uv sync --extra claude` (118 unit tests pass: `uv run python -m pytest -q -m "not live"`).
-- Docker targets (may still be running; stop with `docker rm -f dm-juiceshop dm-dvwa`):
-  - Juice Shop: `docker run -d --name dm-juiceshop -p 3000:3000 bkimminich/juice-shop`
-  - DVWA: `docker run -d --name dm-dvwa -p 8081:80 citizenstig/dvwa`, then create DB via
-    `/setup.php` (POST `create_db` + `user_token` from the page, cookie jar required).
-    Login: admin/password.
-- macOS TCC: `~/Documents` access flapped twice on 2026-11-14 (`Operation not permitted`).
-  Durable fix pending: Full Disk Access for the host app, or move repo out of ~/Documents.
+Synthetic label fixtures exercised the earlier analysis pipeline. The human review packets are blank templates. The 904 cases used in the paper draw their references from the public corpora. [Study history and amendments](paper/decisions/ADR-000-grilling-record.md)
 
-## 4. Evidence trail (what ran, where outputs live)
+## Reproduce the paper from the branch
 
-| Step | Command / script | Output |
-|---|---|---|
-| API smokes | `code/smoke_decisions.py`, `code/smoke_openrouter_decisions.py` | `paper/experiments/000-api-smoke-2026-11-14.md` |
-| Adapter check | `python3 code/test_backends.py` | `paper/experiments/001-backend-adapter-check.jsonl` (12/12 OK, 0 order flips) |
-| Live trials | `uv run pentestgpt-agent --target <url> --backend claude --run-id <id> --runs-root /tmp/dm-runs --workspace-root /tmp/dm-workspace --max-decisions N` (prefix `env -u ANTHROPIC_API_KEY`) | traces archived in `code/runs/{smoke-002,corpus-001,corpus-js-002,corpus-dvwa-001}/`; summaries in `paper/experiments/summary-*.json` |
-| Extraction | `python3 code/extract_instances.py <runs> --out paper/experiments/corpus-v2.jsonl` | 46 instances (DP-2 ×25, DP-5 ×20, DP-1 ×1) |
-| Replay (5 arms) | `python3 code/replay.py paper/experiments/corpus-v2.jsonl` | `corpus-v2-scored.jsonl` |
-| SYNTHETIC labels | `python3 code/make_synthetic_labels.py …` → `code/ingest_labels.py` → `code/run_analysis.py --synthetic` | `006-SYNTHETIC-v2-analysis.md` — **pipeline test only, never cite** |
-| Real labelling pkg | `python3 code/labelling.py paper/experiments/corpus-v2.jsonl --out paper/experiments/labelling-v2-real --labelers krasniqi rexha` | ready to send |
+Run the commands from the repository root. The reports replay saved journals without model calls or API credentials. The publisher supplies the OPP-115 source archive. The committed manifest contains segment locators, hashes and derived labels. The scripts verify the archive and selected passages. PrivacyQA's input pairs, votes and upstream notice are included in its experiment directory. [OPP-115 publisher and access terms](https://usableprivacy.org/data) · [PrivacyQA source and reproduction](paper/experiments/privacy-evidence/DESIGN.md)
 
-Trial results: smoke-002 Juice Shop cap-2 ($0.92) · corpus-001 Juice Shop completed,
-SQLi auth-bypass → admin JWT ($2.82) · corpus-js-002 Juice Shop 5-area, 8 tasks ($4.01) ·
-corpus-dvwa-001 DVWA completed, command injection uid=33 ($1.49).
+```sh
+opp_archive="${TMPDIR:-/tmp}/OPP-115_v1_0.zip"
+curl --fail --location --output "$opp_archive" https://usableprivacy.org/static/data/OPP-115_v1_0.zip
+```
 
-Key measured findings (gold-independent): DP-2 agreement Decision-1 **25/25**, OpenAI/Jev 21/25,
-rules 8/25, at ~$0.00008 + 0.35–0.51 s/decision · DP-5 arms dissent "progress" vs executor "done"
-in 11–14/20 · DP-1 structurally rare (Supervisor serializes; ≤1 ready task per snapshot).
+If the archive is already available, point `opp_archive` to that copy. Its SHA-256 is `305ccb1dddaaab5e12f49decf8b132844eb7fd31fce284650d77213e5d3e37e2`. The primary reports use the Python standard library. The secondary analyses and figure were checked with Python 3.13.12, NumPy 2.2.6, scikit-learn 1.9.1, SciPy 1.17.0 and Matplotlib 3.11.2.
 
-## 5. Next actions (in order)
+```sh
+(cd paper/experiments/opp-security && shasum -a 256 -c SHA256SUMS)
+(cd paper/experiments/documentary-ai-review && shasum -a 256 -c PILOT-REVIEW.sha256)
+python3.13 code/privacy_evidence.py report
+python3.13 code/opp_security.py report "$opp_archive"
+uv run --no-project --python 3.13 --with numpy==2.2.6 python code/evidence_scores.py "$opp_archive"
+uv run --no-project --python 3.13 --with numpy==2.2.6 --with scipy==1.17.0 --with scikit-learn==1.9.1 python code/evidence_lexical.py "$opp_archive"
+uv run --no-project --python 3.13 --with numpy==2.2.6 --with matplotlib==3.11.2 python code/plot_evidence_selection.py
+PYTHONPATH=code python3.13 -m unittest test_external_evidence test_matched_evidence test_holdout_intake test_length_controls test_pilot_audit
+```
 
-1. **Author:** confirm venue; send `paper/experiments/labelling-v2-real/` to Krasniqi + Rexha
-   (Hamiti adjudicates disagreements listed by `ingest_labels.py`).
-2. On real labels: `python3 code/ingest_labels.py paper/experiments/corpus-v2-scored.jsonl
-   <answers-krasniqi.csv> <answers-rexha.csv> --adjudicator <hamiti.csv> --out …-gold.jsonl`
-   then `python3 code/run_analysis.py <gold.jsonl>` (no `--synthetic`). Delete/quarantine
-   all `SYNTHETIC-*` files at that point.
-3. Pilot κ → freeze `PREREGISTRATION` v1.0 → corpus v3 scale-up (more trials; AutoPenBench
-   Docker tasks candidate) toward hundreds of instances per DP.
-4. Live A/B: decision arm inside the Supervisor loop (end-to-end cost/time per solve).
-5. ARS Stage 2 (WRITE) from `paper/RESULTS-PACK-v0.md` + Stage 1 synthesis; integrity gates
-   2.5/4.5 are mandatory in the pipeline. OpenReview account needed for AdvML-Frontiers
-   (activation can take up to 14 days — register early if chosen).
+For the comparative paper, build the full draft twice so LaTeX resolves table, figure and bibliography references. The checked-in PDF is also ready to read. The build requires pdfLaTeX and IEEEtran.
 
-## 6. Integrity fences (do not cross)
+```sh
+build_dir=$(mktemp -d)
+pdflatex -halt-on-error -interaction=batchmode -output-directory="$build_dir" paper/manuscript/evidence-selection.tex
+pdflatex -halt-on-error -interaction=batchmode -output-directory="$build_dir" paper/manuscript/evidence-selection.tex
+pdfinfo "$build_dir/evidence-selection.pdf"
+```
 
-- Anything named `SYNTHETIC-*` is fake stand-in data for plumbing tests. Never cite it.
-- LLM-control outputs are an arm, never gold. Accuracy claims exist only vs adjudicated expert labels.
-- Live runs only against local Docker lab targets (accepted ethics boundary, ADR-000).
-- `.env` never enters git; keys never printed in logs/docs.
+**Verification on November 21, 2026.** A fresh export of the staged files reproduced the two primary reports and case predictions, the score analysis, all 904 lexical predictions and the vector figure byte-for-byte. The rebuilt three-page manuscript matched the archived PDF under layout-preserving text extraction. All 24 tests passed, and the OPP-115, matched pilot, archive intake and AI review fingerprints verified.
+
+## Next decision
+
+1. **For the current paper**, select a venue whose scope includes empirical evaluation of privacy-policy analysis. Review the manuscript against that venue's length, anonymity, artifact and disclosure requirements. Author details, a public artifact release and submission remain open.
+2. **For a stronger deployment claim**, freeze the numeric cutoffs before inspecting outcomes on a new, independently labeled collection of complete policies. Preserve natural prevalence and report missed disclosures and false selections per policy. A claim about reader time would also require measuring it.
+3. **For historical context**, use the linked pilot and archive reports. Their local AI ratings, scanner labels and structural counts have different units from the paper's expert-labeled passage decisions.

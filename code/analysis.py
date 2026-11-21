@@ -11,6 +11,14 @@ from __future__ import annotations
 from decision_instance import DecisionInstance
 
 
+def probabilities(instance: DecisionInstance, arm: str) -> dict[str, float]:
+    stored = instance.arm_outputs[arm]["probabilities"]
+    if instance.kind == "predicate":
+        p = stored["true"]
+        return {"true": p, "false": 1 - p}
+    return stored
+
+
 def accuracy(instances: list[DecisionInstance], arm: str) -> float | None:
     scored = [i for i in instances if i.gold and arm in i.arm_outputs]
     if not scored:
@@ -21,13 +29,17 @@ def accuracy(instances: list[DecisionInstance], arm: str) -> float | None:
 
 
 def brier(instances: list[DecisionInstance], arm: str) -> float | None:
+    """Binary event Brier score or multiclass sum of squared probability errors."""
     scored = [i for i in instances if i.gold and arm in i.arm_outputs]
     if not scored:
         return None
     total = 0.0
     for i in scored:
-        probs = i.arm_outputs[arm]["probabilities"]
-        total += sum((probs.get(v, 0.0) - (1.0 if v == i.gold else 0.0)) ** 2 for v in i.options)
+        probs = probabilities(i, arm)
+        if i.kind == "predicate":
+            total += (probs["true"] - (i.gold == "true")) ** 2
+        else:
+            total += sum((probs.get(v, 0.0) - (1.0 if v == i.gold else 0.0)) ** 2 for v in i.options)
     return total / len(scored)
 
 
@@ -39,7 +51,7 @@ def ece(instances: list[DecisionInstance], arm: str, bins: int = 10) -> float | 
     buckets: list[list[tuple[float, int]]] = [[] for _ in range(bins)]
     for i in scored:
         out = i.arm_outputs[arm]
-        probs = out["probabilities"]
+        probs = probabilities(i, arm)
         pred = out.get("choice") or max(probs, key=probs.get)
         p = probs.get(pred, 0.0)
         buckets[min(int(p * bins), bins - 1)].append((p, 1 if pred == i.gold else 0))

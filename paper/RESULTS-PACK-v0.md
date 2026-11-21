@@ -1,6 +1,6 @@
 # Results Pack v0 — For Morning Paper Discussion (2026-11-15)
 
-Status: measurements are REAL except where marked SYNTHETIC. Expert gold labels do not exist yet; accuracy-vs-gold awaits co-author labelling. Agreement/latency/cost below are final-quality measurements on corpus v2.
+Historical pack, superseded on 2026-11-20 by the [retrospective pilot audit](experiments/pilot-audit/RESULTS.md). The agreement table describes historical choices. Human validation is pending.
 
 ## Runs (all Docker-local, Claude backend, PentestGPT @ e8b1bb7)
 
@@ -28,7 +28,7 @@ DP-1 diagnosis: across 11 Supervisor decisions (corpus-js-002), snapshot never h
 
 - LLM Supervisor+Executor episodes: whole hunts cost $0.92–$4.01; a single Supervisor decision rides inside multi-turn episodes (33k–106k input tokens/run).
 - Decision arms: $0.00002–$0.00008 and 0.26–0.51 s per bounded decision on 0.4–2k-token states.
-- Even before gold, the *efficiency* half of RQ(a) is measurable: replacing DP-2-class judgments costs ~4 orders of magnitude less per call than LLM episodes; whether quality holds is what labels decide.
+- Correction on 2026-11-20. The previous four-orders-of-magnitude savings estimate compared a bounded call with an entire episode. The historical control has no per-decision cost or time measurement. Platform savings remain unmeasured.
 
 ## SYNTHETIC pipeline results (not citable)
 

@@ -2,6 +2,8 @@
 
 Date: 2026-11-14 · Status: DRAFT (freeze before corpus unblinding) · Basis: ADR-000 Final, Methodology Blueprint v0.1
 
+November 20 amendment. The v2 outputs had been inspected before the retrospective [pilot audit protocol](pilot-audit/PROTOCOL.md) was fixed. The hypotheses below remain proposals for a future study using an independent reference. The [matched documentary protocol](MATCHED-EVIDENCE-DESIGN.md) separately specifies the case-level comparison and its precision target.
+
 ## Hypotheses
 
 - H1 (efficiency, RQ(a)): At ≥1 of DP-1/DP-2/DP-5, at least one decision-model arm matches LLM-control agreement with expert labels (within bootstrap CI) at ≥10× lower cost per decision and ≥5× lower p50 latency.

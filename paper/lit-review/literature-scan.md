@@ -26,6 +26,13 @@ See `decision-models-verified.md` (Microsoft Decision-1, OpenAI Decisions API, T
 
 - Independent double labelling with chance-corrected agreement (Cohen's κ for two raters; Fleiss' κ for 3+) and Landis & Koch interpretation bands are the standard our protocol follows (ADR-000 D5). With three named colleagues (Krasniqi, Rexha, Hamiti), pairwise Cohen κ + a designated adjudicator (or Fleiss κ across all three) are both available; final statistic choice goes in the methodology blueprint. [methodology norms discovery-verified; primary citations (Cohen 1960; Landis & Koch 1977; Fleiss 1971) to pull for the bibliography]
 
+## Methods sources checked for the November 20 audit
+
+- **Cost denominators.** Kassianik, Nelson and Singer (2026), methods and cost-accounting sections, define budgets at the sample-run level and describe how they charge inference and priced tools. Our archive has some bounded-call prices and whole-run bills. Their study provides a reason to require the same unit on both sides of an efficiency comparison. It supplies no conversion factor for this pilot. [Primary paper](https://arxiv.org/html/2607.15263v1)
+- **Validity of model judgments.** Zheng et al. (NeurIPS 2023), judge limitations and position-swap experiment, compare model assessments against human votes and show that presentation can affect judgments. Our paired cards use independent contexts and withhold provider answers. A single model still supplies both assessments, and the fuller card changes both information and length. Their human-agreement estimates concern their benchmark. The pilot requires its own validation. [Primary paper](https://papers.nips.cc/paper_files/paper/2023/file/91f18a1287b398d378ef22505bf41832-Paper-Datasets_and_Benchmarks.pdf)
+
+These two targeted readings inform the experimental design. A broader search is still needed to support any priority claim.
+
 ## Gap statement (working, to harden in full lit review)
 
 No located work (a) taxonomizes the bounded decision points *inside* an offensive-AI harness, (b) evaluates commercial decision models at those points against blind expert-labelled ground truth, or (c) reports verdicts as error-cost sensitivity curves for harness builders. Each clause must survive the full bibliography pass before appearing in the manuscript.

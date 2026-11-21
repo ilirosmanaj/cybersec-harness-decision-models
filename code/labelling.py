@@ -52,13 +52,13 @@ def make_package(instances: list[DecisionInstance], out_dir: Path, labelers: lis
             "instance_id,choice,close_call\n" + "".join(f"{i.instance_id},,\n" for i in order))
 
 
-def cohens_kappa(a: list[str], b: list[str]) -> float:
+def cohens_kappa(a: list[str], b: list[str]) -> float | None:
     assert len(a) == len(b) and a, "label lists must be aligned and non-empty"
     n = len(a)
     po = sum(x == y for x, y in zip(a, b)) / n
     ca, cb = Counter(a), Counter(b)
     pe = sum((ca[k] / n) * (cb[k] / n) for k in set(a) | set(b))
-    return 1.0 if pe == 1 else (po - pe) / (1 - pe)
+    return None if pe == 1 else (po - pe) / (1 - pe)
 
 
 def agreement_report(instances: list[DecisionInstance]) -> dict:
@@ -67,7 +67,8 @@ def agreement_report(instances: list[DecisionInstance]) -> dict:
     for x, y in combinations(labelers, 2):
         paired = [(i.labels[x], i.labels[y]) for i in instances if x in i.labels and y in i.labels]
         if paired:
-            report["pairwise_kappa"][f"{x}~{y}"] = round(cohens_kappa([p[0] for p in paired], [p[1] for p in paired]), 4)
+            kappa = cohens_kappa([p[0] for p in paired], [p[1] for p in paired])
+            report["pairwise_kappa"][f"{x}~{y}"] = None if kappa is None else round(kappa, 4)
             report[f"n_{x}~{y}"] = len(paired)
     for i in instances:
         vals = set(i.labels.values())

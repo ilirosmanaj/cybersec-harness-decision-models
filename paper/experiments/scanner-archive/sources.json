@@ -1,0 +1,8 @@
+{
+  "expectedresults-1.2.csv": "1809f6a690c6cf7dd6685df6ebe2eef8fe3ca93d19a7ca0ce45987ca4f5d78e1",
+  "scorecard/Benchmark_v1.2_Scorecard_for_FindBugs.csv": "ed9f05f099ecaeb68c7822460937ee157796edb3a86d7444f3450f284e317fdf",
+  "scorecard/Benchmark_v1.2_Scorecard_for_FBwFindSecBugs.csv": "9ac1e2f879bddedf60d3132e8f64593b4061c0954c25ea445fec84977d77679b",
+  "scorecard/Benchmark_v1.2_Scorecard_for_OWASP_ZAP.csv": "17f4bb4af48ded3a37ae0712bdf4dd2fd7c21d6e8e421f916d7c3fe208436c03",
+  "scorecard/Benchmark_v1.2_Scorecard_for_PMD.csv": "ec67aab9fa2eb12f6587f7a551c0220c573f478c17f55fcf43ffb13ec7ad4dfa",
+  "scorecard/Benchmark_v1.2_Scorecard_for_SonarQube_Java_Plugin.csv": "095c93e0ace1e17b099cb91b90fa2798c508ab2ddf3f4b1b5b16de1a1146d6b4"
+}
