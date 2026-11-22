@@ -1,6 +1,7 @@
 """Within-service answer stability across repeated and reordered collections of a fixed cohort."""
 
 import json
+from collections import Counter
 from datetime import date
 from itertools import combinations
 
@@ -75,6 +76,29 @@ def scores(history, positive):
         value = (last.get("probabilities") or {}).get(positive)
         out[key] = value if last["status"] == "ok" and numeric(value) and value <= 1 else None
     return out
+
+
+def transitions(left, right, arm, cases, labels):
+    """Split a service's changes into label reversals and movement at the abstention boundary.
+
+    A change between two allowed labels is a different answer to the question. A change between
+    an allowed label and anything else is a change in whether the service answered at all, which
+    the accuracy tables of this project treat as a separate axis.
+    """
+    kinds = Counter()
+    for case in cases:
+        before, after = left[case, arm], right[case, arm]
+        if before == after:
+            continue
+        valid = (before in labels) + (after in labels)
+        kinds[
+            "label reversed"
+            if valid == 2
+            else "answered or not"
+            if valid == 1
+            else "failure changed"
+        ] += 1
+    return kinds
 
 
 def flip_rate(left, right, arm, clusters):
@@ -353,6 +377,35 @@ def render(loaded):
     lines.extend(
         [
             "",
+            "### What kind of change it was",
+            "",
+            (
+                "Every change counted above, split by whether the service gave a different answer to the "
+                "question or changed whether it answered at all. The second column is the coverage effect "
+                "this project has reported throughout, now measured against the same service rather than "
+                "against another one."
+            ),
+            "",
+            "| Cohort | Method | Pair | Label reversed | Answered or not | Failure changed |",
+            "|---|---|---|---:|---:|---:|",
+        ]
+    )
+    for name, block in data.items():
+        for arm in METHODS:
+            if arm == "constant":
+                continue
+            for pair in repeats[name]:
+                left, right = (block["answers"][r] for r in pair["pair"])
+                kinds = transitions(left, right, arm, block["clusters"], block["cohort"].labels)
+                if not kinds:
+                    continue
+                lines.append(
+                    f"| {TITLES[name]} | {names(name)[arm]} | {pair['pair'][0]}/{pair['pair'][1]} | "
+                    f"{kinds['label reversed']} | {kinds['answered or not']} | {kinds['failure changed']} |"
+                )
+    lines.extend(
+        [
+            "",
             "## Did the reported comparison move?",
             "",
             (
@@ -378,7 +431,7 @@ def render(loaded):
             points = [per_round[rid][group][0] for rid in order]
             published = per_round[rs.PUBLISHED][group][1]
             spread = (max(points) - min(points)) * 100
-            spreads[name, group] = (spread, published, points)
+            spreads[name, GROUPS[name][index]] = (spread, published, points)
             width = (published[1] - published[0]) * 100 if published else None
             lines.append(
                 f"| {TITLES[name]} | {GROUPS[name][index]} | "
@@ -410,6 +463,7 @@ def render(loaded):
             "|---|---|---|---:|---:|---:|---:|---:|---:|",
         ]
     )
+    crossings = []
     for name, block in data.items():
         for arm in SCORED:
             for pair in repeats[name]:
@@ -417,6 +471,14 @@ def render(loaded):
                 stats = movement(left, right, arm, LOCKED_CUTOFFS[arm])
                 if not stats:
                     continue
+                crossings.append(
+                    (
+                        stats["crossed"] / stats["pairs"],
+                        names(name)[arm],
+                        TITLES[name],
+                        pair["axis"][0],
+                    )
+                )
                 lines.append(
                     f"| {TITLES[name]} | {names(name)[arm]} | {pair['pair'][0]}/{pair['pair'][1]} | "
                     f"{stats['pairs']} | {stats['mean']:.4f} | {stats['p95']:.4f} | {stats['max']:.4f} | "
@@ -424,9 +486,16 @@ def render(loaded):
                     f"{stats['coverage_changed']} |"
                 )
     privacy = data.get("privacyqa")
+    shifts = []
     if privacy:
         order = sorted(privacy["rounds"], key=lambda n: int(n[1:]))
         fitted = {rid: refit(privacy["refs"], privacy["rounds"][rid]["history"]) for rid in order}
+        shifts = [
+            (abs(fitted[rid][arm] - LOCKED_CUTOFFS[arm]), names("privacyqa")[arm])
+            for arm in SCORED
+            for rid in order
+            if rid != rs.PUBLISHED
+        ]
         lines.extend(
             [
                 "",
@@ -473,13 +542,15 @@ def render(loaded):
                 + f" | {100 * (max(values) - min(values)):.1f} |"
             )
         lines.append("")
-    lines.extend(summary(data, repeats, spreads))
+    lines.extend(summary(data, repeats, spreads, shifts, crossings))
     series = {
         name: [
             {
                 "round": rid,
                 "order": info["order"],
                 "collected_on": info["days"],
+                "first_request": info["window"][0],
+                "last_request": info["window"][1],
                 "calls": info["calls"],
                 "dispositions": dict(sorted(info["dispositions"].items())),
                 "cost_usd": round(info["cost_usd"], 6),
@@ -491,7 +562,7 @@ def render(loaded):
     return "\n".join(lines), series
 
 
-def summary(data, repeats, spreads):
+def summary(data, repeats, spreads, shifts, crossings):
     """The closing paragraph, computed from the tables so it cannot contradict them."""
     worst = []
     for name, block in data.items():
@@ -541,6 +612,8 @@ def summary(data, repeats, spreads):
         "",
         verdict,
         "",
+        cutoff_note(shifts, crossings),
+        "",
         (
             "A flip rate is not an error rate. It bounds how much of any difference between two services "
             "could be produced by asking twice rather than by the services differing, and it is the "
@@ -548,3 +621,26 @@ def summary(data, repeats, spreads):
         ),
         "",
     ]
+
+
+def cutoff_note(shifts, crossings):
+    """Separate how far a refitted cutoff moves from how much of the selection it changes."""
+    if not shifts or not crossings:
+        return "No repeat round supports a statement about the locked cutoffs."
+    shift, arm = max(shifts)
+    worst = {}
+    for share, crossed_arm, cohort, kind in crossings:
+        if kind not in worst or share > worst[kind][0]:
+            worst[kind] = (share, crossed_arm, cohort)
+    spoken = "; ".join(
+        f"{kind} {100 * share:.1f}% ({crossed_arm} on {cohort})"
+        for kind, (share, crossed_arm, cohort) in sorted(worst.items())
+    )
+    return (
+        "The cutoffs locked for the natural-prevalence census are less reproducible than the answers "
+        f"they threshold. Refitting the same rule on a repeat round moves a cutoff by up to {shift:.4f} "
+        f"({arm}), because a cutoff is an order statistic of densely packed negative scores and a small "
+        "score movement relocates it. What that costs the selection is smaller, and smaller again when "
+        "the presentation is held fixed: the largest share of cases changing side of a locked cutoff is "
+        f"{spoken}. The frozen numbers are one draw from a distribution rather than constants."
+    )

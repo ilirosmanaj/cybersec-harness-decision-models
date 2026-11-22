@@ -122,11 +122,11 @@ def fingerprints(cards, path_dir):
 
 
 def collected_on(cards, path_dir):
-    """The UTC dates on which requests were issued, in order."""
-    days = sorted({row["at"][:10] for row in rows_of(cards, path_dir) if row["event"] == "start"})
-    if not days:
+    """The UTC dates on which requests were issued, and the first and last request time."""
+    stamps = sorted(row["at"] for row in rows_of(cards, path_dir) if row["event"] == "start")
+    if not stamps:
         raise ValueError(f"No request timestamps under {path_dir}")
-    return days
+    return sorted({stamp[:10] for stamp in stamps}), (stamps[0], stamps[-1])
 
 
 def spend(history):
@@ -139,11 +139,12 @@ def survey(cohort, cards, round_id):
     path_dir = directory(cohort, round_id)
     name, order = detect_order(cohort, cards, path_dir)
     history = outcomes(cohort, cards, path_dir, order)
-    days = collected_on(cards, path_dir)
+    days, window = collected_on(cards, path_dir)
     return {
         "round": round_id,
         "order": name,
         "days": days,
+        "window": window,
         "calls": sum(len(attempts) for attempts in history.values()),
         "dispositions": Counter(attempts[-1]["status"] for attempts in history.values()),
         "cost_usd": spend(history),
@@ -201,6 +202,8 @@ def audit(cohort, cards):
                 "round": info["round"],
                 "order": info["order"],
                 "collected_on": info["days"],
+                "first_request": info["window"][0],
+                "last_request": info["window"][1],
                 "calls": info["calls"],
                 "dispositions": dict(sorted(info["dispositions"].items())),
                 "cost_usd": round(info["cost_usd"], 4),

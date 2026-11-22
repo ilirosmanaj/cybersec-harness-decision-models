@@ -202,6 +202,28 @@ class Stability(unittest.TestCase):
         }
         self.assertEqual(rsr.states(history, ("yes", "no")), {("a", "openai"): "http-429"})
 
+    def test_separates_a_different_answer_from_a_change_in_answering_at_all(self):
+        left = self.answers({"a": "yes", "b": "yes", "c": "invalid-label", "d": "no"})
+        right = self.answers({"a": "no", "b": "invalid-label", "c": "yes", "d": "no"})
+        kinds = rsr.transitions(left, right, "openai", self.clusters, ("yes", "no"))
+        self.assertEqual(kinds["label reversed"], 1)
+        self.assertEqual(kinds["answered or not"], 2)
+        self.assertEqual(sum(kinds.values()), 3)
+
+    def test_a_change_between_two_failures_is_neither(self):
+        left = self.answers({"a": "http-429", "b": "yes", "c": "yes", "d": "no"})
+        right = self.answers({"a": "invalid-label", "b": "yes", "c": "yes", "d": "no"})
+        kinds = rsr.transitions(left, right, "openai", self.clusters, ("yes", "no"))
+        self.assertEqual(kinds["failure changed"], 1)
+        self.assertEqual(kinds["label reversed"], 0)
+
+    def test_the_transition_total_equals_the_number_of_flips(self):
+        left = self.answers({"a": "yes", "b": "yes", "c": "invalid-label", "d": "no"})
+        right = self.answers({"a": "no", "b": "invalid-label", "c": "yes", "d": "no"})
+        point, _, _ = rsr.flip_rate(left, right, "openai", self.clusters)
+        kinds = rsr.transitions(left, right, "openai", self.clusters, ("yes", "no"))
+        self.assertEqual(sum(kinds.values()), round(point * len(self.clusters)))
+
     def test_score_movement_uses_cases_scored_in_both_rounds(self):
         left = {("a", "openai"): 0.90, ("b", "openai"): 0.50, ("c", "openai"): None}
         right = {("a", "openai"): 0.95, ("b", "openai"): 0.30, ("c", "openai"): 0.80}
