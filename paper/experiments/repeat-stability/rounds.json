@@ -1,0 +1,33 @@
+{
+  "opp115": [
+    {
+      "round": "r0",
+      "order": "frozen",
+      "collected_on": [
+        "2026-11-20"
+      ],
+      "calls": 1960,
+      "dispositions": {
+        "invalid-label": 63,
+        "ok": 1897
+      },
+      "cost_usd": 0.279139
+    }
+  ],
+  "privacyqa": [
+    {
+      "round": "r0",
+      "order": "frozen",
+      "collected_on": [
+        "2026-11-20"
+      ],
+      "calls": 2560,
+      "dispositions": {
+        "http-429": 2,
+        "invalid-label": 135,
+        "ok": 2423
+      },
+      "cost_usd": 0.420242
+    }
+  ]
+}

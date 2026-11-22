@@ -75,7 +75,13 @@ def read_cards(path, expected_hash):
     return cards
 
 
-def schedule(cards, task=DOCUMENTATION):
+def schedule(cards, task=DOCUMENTATION, order=None):
+    """The frozen call plan. ``order`` rewrites each card's option order after the draw.
+
+    The transform is applied to the shuffled list without consuming any further random
+    state, so a reordered plan visits the same cards and arms in the same sequence as the
+    default plan and differs from it only in how the allowed labels are presented.
+    """
     rng = random.Random(SEED)
     ids = sorted(cards)
     rng.shuffle(ids)
@@ -83,6 +89,8 @@ def schedule(cards, task=DOCUMENTATION):
     for cid in ids:
         opts = list(task.labels)
         rng.shuffle(opts)
+        if order is not None:
+            opts = order(opts)
         arms = list(ARMS)
         rng.shuffle(arms)
         for arm in arms:
@@ -266,13 +274,13 @@ def base_fields(cid, arm, card, opts, task=DOCUMENTATION):
     }
 
 
-def load_journal(path, cards, task=DOCUMENTATION):
+def load_journal(path, cards, task=DOCUMENTATION, order=None):
     history = {}
     if not path.exists():
         return history
     plan = {
         (cid, arm): base_fields(cid, arm, cards[cid], opts, task)
-        for cid, arm, opts in schedule(cards, task)
+        for cid, arm, opts in schedule(cards, task, order)
     }
     for row in read_lines(path):
         key = row["case_id"], row["arm"]
@@ -295,10 +303,10 @@ def load_journal(path, cards, task=DOCUMENTATION):
     return history
 
 
-def collect(path, cards, task=DOCUMENTATION):
+def collect(path, cards, task=DOCUMENTATION, order=None):
     with path.open("a+") as fp:
         fcntl.flock(fp, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        history = load_journal(path, cards, task)
+        history = load_journal(path, cards, task, order)
         # Fail before recording a start when configuration is missing.
         for arm in ARMS.keys() - {"constant"}:
             # Completed and in-flight calls do not need a credential to be reconciled.
@@ -310,7 +318,7 @@ def collect(path, cards, task=DOCUMENTATION):
             key = "OPENAI_API_KEY" if arm == "openai" else "OPENROUTER_API_KEY_FALLBACK"
             if pending and not os.environ.get(key):
                 raise ValueError(f"Missing {key}")
-        for pos, (cid, arm, opts) in enumerate(schedule(cards, task), 1):
+        for pos, (cid, arm, opts) in enumerate(schedule(cards, task, order), 1):
             base = base_fields(cid, arm, cards[cid], opts, task)
             past = history.get((cid, arm), [])
             # A start without an end might already be billed. Preserve it instead of resending.
