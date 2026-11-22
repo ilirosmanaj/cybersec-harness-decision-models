@@ -115,23 +115,25 @@ def render(refs, info, history, cutoffs):
             "intervals resample whole policies 10,000 times."
         ),
         "",
-        "| Method | Cutoff | Passages surfaced per policy | Median | p95 | Max | Missed disclosures per policy | Max | Policies with every disclosure surfaced |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Method | Cutoff | Passages surfaced per policy | Median | p95 | Max | Missed disclosures per policy | Max | False selections per policy | Policies with every disclosure surfaced |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for arm in SCORED:
-        surfaced, missed, _ = per_policy(locked[arm], positives, policies)
+        surfaced, missed, false_positive = per_policy(locked[arm], positives, policies)
         s, m = summarize(surfaced), summarize(missed)
         complete = sum(1 for p in with_positive if missed[p] == 0)
         lines.append(
             f"| {LABELS[arm]} | {cutoffs[arm]!r} | "
             f"{interval_text(*policy_mean(surfaced)[:2])} | {s['median']:.0f} | {s['p95']:.1f} | {s['max']} | "
             f"{interval_text(*policy_mean(missed)[:2])} | {m['max']} | "
+            f"{interval_text(*policy_mean(false_positive)[:2])} | "
             f"{complete}/{len(with_positive)} ({pct(complete, len(with_positive))}) |"
         )
-    surfaced, missed, _ = per_policy(set(), positives, policies)
+    _, baseline_missed, _ = per_policy(set(), positives, policies)
     lines.append(
         f"| {LABELS[REFERENCE]} | — | 0.00 | 0 | 0.0 | 0 | "
-        f"{interval_text(*policy_mean(missed)[:2])} | {max(missed.values())} | 0/{len(with_positive)} (0.0%) |"
+        f"{interval_text(*policy_mean(baseline_missed)[:2])} | {max(baseline_missed.values())} | 0.00 | "
+        f"0/{len(with_positive)} (0.0%) |"
     )
 
     lines.extend(
@@ -160,8 +162,56 @@ def render(refs, info, history, cutoffs):
             f"{interval_text(*policy_mean(false_positive)[:2])} |"
         )
 
+    baseline = statistics.mean(baseline_missed.values())
     lines.extend(
         [
+            "",
+            "## Where each operating point is worth using",
+            "",
+            (
+                "Expected cost per policy is the missed disclosures plus *r* times the false selections, for *r* "
+                "the cost of reading one unnecessary passage expressed in units of one missed disclosure. "
+                f"Selecting nothing costs {baseline:.2f} and surfaces no passage. A method is cheaper than "
+                "selecting nothing below its break-even *r*, and the break-even is therefore the weakest "
+                "assumption under which that method earns its place. The cost framing is the one "
+                "[the operating-point analysis](../operating-points/RESULTS.md) applies to the balanced cohorts; "
+                "here the units are a reviewer's own."
+            ),
+            "",
+            "| Method | Operating point | Missed per policy | False selections per policy | Cheaper than selecting nothing while *r* is below |",
+            "|---|---|---:|---:|---:|",
+        ]
+    )
+    robust = []
+    for arm, point, chosen in [
+        *((a, "Locked cutoff", locked[a]) for a in SCORED),
+        *((a, "Returned label", default[a]) for a in METHODS if a != "constant"),
+    ]:
+        _, missed, false_positive = per_policy(chosen, positives, policies)
+        m = statistics.mean(missed.values())
+        f = statistics.mean(false_positive.values())
+        ratio = float("inf") if f == 0 else (baseline - m) / f
+        edge = "always" if f == 0 else f"{ratio:.2f}" if m < baseline else "never"
+        if ratio >= 1:
+            robust.append(f"{LABELS[arm]} at its {point.lower()} ({edge})")
+        lines.append(f"| {LABELS[arm]} | {point} | {m:.2f} | {f:.2f} | {edge} |")
+    lines.extend(
+        [
+            "",
+            (
+                "Every operating point clears the bar at the ratios a compliance reviewer would recognise, "
+                "where overlooking a disclosure costs far more than reading one extra passage. "
+                + (
+                    "None still clears it once a wasted passage costs as much as a missed disclosure."
+                    if not robust
+                    else "Once a wasted passage costs as much as a missed disclosure, at *r* = 1, "
+                    + ("only " if len(robust) == 1 else "")
+                    + " and ".join(robust)
+                    + (" still clears it." if len(robust) == 1 else " still clear it.")
+                )
+                + " The leanest operating points survive the harshest assumption, which is why selecting "
+                "nothing is carried through every table above rather than dismissed."
+            ),
             "",
             "## Score coverage",
             "",
