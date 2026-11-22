@@ -16,22 +16,46 @@ BUDGETS = (5, 10, 20)
 OUT = opp_security.OUT.parent / "score-analysis"
 
 
-def scores(refs, history, positive):
-    rows = []
+def rows(refs, history, positive):
+    """Per-case positive-choice scores in frozen manifest order.
+
+    Yields one entry per reference row, including cases an arm left unscored, so a
+    caller can keep every sampled case in its denominator. ``scored`` maps each arm
+    that returned a usable score to that score; ``missing`` names the rest. A refusal,
+    an invalid label, a rate limit and an absent probability are all unscored.
+    """
+    out = []
     for row in refs:
-        values = []
+        scored, missing = {}, []
         for arm in ARMS:
             last = history[row["case_id"], arm][-1]
             probabilities = last.get("probabilities") or {}
             v = probabilities.get(positive)
             if last["status"] != "ok" or v is None:
-                break
+                missing.append(arm)
+                continue
             if not math.isfinite(v) or not 0 <= v <= 1:
                 raise ValueError("Invalid positive-choice score")
-            values.append(v)
-        if len(values) == len(ARMS):
-            rows.append((row["policy"], row["reference"] == positive, values))
-    policies, labels, values = zip(*rows, strict=True)
+            scored[arm] = v
+        out.append(
+            {
+                "case_id": row["case_id"],
+                "policy": row["policy"],
+                "label": row["reference"] == positive,
+                "scored": scored,
+                "missing": tuple(missing),
+            }
+        )
+    return out
+
+
+def scores(refs, history, positive):
+    """Jointly scored cases only, as the arrays the ranking analysis consumes."""
+    joint = [row for row in rows(refs, history, positive) if not row["missing"]]
+    policies, labels, values = zip(
+        *((r["policy"], r["label"], [r["scored"][arm] for arm in ARMS]) for r in joint),
+        strict=True,
+    )
     return np.asarray(policies), np.asarray(labels), np.asarray(values)
 
 
