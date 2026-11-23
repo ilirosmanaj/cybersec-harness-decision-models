@@ -1,0 +1,202 @@
+% PoPETs 2027 Issue 4 submission. Build instructions and template provenance: TEMPLATE.md
+% The class options `anonymous,review` are required for double-blind submission. Do not remove them
+% before the camera-ready.
+\documentclass[sigconf,anonymous,review]{acmart}
+\usepackage{popets}
+
+% Copyright
+\setcopyright{popets}
+\copyrightyear{2027}
+
+% Issue info
+\acmYear{2027}
+\acmVolume{2027}
+\acmNumber{4}
+\acmDOI{XXXXXXX.XXXXXXX}
+\acmISBN{}
+\acmConference{Proceedings on Privacy Enhancing Technologies}
+\settopmatter{printacmref=false,printccs=false,printfolios=true}
+
+\usepackage{booktabs}
+
+% Every reported number enters this document through a generated macro. Nothing in the prose is
+% typed by hand. `code/manuscript_numbers.py` writes generated/macros.tex from the same analysis
+% modules that write each experiment's RESULTS.md, and `code/test_manuscript.py` asserts that every
+% macro equals the value recomputed from the archived journals.
+\input{generated/macros}
+
+% Marks text that is still a placeholder. `code/check_submission.py` refuses to pass a document that
+% still contains one.
+\newcommand{\stub}[1]{\textbf{[DRAFT: #1]}}
+
+\begin{document}
+
+\title[Locked Cutoffs and Unstable Answers]{What Lands on the Reviewer's Desk: Locked Cutoffs and
+Unstable Answers in Hosted Decision Services for Privacy Policies}
+
+\begin{abstract}
+\stub{Abstract. Written last, in Stage 2, once the body is fixed. It must carry the per-policy
+workload numbers, not the accuracy table.}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\stub{1.25 pages. The reviewer's problem: which passages land on the desk and which disclosures never
+do. State relevance to real-world privacy applications on this page --- the venue desk-rejects papers
+that treat privacy as a superficial application domain. Close with the contribution list.}
+
+\section{Background and related work}
+\stub{1.5 pages. Five threads: privacy-policy corpora and automated analysis; language models for
+compliance and disclosure extraction; calibration and selective prediction; evaluation under
+prevalence shift; measurement of hosted commercial APIs. Every citation must already have passed
+\texttt{code/verify\_citations.py} before it is written here.}
+
+The six references carried over from the three-page draft are the seed of that
+bibliography: the two corpora \cite{wilson2016opp115, ravichander2019privacyqa}, automated policy
+analysis \cite{harkous2018polisis}, the policy-language benchmark \cite{chi2023plue}, word-level
+transparency annotation with language models \cite{cory2026gdpr}, and the ranking measure this paper
+uses \cite{fawcett2006roc}.
+
+\section{Measurement design}
+\label{sec:design}
+\stub{1.5 pages. Matched inputs within a case; frozen manifests and hash gates; append-only journals
+and byte-deterministic offline replay; the five arms; outcome definitions --- true selection, false
+selection, response coverage, answer state; the policy-cluster bootstrap and its single seed. One
+subsection on what makes a claim prospective in this work and what does not.}
+
+\section{What the services select}
+\stub{1.5 pages. Study 1. PrivacyQA as the exploratory cohort, OPP-115 as the prespecified
+directional transfer test. Table: default selections and accuracy. Figure: selection differences.}
+
+\section{Ranking, calibration, and the cost of an operating point}
+\stub{1.5 pages. Study 2. AUC; Brier and positive-class ECE; score granularity as a deployability
+property; expected cost against the inspection-cost ratio; the default point, the swept oracle point
+and the transferred cutoff side by side. Figure: cost against ratio.}
+
+\section{Reviewer workload at natural prevalence}
+\stub{2 pages. Study 3 and the headline. Every eligible passage of all 115 policies at the archive's
+own prevalence. Cutoffs fitted on a different corpus and a different question, pinned, hashed and
+git-tagged before any response was collected. Report passages surfaced per policy, missed disclosures
+per policy and the break-even inspection cost --- not accuracy, which selecting nothing wins here.
+Figure: workload against misses per policy.}
+
+\section{Does the measurement hold still?}
+\label{sec:stability}
+\stub{1.25 pages. Study 4. Repeat rounds under identical request fingerprints and a round with the
+two labels reversed. Flip rates by service and axis; the split between changing the answer and
+changing whether the service answers; how far the reported contrasts move; what refitting a locked
+cutoff does. Figure: flip rate by service and axis.}
+
+\section{Reference points}
+\stub{0.5 pages. The supervised lexical fold and the always-negative rule. What an accuracy column
+hides at each prevalence.}
+
+\section{Discussion}
+\stub{1 page. What a deployer should take from this. The operating point dominates the service. A
+locked cutoff is an order statistic and moves more than the selection it induces. Abstention behaves
+as a decision strategy and should be reported as one.}
+
+\section{Limitations}
+\stub{Folded into the discussion if space is short. Two corpora, inferred negatives, isolated
+excerpts, no independence or training-exposure guarantee, passage decisions rather than reader time,
+a flip rate is not an error rate, and server-side caching cannot be excluded from outside.}
+
+\section{Conclusion}
+\stub{0.25 pages.}
+
+% This is the end of the main body of the paper. The page limit of 12 typeset pages is measured to
+% this label, which code/check_submission.py reads out of main.aux to get the exact page the body
+% ends on. Acknowledgements, Ethical Considerations, Open Science, AI Use, References and the
+% Appendix all sit outside it.
+\label{endofbody}
+
+\appendix
+
+\begin{acks}
+\stub{Camera-ready only. Suppressed by the anonymous option. Funding sources and thanks go here.}
+\end{acks}
+
+\begin{ethics}
+This work analyses published corporate privacy-policy text and the behaviour of commercial decision
+services on that text. It involves no human subjects, no personal data and no deception, so no
+institutional review board or external ethics panel was consulted. The passages under study are
+excerpts of documents their publishers issued for public reading.
+
+Both corpora are public research datasets used within their terms. OPP-115 is obtained from its
+publisher under that publisher's access terms; we do not redistribute it. Our artifact carries only
+segment locators and cryptographic fingerprints, from which a reader who has independently obtained
+the publisher's archive reconstructs the exact passages we scored. The PrivacyQA pairs come from the
+public test split.
+
+We name the services we measured, and the exact model identifiers and routing dates, because a
+measurement of a hosted system is not reproducible without them. All requests went through the
+vendors' public paid interfaces at ordinary rates and within their published terms. We did not
+attempt to circumvent rate limits, extract training data, probe for vulnerabilities, or elicit
+behaviour the interfaces are designed to refuse. Each service answered a classification question
+about a published passage. Total spend across every collection reported here is disclosed in
+Section~\ref{sec:design}.
+
+A comparative measurement of named commercial products carries a risk of being read as a durable
+ranking. It is not one. Every number here describes specified model versions over a stated collection
+window, and Section~\ref{sec:stability} reports directly how much those numbers move when the same
+question is asked again or asked with the two answers presented in the other order. We report that
+instability rather than the most favourable round.
+\end{ethics}
+
+\begin{openscience}
+We will release the full research artifact on acceptance, under an open licence. It contains the
+frozen design and manifest for every study, each committed before the corresponding collection; the
+complete append-only request journals for all collections; per-case predictions and dispositions;
+the analysis and reporting code; the test suite; and the generator that produces every number in this
+paper from those journals. The reports replay from the journals offline, with no service access and
+no credentials, and regenerate byte-for-byte.
+
+\stub{Anonymised artifact link, added in Stage D6 via anonymous.4open.science. The attributed
+repository must not be linked while the submission is under review.}
+
+We cannot redistribute the OPP-115 source archive, which is released by a third party under its own
+access terms. The artifact instead records that archive's SHA-256, the segment locators, and a
+verification step that checks every reconstructed passage against the fingerprint stored in the
+journal, so a reader who obtains the archive from its publisher can confirm that the text we scored
+is the text they hold.
+\end{openscience}
+
+\begin{ai}
+AI-based tools were used extensively in this work, in three distinct roles, and we distinguish them
+because they carry different risks.
+
+\emph{As the object of study.} The systems we measure are commercial AI decision services. Their
+behaviour is the subject of the paper and is described in Section~\ref{sec:design}. One of the
+measured arms is produced by the same vendor as the coding assistant described below. We disclose
+this because it is a conflict a reader should be able to weigh. It is mitigated by the fact that no
+measurement passes through a judgement call: every request and response is journaled with its
+fingerprint, every reported quantity is recomputed from those journals by tested code, and the
+arrangement is reproducible offline by a third party.
+
+\emph{As an engineering tool.} An AI coding assistant (Claude Code, Anthropic) was used to write the
+collection harness, the analysis modules, the test suite and the reporting code, under the authors'
+direction and review. The resulting code is released in full, is covered by the test suite, and
+produces every number in this paper deterministically from archived data. No AI tool produced, edited
+or estimated any reported number: the numbers enter this document only through macros generated by
+the analysis code, and a test asserts that each macro equals the value recomputed from the journals.
+
+\emph{As a writing and literature tool.} The same assistant was used to draft and revise the text of
+this paper, to improve its flow and correct errors, and to help search for related work. Because
+fabricated citations are a known failure mode of these tools, no reference enters our bibliography
+until an automated check has resolved its identifier against the publisher's record and matched the
+title, authors, year and venue; the verification ledger is part of the artifact. The authors have
+additionally read the works they cite.
+
+We have manually verified, and are responsible for, the accuracy, originality and integrity of the
+output of all AI-based tools used in this work.
+\end{ai}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\section{Supplementary tables}
+\stub{Uncapped. Full per-study tables, collection audits, the cutoff derivation, and the reproduction
+command block move here when the main body runs over 12 pages.}
+
+\end{document}

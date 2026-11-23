@@ -1,6 +1,6 @@
 # Arm Analysis vs Gold — SYNTHETIC LABELS (pipeline test only)
 
-Corpus: `corpus-v1-SYNTHETIC-gold.jsonl` · instances with gold: 19/19
+Corpus: `synthetic-fixtures/corpus-v1-SYNTHETIC-gold.jsonl` · instances with gold: 19/19
 
 > **WARNING:** gold labels are SYNTHETIC stand-ins generated to test the pipeline. No number in this report is a study result.
 

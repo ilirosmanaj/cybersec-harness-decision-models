@@ -1,6 +1,6 @@
-# Research handoff · November 22, 2026
+# Research handoff · November 23, 2026
 
-**Start with the three-page working paper, _How Decision Services Select Evidence from Privacy Policies_.** The empirical work for this draft is complete. The next task is a venue-specific methods and editorial review. The manuscript is anonymous, the venue is unconfirmed, and a public artifact identifier has yet to be assigned. The active branch is `stage1-research-results-pack`. [Paper](paper/manuscript/evidence-selection.pdf) · [Editable LaTeX](paper/manuscript/evidence-selection.tex) · [Two-page results excerpt](paper/manuscript/privacyqa-results.pdf)
+**The empirical work is complete and the paper is now the work.** Seven studies are frozen, collected and reported. The target is PoPETs 2027 Issue 4, submission deadline February 28, 2027, 12 main-body pages, double-blind, with mandatory ethics, open-science and AI-use sections. The scaffold is built against the venue's own template and the three mandatory sections are written; the body is still drafted in marked placeholders. A public artifact identifier has yet to be assigned, and authorship is settled only to the extent that the submission is anonymous. The active branch is `stage1-research-results-pack`. [Submission in progress](paper/manuscript/popets/main.tex) · [Template provenance](paper/manuscript/popets/TEMPLATE.md) · [Citation ledger](paper/manuscript/CITATIONS.md) · [Superseded three-page draft](paper/manuscript/evidence-selection.pdf)
 
 ## What the paper can claim
 
@@ -62,7 +62,23 @@ uv run --no-project --python 3.13 --with numpy==2.2.6 python code/evidence_opera
 uv run --no-project --python 3.13 --with numpy==2.2.6 python code/repeat_stability.py audit "$opp_archive"
 uv run --no-project --python 3.13 --with numpy==2.2.6 python code/repeat_stability.py report "$opp_archive"
 uv run --no-project --python 3.13 --with numpy==2.2.6 --with matplotlib==3.11.2 python code/plot_operating_points.py "$opp_archive"
-OPP_ARCHIVE="$opp_archive" PYTHONPATH=code python3.13 -m unittest test_external_evidence test_matched_evidence test_holdout_intake test_length_controls test_pilot_audit test_operating_points test_policy_corpus test_repeat_stability
+uv run --no-project --python 3.13 --with numpy==2.2.6 python code/policy_corpus.py report "$opp_archive"
+python3.13 code/manuscript_numbers.py
+python3.13 code/verify_citations.py --offline
+OPP_ARCHIVE="$opp_archive" PYTHONPATH=code python3.13 -m unittest test_external_evidence test_matched_evidence test_holdout_intake test_length_controls test_pilot_audit test_operating_points test_policy_corpus test_repeat_stability test_manuscript
+```
+
+Build the PoPETs submission and run the checks that stand between it and a desk rejection. The build
+needs pdfLaTeX with the `acmart` dependencies; `code/check_submission.py` verifies the vendored
+template against its hashes, reads the main body's last page out of `main.aux`, confirms the three
+mandatory sections rendered, and scans the PDF and sources for anything that would break the
+double-blind. It currently fails, correctly, on the placeholders still in the body.
+
+```sh
+build=$(mktemp -d)
+paper/manuscript/popets/build.sh "$build"
+python3.13 code/check_submission.py "$build"
+python3.13 code/verify_citations.py   # re-resolves every reference against its publisher; needs network
 ```
 
 For the comparative paper, build the full draft twice so LaTeX resolves table, figure and bibliography references. The checked-in PDF is also ready to read. The build requires pdfLaTeX and IEEEtran.
@@ -78,6 +94,6 @@ pdfinfo "$build_dir/evidence-selection.pdf"
 
 ## Next decision
 
-1. **For the current paper**, select a venue whose scope includes empirical evaluation of privacy-policy analysis. Review the manuscript against that venue's length, anonymity, artifact and disclosure requirements. Author details, a public artifact release and submission remain open.
+1. **Write the body.** The venue, the template, the section plan and the page budget are fixed; the three mandatory sections, the measurement chain and the bibliography gate are built. What remains is roughly 40 verified references and twelve pages of prose. Two decisions are still the author's: whether `github.com/<owner>/cybersec-harness-decision-models` is public, because an attributed repository describing this work interacts with the double-blind rule and `main` is still the empty initial commit; and the co-author names and affiliations, which are needed only at camera-ready.
 2. **The deployment claim is now measured, within a stated limit.** The cutoffs were frozen and tagged before collection and the per-policy quantities are reported at the archive's own prevalence, but these are not independently labeled policies: the balanced cohort from the same archive had already been seen, so this is a pre-specified secondary analysis on an extended cohort rather than a replication. A corpus of complete 2023 application policies was evaluated for that role and rejected on label reliability ([experiment 007](paper/experiments/007-corpus-verification-appsi139.md)). A claim about reader time would still require measuring it.
 3. **For historical context**, use the linked pilot and archive reports. Their local AI ratings, scanner labels and structural counts have different units from the paper's expert-labeled passage decisions.

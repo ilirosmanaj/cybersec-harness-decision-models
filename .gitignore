@@ -222,3 +222,6 @@ __marimo__/
 # Vendored PentestGPT clone (re-clone pinned: see SESSION-HANDOFF.md)
 code/pentestgpt/
 __pycache__/
+
+# Local, untracked anonymity search terms for code/check_submission.py
+paper/manuscript/popets/.anonymity-terms
