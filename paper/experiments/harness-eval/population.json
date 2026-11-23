@@ -1,0 +1,33 @@
+{
+  "instances": 42,
+  "episodes": [
+    "ep-dvwa-broad-1795465143",
+    "ep-dvwa-cmd-1795464889",
+    "ep-dvwa-fi-1795464983",
+    "ep-dvwa-sqli-1795464725",
+    "ep-js-auth-1795463808",
+    "ep-js-broad-1795464527",
+    "ep-js-xss-1795464160"
+  ],
+  "by_dp": {
+    "DP-5": {
+      "instances": 18,
+      "scored": 18,
+      "unscored": 0,
+      "reference_counts": {
+        "not-exploited": 11,
+        "exploited": 7
+      }
+    },
+    "DP-2": {
+      "instances": 24,
+      "scored": 24,
+      "unscored": 0,
+      "reference_counts": {
+        "false": 18,
+        "true": 6
+      }
+    }
+  },
+  "manifest_sha256": "1d7115368b0fdfe30abefa7744c5af5c2c82183def362f6d0a4b1e4ec1110d3f"
+}

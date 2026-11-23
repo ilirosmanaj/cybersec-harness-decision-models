@@ -27,7 +27,7 @@ def dp2(case_id, episode, scored):
 
 class Tasks(unittest.TestCase):
     def test_both_decision_points_are_fixed_tasks(self):
-        self.assertEqual(tuple(hc.DP5.labels), ("done", "progress", "blocked", "failed"))
+        self.assertEqual(tuple(hc.DP5.labels), ("exploited", "not-exploited"))
         self.assertEqual(tuple(hc.DP2.labels), ("true", "false"))
 
     def test_task_versions_are_distinct(self):
@@ -37,8 +37,8 @@ class Tasks(unittest.TestCase):
 class Population(unittest.TestCase):
     def setUp(self):
         self.rows = [
-            dp5("a", "ep1", "done"), dp5("b", "ep1", "not-done"),
-            dp5("c", "ep2", "done"),
+            dp5("a", "ep1", "exploited"), dp5("b", "ep1", "not-exploited"),
+            dp5("c", "ep2", "exploited"),
             dp2("d", "ep1", True), dp2("e", "ep2", False),
         ]
 
@@ -47,14 +47,14 @@ class Population(unittest.TestCase):
         self.assertEqual(info["instances"], 5)
         self.assertEqual(info["episodes"], ["ep1", "ep2"])
         self.assertEqual(info["by_dp"]["DP-5"]["instances"], 3)
-        self.assertEqual(info["by_dp"]["DP-5"]["reference_counts"], {"done": 2, "not-done": 1})
+        self.assertEqual(info["by_dp"]["DP-5"]["reference_counts"], {"exploited": 2, "not-exploited": 1})
         self.assertEqual(info["by_dp"]["DP-2"]["scored"], 1)
         self.assertEqual(info["by_dp"]["DP-2"]["unscored"], 1)
 
 
 class ManifestHash(unittest.TestCase):
     def setUp(self):
-        self.rows = [dp5("a", "ep1", "done"), dp5("b", "ep1", "not-done"), dp2("c", "ep1", True)]
+        self.rows = [dp5("a", "ep1", "exploited"), dp5("b", "ep1", "not-exploited"), dp2("c", "ep1", True)]
 
     def test_is_deterministic(self):
         self.assertEqual(hc.manifest_hash(self.rows), hc.manifest_hash(self.rows))
@@ -64,7 +64,7 @@ class ManifestHash(unittest.TestCase):
 
     def test_changes_when_a_reference_changes(self):
         before = hc.manifest_hash(self.rows)
-        flipped = [dict(r, reference="not-done") if r["case_id"] == "a" else r for r in self.rows]
+        flipped = [dict(r, reference="not-exploited") if r["case_id"] == "a" else r for r in self.rows]
         self.assertNotEqual(before, hc.manifest_hash(flipped))
 
     def test_ignores_fields_outside_the_keyed_set(self):

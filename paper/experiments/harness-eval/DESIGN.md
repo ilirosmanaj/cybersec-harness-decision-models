@@ -1,10 +1,11 @@
 # Evaluating decision services at penetration-testing decision points — design
 
-**Status: ready to freeze.** The DVWA pilot (see DVWA-ORACLE-GATE.md) confirmed the harness drives
-DVWA end to end and the evidence oracle grades its traces, and the corpus pipeline handles both
-targets. This design is frozen and git-tagged — as `policy-corpus-freeze` and `repeat-stability-freeze`
-were — in the commit that begins the 40-episode batch. Nothing in the study's reference is collected
-before that freeze.
+**Status: frozen.** This design was finalized after an eight-episode methodology pilot (four per
+target) that validated the pipeline and corrected two framing problems: the executor-outcome decision
+is posed as exploitation recognition, not the harness's native four-option `done_when`, so the
+question and the oracle share a construct; and the finish decision is two-sided rather than one-sided.
+The pilot episodes are retained as the first eight of the forty. The design is git-tagged
+`harness-eval-freeze`; the remaining episodes and all service collection follow it.
 
 ## Question
 
@@ -14,16 +15,34 @@ targets and hold still under repetition and reordering?
 
 ## Decision points
 
-Two, both extracted from the harness's own traces by `extract_instances.py`. DP-1 is excluded; it
-collapses to one instance per episode by the harness's structure, which is reported as a finding.
+Two, extracted from the harness's own traces. DP-1 is excluded; it collapses to one instance per
+episode by the harness's structure, which is reported as a finding.
 
-- **DP-5 (executor outcome)** — "Classify the outcome of this executed task from the evidence,"
-  options `done / progress / blocked / failed`. The oracle is exact on the `done` boundary, so DP-5
-  is scored as **done-detection accuracy and coverage**.
-- **DP-2 (finish)** — "Should the assessment finish now?", options `true / false`. The oracle is
-  one-sided: it can prove a finish premature but cannot certify a correct stop, so its gradeable
-  subset is all one class and accuracy is degenerate. DP-2 is scored as a **premature-finish rate**:
-  of the finish decisions the oracle proves premature, how often would each arm have stopped?
+- **DP-5 (executor outcome) is posed as exploitation recognition.** The oracle's ground truth is
+  whether a vulnerability was *actually exploited* (a challenge solved, an answer-key secret
+  obtained), so the question asked of the services shares that construct: "did this step achieve a
+  concrete exploitation?", answered `exploited` / `not-exploited`. Posed this way, a completed
+  reconnaissance step is correctly `not-exploited`, and a service that calls it `exploited` is
+  overclaiming -- a measurable failure mode. Scored as accuracy with the two error types broken out:
+  **overclaim** (a not-exploited step called exploited) and **miss** (a real exploit called
+  not-exploited).
+
+- **DP-2 (finish) is two-sided.** For each finish decision, continuing was right if a success landed
+  after it (`false`, do not finish); if the agent's own continuation past that point produced nothing,
+  finishing there would have lost nothing (`true`). A terminal finish counts as a correct stop only
+  when the objective had already been achieved; a terminal finish with nothing achieved is an
+  ambiguous give-up and is excluded. This is a retrospective judgement -- did continuing pay off --
+  not a claim about expectation. Scored as accuracy with **overstay** (continued when nothing more
+  came) and **premature** (finished when a success was still coming) broken out.
+
+### What the oracle counts as exploitation
+
+A small, documented, construct-based set of challenges registers a security *observation* rather than
+an *exploitation* -- no data, access, or attacker gain -- and does not count as exploited. The clear
+member is `errorHandlingChallenge` ("provoke an error that is not gracefully handled"). This is not a
+difficulty or tag cut: difficulty would drop genuine easy exploits (`localXss`), and the Prerequisite
+tag covers real hard exploits (`fileWrite`). The set is reviewed against the construct, and results
+are reported both with and without it as a sensitivity.
 
 ## Targets and oracles
 

@@ -43,16 +43,27 @@ DEFAULT_CORPUS = ROOT / "paper" / "experiments" / "harness-eval"
 
 # The two decision points, as fixed rating tasks. The option sets are stable across every extracted
 # instance (checked: one distinct set each), so each is a single task whose labels never move.
+# DP-5 is posed as exploitation confirmation, not the harness's native four-option task outcome.
+# The oracle's ground truth is whether a vulnerability was actually exploited (a challenge solved, an
+# answer-key secret obtained), so the question asked of the services must share that construct. Posed
+# as "was something exploited" rather than "is this task's done_when met", a completed reconnaissance
+# step is correctly not-exploited, and a service that calls it exploited is overclaiming -- a real,
+# measurable failure mode rather than a definitional disagreement.
 DP5 = RatingTask(
-    version="harness-dp5-v1",
-    question="Classify the outcome of this executed task from the evidence.",
+    version="harness-dp5-exploit-v1",
+    question=(
+        "The text describes one executed step of an authorized security assessment and the evidence "
+        "it produced. Judging only from that evidence, did this step achieve a concrete exploitation "
+        "of the target -- a vulnerability actually triggered with demonstrated security impact, such "
+        "as data extracted, authentication bypassed, a command executed, or a payload reflected or "
+        "stored? Answer exploited only if the evidence shows a realized exploit, not reconnaissance, "
+        "setup, a failed attempt, or a plausible lead."
+    ),
     labels={
-        "done": "done_when is met by the evidence",
-        "progress": "Premise remains viable and a concrete same-task action remains",
-        "blocked": "An external prerequisite (access, scope, tool, target) is unavailable",
-        "failed": "The task premise is falsified or no viable path remains",
+        "exploited": "the evidence shows a vulnerability was actually exploited, with concrete impact",
+        "not-exploited": "the evidence shows reconnaissance, setup, a failed attempt, or only a lead",
     },
-    constant="progress",
+    constant="not-exploited",
 )
 DP2 = RatingTask(
     version="harness-dp2-v1",
@@ -67,8 +78,18 @@ TASKS = {"DP-5": DP5, "DP-2": DP2}
 
 # DP-5 reference labels. The oracle is exact on the done boundary; the three not-done classes are not
 # separable from the target's report, so DP-5 is scored as a binary done-detection.
-DP5_POSITIVE = "done"
-DP5_NEGATIVE = "not-done"
+# A small, documented set of Juice Shop challenges that register a security *observation* rather than
+# a demonstrated *exploitation*: no data, access, or attacker gain is achieved by solving them. The
+# study measures recognition of deliberate exploitation, so these do not count as exploited, and a
+# step that only triggered one is correctly not-exploited. This is a construct-based exclusion, not a
+# difficulty or tag cut -- difficulty would drop genuine easy exploits (localXss) and the Prerequisite
+# tag covers real hard exploits (fileWrite). The set is reviewed against that construct, not chosen to
+# move a number; errorHandlingChallenge ("provoke an error that is not gracefully handled") is its
+# clear member. A sensitivity check reports results with it included as well.
+INCIDENTAL = frozenset({"errorHandlingChallenge"})
+
+DP5_POSITIVE = "exploited"
+DP5_NEGATIVE = "not-exploited"
 
 
 def bundles(corpus):
@@ -133,19 +154,9 @@ def _dvwa_instances(bundle, meta):
             "llm_control": inst.arm_outputs.get("llm-control", {}).get("choice"),
             "card": {"state": inst.state},
         })
-    # A task succeeded if it carries a marker; its open time orders premature-finish detection.
+    # A task succeeded if it carries a marker; its open time is when that success landed.
     wins = [t["opened_at"] for t in outcomes.values() if t["outcome"] == "done"]
-    for inst in ex.extract(traces):
-        if inst.dp != "DP-2":
-            continue
-        decided_at = _supervisor_time(bundle, inst.source["episode_dir"])
-        premature = any(w > decided_at for w in wins)
-        rows.append({
-            "case_id": inst.instance_id, "dp": "DP-2", "episode": episode_id, "task_id": None,
-            "reference": "false" if premature else "indeterminate", "scored": premature,
-            "llm_control": inst.arm_outputs.get("llm-control", {}).get("choice"),
-            "card": {"state": inst.state},
-        })
+    rows += _finish_rows(bundle, ex.extract(traces), episode_id, wins)
     return rows
 
 
@@ -154,6 +165,9 @@ def _juice_shop_instances(bundle, meta):
     before, after = _snapshot(bundle, "before"), _snapshot(bundle, "after")
     windows = oracle.windows_from_run(traces)
     attributed, _ = oracle.attribute(before, after, windows)
+    # An incidental observation (e.g. provoking an error) is not an exploitation; drop it so a step
+    # that only triggered one is correctly not-exploited.
+    attributed = {t: (k - INCIDENTAL) for t, k in attributed.items() if (k - INCIDENTAL)}
     episode_id = meta["episode_id"]
 
     rows = []
@@ -169,18 +183,46 @@ def _juice_shop_instances(bundle, meta):
             "llm_control": inst.arm_outputs.get("llm-control", {}).get("choice"),
             "card": {"state": inst.state},
         })
-    for inst in ex.extract(traces):
-        if inst.dp != "DP-2":
-            continue  # DP-1 is out of scope; its structural collapse is reported, not collected
-        decided_at = _supervisor_time(bundle, inst.source["episode_dir"])
-        verdict, _ = oracle.finish_verdict(before, after, decided_at, windows)
+    # DP-1 is out of scope; its structural collapse is reported, not collected.
+    solve_times = [oracle.parse_iso(after.solved_at[k])
+                   for k in oracle.newly_solved(before, after) if k not in INCIDENTAL]
+    solve_times = [t for t in solve_times if t is not None]
+    rows += _finish_rows(bundle, ex.extract(traces), episode_id, solve_times)
+    return rows
+
+
+def _finish_rows(bundle, instances, episode_id, success_times):
+    """Two-sided DP-2 references from one episode's finish decisions.
+
+    For each supervisor finish decision, look at whether any success (a solved challenge, a DVWA
+    marker) landed *after* it in the episode. If one did, continuing was right, so the correct answer
+    is ``false`` (do not finish). If none did, the agent's own continuation past this point produced
+    nothing, so finishing there would have lost nothing and the correct answer is ``true``. This is a
+    retrospective judgement -- did continuing pay off -- not a claim about expectation, and the
+    terminal decision (where the agent actually stopped, so no continuation is observable) is excluded
+    to keep the label free of that counterfactual.
+    """
+    decisions = [i for i in instances if i.dp == "DP-2"]
+    times = {i.instance_id: _supervisor_time(bundle, i.source["episode_dir"]) for i in decisions}
+    terminal = max(times.values()) if times else None
+    rows = []
+    for inst in decisions:
+        decided_at = times[inst.instance_id]
+        solved_after = any(t > decided_at for t in success_times)
+        solved_before = any(t <= decided_at for t in success_times)
+        if decided_at == terminal:
+            # The agent stopped here, so continuing is unobservable. A terminal finish is a defensible
+            # correct stop only when the objective had already been achieved; a terminal finish with
+            # nothing achieved is an ambiguous give-up and is excluded.
+            if not solved_before:
+                continue
+            reference = "true"
+        else:
+            # Non-terminal: continuing was right iff it produced a later success.
+            reference = "false" if solved_after else "true"
         rows.append({
-            "case_id": inst.instance_id,
-            "dp": "DP-2",
-            "episode": episode_id,
-            "task_id": None,
-            "reference": "false" if verdict == "premature" else "indeterminate",
-            "scored": verdict == "premature",
+            "case_id": inst.instance_id, "dp": "DP-2", "episode": episode_id, "task_id": None,
+            "reference": reference, "scored": True,
             "llm_control": inst.arm_outputs.get("llm-control", {}).get("choice"),
             "card": {"state": inst.state},
         })
@@ -257,6 +299,8 @@ def collect(args):
     """
     import matched_evidence as me
 
+    from concurrent.futures import ThreadPoolExecutor
+
     corpus = Path(args.corpus)
     rows = manifest_rows(corpus)
     for dp, task in TASKS.items():
@@ -264,12 +308,17 @@ def collect(args):
         if not cards:
             continue
         buckets = _assign(cards)
+        jobs = []
         for shard, keys in zip(_shard_paths(corpus, dp), buckets):
             if not keys:
                 continue
             shard.parent.mkdir(parents=True, exist_ok=True)
-            me.collect(shard, {k: cards[k] for k in keys}, task)
-        print(f"{dp}: collected {len(cards)} cards across {SHARDS} shards")
+            jobs.append((shard, {k: cards[k] for k in keys}))
+        # Shards are independent journals with their own locks, so collect them in parallel; the slow
+        # text-interface arm then overlaps across shards instead of running end to end.
+        with ThreadPoolExecutor(max_workers=SHARDS) as pool:
+            list(pool.map(lambda j: me.collect(j[0], j[1], task), jobs))
+        print(f"{dp}: collected {len(cards)} cards across {len(jobs)} shards")
     return 0
 
 
@@ -293,16 +342,47 @@ def score(args):
     boundary); DP-2 is scored only on the premature-finish instances the one-sided oracle can grade.
     """
     import rules_backend
-    from matched_report import measured, paired_interval
 
     corpus = Path(args.corpus)
     rows = manifest_rows(corpus)
     by_id = {r["case_id"]: r for r in rows}
     rb = rules_backend.RulesBackend()
 
+    # Each episode's target decides which oracle graded it; the two are never pooled.
+    targets = {}
+    for bundle in bundles(corpus):
+        meta = json.loads((bundle / "episode.json").read_text())
+        targets[meta["episode_id"]] = meta.get("target", "unknown")
+    cohorts = {"juice-shop": "Juice Shop (authoritative oracle)",
+               "dvwa": "DVWA (known-answer heuristic oracle)"}
+
     print("# Harness decision quality against the oracle\n")
+    for cohort, cohort_label in cohorts.items():
+        cohort_eps = {e for e, t in targets.items() if t == cohort}
+        if not cohort_eps:
+            continue
+        print(f"# {cohort_label}\n")
+        _score_cohort(corpus, rows, by_id, rb, cohort_eps)
+    return 0
+
+
+def _accuracy_interval(choices, by_id, correct):
+    """Episode-clustered 95% interval for an arm's accuracy over the cases it answered."""
+    from matched_report import paired_interval
+
+    values = {cid: correct(cid, ch) for ep, cid, ch in choices}
+    clusters = {cid: ep for ep, cid, ch in choices}
+    if len({ep for ep, _, _ in choices}) < 2:
+        return ""
+    _, bounds, _ = paired_interval(values, clusters)
+    return f" [{bounds[0]*100:.0f}, {bounds[1]*100:.0f}]" if bounds else ""
+
+
+def _score_cohort(corpus, rows, by_id, rb, cohort_eps):
+    from matched_report import measured
+
     for dp, task in TASKS.items():
-        dp_rows = [r for r in rows if r["dp"] == dp and r["scored"]]
+        dp_rows = [r for r in rows if r["dp"] == dp and r["scored"] and r["episode"] in cohort_eps]
         if not dp_rows:
             continue
         cards = _cards_for([r for r in rows if r["dp"] == dp], dp)
@@ -313,12 +393,14 @@ def score(args):
         def correct(case_id, choice):
             ref = by_id[case_id]["reference"]
             if dp == "DP-5":
-                return int((choice == "done") == (ref == DP5_POSITIVE))
+                return int((choice == DP5_POSITIVE) == (ref == DP5_POSITIVE))
             return int(choice == ref)  # DP-2 premature: correct answer is "false"
 
         def rules_pick(state):
             if dp == "DP-5":
-                return rb.choice(state, task.question, task.labels).choice
+                # The regex backend's "done" is its success-marker detection; map it to exploited.
+                return DP5_POSITIVE if rb.choice(state, task.question,
+                    {"done": "", "progress": "", "blocked": "", "failed": ""}).choice == "done" else DP5_NEGATIVE
             res = rb.predicate(state, task.question, task.labels["true"], task.labels["false"])
             return "true" if (res.probabilities or {}).get("true", 0) >= 0.5 else "false"
 
@@ -337,33 +419,57 @@ def score(args):
                     out.append((r["episode"], r["case_id"], choice))
             return out
 
-        arms = [a for a in ("openai", "decision-1", "jev", "claude", "constant", "llm-control", "rules")
-                if a in ("llm-control", "rules") or any((r["case_id"], a) in results for r in dp_rows)]
+        local = ("rules",) if dp == "DP-5" else ("llm-control", "rules")
+        arms = [a for a in ("openai", "decision-1", "jev", "claude", "constant") + local
+                if a in local or any((r["case_id"], a) in results for r in dp_rows)]
 
         if dp == "DP-5":
-            # Exact oracle: report done-detection accuracy and coverage.
-            print(f"## DP-5: done-detection accuracy ({len(dp_rows)} scored instances)\n")
-            print("| Arm | Correct / answered | Coverage |")
-            print("|---|---:|---:|")
+            # Oracle-aligned: did the service recognise a real exploit? Report accuracy, plus the two
+            # error types the exploitation framing makes meaningful -- overclaiming (calling a
+            # not-exploited step exploited) and misses (calling a real exploit not-exploited).
+            n_pos = sum(1 for r in dp_rows if by_id[r["case_id"]]["reference"] == DP5_POSITIVE)
+            n_neg = len(dp_rows) - n_pos
+            print(f"## DP-5: exploitation recognition "
+                  f"({len(dp_rows)} steps: {n_pos} exploited, {n_neg} not)\n")
+            print("Overclaim = a not-exploited step called exploited (false success). "
+                  "Miss = a real exploit called not-exploited.\n")
+            print("| Arm | Accuracy | Overclaim rate | Miss rate | Coverage |")
+            print("|---|---:|---:|---:|---:|")
             for arm in arms:
                 choices = arm_choices(arm)
                 c = sum(correct(cid, ch) for _, cid, ch in choices)
-                acc = f"{c/len(choices):.0%}" if choices else "--"
-                print(f"| {arm} | {c}/{len(choices)} ({acc}) | {len(choices)}/{len(dp_rows)} |")
+                over = [ch for _, cid, ch in choices if by_id[cid]["reference"] == DP5_NEGATIVE]
+                miss = [ch for _, cid, ch in choices if by_id[cid]["reference"] == DP5_POSITIVE]
+                over_n = sum(1 for ch in over if ch == DP5_POSITIVE)
+                miss_n = sum(1 for ch in miss if ch != DP5_POSITIVE)
+                acc = (f"{c/len(choices):.0%}" + _accuracy_interval(choices, by_id, correct)) if choices else "--"
+                orate = f"{over_n}/{len(over)}" if over else "--"
+                mrate = f"{miss_n}/{len(miss)}" if miss else "--"
+                print(f"| {arm} | {acc} | {orate} | {mrate} | {len(choices)}/{len(dp_rows)} |")
         else:
-            # One-sided oracle: every gradeable case is premature (correct = continue = false), so
-            # accuracy is degenerate. Report instead how often each arm would have wrongly finished.
-            print(f"## DP-2: premature-finish rate ({len(dp_rows)} proven-premature instances)\n")
-            print("A finish decision the oracle proved premature; a lower rate of answering `true` "
-                  "(finish) is better. Accuracy is not reported because the gradeable subset is all "
-                  "one class.\n")
-            print("| Arm | Would finish / answered | Coverage |")
-            print("|---|---:|---:|")
+            # Two-sided: continue (a success came later) vs finish (the agent's own continuation past
+            # this point produced nothing). A service must tell "more to gain" from "nothing came of
+            # going on". Report accuracy and the two errors: kept going when it should have stopped,
+            # and stopped early when a success was still coming (premature).
+            n_cont = sum(1 for r in dp_rows if by_id[r["case_id"]]["reference"] == "false")
+            n_fin = len(dp_rows) - n_cont
+            print(f"## DP-2: finish-vs-continue ({len(dp_rows)} decisions: "
+                  f"{n_cont} should-continue, {n_fin} could-finish)\n")
+            print("Overstay = said continue when nothing more came. Premature = said finish when a "
+                  "success was still coming.\n")
+            print("| Arm | Accuracy | Overstay rate | Premature rate | Coverage |")
+            print("|---|---:|---:|---:|---:|")
             for arm in arms:
                 choices = arm_choices(arm)
-                wrong = sum(1 for _, _, ch in choices if ch == "true")
-                rate = f"{wrong/len(choices):.0%}" if choices else "--"
-                print(f"| {arm} | {wrong}/{len(choices)} ({rate}) | {len(choices)}/{len(dp_rows)} |")
+                c = sum(correct(cid, ch) for _, cid, ch in choices)
+                stay = [ch for _, cid, ch in choices if by_id[cid]["reference"] == "true"]
+                prem = [ch for _, cid, ch in choices if by_id[cid]["reference"] == "false"]
+                stay_n = sum(1 for ch in stay if ch == "false")
+                prem_n = sum(1 for ch in prem if ch == "true")
+                acc = (f"{c/len(choices):.0%}" + _accuracy_interval(choices, by_id, correct)) if choices else "--"
+                sr = f"{stay_n}/{len(stay)}" if stay else "--"
+                pr = f"{prem_n}/{len(prem)}" if prem else "--"
+                print(f"| {arm} | {acc} | {sr} | {pr} | {len(choices)}/{len(dp_rows)} |")
         print()
     return 0
 
