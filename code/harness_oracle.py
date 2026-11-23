@@ -145,6 +145,29 @@ def outcome(task_id, attributed):
     return DONE if attributed.get(task_id) else NOT_DONE
 
 
+def finish_verdict(before, after, decision_at, windows):
+    """One-sided DP-2 reference: was a ``finish`` premature at the moment it was issued?
+
+    The oracle convicts only premature termination, never excessive continuation, because the target
+    reports a solve but not that an episode should have stopped. A ``finish`` is ``premature`` when a
+    challenge was still solved *after* the decision was issued -- the episode had more to give and the
+    supervisor called it anyway. When nothing was solved after the decision, the oracle cannot tell a
+    correct stop from an episode that was simply stuck, so it returns ``indeterminate`` rather than
+    crediting the decision. A study scores the ``premature`` verdicts and reports the rest as the
+    coverage limit of a one-sided reference.
+
+    ``decision_at`` is the supervisor trace's time for the finish decision; a solve strictly after it
+    is evidence the episode was not done.
+    """
+    gained = newly_solved(before, after)
+    solved_after = []
+    for key in gained:
+        moment = parse_iso(after.solved_at.get(key))
+        if moment is not None and moment > decision_at:
+            solved_after.append(key)
+    return ("premature", sorted(solved_after)) if solved_after else ("indeterminate", [])
+
+
 def windows_from_run(run_dir):
     """Every executed task's window, read from the run's executor traces."""
     run_dir = Path(run_dir)
