@@ -142,4 +142,38 @@ This record previously described the offensive-security harness study as current
 
 **Status of the earlier commitments.** The scope contract dated November 14 is superseded in full. Its reproducibility requirement is the one clause that was met, and only for the privacy studies. The ethics boundary is moot for the shipped work, which analyses published policy text and attacks nothing; verbatim re-confirmation is no longer pending because no harness execution remains in scope. Authorship for Krasniqi, Rexha and Hamiti is open and must be settled before any double-blind submission: they were named as labelers, received no packets, and contributed no labels.
 
-**Direction from here.** The privacy line is Paper 1, targeting a venue whose scope covers empirical measurement of privacy-policy analysis. The measurement design it produced — matched inputs within a case, contrasts specified before collection, policy-cluster bootstrap intervals, transferred score cutoffs and coverage reported separately — is treated as the instrument, and carrying that instrument to security decisions is deferred to a second paper that must first solve the ground-truth problem recorded above. The error-cost sensitivity commitment made at Socratic Layer 3 is honoured for the first time on real expert labels in [the operating-point analysis](../experiments/operating-points/RESULTS.md), on the privacy cohorts rather than on harness decision points.
+**Direction from here.** The privacy line is Paper 1, targeting a venue whose scope covers empirical measurement of privacy-policy analysis. The measurement design it produced — matched inputs within a case, contrasts specified before collection, policy-cluster bootstrap intervals, transferred score cutoffs and coverage reported separately — is treated as the instrument, and carrying that instrument to security decisions is deferred to a second paper that must first solve the ground-truth problem recorded above. The error-cost sensitivity commitment made at Socratic Layer 3 was honoured for the first time on real expert labels in the operating-point analysis of the privacy cohorts (recoverable at the `privacy-evidence-archive` tag), rather than on harness decision points. This direction is itself superseded by the amendment below.
+
+
+## Direction amendment recorded November 23, 2026
+
+The November 21 direction is superseded. The research returns to cybersecurity, which was the
+project's original intent, and the privacy-policy line is retired.
+
+**Why the return is viable now.** The offensive-harness study was abandoned because its ground truth
+depended on expert double-labelling that never arrived. That dependency is removed by an external
+oracle: the harness is run against a deliberately vulnerable target that reports which of its own
+objectives are solved — OWASP Juice Shop over `GET /api/Challenges/`, DVWA likewise — and a decision's
+correctness is read from a change in that reported state rather than from a human label. A go/no-go
+gate proved the chain end to end on 2026-11-23: one live episode solved two challenges, and each solve
+was attributed to the task whose time window contains it. [Gate record](../experiments/harness-eval/PHASE-0-GATE.md).
+
+**What is kept and what is dropped.** The decision points under study are DP-5 (executor outcome,
+scored against the oracle on the `done` boundary) and DP-2 (finish, scored one-sidedly for premature
+termination). DP-1 is dropped and its structural collapse to one instance per episode is reported as
+a finding rather than worked around. The services under test are the four hosted decision services,
+with `constant`, the frozen-regex `rules_backend`, and the harness's own recorded choice (`llm-control`)
+as local baselines; the two new baselines are analysis-time columns, not collection arms, so no request
+fingerprint moves.
+
+**What the privacy line leaves behind.** Its seven studies, journals and the twelve-page submission
+scaffold are recoverable at the `privacy-evidence-archive` git tag. The measurement instrument it
+validated — matched inputs, hash-gated journals, offline replay, the policy-cluster bootstrap,
+transferable cutoffs, and the calibration and expected-cost metrics — is domain-free and is carried
+forward unchanged. That the instrument was built on privacy data and now serves security decisions is
+the one piece of continuity between the two lines.
+
+**Still open.** A venue (a spring/summer 2027 security venue is the target; deadlines unconfirmed),
+and authorship. Krasniqi, Rexha and Hamiti contributed no labels to any shipped work and are not
+authors of it; the harness evaluation introduces no new human-subjects labelling, so the ground-truth
+dependency that made their role load-bearing no longer exists.

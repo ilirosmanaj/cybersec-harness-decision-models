@@ -1,3 +1,12 @@
+> **SUPERSEDED — 2026-11-23.** This Stage-1 document describes the original offensive-harness study
+> as first scoped (expert double-labelling, DP-1 as a unit of analysis, platform-efficiency claims, a
+> November 2026 deadline). That study was abandoned on 2026-11-21
+> ([ADR-000](decisions/ADR-000-grilling-record.md)), and the research then moved through a
+> privacy-policy detour before returning to cybersecurity on 2026-11-23 with an external-oracle
+> design that removes the dependency on expert labels. This file is retained as a record of the
+> original framing; for what is current, see the harness-evaluation gate at
+> `paper/experiments/harness-eval/PHASE-0-GATE.md`. Read the rest of this document as history.
+
 # Methodology Blueprint — Stage 1 Deliverable (Draft v0.1)
 
 Date: 2026-11-14 · Basis: ADR-000 (Final scope + amendments), Research Plan Summary

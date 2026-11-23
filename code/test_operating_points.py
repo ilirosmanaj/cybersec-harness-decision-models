@@ -1,16 +1,19 @@
-"""Calibration, threshold sweep and cost accounting on the frozen cohorts."""
+"""Calibration, threshold sweep and cost accounting: the domain-free metric core.
+
+These cover the generic functions in ``evidence_operating_points`` and ``evidence_scores`` on
+synthetic fixtures, including the bridge test that reconciles ``ops.brier_score`` with the
+legacy ``analysis.brier`` predicate path. The cohort-loading tests that exercised the privacy
+corpora went with that line (recoverable at ``privacy-evidence-archive``).
+"""
 
 import math
 import os
 import random
 import statistics
 import unittest
-from pathlib import Path
 
 import analysis
 import evidence_operating_points as ops
-import evidence_scores
-import privacy_evidence
 from decision_instance import DecisionInstance
 from matched_report import paired_interval
 
@@ -161,106 +164,6 @@ class Cost(unittest.TestCase):
         # One of two positives missed, one of two negatives selected.
         self.assertAlmostEqual(
             ops.prevalence_cost(selected, labels, 2.0, 0.1), 0.1 * 0.5 + 0.9 * 2.0 * 0.5
-        )
-
-
-class FrozenPrivacyQA(unittest.TestCase):
-    """Checks that need the committed PrivacyQA journals but not the OPP-115 archive."""
-
-    @classmethod
-    def setUpClass(cls):
-        refs, cards, info = privacy_evidence.frozen()
-        cls.refs = refs
-        cls.history = privacy_evidence.histories(cards)
-        eligible = info["eligible_by_class"]
-        cls.cohort = ops.cohort(
-            "PrivacyQA",
-            "relevant",
-            refs,
-            cls.history,
-            eligible["relevant"] / sum(eligible.values()),
-        )
-
-    def test_rows_refactor_preserves_the_published_arrays(self):
-        rows = evidence_scores.rows(self.refs, self.history, "relevant")
-        joint = [r for r in rows if not r["missing"]]
-        policies, labels, values = evidence_scores.scores(self.refs, self.history, "relevant")
-        self.assertEqual(len(rows), 512)
-        self.assertEqual(values.shape, (510, len(evidence_scores.ARMS)))
-        self.assertEqual(int(labels.sum()), 254)
-        self.assertEqual([r["policy"] for r in joint], list(policies))
-        self.assertEqual(
-            [[r["scored"][a] for a in evidence_scores.ARMS] for r in joint], values.tolist()
-        )
-
-    def test_only_decision_one_left_cases_unscored(self):
-        self.assertEqual(self.cohort.unscored, {"openai": 0, "decision-1": 2, "jev": 0})
-        self.assertEqual(self.cohort.n, 510)
-        self.assertEqual(self.cohort.full_n, 512)
-
-    def test_unscored_arms_never_enter_the_score_tables(self):
-        self.assertEqual(set(self.cohort.scores), set(ops.SCORED_ARMS))
-        self.assertNotIn("claude", self.cohort.scores)
-        self.assertNotIn("constant", self.cohort.scores)
-        self.assertIn("claude", self.cohort.defaults)
-
-    def test_a_response_outside_the_label_set_is_not_a_selection(self):
-        claude = self.cohort.defaults["claude"]
-        outside = [
-            cid
-            for cid in self.cohort.case_ids
-            if self.history[cid, "claude"][-1]["status"] != "ok"
-        ]
-        self.assertTrue(outside)
-        self.assertTrue(all(not claude[cid] for cid in outside))
-        self.assertEqual(len(outside), self.cohort.nonfinal["claude"])
-
-    def test_the_always_negative_arm_never_selects(self):
-        self.assertFalse(any(self.cohort.defaults["constant"].values()))
-
-    def test_transferred_cutoffs_reproduce_the_published_values(self):
-        self.assertEqual(
-            ops.locked_cutoffs(self.cohort),
-            {"openai": 0.98, "decision-1": 0.7057850154599563, "jev": 0.85},
-        )
-
-    def test_returned_labels_are_cutoffs_on_the_reported_score(self):
-        overlaps = {a: ops.inversions(self.cohort, a)["overlap"] for a in ops.SCORED_ARMS}
-        self.assertEqual(overlaps, {"openai": 0, "decision-1": 0, "jev": 3})
-
-    def test_the_cost_minimizing_point_is_never_worse_than_the_default(self):
-        for arm in ops.SCORED_ARMS:
-            scores = self.cohort.scores[arm]
-            for ratio in ops.RATIOS:
-                default = ops.mean_cost(self.cohort.defaults[arm], self.cohort.labels, ratio)
-                best = ops.mean_cost(
-                    ops.at_threshold(scores, ops.sweep(self.cohort, arm, ratio)),
-                    self.cohort.labels,
-                    ratio,
-                )
-                self.assertLessEqual(best, default + 1e-12, f"{arm} at {ratio}")
-
-
-@unittest.skipUnless(ARCHIVE, "set OPP_ARCHIVE to the OPP-115 publisher archive")
-class BothCohorts(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.cohorts = ops.cohorts_from_archive(Path(ARCHIVE))
-        cls.locked = ops.locked_cutoffs(cls.cohorts["PrivacyQA"])
-
-    def test_report_is_byte_deterministic_and_matches_the_committed_file(self):
-        once = ops.report(self.cohorts, self.locked)
-        self.assertEqual(once, ops.report(self.cohorts, self.locked))
-        self.assertEqual(once, (ops.OUT / "RESULTS.md").read_text())
-
-    def test_transferred_cutoffs_reproduce_the_published_opp_counts(self):
-        opp = self.cohorts["OPP-115"]
-        counts = {
-            arm: ops.tally(ops.at_threshold(opp.scores[arm], self.locked[arm]), opp.labels)[:2]
-            for arm in ops.SCORED_ARMS
-        }
-        self.assertEqual(
-            counts, {"openai": (167, 16), "decision-1": (177, 14), "jev": (168, 10)}
         )
 
 

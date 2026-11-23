@@ -1,3 +1,12 @@
+> **SUPERSEDED — 2026-11-23.** This Stage-1 document describes the original offensive-harness study
+> as first scoped (expert double-labelling, DP-1 as a unit of analysis, platform-efficiency claims, a
+> November 2026 deadline). That study was abandoned on 2026-11-21
+> ([ADR-000](decisions/ADR-000-grilling-record.md)), and the research then moved through a
+> privacy-policy detour before returning to cybersecurity on 2026-11-23 with an external-oracle
+> design that removes the dependency on expert labels. This file is retained as a record of the
+> original framing; for what is current, see the harness-evaluation gate at
+> `paper/experiments/harness-eval/PHASE-0-GATE.md`. Read the rest of this document as history.
+
 # Research Plan Summary — Stage 1 Socratic Output (INSIGHT Collection)
 
 Status: **Scope contract accepted 2026-11-14** · RQ(a)+RQ(b) confirmed, RQ(c) demoted · Harness: PentestGPT · Backends: LLM control, rules, OpenAI Decisions, Microsoft Decision-1 · Venue: IEEE conference first · **Hard deadline ≈ 2026-11-28 (2 weeks)** · Labelers named: Shqiperim Krasniqi, Blerim Rexha, Enver Hamiti (consent pending)

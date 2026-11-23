@@ -32,7 +32,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BIB = ROOT / "paper" / "manuscript" / "popets" / "references.bib"
+# Retargeted for the cybersecurity harness-evaluation paper. The privacy manuscript this tool was
+# first built for is recoverable at the ``privacy-evidence-archive`` tag; this generic
+# resolve-and-ledger machinery is reused unchanged for the new paper (Phase 3).
+BIB = ROOT / "paper" / "manuscript" / "references.bib"
 LEDGER = ROOT / "paper" / "manuscript" / "CITATIONS.md"
 CROSSREF = "https://api.crossref.org/works/"
 DATACITE = "https://api.datacite.org/dois/"
@@ -289,7 +292,7 @@ def render(results, checked):
         "# Citation verification ledger",
         "",
         "Written by `code/verify_citations.py`. Every entry of",
-        "`paper/manuscript/popets/references.bib` appears here with the record retrieved from its",
+        "`paper/manuscript/references.bib` appears here with the record retrieved from its",
         "publisher. A reference with a DOI was resolved against Crossref and its title, year and author",
         "family names compared; a reference with only a URL had that page fetched and had to contain its",
         "own title. The venue column reports what the publisher calls the venue and is not used as a",

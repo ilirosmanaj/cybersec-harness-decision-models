@@ -7,9 +7,9 @@ reading the paper one last time at midnight. This runs against a built PDF and i
 The anonymity scan takes its search terms from the local git configuration and remote rather than
 from a list in this file, so no personal detail of the authors is committed to a repository that is
 itself released as an artifact. Extra terms can be added, one per line, in an untracked
-``paper/manuscript/popets/.anonymity-terms``.
+``paper/manuscript/.anonymity-terms``.
 
-    paper/manuscript/popets/build.sh /tmp/build
+    paper/manuscript/build.sh /tmp/build
     python3 code/check_submission.py /tmp/build
 """
 
@@ -22,7 +22,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAPER = ROOT / "paper" / "manuscript" / "popets"
+# Retargeted for the harness-evaluation paper; the venue template is vendored under PAPER/template
+# once Phase 3 chooses a venue. The privacy (PoPETs) version is at the privacy-evidence-archive tag.
+PAPER = ROOT / "paper" / "manuscript"
 TEMPLATE = PAPER / "template"
 EXTRA_TERMS = PAPER / ".anonymity-terms"
 
@@ -169,7 +171,7 @@ def main(build):
     pdf = build / "main.pdf"
     problems = []
     if not pdf.exists():
-        print(f"{pdf} does not exist; run paper/manuscript/popets/build.sh first", file=sys.stderr)
+        print(f"{pdf} does not exist; run the manuscript build first", file=sys.stderr)
         return 1
     text = pdf_text(pdf)
     if text is None:
