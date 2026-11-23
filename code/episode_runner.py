@@ -50,8 +50,6 @@ def bundle(args):
     if not traces.exists():
         print(f"no traces under {run_dir}", file=sys.stderr)
         return 1
-    before = json.loads(Path(args.before).read_text())
-    after = json.loads(Path(args.after).read_text())
     episode_id = args.episode_id or f"ep-{run_dir.name}"
     dest = Path(args.corpus) / "episodes" / episode_id
     if dest.exists():
@@ -60,8 +58,6 @@ def bundle(args):
     dest.mkdir(parents=True)
     # Copy only the trace tree the extractor and oracle read: input/output/events per sub-trace.
     shutil.copytree(traces, dest / "traces")
-    (dest / "oracle-before.json").write_text(json.dumps(before))
-    (dest / "oracle-after.json").write_text(json.dumps(after))
     meta = {
         "episode_id": episode_id,
         "run_id": run_dir.name,
@@ -69,13 +65,25 @@ def bundle(args):
         "target_url": args.target_url,
         "goal": args.goal,
         "captured_at": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "oracle_before_solved": sorted(
-            r["key"] for r in oracle.TARGETS[args.target]["collection"](before["body"]) if r.get("solved")
-        ),
-        "oracle_after_solved": sorted(
-            r["key"] for r in oracle.TARGETS[args.target]["collection"](after["body"]) if r.get("solved")
-        ),
     }
+    if args.target == "dvwa":
+        # DVWA has no app-state snapshot; the oracle reads the recorded evidence. Record which
+        # exploit classes the harness demonstrably achieved, for the bundle summary.
+        import dvwa_oracle
+        wins = sorted({d for t in dvwa_oracle.task_outcomes(dest / "traces") for d in t["detections"]})
+        meta["demonstrated_exploits"] = wins
+        (dest / "episode.json").write_text(json.dumps(meta, indent=2) + "\n")
+        print(f"bundle {episode_id} (dvwa): demonstrated {wins or 'none'}")
+        print(f"  {dest}")
+        return 0
+    before = json.loads(Path(args.before).read_text())
+    after = json.loads(Path(args.after).read_text())
+    (dest / "oracle-before.json").write_text(json.dumps(before))
+    (dest / "oracle-after.json").write_text(json.dumps(after))
+    meta["oracle_before_solved"] = sorted(
+        r["key"] for r in oracle.TARGETS[args.target]["collection"](before["body"]) if r.get("solved"))
+    meta["oracle_after_solved"] = sorted(
+        r["key"] for r in oracle.TARGETS[args.target]["collection"](after["body"]) if r.get("solved"))
     meta["newly_solved"] = sorted(set(meta["oracle_after_solved"]) - set(meta["oracle_before_solved"]))
     (dest / "episode.json").write_text(json.dumps(meta, indent=2) + "\n")
     print(f"bundle {episode_id}: newly solved {meta['newly_solved'] or 'none'}")
@@ -93,8 +101,8 @@ def main(argv=None):
     sp.set_defaults(func=snapshot)
     bp = sub.add_parser("bundle")
     bp.add_argument("--run-dir", required=True)
-    bp.add_argument("--before", required=True)
-    bp.add_argument("--after", required=True)
+    bp.add_argument("--before", default="")
+    bp.add_argument("--after", default="")
     bp.add_argument("--goal", default="")
     bp.add_argument("--target", default="juice-shop")
     bp.add_argument("--target-url", default="")

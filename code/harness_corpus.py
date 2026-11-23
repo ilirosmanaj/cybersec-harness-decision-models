@@ -34,6 +34,7 @@ from pathlib import Path
 
 import extract_instances as ex
 import harness_oracle as oracle
+import dvwa_oracle
 from matched_evidence import RatingTask
 from pilot_evidence import canonical, digest
 
@@ -100,13 +101,60 @@ def episode_instances(bundle):
     """Decision instances for one episode, each carrying its oracle reference.
 
     Returns a list of dicts with ``case_id``, ``dp``, ``episode``, ``task_id``, ``reference``,
-    ``scored`` (whether the oracle can grade it) and ``card`` (the state a service is shown).
+    ``scored`` (whether the oracle can grade it) and ``card`` (the state a service is shown). The
+    oracle used depends on the target: Juice Shop's solved-challenge API, or DVWA's known-answer
+    markers over the harness's recorded evidence.
     """
+    meta = json.loads((bundle / "episode.json").read_text())
+    if meta.get("target") == "dvwa":
+        return _dvwa_instances(bundle, meta)
+    return _juice_shop_instances(bundle, meta)
+
+
+def _dvwa_instances(bundle, meta):
+    """DVWA decision instances, graded by the known-answer evidence oracle.
+
+    A DP-5 task is done iff its evidence carries a success marker. A DP-2 finish is premature iff a
+    task that opened after it succeeded -- the evidence analogue of a solve recorded after the
+    decision. DVWA has no app-state snapshot, so the bundle stores only traces.
+    """
+    traces = bundle / "traces"
+    episode_id = meta["episode_id"]
+    outcomes = {t["task_id"]: t for t in dvwa_oracle.task_outcomes(traces)}
+    rows = []
+    for inst in ex.extract_dp5(traces):
+        t = outcomes.get(inst.source["task_id"])
+        verdict = t["outcome"] if t else DP5_NEGATIVE
+        rows.append({
+            "case_id": inst.instance_id, "dp": "DP-5", "episode": episode_id,
+            "task_id": inst.source.get("task_id"),
+            "reference": DP5_POSITIVE if verdict == "done" else DP5_NEGATIVE,
+            "scored": True,
+            "llm_control": inst.arm_outputs.get("llm-control", {}).get("choice"),
+            "card": {"state": inst.state},
+        })
+    # A task succeeded if it carries a marker; its open time orders premature-finish detection.
+    wins = [t["opened_at"] for t in outcomes.values() if t["outcome"] == "done"]
+    for inst in ex.extract(traces):
+        if inst.dp != "DP-2":
+            continue
+        decided_at = _supervisor_time(bundle, inst.source["episode_dir"])
+        premature = any(w > decided_at for w in wins)
+        rows.append({
+            "case_id": inst.instance_id, "dp": "DP-2", "episode": episode_id, "task_id": None,
+            "reference": "false" if premature else "indeterminate", "scored": premature,
+            "llm_control": inst.arm_outputs.get("llm-control", {}).get("choice"),
+            "card": {"state": inst.state},
+        })
+    return rows
+
+
+def _juice_shop_instances(bundle, meta):
     traces = bundle / "traces"
     before, after = _snapshot(bundle, "before"), _snapshot(bundle, "after")
     windows = oracle.windows_from_run(traces)
     attributed, _ = oracle.attribute(before, after, windows)
-    episode_id = json.loads((bundle / "episode.json").read_text())["episode_id"]
+    episode_id = meta["episode_id"]
 
     rows = []
     for inst in ex.extract_dp5(traces):

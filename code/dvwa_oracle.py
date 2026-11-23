@@ -69,6 +69,48 @@ def outcome(text):
     return "done" if detections(text) else "not-done"
 
 
+# --- reading evidence from a run --------------------------------------------------------------
+# Unlike Juice Shop, DVWA's oracle does not snapshot app state; it reads the harness's captured
+# evidence. Each executor trace is one task, and the tool outputs it recorded are where a leaked hash
+# or a command marker lands. The detection runs over exactly that text.
+
+import json as _json
+from dataclasses import field as _field
+
+
+def evidence_text(executor_dir):
+    """Concatenate one executor trace's recorded tool outputs -- the task's captured evidence."""
+    texts = []
+    events = executor_dir / "events.jsonl"
+    if events.exists():
+        for line in events.read_text().splitlines():
+            try:
+                event = _json.loads(line)
+            except ValueError:
+                continue
+            if event.get("type") == "tool_result" and isinstance(event.get("output"), str):
+                texts.append(event["output"])
+    return "\n".join(texts)
+
+
+def task_outcomes(run_dir):
+    """Per executed task: its id, open time, evidence text, detections, and done/not-done verdict."""
+    out = []
+    for input_path in sorted(run_dir.rglob("input.json")):
+        meta = _json.loads(input_path.read_text())
+        if meta.get("role") != "executor" or "task_id" not in meta:
+            continue
+        text = evidence_text(input_path.parent)
+        out.append({
+            "task_id": meta["task_id"],
+            "opened_at": meta.get("opened_at", 0.0),
+            "detections": detections(text),
+            "outcome": outcome(text),
+            "evidence": text,
+        })
+    return out
+
+
 # --- target preparation ------------------------------------------------------------------------
 # DVWA must be seeded and logged in before the harness runs: the database is created on first use,
 # login requires it, and the vulnerability pages require a security level. This is independent of the

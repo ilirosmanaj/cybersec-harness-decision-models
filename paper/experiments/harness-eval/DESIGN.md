@@ -1,8 +1,10 @@
 # Evaluating decision services at penetration-testing decision points — design
 
-**Status: draft, not yet frozen.** This design is frozen and git-tagged, as `policy-corpus-freeze`
-and `repeat-stability-freeze` were, only after one DVWA pilot episode wires the DVWA oracle to a real
-harness trace. Nothing in the study's reference is collected before that freeze.
+**Status: ready to freeze.** The DVWA pilot (see DVWA-ORACLE-GATE.md) confirmed the harness drives
+DVWA end to end and the evidence oracle grades its traces, and the corpus pipeline handles both
+targets. This design is frozen and git-tagged — as `policy-corpus-freeze` and `repeat-stability-freeze`
+were — in the commit that begins the 40-episode batch. Nothing in the study's reference is collected
+before that freeze.
 
 ## Question
 

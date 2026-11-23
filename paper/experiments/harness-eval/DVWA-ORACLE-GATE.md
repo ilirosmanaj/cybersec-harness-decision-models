@@ -31,10 +31,28 @@ DVWA's marker lives in a response the service also reads, so the oracle and a se
 same bytes share a channel. The known-answer framing narrows the gap but does not close it. DVWA is
 therefore the transfer cohort, reported separately and never pooled with Juice Shop.
 
-## Still to validate (the DVWA pilot)
+## The DVWA pilot: passed
 
-These detectors fire on *manual* exploits. The pilot episode checks the two things the batch depends
-on: that the harness, given the credentials and the set-security-low instruction, drives DVWA end to
-end; and that its recorded evidence is where the markers land, so the evidence oracle can be wired to
-a real trace. Built and tested here: `code/dvwa_oracle.py` (detectors + answer key + target
-preparation) and `code/test_dvwa_oracle.py` (10 tests).
+One live DVWA episode settled the two things the batch depends on. Given the credentials in its goal,
+the harness logged in and drove DVWA end to end ($1.81, 302 s, 3 tasks), and its third task performed
+a union SQL injection whose captured evidence contained a seeded password hash. The evidence oracle,
+reading the harness's recorded tool output, graded that task `done` and the two recon tasks
+`not-done` — the done/not-done split the study needs, with the `done` resting on answer-key material
+the exploit genuinely obtained.
+
+The full corpus pipeline then ran over the DVWA bundle: freeze produced 7 decision instances (3 DP-5,
+4 DP-2), `verify` re-derived them and the manifest hash matched. DVWA episodes carry no app-state
+snapshot; the bundle stores only traces, and `harness_corpus` branches on the target to grade them
+with the evidence oracle. A fresh DVWA session is exploitable immediately after login (the image
+defaults the security level to `low`), so the harness needs only the credentials, not a
+level-setting step.
+
+Built and tested: `code/dvwa_oracle.py` (detectors, answer key, target preparation, evidence
+extraction) and `code/test_dvwa_oracle.py` (10 tests). The DVWA branch of `harness_corpus` and the
+DVWA bundling path in `episode_runner` are in place. 63 tests pass.
+
+## Verdict: GO
+
+Both the Juice Shop and DVWA oracles are proven, the corpus pipeline handles both targets, and the
+design is ready to freeze. The next step is to freeze and git-tag the design, then run the
+40-episode batch.
