@@ -47,16 +47,44 @@ do. State relevance to real-world privacy applications on this page --- the venu
 that treat privacy as a superficial application domain. Close with the contribution list.}
 
 \section{Background and related work}
-\stub{1.5 pages. Five threads: privacy-policy corpora and automated analysis; language models for
-compliance and disclosure extraction; calibration and selective prediction; evaluation under
-prevalence shift; measurement of hosted commercial APIs. Every citation must already have passed
-\texttt{code/verify\_citations.py} before it is written here.}
+\label{sec:related}
+% 1.5 pages. Five threads, each already carrying its verified citations. Working notes, with what
+% each reference contributes and the job it does here, are in
+% paper/lit-review/privacy-evidence-related-work.md.
 
-The six references carried over from the three-page draft are the seed of that
-bibliography: the two corpora \cite{wilson2016opp115, ravichander2019privacyqa}, automated policy
-analysis \cite{harkous2018polisis}, the policy-language benchmark \cite{chi2023plue}, word-level
-transparency annotation with language models \cite{cory2026gdpr}, and the ranking measure this paper
-uses \cite{fawcett2006roc}.
+\stub{Thread 1, corpora and automated analysis. The two corpora we use and the systems built on
+them.} The corpora themselves~\cite{wilson2016opp115, ravichander2019privacyqa}, classification and
+presentation over them~\cite{harkous2018polisis, cui2023poligraph, bui2021extraction}, compliance
+analysis at scale~\cite{zimmeck2019maps, zimmeck2017automated}, finer-grained
+extraction~\cite{sathyendra2017choices, ahmad2021intent}, corpus curation and
+retrieval~\cite{amos2021overtime, srinath2021privaseer, story2018whichapps}, the difficulty of
+annotation~\cite{schaub2014crowdsourcing}, and a strong classical
+baseline~\cite{nejad2020baseline}.
+
+\stub{Thread 2, language models for compliance. The thread this paper is in, and the one in-venue
+neighbour.} Benchmarks for policy language~\cite{chi2023plue}, word-level transparency annotation
+with language models~\cite{cory2026gdpr}, and policy analysis at
+scale~\cite{rodriguez2024llmpolicy}.
+
+\stub{Thread 3, calibration and selective prediction. Vocabulary the policy literature has largely
+not used, and which the abstention result needs.} Proper scoring~\cite{brier1950verification},
+binned calibration~\cite{naeini2015binning}, how learners distort
+probabilities~\cite{niculescumizil2005probabilities, guo2017calibration,
+desai2020calibration}, and abstention as a decision strategy rather than a
+failure~\cite{geifman2017selective, kadavath2022know}.
+
+\stub{Thread 4, evaluation under prevalence shift and asymmetric cost. Why a balanced accuracy table
+does not answer a deployment question.} Ranking and its limits~\cite{fawcett2006roc}, what imbalance
+does to curve summaries~\cite{davis2006prroc, saito2015precisionrecall}, classification when costs
+and priors are unknown~\cite{provost2001robust}, prior correction we deliberately do not
+apply~\cite{saerens2002adjusting}, the shift we are measuring across~\cite{morenotorres2012shift},
+and the clustered bootstrap behind every interval here~\cite{field2007bootstrapping}.
+
+\stub{Thread 5, measuring hosted services. The thread the stability study joins.} Behaviour changing
+between dated snapshots~\cite{chen2024changing}, non-determinism across identical
+requests~\cite{ouyang2025nondeterminism}, sensitivity to the order of options and to prompt format
+more generally~\cite{pezeshkpour2024order, zheng2024robust, sclar2024formatspread, wang2024fair},
+and how evaluation results should be reported~\cite{bommasani2023helm, burnell2023rethink}.
 
 \section{Measurement design}
 \label{sec:design}

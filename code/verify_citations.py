@@ -35,6 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BIB = ROOT / "paper" / "manuscript" / "popets" / "references.bib"
 LEDGER = ROOT / "paper" / "manuscript" / "CITATIONS.md"
 CROSSREF = "https://api.crossref.org/works/"
+DATACITE = "https://api.datacite.org/dois/"
 AGENT = "citation-verifier/1.0 (academic bibliography check)"
 TIMEOUT = 30
 
@@ -87,8 +88,13 @@ def normalize_latex(text):
 
 
 def key_of(text):
-    """A comparison key that ignores case, punctuation and how an accent happens to be written."""
-    folded = unicodedata.normalize("NFKD", normalize_latex(text).lower())
+    """A comparison key that ignores case, punctuation and how an accent happens to be written.
+
+    Publisher records often carry JATS markup inside a title, as in ``New a <i>Priori</i>
+    Probabilities``. The tags are removed before folding, because stripping only the punctuation
+    would leave the tag's own letters behind and no correct bibliography would ever match.
+    """
+    folded = unicodedata.normalize("NFKD", normalize_latex(TAGS.sub("", text)).lower())
     return ALNUM.sub("", "".join(c for c in folded if not unicodedata.combining(c)))
 
 
@@ -124,6 +130,33 @@ def from_crossref(doi):
         "authors": [a.get("family", "") for a in body.get("author", []) if a.get("family")],
         "venue": containers[0],
         "type": body.get("type", ""),
+        "registry": "Crossref",
+    }
+
+
+def from_datacite(doi):
+    """DataCite's record, which is where arXiv and other preprint DOIs are registered.
+
+    Crossref does not mint DOIs for arXiv, PMLR or OpenReview, so a paper whose only persistent
+    identifier is its preprint resolves here instead. The year such a record reports is the year the
+    preprint was posted, which is legitimately earlier than the year of the venue a bibliography
+    cites, so :func:`check` does not treat it as a pass condition. Title and author names still must
+    match, and those are what a fabricated reference gets wrong.
+    """
+    body = json.loads(fetch(DATACITE + urllib.parse.quote(doi), "application/json"))
+    attributes = body["data"]["attributes"]
+    authors = [
+        c.get("familyName") or c.get("name", "")
+        for c in attributes.get("creators", [])
+        if c.get("familyName") or c.get("name")
+    ]
+    return {
+        "title": (attributes.get("titles") or [{}])[0].get("title", ""),
+        "year": str(attributes.get("publicationYear") or ""),
+        "authors": authors,
+        "venue": attributes.get("publisher", "") or "",
+        "type": attributes.get("types", {}).get("resourceTypeGeneral", ""),
+        "registry": "DataCite",
     }
 
 
@@ -132,6 +165,15 @@ def from_crossref(doi):
 # blanket: it names one field of one reference, so a second disagreement on the same entry still
 # fails. Adding one is a deliberate editorial act, not a way to quiet the check.
 ACCEPTED = {
+    ("zimmeck2019maps", "authors"): (
+        "Crossref splits N. Cameron Russell as given 'N.', family 'Cameron Russell'. The "
+        "bibliography follows the published paper, and the same author appears as family 'Russell' "
+        "in this publisher's own record for wilson2016opp115."
+    ),
+    ("sathyendra2017choices", "authors"): (
+        "Crossref gives family 'Mysore Sathyendra' here and family 'Sathyendra' for the same author "
+        "in wilson2016opp115. The bibliography follows the published paper."
+    ),
     ("wilson2016opp115", "authors"): (
         "Crossref splits Thomas B. Norton as given 'Thomas', family 'B. Norton'. The bibliography "
         "follows the published paper, which lists the family name as Norton."
@@ -144,7 +186,8 @@ def check(ref, record):
     problems = []
     if key_of(ref.fields.get("title", "")) != key_of(record["title"]):
         problems.append(("title", f"title is {record['title']!r}"))
-    if record["year"] and ref.fields.get("year", "") != record["year"]:
+    registry = record.get("registry", "")
+    if registry != "DataCite" and record["year"] and ref.fields.get("year", "") != record["year"]:
         problems.append(("year", f"year is {record['year']}"))
     wanted, got = ref.families(), record["authors"]
     if got and [key_of(n) for n in wanted] != [key_of(n) for n in got]:
@@ -174,18 +217,30 @@ def verify_url(ref):
         "authors": ref.families(),
         "venue": ref.venue,
         "type": "page",
+        "registry": "page fetch",
     }
     return record, [] if title and title in page else [("title", f"title not found on {ref.url}")]
 
 
 def resolve(ref):
     if ref.doi:
+        record = None
         try:
             record = from_crossref(ref.doi)
         except urllib.error.HTTPError as error:
-            return None, [("doi", f"DOI {ref.doi} did not resolve (HTTP {error.code})")]
+            if error.code != 404:
+                return None, [("doi", f"DOI {ref.doi} did not resolve (HTTP {error.code})")]
         except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as error:
             return None, [("doi", f"DOI {ref.doi} could not be checked: {error}")]
+        if record is None:
+            try:
+                record = from_datacite(ref.doi)
+            except urllib.error.HTTPError as error:
+                return None, [
+                    ("doi", f"DOI {ref.doi} is in neither Crossref nor DataCite (HTTP {error.code})")
+                ]
+            except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as error:
+                return None, [("doi", f"DOI {ref.doi} could not be checked: {error}")]
         return record, check(ref, record)
     if ref.url:
         return verify_url(ref)
@@ -202,16 +257,31 @@ def ledger_rows():
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         key = re.match(r"`([^`]+)`", cells[0])
-        if len(cells) < 6 or key is None:
+        if len(cells) < 7 or key is None:
             continue
         rows[key.group(1)] = {
             "identifier": cells[1].strip("`"),
-            "title": cells[2],
-            "authors": [a.strip() for a in cells[3].split(";") if a.strip()],
-            "year": cells[4],
-            "venue": cells[5],
+            "registry": cells[2],
+            "title": cells[3],
+            "authors": [a.strip() for a in cells[4].split(";") if a.strip()],
+            "year": cells[5],
+            "venue": cells[6],
         }
     return rows
+
+
+def flat(text):
+    """One Markdown table cell. A retrieved title can carry newlines, JATS markup and pipes.
+
+    Written raw, any of those would split or corrupt the row, and the ledger would no longer parse
+    back for ``--offline``. The stored value is the publisher's text with its markup removed and its
+    whitespace collapsed, which is also the only form a reader can compare by eye.
+    """
+    return " ".join(TAGS.sub(" ", str(text)).replace("|", "/").split())
+
+
+# Not applied to identifiers: a DOI such as Brier's 10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2
+# contains angle brackets that markup stripping would eat.
 
 
 def render(results, checked):
@@ -224,7 +294,11 @@ def render(results, checked):
         "family names compared; a reference with only a URL had that page fetched and had to contain its",
         "own title. The venue column reports what the publisher calls the venue and is not used as a",
         "pass condition, because venue strings differ legitimately between a bibliography and a",
-        "publisher record.",
+        "publisher record. The registry column says which record answered: Crossref for a published",
+        "DOI, DataCite for a preprint DOI such as arXiv's, or a direct page fetch for a reference whose",
+        "venue mints no DOI at all. A DataCite record reports the year the preprint was posted, which",
+        "is legitimately earlier than the year of the venue a bibliography cites, so for those entries",
+        "the year is reported but is not a pass condition; the title and the author names still are.",
         "",
         "This exists because the venue treats a hallucinated reference as grounds for desk rejection,",
         "and an AI assistant drafted this paper. The check is mechanical so the property does not rest",
@@ -233,8 +307,8 @@ def render(results, checked):
         "",
         f"Checked: {checked}. References: {len(results)}.",
         "",
-        "| Key | Identifier | Retrieved title | Retrieved authors | Year | Venue |",
-        "|---|---|---|---|---|---|",
+        "| Key | Identifier | Registry | Retrieved title | Retrieved authors | Year | Venue |",
+        "|---|---|---|---|---|---|---|",
     ]
     notes = []
     for ref, record, waived in results:
@@ -243,10 +317,12 @@ def render(results, checked):
         if waived:
             mark = f" [^{ref.key}]"
             for field, reason in waived:
-                notes.append(f"[^{ref.key}]: {field}: {reason}")
+                notes.append(f"[^{ref.key}]: {field}: {flat(reason)}")
         lines.append(
-            f"| `{ref.key}`{mark} | `{identifier}` | {record['title']} | "
-            f"{'; '.join(record['authors'])} | {record['year']} | {record['venue']} |"
+            f"| `{ref.key}`{mark} | `{' '.join(identifier.split())}` | "
+            f"{flat(record.get('registry', ''))} | "
+            f"{flat(record['title'])} | {flat('; '.join(record['authors']))} | "
+            f"{flat(record['year'])} | {flat(record['venue'])} |"
         )
     if notes:
         lines += ["", "## Acknowledged discrepancies in publisher records", ""] + notes
