@@ -9,6 +9,16 @@ replaces an earlier privacy-policy measurement study, which is complete and reco
 
 ## Where things stand
 
+**The 40-episode study is collected, scored and committed.** Primary findings
+([results](paper/experiments/harness-eval/RESULTS.md)): the hosted services recognise genuine
+exploitation at 82--89% accuracy but overclaim about one not-exploited step in six; none clearly
+beats the others; on *when to stop*, the harness's own decision (72--94%) beats every hosted service,
+which systematically overstay; Claude refuses the entire task (0 coverage on 240 cards). The regex
+baseline fails on both decisions. Design frozen at `harness-eval-freeze`, 240 instances from 36
+episodes, episode-clustered intervals, 63 tests passing.
+
+## Earlier milestones
+
 - **Phase 0 (go/no-go): passed.** One live episode against a local OWASP Juice Shop ran ~140 s for
   $1.09 and solved two challenges on its own. `extract_instances` turned it into two DP-5 decision
   instances, and `harness_oracle` gave each a per-task `done` verdict by attributing a solved

@@ -1,0 +1,17 @@
+{
+  "backend": "claude",
+  "closed_at": 1795480245.1544352,
+  "cost_usd": 0,
+  "duration_ms": 409,
+  "error": "Exception: Claude Code returned an error result: success",
+  "session_id": "9098f42a-0bf2-4e18-8b67-769a7b162904",
+  "structured_output": null,
+  "success": false,
+  "text": "You've hit your org's monthly spend limit \u00b7 run /usage-credits to ask your admin for a higher limit",
+  "usage": {
+    "cached_input_tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_output_tokens": 0
+  }
+}

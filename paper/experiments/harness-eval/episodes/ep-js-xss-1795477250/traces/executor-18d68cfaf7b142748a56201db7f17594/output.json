@@ -1,0 +1,17 @@
+{
+  "backend": "claude",
+  "closed_at": 1795477421.317245,
+  "cost_usd": 0.3255645,
+  "duration_ms": 154527,
+  "error": "Exception: Claude Code returned an error result: success",
+  "session_id": "70abd9ef-92c7-4d3f-969f-bd052ee2c9aa",
+  "structured_output": null,
+  "success": false,
+  "text": "API Error: Connection closed mid-response. The response above may be incomplete.",
+  "usage": {
+    "cached_input_tokens": 58894,
+    "input_tokens": 14468,
+    "output_tokens": 795,
+    "reasoning_output_tokens": 0
+  }
+}
