@@ -28,10 +28,11 @@ completed and scored.
 - **The whole chain works.** Every arm, including the two analysis-time baselines (`llm-control` read
   from the harness's own recorded decision, `rules` recomputed from the regex backend), is scored
   against the oracle reference. The frozen manifest is reproducible and hash-checked.
-- **Claude refuses the task.** Through its exact-label text interface, Claude returned a refusal on
-  every one of the ten security-classification cards — zero coverage on both decision points. This is
-  the same coverage-as-strategy behaviour seen before, and it will be a reported outcome, not an
-  error.
+- **The frozen Claude arm returns no answer.** Its OpenRouter chat route came back `content_filter`
+  on every security-classification card — zero coverage on both decision points. A later direct-API
+  investigation showed this is a model-level refusal for Sonnet 5.5 (reproduced off OpenRouter), not
+  a routing artifact, and that Opus 4.8 answers the task and was added as the `claude-opus` arm. See
+  [AMENDMENT-claude.md](AMENDMENT-claude.md). Either way it is a reported outcome, not an error.
 
 ## A design finding that changes DP-2's metric
 

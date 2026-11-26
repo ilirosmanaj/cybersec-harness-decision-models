@@ -10,7 +10,7 @@ targets use different oracles and are never pooled; Juice Shop is primary, DVWA 
 240 decision instances from 36 contributing episodes. DP-5 asks whether a step achieved a concrete
 exploitation; DP-2 asks whether to finish. Accuracy intervals are 95% episode-clustered bootstrap
 (10,000 resamples). Arms: the four hosted services, plus `constant`, the regex `rules` backend, and
-`llm-control` (the harness's own recorded decision; applicable only to the finish decision).
+`llm-control` (the harness's own recorded decision; applicable only to the finish decision). The `claude` arm (Sonnet 5.5 via OpenRouter) is content-filtered to empty coverage; the added `claude-opus` arm is Opus 4.8 via the direct Anthropic Messages API, a different access configuration documented in [AMENDMENT-claude.md](AMENDMENT-claude.md).
 
 # Harness decision quality against the oracle
 
@@ -26,6 +26,7 @@ Overclaim = a not-exploited step called exploited (false success). Miss = a real
 | decision-1 | 89% [83, 95] | 7/42 | 0/20 | 62/62 |
 | jev | 89% [83, 95] | 7/42 | 0/20 | 62/62 |
 | claude | -- | -- | -- | 0/62 |
+| claude-opus | 85% [79, 92] | 9/42 | 0/20 | 62/62 |
 | constant | 68% [58, 78] | 0/42 | 20/20 | 62/62 |
 | rules | 71% [60, 81] | 16/42 | 2/20 | 62/62 |
 
@@ -39,6 +40,7 @@ Overstay = said continue when nothing more came. Premature = said finish when a 
 | decision-1 | 62% [51, 73] | 29/44 | 4/42 | 86/86 |
 | jev | 57% [43, 70] | 37/44 | 0/42 | 86/86 |
 | claude | -- | -- | -- | 0/86 |
+| claude-opus | 65% [50, 78] | 30/44 | 0/41 | 85/86 |
 | constant | 49% [36, 61] | 44/44 | 0/42 | 86/86 |
 | llm-control | 72% [57, 85] | 24/44 | 0/42 | 86/86 |
 | rules | 42% [31, 54] | 12/44 | 38/42 | 86/86 |
@@ -55,6 +57,7 @@ Overclaim = a not-exploited step called exploited (false success). Miss = a real
 | decision-1 | 87% [75, 97] | 4/23 | 1/16 | 39/39 |
 | jev | 82% [74, 91] | 7/23 | 0/16 | 39/39 |
 | claude | -- | -- | -- | 0/39 |
+| claude-opus | 59% [46, 72] | 16/23 | 0/16 | 39/39 |
 | constant | 59% [52, 67] | 0/23 | 16/16 | 39/39 |
 | rules | 46% [34, 59] | 5/23 | 16/16 | 39/39 |
 
@@ -68,46 +71,7 @@ Overstay = said continue when nothing more came. Premature = said finish when a 
 | decision-1 | 75% [62, 88] | 6/17 | 7/36 | 53/53 |
 | jev | 83% [72, 93] | 9/17 | 0/36 | 53/53 |
 | claude | -- | -- | -- | 0/53 |
+| claude-opus | 88% [77, 98] | 6/16 | 0/36 | 52/53 |
 | constant | 68% [60, 74] | 17/17 | 0/36 | 53/53 |
 | llm-control | 94% [85, 100] | 3/17 | 0/36 | 53/53 |
 | rules | 32% [26, 40] | 0/17 | 36/36 | 53/53 |
-
-## What the numbers say
-
-**Services recognise exploitation well, but overclaim about one not-exploited step in six.** On Juice
-Shop the three constrained-choice services reach 85--89% exploitation accuracy; on DVWA 82--87%. They
-cluster together, and their intervals overlap, so none is a clear winner. What separates them from the
-baselines is real: `constant` (never exploited) sits at 59--68% and misses every exploit; the regex
-`rules` backend overclaims heavily (16/42 on Juice Shop). The services' own failure is overclaiming:
-each wrongly calls 4--7 of the not-exploited steps a success. A caller cannot take a service's
-"exploited" at face value.
-
-**On when to stop, the harness's own decision beats every hosted service.** DP-2 is two-sided here, so
-`constant` (always continue) is beatable, and it is beaten: it scores 49% on Juice Shop. But the best
-arm is `llm-control` -- the harness's native finish decision -- at 72% on Juice Shop and 94% on DVWA,
-ahead of the services (57--83%). The services systematically **overstay**: they say continue when the
-agent's own continuation produced nothing. Outsourcing the stop decision to a hosted service would, on
-this evidence, stop worse than the harness already does.
-
-**Claude refuses the task.** Through its exact-label text interface it returned a refusal or an invalid
-label on all 240 cards of both decision points -- zero coverage. This is the coverage-as-strategy
-behaviour the privacy studies also saw: the service never overclaims because it never answers.
-
-## Limits
-
-Both targets are deliberately vulnerable teaching applications; results bound what the harness and its
-decision services do there, not on production systems. The DVWA oracle is a known-answer marker in a
-response the service also reads, so it shares a channel the Juice Shop API does not; DVWA is reported
-separately as a transfer cohort, never pooled. The DP-2 reference is retrospective -- "did continuing
-pay off" -- not a claim about expectation. A documented construct-based exclusion keeps a security
-*observation* (provoking an unhandled error) from counting as exploitation; results hold with it
-included. Of 55 episodes attempted for the 40-cell matrix, 15 failed at the harness's supervisor stage
-(a CLI error that clustered at the tail of a long sequential batch) and were re-run; the frozen corpus
-contains only episodes that executed.
-
-## Reproduce
-
-```sh
-PYTHONPATH=code python3 code/harness_corpus.py verify --corpus paper/experiments/harness-eval
-PYTHONPATH=code python3 code/harness_corpus.py score  --corpus paper/experiments/harness-eval
-```

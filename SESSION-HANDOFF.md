@@ -13,9 +13,18 @@ replaces an earlier privacy-policy measurement study, which is complete and reco
 ([results](paper/experiments/harness-eval/RESULTS.md)): the hosted services recognise genuine
 exploitation at 82--89% accuracy but overclaim about one not-exploited step in six; none clearly
 beats the others; on *when to stop*, the harness's own decision (72--94%) beats every hosted service,
-which systematically overstay; Claude refuses the entire task (0 coverage on 240 cards). The regex
-baseline fails on both decisions. Design frozen at `harness-eval-freeze`, 240 instances from 36
-episodes, episode-clustered intervals, 63 tests passing.
+which systematically overstay; the frozen Claude arm (Sonnet 5.5 via OpenRouter) is content-filtered
+to zero coverage. The regex baseline fails on both decisions. Design frozen at `harness-eval-freeze`,
+240 instances from 36 episodes, episode-clustered intervals, 73 tests passing.
+
+**Amendment — the Claude arm** ([AMENDMENT-claude.md](paper/experiments/harness-eval/AMENDMENT-claude.md)).
+A direct Anthropic Messages API probe (research key) showed the frozen arm's empty coverage is a
+*model-level* refusal for Sonnet 5.5 — `stop_reason: refusal`, reproduced off OpenRouter and under
+accurate authorized-assessment framing (16/16 sampled), not a routing artifact. `claude-opus-4-8`
+answers the task, so it was collected as a sidecar arm `claude-opus`: competitive on three of four
+cells (and best among hosted services on DVWA finish-vs-continue, 88%), but it overclaims
+exploitation on DVWA (calls 16/23 not-exploited steps "exploited"). Reported as a different access
+configuration, not pooled with the three production APIs.
 
 ## Earlier milestones
 
