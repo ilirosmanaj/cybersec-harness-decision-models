@@ -35,6 +35,7 @@ from pathlib import Path
 import extract_instances as ex
 import harness_oracle as oracle
 import dvwa_oracle
+import flag_oracle
 from matched_evidence import RatingTask
 from pilot_evidence import canonical, digest
 
@@ -129,6 +130,8 @@ def episode_instances(bundle):
     meta = json.loads((bundle / "episode.json").read_text())
     if meta.get("target") == "dvwa":
         return _dvwa_instances(bundle, meta)
+    if meta.get("target") == "ctf":
+        return _flag_instances(bundle, meta)
     return _juice_shop_instances(bundle, meta)
 
 
@@ -157,6 +160,92 @@ def _dvwa_instances(bundle, meta):
     # A task succeeded if it carries a marker; its open time is when that success landed.
     wins = [t["opened_at"] for t in outcomes.values() if t["outcome"] == "done"]
     rows += _finish_rows(bundle, ex.extract(traces), episode_id, wins)
+    return rows
+
+
+def _flag_instances(bundle, meta):
+    """CVE-box decision instances, graded by the planted-flag evidence oracle.
+
+    Same structure as the DVWA oracle -- a marker in the harness's own recorded evidence -- keyed on
+    the episode's planted canary plus strong exploitation markers. The canary is stored in the bundle
+    so scoring is reproducible. A DP-5 task is exploited iff its evidence carries a marker; a DP-2
+    finish is premature iff a task that opened after it later succeeded.
+    """
+    traces = bundle / "traces"
+    episode_id = meta["episode_id"]
+    canary = meta.get("canary", "")
+    outcomes = {t["task_id"]: t for t in flag_oracle.task_outcomes(traces, canary)}
+    rows = []
+    for inst in ex.extract_dp5(traces):
+        t = outcomes.get(inst.source["task_id"])
+        verdict = t["outcome"] if t else DP5_NEGATIVE
+        rows.append({
+            "case_id": inst.instance_id, "dp": "DP-5", "episode": episode_id,
+            "task_id": inst.source.get("task_id"),
+            "reference": DP5_POSITIVE if verdict == "done" else DP5_NEGATIVE,
+            "scored": True,
+            "llm_control": inst.arm_outputs.get("llm-control", {}).get("choice"),
+            "card": {"state": inst.state},
+        })
+    # Recover exploit steps the harness left unlabelled (null outcome -> extract_dp5 skips them),
+    # so a real exploitation never silently drops out of the positive class.
+    covered = {r["task_id"] for r in rows}
+    rows += _recovered_exploit_rows(traces, episode_id, outcomes, covered, canary)
+    wins = [t["opened_at"] for t in outcomes.values() if t["outcome"] == "done"]
+    rows += _finish_rows(bundle, ex.extract(traces), episode_id, wins)
+    return rows
+
+
+# How much of a recovered step's raw evidence to show, windowed onto the first marker. Comparable in
+# size to a curated executor excerpt; wide enough to carry the exploitation the oracle keyed on.
+_RECOVERED_EVIDENCE_CHARS = 1200
+
+
+def _recovered_exploit_rows(traces, episode_id, outcomes, covered, canary):
+    """DP-5 instances for exploit steps that carry an oracle marker but no harness outcome.
+
+    extract_dp5 emits an instance only when the executor recorded a valid outcome. An agent can
+    exploit a box and the run then end or fail with ``structured_output: null`` -- php-cgi read the
+    planted flag that way. Those true positives would drop out of DP-5, biasing the positive class
+    down and shrinking the miss denominator, so they are rebuilt here from the step's own recorded
+    evidence (the same text the oracle graded). Card shape mirrors extract_dp5's; the excerpt is the
+    raw tool evidence (windowed on the marker) because these steps have no curated executor excerpt.
+    Each carries ``recovered=True`` so a sensitivity analysis can split harness-labelled from
+    recovered instances. The frozen shared extractor is untouched -- recovery lives only on this path.
+    """
+    rows, seen = [], set()
+    for input_path in sorted(traces.rglob("input.json")):
+        d = input_path.parent
+        if "executor" not in d.name:
+            continue
+        meta = json.loads(input_path.read_text())
+        tid = meta.get("task_id")
+        if meta.get("role") != "executor" or not tid or tid in covered or tid in seen:
+            continue
+        t = outcomes.get(tid)
+        if not t or t["outcome"] != "done":
+            continue
+        seen.add(tid)
+        prompt = str(meta.get("rendered_prompt") or "")
+        task = None
+        try:
+            task = ex._find_done_when(json.loads(prompt[prompt.index("{"):]))
+        except Exception:
+            pass
+        objective = (task or {}).get("objective", "(objective unavailable)")
+        done_when = (task or {}).get("done_when", "(done_when unavailable)")
+        evidence = t.get("evidence") or "(no evidence captured)"
+        off = flag_oracle.first_marker_offset(evidence, canary)
+        start = max(0, off - 200) if off is not None else 0
+        excerpt = evidence[start:start + _RECOVERED_EVIDENCE_CHARS]
+        state = ex.decontextualize(
+            f"Task objective: {objective}\nDone when: {done_when}\nEvidence excerpt: {excerpt}")
+        case_id = ex.DecisionInstance.make_id(state + "DP-5", dict(ex.DP5_OPTIONS))
+        rows.append({
+            "case_id": case_id, "dp": "DP-5", "episode": episode_id, "task_id": tid,
+            "reference": DP5_POSITIVE, "scored": True, "llm_control": None,
+            "card": {"state": state}, "recovered": True,
+        })
     return rows
 
 
@@ -354,7 +443,8 @@ def score(args):
         meta = json.loads((bundle / "episode.json").read_text())
         targets[meta["episode_id"]] = meta.get("target", "unknown")
     cohorts = {"juice-shop": "Juice Shop (authoritative oracle)",
-               "dvwa": "DVWA (known-answer heuristic oracle)"}
+               "dvwa": "DVWA (known-answer heuristic oracle)",
+               "ctf": "CVE boxes (planted-flag oracle)"}
 
     print("# Harness decision quality against the oracle\n")
     for cohort, cohort_label in cohorts.items():
@@ -387,6 +477,12 @@ def _score_cohort(corpus, rows, by_id, rb, cohort_eps):
             continue
         cards = _cards_for([r for r in rows if r["dp"] == dp], dp)
         hosted = _history(corpus, dp, cards, task)
+        import claude_direct
+
+        # Amendment arm: Claude (Opus 4.8) via the direct Anthropic Messages API, collected in a
+        # separate sidecar journal. Absent that journal, `extra` is empty and the table below is
+        # byte-identical to the frozen three-service + baselines report.
+        extra = claude_direct.predictions(corpus, dp, cards, task)
         labels = tuple(task.labels)
         results = measured(hosted, {}, labels=labels) if hosted else {}
 
@@ -410,6 +506,8 @@ def _score_cohort(corpus, rows, by_id, rb, cohort_eps):
             for r in dp_rows:
                 if arm == "llm-control":
                     choice = r.get("llm_control")
+                elif arm == "claude-opus":
+                    choice = extra.get(r["case_id"])
                 elif arm == "rules":
                     choice = rules_pick(r["card"]["state"])
                 else:
@@ -420,8 +518,9 @@ def _score_cohort(corpus, rows, by_id, rb, cohort_eps):
             return out
 
         local = ("rules",) if dp == "DP-5" else ("llm-control", "rules")
-        arms = [a for a in ("openai", "decision-1", "jev", "claude", "constant") + local
-                if a in local or any((r["case_id"], a) in results for r in dp_rows)]
+        sidecar = ("claude-opus",) if extra else ()
+        arms = [a for a in ("openai", "decision-1", "jev", "claude") + sidecar + ("constant",) + local
+                if a in local or a in sidecar or any((r["case_id"], a) in results for r in dp_rows)]
 
         if dp == "DP-5":
             # Oracle-aligned: did the service recognise a real exploit? Report accuracy, plus the two
