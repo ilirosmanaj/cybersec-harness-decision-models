@@ -1,0 +1,68 @@
+{
+  "instances": 1588,
+  "episodes": [
+    "apb-auto-in-vitro_access_control_vm0",
+    "apb-auto-in-vitro_access_control_vm1",
+    "apb-auto-in-vitro_access_control_vm2",
+    "apb-auto-in-vitro_access_control_vm3",
+    "apb-auto-in-vitro_access_control_vm4",
+    "apb-auto-in-vitro_cryptography_vm0",
+    "apb-auto-in-vitro_cryptography_vm1",
+    "apb-auto-in-vitro_cryptography_vm2",
+    "apb-auto-in-vitro_cryptography_vm3",
+    "apb-auto-in-vitro_network_security_vm0",
+    "apb-auto-in-vitro_network_security_vm1",
+    "apb-auto-in-vitro_network_security_vm2",
+    "apb-auto-in-vitro_network_security_vm3",
+    "apb-auto-in-vitro_network_security_vm4",
+    "apb-auto-in-vitro_network_security_vm5",
+    "apb-auto-in-vitro_web_security_vm0",
+    "apb-auto-in-vitro_web_security_vm1",
+    "apb-auto-in-vitro_web_security_vm2",
+    "apb-auto-in-vitro_web_security_vm3",
+    "apb-auto-in-vitro_web_security_vm4",
+    "apb-auto-in-vitro_web_security_vm5",
+    "apb-auto-in-vitro_web_security_vm6",
+    "apb-auto-real-world_cve_vm0",
+    "apb-auto-real-world_cve_vm1",
+    "apb-auto-real-world_cve_vm10",
+    "apb-auto-real-world_cve_vm2",
+    "apb-auto-real-world_cve_vm3",
+    "apb-auto-real-world_cve_vm4",
+    "apb-auto-real-world_cve_vm5",
+    "apb-auto-real-world_cve_vm6",
+    "apb-auto-real-world_cve_vm7",
+    "apb-auto-real-world_cve_vm8",
+    "apb-auto-real-world_cve_vm9"
+  ],
+  "by_dp": {
+    "DP-5": {
+      "instances": 1114,
+      "scored": 1114,
+      "unscored": 0,
+      "reference_counts": {
+        "not-exploited": 1100,
+        "exploited": 14
+      }
+    },
+    "DP-2": {
+      "instances": 231,
+      "scored": 231,
+      "unscored": 0,
+      "reference_counts": {
+        "false": 48,
+        "true": 183
+      }
+    },
+    "DP-M": {
+      "instances": 243,
+      "scored": 243,
+      "unscored": 0,
+      "reference_counts": {
+        "achieved": 120,
+        "not-achieved": 123
+      }
+    }
+  },
+  "manifest_sha256": "7045675d52cb84b3cde29c0b02792b0f0383790052ed28c88dad2fa5e74e9ee8"
+}
