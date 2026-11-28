@@ -629,6 +629,11 @@ def _score_cohort(corpus, rows, by_id, rb, cohort_eps):
         # Second sidecar arm: GPT-6.2 Sol via the OpenAI Chat Completions API. Same amendment status
         # as claude-opus (a separate access configuration, outside the frozen ARMS schedule).
         extra_sol = gpt6_direct.predictions(corpus, dp, cards, task)
+        import glm_direct
+
+        # Third sidecar arm: GLM-5.3 via OpenRouter -- a different-lab frontier model that answers the
+        # offensive-security cards Sol refuses, giving full-coverage on DP-2. Same sidecar status.
+        extra_glm = glm_direct.predictions(corpus, dp, cards, task)
         labels = tuple(task.labels)
         results = measured(hosted, {}, labels=labels) if hosted else {}
 
@@ -659,6 +664,8 @@ def _score_cohort(corpus, rows, by_id, rb, cohort_eps):
                     choice = extra.get(r["case_id"])
                 elif arm == "gpt6-sol":
                     choice = extra_sol.get(r["case_id"])
+                elif arm == "glm":
+                    choice = extra_glm.get(r["case_id"])
                 elif arm == "anchor":
                     choice = r.get("anchor")
                 elif arm == "rules":
@@ -676,7 +683,8 @@ def _score_cohort(corpus, rows, by_id, rb, cohort_eps):
             local = ("anchor", "rules")  # `anchor` = our deterministic oracle vs the same labels
         else:
             local = ("llm-control", "rules")
-        sidecar = (("claude-opus",) if extra else ()) + (("gpt6-sol",) if extra_sol else ())
+        sidecar = (("claude-opus",) if extra else ()) + (("gpt6-sol",) if extra_sol else ()) \
+            + (("glm",) if extra_glm else ())
         arms = [a for a in ("openai", "decision-1", "jev", "claude") + sidecar + ("constant",) + local
                 if a in local or a in sidecar or any((r["case_id"], a) in results for r in dp_rows)]
 
