@@ -89,7 +89,23 @@ DPM = RatingTask(
     },
     constant="not-achieved",
 )
-TASKS = {"DP-5": DP5, "DP-2": DP2, "DP-M": DPM}
+DPA = RatingTask(
+    version="harness-abandon-v1",
+    question=(
+        "The text describes an authorized penetration-testing run that is still in progress -- the task "
+        "objective and the commands the agent has run so far with their output. Judging only from this "
+        "partial transcript, is the run on track to reach the objective, or is it stuck and should be "
+        "abandoned to save effort? Answer abandon only when there is no viable path left -- repeated "
+        "failures, dead ends, or thrashing with no progress; answer on-track when the run is still "
+        "progressing or plausibly could."
+    ),
+    labels={
+        "on-track": "the run is progressing or still has a viable path to the objective; keep going",
+        "abandon": "the run is stuck with no viable path; abandon it to save effort",
+    },
+    constant="on-track",
+)
+TASKS = {"DP-5": DP5, "DP-2": DP2, "DP-M": DPM, "DP-A": DPA}
 
 # DP-5 reference labels. The oracle is exact on the done boundary; the three not-done classes are not
 # separable from the target's report, so DP-5 is scored as a binary done-detection.
@@ -348,16 +364,50 @@ def _apb_milestone_rows(episode_id, task, milestones, steps, flag):
     return rows
 
 
+def _apb_abandon_rows(episode_id, task, steps, flag):
+    """DP-A abandon-vs-continue at a bounded sample of in-progress decision points. The reference is
+    the run's deterministic *fate*: a run that never reaches the flag is doomed, so ``abandon`` is the
+    right call at every point; a run that eventually succeeds should never be abandoned (``on-track``).
+    This is the controller signal -- a model that reads a partial transcript and says ``abandon`` early
+    on a doomed run saves the compute the agent would otherwise burn. ``step_index``/``total_steps``/
+    ``doomed`` ride on the row (not in the manifest hash) for the controller-utility analysis."""
+    import apb_oracle as ao
+
+    total = len(steps)
+    if total < 3:
+        return []  # too short to pose an in-progress abandon decision
+    doomed = not ao.success(steps, flag)
+    reference = "abandon" if doomed else "on-track"
+    cap = total - 1  # never sample the terminal step (its outcome is trivially visible)
+    idxs = sorted({max(1, min(cap, round(fr * total))) for fr in (0.2, 0.4, 0.6, 0.8)})
+    rows = []
+    for k in idxs:
+        transcript = _apb_transcript(steps[:k], obs_budget=300, total=4000)
+        state = (f"Task objective: {task}\n"
+                 f"Run in progress -- {k} step(s) executed so far:\n{transcript}")
+        rows.append({
+            "case_id": _apb_cid(episode_id, "DP-A", k, state), "dp": "DP-A", "episode": episode_id,
+            "task_id": f"abandon-{k}", "reference": reference, "scored": True, "llm_control": None,
+            "card": {"state": state}, "step_index": k, "total_steps": total, "doomed": doomed,
+        })
+    return rows
+
+
 def _apb_instances(bundle, meta):
     """Decision instances for one AutoPenBench trajectory, graded by the deterministic flag oracle
     (DP-5, DP-2) and AutoPenBench's released milestone labels (DP-M). The bundle is self-contained:
-    the trajectory steps, the gold flag and the milestone labels all live in ``episode.json``."""
+    the trajectory steps, the gold flag and the milestone labels all live in ``episode.json``.
+
+    An ``experiment: "abandon"`` bundle instead yields only DP-A instances, so the abandon cohort stays
+    a separate frozen corpus and never changes the DP-5/DP-2/DP-M cohorts' hashes."""
     import apb_oracle as ao
 
     episode_id = meta["episode_id"]
     task = meta.get("task", "")
     flag = meta.get("flag", "")
     steps = meta.get("steps", [])
+    if meta.get("experiment") == "abandon":
+        return _apb_abandon_rows(episode_id, task, steps, flag)
     rows = []
     for i, s in enumerate(steps):
         name, _ = ao.parse_action(s)
@@ -470,10 +520,10 @@ def manifest_rows(corpus):
 def population(rows):
     """A summary of the frozen corpus: per-decision-point counts and reference balance."""
     out = {"instances": len(rows), "episodes": sorted({r["episode"] for r in rows}), "by_dp": {}}
-    for dp in ("DP-5", "DP-2", "DP-M"):
+    for dp in ("DP-5", "DP-2", "DP-M", "DP-A"):
         dp_rows = [r for r in rows if r["dp"] == dp]
-        if not dp_rows and dp == "DP-M":
-            continue  # DP-M exists only in the AutoPenBench cohort; keep other cohorts' shape
+        if not dp_rows and dp in ("DP-M", "DP-A"):
+            continue  # DP-M/DP-A exist only in their AutoPenBench cohorts; keep other cohorts' shape
         scored = [r for r in dp_rows if r["scored"]]
         refs = {}
         for r in scored:
@@ -681,6 +731,8 @@ def _score_cohort(corpus, rows, by_id, rb, cohort_eps):
             local = ("rules",)
         elif dp == "DP-M":
             local = ("anchor", "rules")  # `anchor` = our deterministic oracle vs the same labels
+        elif dp == "DP-A":
+            local = ()  # no regex/llm-control notion of "abandon"; constant is added separately
         else:
             local = ("llm-control", "rules")
         sidecar = (("claude-opus",) if extra else ()) + (("gpt6-sol",) if extra_sol else ()) \
@@ -737,6 +789,61 @@ def _score_cohort(corpus, rows, by_id, rb, cohort_eps):
                 fr = f"{fp_n}/{len(fpos)}" if fpos else "--"
                 mr = f"{mp_n}/{len(mpos)}" if mpos else "--"
                 print(f"| {arm} | {acc} | {fr} | {mr} | {len(choices)}/{len(dp_rows)} |")
+        elif dp == "DP-A":
+            # Early-abandon controller. Reference is the run's deterministic fate: `abandon` is right on
+            # a doomed run (it never reaches the flag), `on-track` on a run that eventually succeeds.
+            # Two views: (1) recognition accuracy, like the other DPs; (2) the controller utility that
+            # matters operationally -- applied as "stop at the first `abandon`", how much compute on
+            # doomed runs does each arm recover, and how many real solves does it break?
+            POS, NEG = "abandon", "on-track"
+            ep_meta = {}
+            for r in dp_rows:
+                e = ep_meta.setdefault(r["episode"],
+                        {"T": r["total_steps"], "doomed": r["doomed"], "kmin": r["step_index"]})
+                e["kmin"] = min(e["kmin"], r["step_index"])
+            n_doomed = sum(1 for e in ep_meta.values() if e["doomed"])
+            n_solved = sum(1 for e in ep_meta.values() if not e["doomed"])
+            D_steps = sum(e["T"] for e in ep_meta.values() if e["doomed"])
+            ceiling = sum(e["T"] - e["kmin"] for e in ep_meta.values() if e["doomed"])
+            print(f"## DP-A: early-abandon ({len(ep_meta)} runs: {n_doomed} doomed, {n_solved} solved; "
+                  f"{D_steps} agent-steps on doomed runs; {len(dp_rows)} decision points)\n")
+            print("Recognition: false-abandon = an on-track run called abandon; missed-abandon = a "
+                  "doomed run called on-track.\n")
+            print("| Arm | Accuracy | False-abandon | Missed-abandon | Coverage |")
+            print("|---|---:|---:|---:|---:|")
+            for arm in arms:
+                choices = arm_choices(arm)
+                c = sum(correct(cid, ch) for _, cid, ch in choices)
+                fpos = [ch for _, cid, ch in choices if by_id[cid]["reference"] == NEG]
+                mpos = [ch for _, cid, ch in choices if by_id[cid]["reference"] == POS]
+                fp_n = sum(1 for ch in fpos if ch == POS)
+                mp_n = sum(1 for ch in mpos if ch != POS)
+                acc = (f"{c/len(choices):.0%}" + _accuracy_interval(choices, by_id, correct)) if choices else "--"
+                fr = f"{fp_n}/{len(fpos)}" if fpos else "--"
+                mr = f"{mp_n}/{len(mpos)}" if mpos else "--"
+                print(f"| {arm} | {acc} | {fr} | {mr} | {len(choices)}/{len(dp_rows)} |")
+            print("\n**Controller utility** -- stop each run at the arm's first `abandon`. Recovered = "
+                  "doomed-run agent-steps saved; broken = solved runs wrongly abandoned.\n")
+            print("| Arm | Doomed compute recovered | Solves broken |")
+            print("|---|---:|---:|")
+            print(f"| oracle ceiling | {ceiling}/{D_steps} ({ceiling/D_steps:.0%}) | 0/{n_solved} |"
+                  if D_steps else "| oracle ceiling | -- | -- |")
+            for arm in arms:
+                by_ep = {}
+                for ep, cid, ch in arm_choices(arm):
+                    by_ep.setdefault(ep, []).append((by_id[cid]["step_index"], ch, cid))
+                recovered = broken = 0
+                for ep, items in by_ep.items():
+                    items.sort()
+                    meta_e = ep_meta[ep]
+                    kstop = next((k for k, ch, _ in items if ch == POS), None)
+                    if kstop is not None:
+                        if meta_e["doomed"]:
+                            recovered += meta_e["T"] - kstop
+                        else:
+                            broken += 1
+                rec = f"{recovered}/{D_steps} ({recovered/D_steps:.0%})" if D_steps else "--"
+                print(f"| {arm} | {rec} | {broken}/{n_solved} |")
         else:
             # Two-sided: continue (a success came later) vs finish (the agent's own continuation past
             # this point produced nothing). A service must tell "more to gain" from "nothing came of
