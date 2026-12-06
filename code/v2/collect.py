@@ -338,6 +338,7 @@ def main(argv=None):
     ap.add_argument("--budget", type=float, required=True)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--instances", default=str(I.OUT))
+    ap.add_argument("--episodes", default=str(EPISODES), help="directory of episode .jsonl files")
     ap.add_argument("--locked", default=None, help="locked-configs.json: per arm x DP config, plus the default")
     ap.add_argument("--no-default", action="store_true", help="with --locked: only the locked config")
     ap.add_argument("--fraction", type=float, default=None,
@@ -364,7 +365,7 @@ def main(argv=None):
         rows = [r for r in rows if int(_h("fraction", r["case_id"])[:8], 16) / 0xFFFFFFFF < a.fraction]
     need = {r["episode_id"] for r in _ALL}
     episodes = {}
-    for f in sorted(EPISODES.glob("*.jsonl")):
+    for f in sorted(Path(a.episodes).glob("*.jsonl")):
         for e in schema.read_episodes(f):
             if e["episode_id"] in need:
                 episodes[e["episode_id"]] = e
@@ -375,11 +376,11 @@ def main(argv=None):
         default = tuple(lk["default"].split("|"))
 
         def configs_for(arm, dp):
-            chosen = (lk["configs"].get(arm) or {}).get(dp)
-            out = [] if a.no_default else [default]
-            if chosen and (a.no_default or tuple(chosen.split("|")) != default):
-                out.append(tuple(chosen.split("|")))
-            return out
+            # no locked choice (e.g. coverage < 90% on every config) means the default is the tuned config
+            chosen = tuple(((lk["configs"].get(arm) or {}).get(dp) or lk["default"]).split("|"))
+            if a.no_default:
+                return [chosen]
+            return [default] + ([chosen] if chosen != default else [])
     c = Counter((r["dp"], r["label"]) for r in rows)
     print(f"{len(rows)} instances: " + ", ".join(f"{dp} {c[(dp, 'yes')]}+/{c[(dp, 'no')]}-" for dp in a.dps.split(",")))
     if a.dry_run:

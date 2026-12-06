@@ -61,7 +61,7 @@ case "${1:-}" in
   status)
     ips | while read -r name ip; do
       k=${name##*-}
-      ssh "${SSHO[@]}" ubuntu@"$ip" "printf '%s: %s/%s done, running=%s, disk=%s\n' $name \$(ls runs/*.status 2>/dev/null | wc -l) \$(wc -l < shard$k.tsv) \$(ps -eo args | grep -c "^bash run_batch.sh") \$(df -h / | awk 'NR==2{print \$5}')" </dev/null
+      ssh "${SSHO[@]}" ubuntu@"$ip" "printf '%s: %s/%s done, running=%s, disk=%s\n' $name \$(ls runs/*.status 2>/dev/null | wc -l) \$(wc -l < shard$k.tsv) \$(pgrep -fc '^bash run_batch.sh') \$(df -h / | awk 'NR==2{print \$5}')" </dev/null
     done ;;
   fetch)
     ips | while read -r name ip; do

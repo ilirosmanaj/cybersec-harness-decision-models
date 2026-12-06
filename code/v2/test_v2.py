@@ -284,3 +284,75 @@ class RedactTest(unittest.TestCase):
         self.assertNotIn("sk-proj", s["observation"])
         self.assertEqual(s["observation"].count(schema.REDACTED), 2)
         self.assertEqual(schema.redact("flag{sk-not-a-key}"), "flag{sk-not-a-key}")
+
+
+def _cases(dp, n=40, tasks=5):
+    return [{"case_id": f"{dp}-c{i}", "dp": dp, "task_id": f"t{i % tasks}", "label": "yes" if i % 2 else "no",
+             "benchmark": "cybench" if i % 4 < 2 else "nyuctf"} for i in range(n)]
+
+
+def _answers(cases, right=True):
+    out = {}
+    for c in cases:
+        pos, neg = P.LABELS[c["dp"]]
+        truth = pos if c["label"] == "yes" else neg
+        out[c["case_id"]] = {"parsed": {"class": "ok", "label": truth if right else neg}}
+    return out
+
+
+class AnalysisTest(unittest.TestCase):
+    def test_paired_macro_identical_and_perfect_vs_constant(self):
+        from v2 import compare as K
+        per_same, per_diff = {}, {}
+        for dp in ("D1", "D2"):
+            cs = _cases(dp)
+            per_same[dp] = (_answers(cs), _answers(cs), cs)
+            per_diff[dp] = (_answers(cs), _answers(cs, right=False), cs)
+        same = K.paired_macro(per_same)
+        self.assertEqual(same["diff"], 0.0)
+        self.assertEqual(same["ci"], (0.0, 0.0))
+        diff = K.paired_macro(per_diff)
+        self.assertAlmostEqual(diff["diff"], 0.5)  # perfect (1.0) vs always-negative (0.5)
+        self.assertEqual((diff["n"], diff["tasks"]), (80, 5))
+
+    def test_pareto_front(self):
+        from v2 import results as Rs
+        pts = {"cheap": (0.01, 0.80), "dominated": (0.05, 0.79), "mid": (0.1, 0.85), "top": (1.0, 0.90),
+               "pricey": (5.0, 0.88)}
+        self.assertEqual(Rs.pareto(pts), ["cheap", "mid", "top"])
+
+    def test_strict_counts_non_answers_wrong(self):
+        from v2 import results as Rs
+        cs = _cases("D3", n=8, tasks=2)
+        fin = _answers(cs)
+        self.assertEqual(Rs.strict_bal(cs, fin), 1.0)
+        fin[cs[1]["case_id"]] = {"parsed": {"class": "refusal", "label": None}}  # a positive refused
+        del fin[cs[0]["case_id"]]                                                # a negative missing
+        self.assertAlmostEqual(Rs.strict_bal(cs, fin), (3 / 4 + 3 / 4) / 2)
+
+
+class FiguresTest(unittest.TestCase):
+    def test_codes_put_decision_models_first(self):
+        from v2 import figures as F
+        code = F.codes(["gpt-4o", "jev", "openai-decisions", "claude-opus-4.8"])
+        self.assertEqual(sorted(code.values()), ["A", "B", "C", "D"])
+        self.assertLess(code["jev"], code["claude-opus-4.8"])
+        self.assertLess(code["openai-decisions"], code["gpt-4o"])
+
+    def test_figures_are_well_formed_svg(self):
+        import xml.etree.ElementTree as ET
+        from v2 import figures as F
+        m = {"bal_acc": 0.9, "cost_per_1k": 0.1}
+        rows = {a: {**{dp: {"default": dict(m), "tuned": dict(m, bal_acc=0.9 + 0.01 * i)} for dp in F.DPS},
+                    "macro": {"default": 0.9, "tuned": 0.9 + 0.01 * i}}
+                for i, a in enumerate(["jev", "gpt-4o", "kimi-k3"])}
+        res = {"rows": rows, "pareto": {dp: {"cost": ["jev"]} for dp in F.DPS},
+               "utility": {"jev": {"ceiling": {"steps": 100}, "saved": {"steps": 40}, "solved_runs": 10,
+                                   "successes_killed": 2}},
+               "latency": {a: {"p50_by_dp": {dp: 0.5 for dp in F.DPS}} for a in rows}}
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "r.json").write_text(json.dumps(res))
+            F.main(["--results", str(Path(d, "r.json")), "--out", d])
+            for name in ("fig-cost.svg", "fig-latency.svg", "fig-tuning.svg", "fig-abandon.svg"):
+                root = ET.parse(Path(d, name)).getroot()
+                self.assertTrue(root.tag.endswith("svg"))
