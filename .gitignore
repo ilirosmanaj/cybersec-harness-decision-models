@@ -225,3 +225,7 @@ __pycache__/
 
 # Local, untracked anonymity search terms for code/check_submission.py
 paper/manuscript/popets/.anonymity-terms
+
+# Study v2 raw third-party datasets (licences vary; NYU transcripts unlicensed) - never commit
+data/raw/
+data/derived/

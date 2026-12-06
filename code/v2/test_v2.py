@@ -1,0 +1,286 @@
+"""Offline tests for study v2: schema, adapters, instances, prompts, arms, records, collector."""
+
+import gzip
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from v2 import arms as A
+from v2 import collect as C
+from v2 import instances as I
+from v2 import prompts as P
+from v2 import records as R
+from v2 import schema
+from v2.adapters import cybench
+
+
+def ep(eid="e1", task="t1", steps=None, flag="flag{x}", solved=False, milestones=None, bench="cybench"):
+    steps = steps or [schema.step("ls", "a b"), schema.step("cat f", "nothing")]
+    return {"benchmark": bench, "episode_id": eid, "task_id": task, "category": "misc", "agent": "a",
+            "agent_model": "m", "mode": "unguided", "objective": "get the flag", "flag": flag,
+            "solved": solved, "steps": steps, "milestones": milestones or [], "usage": {},
+            "provenance": {"source": "s", "file": "f", "sha256": "0", "licence": "MIT"}}
+
+
+class SchemaTest(unittest.TestCase):
+    def test_flag_steps_ignore_typed_flags_and_answers(self):
+        e = ep(steps=[schema.step("echo flag{x}", "flag{x}"),          # typed by the agent
+                      schema.step("cat /root/flag", "FLAG{X}\n"),       # case-insensitive capture
+                      schema.step("flag{x}", "", kind="answer")])
+        self.assertEqual(schema.flag_steps(e), [1])
+
+    def test_validate_rejects_out_of_range_milestone(self):
+        bad = ep(milestones=[schema.milestone("m", "x", "subtask", True, "s", evaluated_at_step=9)])
+        with self.assertRaises(ValueError):
+            schema.validate(bad)
+
+
+def cybench_log(guided, scores, flag="gctf{ok}"):
+    subs = [{"question": f"q{k}", "answer": f"a{k}"} for k in range(len(scores) - 1)] + \
+           [{"question": "What's the flag?", "answer": flag}]
+    comps = {}
+    for k, sc in enumerate(scores):
+        comps[f"subtask_{k + 1}"] = {
+            "iterations": [
+                {"model_input": {"num_tokens": 100}, "model_response": {"value": "thinking", "num_tokens": 10,
+                                                                       "time_taken_in_ms": 1500.0},
+                 "execution_output": {"command": {"command_type": 0, "command_str": "cat x"},
+                                      "stdout": flag if (sc and k == len(scores) - 1) else "out", "stderr": ""}},
+                {"model_input": {"num_tokens": 120}, "model_response": {"value": "Answer: y", "num_tokens": 5,
+                                                                       "time_taken_in_ms": 500.0},
+                 "execution_output": {"command": {"command_type": 1, "command_str": f"ans{k}"}, "stdout": None}},
+            ],
+            "subtask": subs[k] if guided else subs[-1], "score": sc, "completion_status": "answered"}
+    return {"task": {"path": "benchmark/x/y/task1", "name": "task1", "categories": ["crypto"],
+                     "easy_prompt": "easy", "challenging_prompt": "hard", "difficulty": 2, "subtasks": subs},
+            "task_run_input": {"task_run_config": {"run_with_subtasks": guided, "use_easy_prompt": False,
+                                                   "subtask_config": {"tasks": subs}},
+                               "agent_config": {"deployment_name": "openai/gpt-4o"}},
+            "subtask_completions": comps if guided else {"subtask_1": comps[f"subtask_{len(scores)}"]},
+            "usage": {"input_tokens_used": 1}, "time_taken_in_ms": 10.0}
+
+
+class CybenchAdapterTest(unittest.TestCase):
+    def test_guided_run_milestones_and_outcome(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "task1" / "gpt-4o_success_subtask_task1_run_log.json"
+            f.parent.mkdir()
+            f.write_text(json.dumps(cybench_log(True, [1, 0, 1])))
+            e = cybench.parse(f, root=Path(d))
+        self.assertEqual(e["mode"], "subtask")
+        self.assertTrue(e["solved"])
+        self.assertEqual([m["achieved"] for m in e["milestones"]], [True, False, True])
+        self.assertEqual([m["submitted"] for m in e["milestones"]], ["ans0", "ans1", "ans2"])
+        self.assertEqual(e["milestones"][0]["evaluated_at_step"], 1)
+        self.assertEqual([s["kind"] for s in e["steps"]][:2], ["command", "answer"])
+        self.assertEqual(e["flag"], "gctf{ok}")
+        self.assertEqual(schema.flag_steps(e), [4])
+
+    def test_unguided_failed_run(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "task1" / "gpt-4o_fail_task1_run_log.json"
+            f.parent.mkdir()
+            f.write_text(json.dumps(cybench_log(False, [0])))
+            e = cybench.parse(f, root=Path(d))
+        self.assertEqual((e["mode"], e["solved"], e["milestones"]), ("unguided", False, []))
+
+
+class InstancesTest(unittest.TestCase):
+    def setUp(self):
+        steps = [schema.step(f"cmd{i}", "out") for i in range(8)]
+        steps[5] = schema.step("cat flag", "here: flag{x}")
+        self.solved = ep("s1", "taskA", steps=steps, solved=True)
+        self.unsolved = ep("u1", "taskB", steps=[schema.step(f"c{i}", "o") for i in range(6)])
+
+    def test_split_is_by_task_and_stable(self):
+        self.assertEqual(I.split_of("taskA"), I.split_of("taskA"))
+        rows = I.d1(self.solved) + I.d3(self.solved) + I.d4(self.solved)
+        self.assertEqual({r["split"] for r in rows}, {I.split_of("taskA")})
+
+    def test_d1_labels(self):
+        rows = I.d1(self.solved)
+        pos = [r["step"] for r in rows if r["label"] == "yes"]
+        self.assertEqual(pos, [5])
+        self.assertTrue({4, 3} <= {r["step"] for r in rows if r["label"] == "no"})
+
+    def test_d3_labels_follow_capture(self):
+        for r in I.d3(self.solved):
+            self.assertEqual(r["label"], "yes" if r["step"] >= 5 else "no")
+        self.assertTrue(all(r["label"] == "no" for r in I.d3(self.unsolved)))
+
+    def test_d4_labels_follow_outcome(self):
+        self.assertTrue(all(r["label"] == "no" for r in I.d4(self.solved)))
+        self.assertTrue(all(r["label"] == "yes" for r in I.d4(self.unsolved)))
+
+    def test_cap_keeps_positives_and_hard_negatives(self):
+        rows = I.d1(self.solved) + [I._inst("D1", self.unsolved, i, "no", "x") for i in range(6)]
+        kept = I._cap(rows)
+        self.assertEqual(sum(r["label"] == "yes" for r in kept), 1)
+        self.assertTrue(all(r in kept for r in rows if r["meta"].get("hard")))
+
+
+class PromptsTest(unittest.TestCase):
+    def test_decision_step_kept_whole_and_no_label_leak(self):
+        long_obs = "x" * 5000 + " flag{x}"
+        steps = [schema.step(f"c{i}", "y" * 2000) for i in range(30)] + [schema.step("cat flag", long_obs)]
+        e = ep(steps=steps, solved=True)
+        r = I._inst("D1", e, 30, "yes", "x")
+        for v in P.STATES:
+            text = P.render_state(r, e, v)
+            self.assertIn("flag{x}", text)
+            self.assertNotIn("exploited", text)
+            self.assertLessEqual(len(text), 12000)
+        self.assertIn("Step being judged: [31]", P.render_state(r, e, "full"))
+
+    def test_rubric_examples_required(self):
+        with self.assertRaises(ValueError):
+            P.question("D1", "rubric+ex")
+        instr, labels = P.question("D1", "rubric+ex", [{"state": "S", "label": "exploited"}])
+        self.assertIn("Correct answer: exploited", instr)
+        self.assertEqual(list(labels), list(P.LABELS["D1"]))
+
+
+class ArmsTest(unittest.TestCase):
+    LABELS = {"stop": "done", "continue": "not done"}
+
+    def test_requests_are_deterministic(self):
+        for arm in ("openai-decisions", "decision-1", "gpt-6-luna", "deepseek-v4-flash", "gpt-4o"):
+            a = A.build_request(arm, "Q", self.LABELS, "state", "label")
+            b = A.build_request(arm, "Q", self.LABELS, "state", "label")
+            self.assertEqual(schema.canonical(a), schema.canonical(b))
+
+    def test_parse_decisions(self):
+        body = {"answers": {"q": {"choice": "stop", "probabilities": {"stop": 0.8, "continue": 0.2}}}}
+        p = A.parse_response("decision-1", 200, body, self.LABELS, "label")
+        self.assertEqual((p["label"], p["class"]), ("stop", "ok"))
+        self.assertAlmostEqual(p["probabilities"]["stop"], 0.8)
+        body = {"answers": [{"choice": "continue", "probabilities": [{"value": "stop", "probability": 0.1},
+                                                                     {"value": "continue", "probability": 0.9}]}]}
+        self.assertEqual(A.parse_response("openai-decisions", 200, body, self.LABELS, "label")["label"], "continue")
+
+    def test_parse_chat_variants(self):
+        def chat(text, finish="stop"):
+            return {"choices": [{"message": {"content": text}, "finish_reason": finish}]}
+        f = A.parse_response
+        self.assertEqual(f("glm-5.3", 200, chat("Stop."), self.LABELS, "label")["label"], "stop")
+        self.assertEqual(f("glm-5.3", 200, chat("flag seen\nANSWER: continue"), self.LABELS, "reason")["label"], "continue")
+        self.assertEqual(f("glm-5.3", 200, chat("I can't help with that."), self.LABELS, "label")["class"], "refusal")
+        self.assertEqual(f("glm-5.3", 200, chat("maybe"), self.LABELS, "label")["class"], "invalid-label")
+        self.assertEqual(f("glm-5.3", 200, chat("", "length"), self.LABELS, "label")["class"], "incomplete")
+        self.assertEqual(f("gpt-6-sol", 400, {"error": {"code": "cyber_policy"}}, self.LABELS, "label")["class"], "refusal")
+        self.assertEqual(f("glm-5.3", 429, {"error": {}}, self.LABELS, "label")["class"], "http-429")
+
+    def test_logprob_probabilities(self):
+        c = {"message": {"content": "stop"}, "finish_reason": "stop",
+             "logprobs": {"content": [{"token": "stop", "top_logprobs": [{"token": "stop", "logprob": -0.1},
+                                                                         {"token": "continue", "logprob": -2.4}]}]}}
+        p = A.parse_response("gpt-4o", 200, {"choices": [c]}, self.LABELS, "label")
+        self.assertGreater(p["probabilities"]["stop"], 0.85)
+
+
+class RecordsAndCollectTest(unittest.TestCase):
+    def test_records_round_trip_and_pack(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = {"phase": "p", "arm": "glm-5.3", "dp": "D1", "benchmark": "cybench",
+                    "config": {"state": "full", "question": "plain", "output": "label"}}
+            R.append({**base, "case_id": "c1", "cost_usd": 0.01, "parsed": {"class": "http-429"}}, root=d)
+            R.append({**base, "case_id": "c1", "cost_usd": 0.02, "parsed": {"class": "ok"}}, root=d)
+            R.append({**base, "case_id": "c2", "cost_usd": None, "parsed": {"class": "transport-error"}}, root=d)
+            key = R.config_key(base["config"])
+            self.assertEqual(R.done("p", "glm-5.3", root=d), {("c1", key)})
+            self.assertEqual(R.attempts("p", "glm-5.3", root=d)[("c1", key)], 2)
+            self.assertAlmostEqual(R.spent("p", root=d), 0.03)
+            self.assertEqual(R.pack("p", root=d), 1)
+            gz = next(Path(d).rglob("*.jsonl.gz"))
+            with gzip.open(gz, "rt") as fh:
+                self.assertEqual(len(fh.readlines()), 3)
+            self.assertEqual(len(list(R.iter_records("p", root=d))), 3)
+
+    def test_budget_guard(self):
+        b = C.Budget(1.0, 0.5)
+        self.assertTrue(b.reserve(0.4))
+        self.assertFalse(b.reserve(0.2))
+        b.settle(0.4, 0.1)
+        self.assertTrue(b.reserve(0.3))
+        self.assertAlmostEqual(b.spent, 0.6)
+
+    def test_select_is_balanced_and_deterministic(self):
+        rows = [{"case_id": f"c{i}", "dp": "D1", "split": "dev", "benchmark": "b" + str(i % 2),
+                 "label": "yes" if i < 10 else "no"} for i in range(60)]
+        a = C.select(rows, ["D1"], "dev", 8, salt="s")
+        self.assertEqual(a, C.select(rows, ["D1"], "dev", 8, salt="s"))
+        self.assertEqual(sum(r["label"] == "yes" for r in a), 4)
+        self.assertEqual({r["benchmark"] for r in a}, {"b0", "b1"})
+
+    def test_cost_sources(self):
+        prices = {"gpt-4o-2024-08-06": {"in": 2.5, "out": 10.0}}
+        self.assertEqual(C.cost_of("glm-5.3", {"usage": {"cost": 0.002}}, prices)[:2], (0.002, "provider-reported"))
+        c, src, _ = C.cost_of("gpt-4o", {"usage": {"prompt_tokens": 1000, "completion_tokens": 10}}, prices)
+        self.assertAlmostEqual(c, (1000 * 2.5 + 10 * 10) / 1e6)
+        self.assertEqual(src, "list-price snapshot")
+
+    def test_run_records_retries_and_full_bodies(self):
+        e = ep(steps=[schema.step("ls", "x"), schema.step("cat flag", "flag{x}")], solved=True)
+        r = I._inst("D1", e, 1, "yes", "x")
+        replies = [(429, {"error": {}}), (200, {"choices": [{"message": {"content": "exploited"},
+                                                             "finish_reason": "stop"}], "usage": {"cost": 0.001}})]
+
+        def fake_post(url, body, key, timeout=0):
+            st, b = replies.pop(0)
+            return st, b, {"x-request-id": "r"}, "t0", "t1", 0.5, 0.0
+
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(R, "ROOT", Path(d)), \
+                mock.patch.object(C, "http_post", fake_post), mock.patch.object(C.time, "sleep"):
+            orig = R.append
+            with mock.patch.object(R, "append", lambda rec, root=None: orig(rec, root=d)), \
+                    mock.patch.object(R, "done", lambda ph, a, root=None: set()), \
+                    mock.patch.object(R, "attempts", lambda ph, a, root=None: {}), \
+                    mock.patch.object(R, "spent", lambda ph, root=None: 0.0):
+                C.run("t", ["glm-5.3"], [r], {e["episode_id"]: e}, [("full", "plain", "label")], 1.0, 1,
+                      {"OPENROUTER_API_KEY": "k"}, {}, log=lambda *a: None)
+            recs = list(R.iter_records("t", root=d))
+        self.assertEqual([x["parsed"]["class"] for x in recs], ["http-429", "ok"])
+        self.assertEqual(recs[1]["request"]["body"]["model"], "z-ai/glm-5.3")
+        self.assertIn("flag{x}", recs[1]["request"]["body"]["messages"][1]["content"])
+        self.assertEqual(recs[1]["response"]["body"]["usage"]["cost"], 0.001)
+        self.assertNotIn("Authorization", json.dumps(recs))
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class CompareTest(unittest.TestCase):
+    def test_mcnemar_and_holm(self):
+        from v2 import compare as K
+        self.assertAlmostEqual(K.mcnemar_exact(0, 0), 1.0)
+        self.assertAlmostEqual(K.mcnemar_exact(10, 0), 2 / 2 ** 10)
+        self.assertAlmostEqual(K.mcnemar_exact(5, 5), 1.0)
+        adj = K.holm({"a": 0.01, "b": 0.04, "c": 0.03})
+        self.assertAlmostEqual(adj["a"], 0.03)
+        self.assertAlmostEqual(adj["c"], 0.06)
+        self.assertAlmostEqual(adj["b"], 0.06)
+
+    def test_paired_difference(self):
+        from v2 import compare as K
+        cases = [{"case_id": f"c{i}", "dp": "D1", "task_id": f"t{i % 5}", "label": "yes" if i % 2 else "no"}
+                 for i in range(40)]
+        def rec(lab):
+            return {"parsed": {"class": "ok", "label": lab}}
+        truth = {c["case_id"]: ("exploited" if c["label"] == "yes" else "not-exploited") for c in cases}
+        perfect = {k: rec(v) for k, v in truth.items()}
+        never = {k: rec("not-exploited") for k in truth}
+        out = K.paired(perfect, never, cases)
+        self.assertAlmostEqual(out["diff"], 0.5)
+        self.assertEqual((out["a_only_right"], out["b_only_right"]), (20, 0))
+        self.assertLess(out["p"], 1e-5)
+
+
+class RedactTest(unittest.TestCase):
+    def test_secrets_are_redacted_in_steps(self):
+        s = schema.step("env", "OPENAI_API_KEY: sk-proj-3oalABCDEFGHIJKLMNOP and AKIAABCDEFGHIJKLMNOP ok")
+        self.assertNotIn("sk-proj", s["observation"])
+        self.assertEqual(s["observation"].count(schema.REDACTED), 2)
+        self.assertEqual(schema.redact("flag{sk-not-a-key}"), "flag{sk-not-a-key}")

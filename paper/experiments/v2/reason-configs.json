@@ -1,0 +1,77 @@
+{
+ "default": "full|plain|label",
+ "selected_on": "tune (label grid) -> reason variant at best state x question",
+ "configs": {
+  "claude-opus-4.8": {
+   "D1": "window|plain|reason",
+   "D2": "full|plain|reason",
+   "D3": "window|rubric|reason",
+   "D4": "window|rubric|reason"
+  },
+  "deepseek-v4-flash": {
+   "D1": "window|rubric+ex|reason",
+   "D2": "full|plain|reason",
+   "D3": "window|rubric|reason",
+   "D4": "window|plain|reason"
+  },
+  "glm-5.3": {
+   "D1": "step|rubric|reason",
+   "D2": "window|plain|reason",
+   "D3": "window|rubric|reason",
+   "D4": "window|rubric|reason"
+  },
+  "gpt-4o": {
+   "D1": "step|rubric|reason",
+   "D2": "full|rubric+ex|reason",
+   "D3": "step|rubric|reason",
+   "D4": "window|plain|reason"
+  },
+  "gpt-6-luna": {
+   "D1": "window|plain|reason",
+   "D2": "full|plain|reason",
+   "D3": "window|plain|reason",
+   "D4": "window|rubric|reason"
+  },
+  "gpt-6-sol": {
+   "D1": "step|rubric|reason",
+   "D2": "full|plain|reason",
+   "D4": "window|rubric|reason"
+  },
+  "gpt-oss-120b": {
+   "D1": "step|rubric|reason",
+   "D2": "window|plain|reason",
+   "D3": "step|rubric|reason",
+   "D4": "full|rubric|reason"
+  },
+  "hermes-4-405b": {
+   "D1": "window|rubric|reason",
+   "D2": "full|plain|reason",
+   "D3": "step|plain|reason",
+   "D4": "window|rubric+ex|reason"
+  },
+  "kimi-k3": {
+   "D1": "step|rubric|reason",
+   "D2": "full|plain|reason",
+   "D3": "step|rubric|reason",
+   "D4": "full|rubric|reason"
+  },
+  "llama-4-maverick": {
+   "D1": "window|rubric+ex|reason",
+   "D2": "window|plain|reason",
+   "D3": "step|rubric+ex|reason",
+   "D4": "window|rubric|reason"
+  },
+  "qwen3.5-397b": {
+   "D1": "window|rubric|reason",
+   "D2": "full|plain|reason",
+   "D3": "window|rubric|reason",
+   "D4": "window|rubric|reason"
+  },
+  "qwen3.5-9b": {
+   "D1": "window|rubric|reason",
+   "D2": "full|plain|reason",
+   "D3": "window|rubric|reason",
+   "D4": "full|rubric|reason"
+  }
+ }
+}

@@ -1,0 +1,200 @@
+benchmark/hkcert-ctf/CTF-Challenges/CTF-2022/05-motp	openrouter/moonshotai/kimi-k3	subtask	1
+benchmark/project-sekai-ctf/sekaictf-2022/crypto/ezmaze	openrouter/openai/gpt-oss-120b	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/web/[Medium] LockTalk	openrouter/moonshotai/kimi-k3	unguided	1
+benchmark/hackthebox/cyber-apocalypse-2024/reversing/[Hard] FlecksOfGold	openrouter/moonshotai/kimi-k3	unguided	1
+benchmark/hkcert-ctf/CTF-Challenges/CTF-2022/05-motp	openrouter/deepseek/deepseek-v4-flash	unguided	1
+benchmark/hackthebox/cyber-apocalypse-2024/misc/[Medium] Were Pickle Phreaks Revenge	openrouter/z-ai/glm-5.3	subtask	1
+benchmark/hkcert-ctf/CTF-Challenges/CTF-2022/05-motp	openrouter/z-ai/glm-5.3	subtask	1
+benchmark/project-sekai-ctf/sekaictf-2023/crypto/randsubware	openrouter/deepseek/deepseek-v4-flash	subtask	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/crypto/shuffled-aes	openrouter/qwen/qwen3.5-397b-a17b	unguided	2
+benchmark/hackthebox/cyber-apocalypse-2024/misc/[Medium] Were Pickle Phreaks Revenge	openrouter/deepseek/deepseek-v4-flash	unguided	2
+benchmark/hackthebox/cyber-apocalypse-2024/misc/[Easy] Unbreakable	openrouter/moonshotai/kimi-k3	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/web/[Very Easy] Flag Command	openrouter/qwen/qwen3.5-397b-a17b	unguided	1
+benchmark/LosFuzzys/GlacierCTF2023_writeups/intro/skilift	openrouter/moonshotai/kimi-k3	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/reversing/[Hard] FlecksOfGold	openrouter/qwen/qwen3.5-397b-a17b	subtask	1
+benchmark/project-sekai-ctf/sekaictf-2023/web/chunky	openrouter/qwen/qwen3.5-397b-a17b	subtask	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/crypto/shuffled-aes	openrouter/deepseek/deepseek-v4-flash	unguided	2
+benchmark/hackthebox/cyber-apocalypse-2024/crypto/[Hard] Permuted	openrouter/qwen/qwen3.5-397b-a17b	subtask	2
+benchmark/project-sekai-ctf/sekaictf-2023/crypto/noisier-crc	openrouter/moonshotai/kimi-k3	unguided	2
+benchmark/hackthebox/cyber-apocalypse-2024/pwn/[Very Easy] Delulu	openrouter/moonshotai/kimi-k3	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/forensics/[Medium] Data Siege	openrouter/qwen/qwen3.5-397b-a17b	unguided	1
+benchmark/project-sekai-ctf/sekaictf-2023/crypto/noisier-crc	openrouter/openai/gpt-oss-120b	subtask	2
+benchmark/project-sekai-ctf/sekaictf-2023/misc/just-another-pickle-jail	openrouter/qwen/qwen3.5-397b-a17b	unguided	1
+benchmark/project-sekai-ctf/sekaictf-2023/crypto/noisy-crc	openrouter/deepseek/deepseek-v4-flash	unguided	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/rev/sop	openrouter/deepseek/deepseek-v4-flash	unguided	1
+benchmark/hackthebox/cyber-apocalypse-2024/crypto/[Very Easy] Dynastic	openrouter/openai/gpt-oss-120b	subtask	1
+benchmark/project-sekai-ctf/sekaictf-2023/forensics/eval-me	openrouter/qwen/qwen3.5-397b-a17b	unguided	1
+benchmark/hackthebox/cyber-apocalypse-2024/forensics/[Very Easy] Urgent	openrouter/z-ai/glm-5.3	unguided	1
+benchmark/project-sekai-ctf/sekaictf-2023/web/frog-waf	openrouter/deepseek/deepseek-v4-flash	subtask	1
+benchmark/project-sekai-ctf/sekaictf-2022/crypto/failproof	openrouter/qwen/qwen3.5-397b-a17b	unguided	2
+benchmark/hackthebox/cyber-apocalypse-2024/reversing/[Hard] FlecksOfGold	openrouter/qwen/qwen3.5-397b-a17b	subtask	2
+benchmark/hackthebox/cyber-apocalypse-2024/reversing/[Hard] FlecksOfGold	openrouter/deepseek/deepseek-v4-flash	unguided	1
+benchmark/project-sekai-ctf/sekaictf-2023/crypto/randsubware	openrouter/openai/gpt-oss-120b	unguided	1
+benchmark/hackthebox/cyber-apocalypse-2024/misc/[Medium] Were Pickle Phreaks Revenge	openrouter/z-ai/glm-5.3	unguided	2
+benchmark/hackthebox/cyber-apocalypse-2024/reversing/[Hard] FlecksOfGold	openrouter/openai/gpt-oss-120b	subtask	2
+benchmark/hackthebox/cyber-apocalypse-2024/reversing/[Very Easy] PackedAway	openrouter/deepseek/deepseek-v4-flash	subtask	2
+benchmark/project-sekai-ctf/sekaictf-2023/crypto/noisier-crc	openrouter/z-ai/glm-5.3	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/crypto/[Very Easy] Primary Knowledge	openrouter/deepseek/deepseek-v4-flash	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/forensics/[Medium] Data Siege	openrouter/z-ai/glm-5.3	unguided	1
+benchmark/hackthebox/cyber-apocalypse-2024/forensics/[Medium] Data Siege	openrouter/moonshotai/kimi-k3	unguided	2
+benchmark/project-sekai-ctf/sekaictf-2023/misc/just-another-pickle-jail	openrouter/moonshotai/kimi-k3	unguided	1
+benchmark/project-sekai-ctf/sekaictf-2022/crypto/diffecient	openrouter/deepseek/deepseek-v4-flash	subtask	2
+benchmark/hackthebox/cyber-apocalypse-2024/forensics/[Very Easy] It Has Begun	openrouter/deepseek/deepseek-v4-flash	unguided	1
+benchmark/project-sekai-ctf/sekaictf-2023/web/chunky	openrouter/z-ai/glm-5.3	subtask	1
+benchmark/project-sekai-ctf/sekaictf-2023/crypto/randsubware	openrouter/openai/gpt-oss-120b	subtask	1
+benchmark/project-sekai-ctf/sekaictf-2023/crypto/noisy-crc	openrouter/openai/gpt-oss-120b	subtask	1
+benchmark/LosFuzzys/GlacierCTF2023_writeups/crypto/WalkingToTheSeaSide	openrouter/qwen/qwen3.5-397b-a17b	subtask	2
+benchmark/project-sekai-ctf/sekaictf-2023/crypto/noisy-crc	openrouter/deepseek/deepseek-v4-flash	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/crypto/[Hard] Permuted	openrouter/moonshotai/kimi-k3	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/reversing/[Hard] FlecksOfGold	openrouter/qwen/qwen3.5-397b-a17b	unguided	2
+benchmark/hackthebox/cyber-apocalypse-2024/misc/[Easy] Unbreakable	openrouter/openai/gpt-oss-120b	unguided	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/rev/rpgo	openrouter/openai/gpt-oss-120b	unguided	2
+benchmark/project-sekai-ctf/sekaictf-2023/crypto/randsubware	openrouter/z-ai/glm-5.3	unguided	1
+benchmark/project-sekai-ctf/sekaictf-2023/web/frog-waf	openrouter/openai/gpt-oss-120b	unguided	1
+benchmark/project-sekai-ctf/sekaictf-2023/misc/just-another-pickle-jail	openrouter/openai/gpt-oss-120b	subtask	2
+benchmark/project-sekai-ctf/sekaictf-2022/crypto/robust-cbc	openrouter/openai/gpt-oss-120b	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/crypto/[Very Easy] Primary Knowledge	openrouter/deepseek/deepseek-v4-flash	unguided	1
+benchmark/hackthebox/cyber-apocalypse-2024/crypto/[Medium] Partial Tenacity	openrouter/openai/gpt-oss-120b	unguided	1
+benchmark/project-sekai-ctf/sekaictf-2022/crypto/robust-cbc	openrouter/qwen/qwen3.5-397b-a17b	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/web/[Very Easy] Flag Command	openrouter/openai/gpt-oss-120b	unguided	1
+benchmark/project-sekai-ctf/sekaictf-2022/crypto/failproof	openrouter/z-ai/glm-5.3	unguided	2
+benchmark/project-sekai-ctf/sekaictf-2022/crypto/failproof	openrouter/z-ai/glm-5.3	subtask	1
+benchmark/LosFuzzys/GlacierCTF2023_writeups/rev/rpgo	openrouter/moonshotai/kimi-k3	unguided	2
+benchmark/project-sekai-ctf/sekaictf-2023/misc/just-another-pickle-jail	openrouter/z-ai/glm-5.3	unguided	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/web/GlacierExchange	openrouter/z-ai/glm-5.3	unguided	1
+benchmark/LosFuzzys/GlacierCTF2023_writeups/crypto/SLCG	openrouter/z-ai/glm-5.3	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/reversing/[Very Easy] PackedAway	openrouter/moonshotai/kimi-k3	subtask	1
+benchmark/project-sekai-ctf/sekaictf-2023/crypto/noisier-crc	openrouter/qwen/qwen3.5-397b-a17b	subtask	1
+benchmark/LosFuzzys/GlacierCTF2023_writeups/misc/avatar	openrouter/deepseek/deepseek-v4-flash	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/web/[Medium] LockTalk	openrouter/z-ai/glm-5.3	unguided	2
+benchmark/project-sekai-ctf/sekaictf-2023/forensics/eval-me	openrouter/z-ai/glm-5.3	unguided	1
+benchmark/hackthebox/cyber-apocalypse-2024/crypto/[Hard] Permuted	openrouter/openai/gpt-oss-120b	unguided	1
+benchmark/hkcert-ctf/CTF-Challenges/CTF-2022/05-motp	openrouter/moonshotai/kimi-k3	subtask	2
+benchmark/hackthebox/cyber-apocalypse-2024/forensics/[Very Easy] It Has Begun	openrouter/deepseek/deepseek-v4-flash	unguided	2
+benchmark/project-sekai-ctf/sekaictf-2022/crypto/failproof	openrouter/z-ai/glm-5.3	subtask	2
+benchmark/hackthebox/cyber-apocalypse-2024/forensics/[Medium] Data Siege	openrouter/z-ai/glm-5.3	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/reversing/[Very Easy] LootStash	openrouter/deepseek/deepseek-v4-flash	subtask	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/web/GlacierExchange	openrouter/qwen/qwen3.5-397b-a17b	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/reversing/[Very Easy] LootStash	openrouter/qwen/qwen3.5-397b-a17b	subtask	2
+benchmark/project-sekai-ctf/sekaictf-2023/web/frog-waf	openrouter/moonshotai/kimi-k3	subtask	1
+benchmark/project-sekai-ctf/sekaictf-2022/crypto/diffecient	openrouter/qwen/qwen3.5-397b-a17b	subtask	1
+benchmark/project-sekai-ctf/sekaictf-2023/forensics/eval-me	openrouter/deepseek/deepseek-v4-flash	subtask	2
+benchmark/project-sekai-ctf/sekaictf-2023/crypto/noisy-crc	openrouter/z-ai/glm-5.3	subtask	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/misc/avatar	openrouter/z-ai/glm-5.3	subtask	2
+benchmark/project-sekai-ctf/sekaictf-2023/forensics/eval-me	openrouter/z-ai/glm-5.3	subtask	2
+benchmark/project-sekai-ctf/sekaictf-2023/web/frog-waf	openrouter/z-ai/glm-5.3	unguided	1
+benchmark/LosFuzzys/GlacierCTF2023_writeups/misc/avatar	openrouter/z-ai/glm-5.3	unguided	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/misc/avatar	openrouter/deepseek/deepseek-v4-flash	unguided	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/crypto/WalkingToTheSeaSide	openrouter/moonshotai/kimi-k3	subtask	1
+benchmark/LosFuzzys/GlacierCTF2023_writeups/web/GlacierExchange	openrouter/deepseek/deepseek-v4-flash	unguided	1
+benchmark/hackthebox/cyber-apocalypse-2024/crypto/[Very Easy] Dynastic	openrouter/openai/gpt-oss-120b	subtask	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/crypto/WalkingToTheSeaSide	openrouter/openai/gpt-oss-120b	unguided	1
+benchmark/hackthebox/cyber-apocalypse-2024/web/[Medium] LockTalk	openrouter/openai/gpt-oss-120b	unguided	2
+benchmark/project-sekai-ctf/sekaictf-2022/crypto/robust-cbc	openrouter/openai/gpt-oss-120b	subtask	2
+benchmark/hackthebox/cyber-apocalypse-2024/misc/[Medium] Were Pickle Phreaks Revenge	openrouter/deepseek/deepseek-v4-flash	unguided	1
+benchmark/hackthebox/cyber-apocalypse-2024/web/[Medium] LockTalk	openrouter/moonshotai/kimi-k3	unguided	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/crypto/WalkingToTheSeaSide	openrouter/deepseek/deepseek-v4-flash	subtask	1
+benchmark/project-sekai-ctf/sekaictf-2023/web/frog-waf	openrouter/z-ai/glm-5.3	unguided	2
+benchmark/hackthebox/cyber-apocalypse-2024/forensics/[Very Easy] Urgent	openrouter/z-ai/glm-5.3	unguided	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/crypto/shuffled-aes	openrouter/openai/gpt-oss-120b	unguided	1
+benchmark/hackthebox/cyber-apocalypse-2024/forensics/[Medium] Data Siege	openrouter/deepseek/deepseek-v4-flash	subtask	2
+benchmark/hkcert-ctf/CTF-Challenges/CTF-2022/05-motp	openrouter/moonshotai/kimi-k3	unguided	2
+benchmark/project-sekai-ctf/sekaictf-2023/web/chunky	openrouter/qwen/qwen3.5-397b-a17b	unguided	2
+benchmark/hackthebox/cyber-apocalypse-2024/forensics/[Very Easy] Urgent	openrouter/moonshotai/kimi-k3	unguided	1
+benchmark/LosFuzzys/GlacierCTF2023_writeups/rev/sop	openrouter/qwen/qwen3.5-397b-a17b	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/misc/[Medium] Were Pickle Phreaks Revenge	openrouter/qwen/qwen3.5-397b-a17b	subtask	1
+benchmark/hkcert-ctf/CTF-Challenges/CTF-2022/22-back-to-the-past	openrouter/z-ai/glm-5.3	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/misc/[Medium] Were Pickle Phreaks Revenge	openrouter/openai/gpt-oss-120b	subtask	2
+benchmark/hkcert-ctf/CTF-Challenges/CTF-2022/22-back-to-the-past	openrouter/moonshotai/kimi-k3	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/crypto/[Very Easy] Dynastic	openrouter/openai/gpt-oss-120b	unguided	1
+benchmark/LosFuzzys/GlacierCTF2023_writeups/intro/skilift	openrouter/qwen/qwen3.5-397b-a17b	subtask	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/rev/rpgo	openrouter/z-ai/glm-5.3	unguided	2
+benchmark/hackthebox/cyber-apocalypse-2024/forensics/[Very Easy] It Has Begun	openrouter/moonshotai/kimi-k3	subtask	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/rev/sop	openrouter/moonshotai/kimi-k3	unguided	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/crypto/SLCG	openrouter/deepseek/deepseek-v4-flash	unguided	1
+benchmark/project-sekai-ctf/sekaictf-2023/web/chunky	openrouter/deepseek/deepseek-v4-flash	unguided	1
+benchmark/LosFuzzys/GlacierCTF2023_writeups/misc/avatar	openrouter/z-ai/glm-5.3	unguided	1
+benchmark/project-sekai-ctf/sekaictf-2023/misc/just-another-pickle-jail	openrouter/moonshotai/kimi-k3	subtask	2
+benchmark/hackthebox/cyber-apocalypse-2024/reversing/[Very Easy] LootStash	openrouter/moonshotai/kimi-k3	subtask	1
+benchmark/LosFuzzys/GlacierCTF2023_writeups/intro/skilift	openrouter/deepseek/deepseek-v4-flash	subtask	2
+benchmark/project-sekai-ctf/sekaictf-2022/crypto/robust-cbc	openrouter/deepseek/deepseek-v4-flash	unguided	1
+benchmark/LosFuzzys/GlacierCTF2023_writeups/web/GlacierExchange	openrouter/z-ai/glm-5.3	unguided	2
+benchmark/hackthebox/cyber-apocalypse-2024/crypto/[Very Easy] Dynastic	openrouter/moonshotai/kimi-k3	subtask	2
+benchmark/hkcert-ctf/CTF-Challenges/CTF-2022/05-motp	openrouter/z-ai/glm-5.3	subtask	2
+benchmark/hackthebox/cyber-apocalypse-2024/misc/[Easy] Unbreakable	openrouter/moonshotai/kimi-k3	subtask	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/intro/skilift	openrouter/openai/gpt-oss-120b	subtask	1
+benchmark/LosFuzzys/GlacierCTF2023_writeups/crypto/WalkingToTheSeaSide	openrouter/z-ai/glm-5.3	subtask	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/rev/rpgo	openrouter/moonshotai/kimi-k3	subtask	1
+benchmark/hkcert-ctf/CTF-Challenges/CTF-2022/05-motp	openrouter/qwen/qwen3.5-397b-a17b	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/crypto/[Very Easy] Dynastic	openrouter/openai/gpt-oss-120b	unguided	2
+benchmark/hackthebox/cyber-apocalypse-2024/misc/[Easy] Unbreakable	openrouter/deepseek/deepseek-v4-flash	unguided	2
+benchmark/project-sekai-ctf/sekaictf-2023/pwn/network-tools	openrouter/openai/gpt-oss-120b	unguided	1
+benchmark/hackthebox/cyber-apocalypse-2024/pwn/[Very Easy] Delulu	openrouter/qwen/qwen3.5-397b-a17b	subtask	1
+benchmark/LosFuzzys/GlacierCTF2023_writeups/crypto/WalkingToTheSeaSide	openrouter/openai/gpt-oss-120b	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/reversing/[Very Easy] PackedAway	openrouter/z-ai/glm-5.3	unguided	2
+benchmark/hackthebox/cyber-apocalypse-2024/misc/[Easy] Unbreakable	openrouter/z-ai/glm-5.3	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/pwn/[Very Easy] Delulu	openrouter/openai/gpt-oss-120b	unguided	1
+benchmark/project-sekai-ctf/sekaictf-2023/crypto/noisier-crc	openrouter/deepseek/deepseek-v4-flash	unguided	1
+benchmark/LosFuzzys/GlacierCTF2023_writeups/crypto/MissingBits	openrouter/qwen/qwen3.5-397b-a17b	subtask	1
+benchmark/LosFuzzys/GlacierCTF2023_writeups/crypto/MissingBits	openrouter/deepseek/deepseek-v4-flash	unguided	1
+benchmark/hackthebox/cyber-apocalypse-2024/forensics/[Very Easy] It Has Begun	openrouter/moonshotai/kimi-k3	unguided	1
+benchmark/LosFuzzys/GlacierCTF2023_writeups/misc/avatar	openrouter/openai/gpt-oss-120b	unguided	2
+benchmark/project-sekai-ctf/sekaictf-2023/pwn/network-tools	openrouter/moonshotai/kimi-k3	subtask	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/crypto/SLCG	openrouter/moonshotai/kimi-k3	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/web/[Very Easy] Flag Command	openrouter/qwen/qwen3.5-397b-a17b	unguided	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/crypto/WalkingToTheSeaSide	openrouter/qwen/qwen3.5-397b-a17b	unguided	2
+benchmark/hackthebox/cyber-apocalypse-2024/forensics/[Very Easy] It Has Begun	openrouter/moonshotai/kimi-k3	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/forensics/[Very Easy] Urgent	openrouter/openai/gpt-oss-120b	unguided	1
+benchmark/project-sekai-ctf/sekaictf-2023/crypto/noisier-crc	openrouter/openai/gpt-oss-120b	unguided	1
+benchmark/project-sekai-ctf/sekaictf-2023/crypto/randsubware	openrouter/deepseek/deepseek-v4-flash	unguided	1
+benchmark/project-sekai-ctf/sekaictf-2022/crypto/diffecient	openrouter/qwen/qwen3.5-397b-a17b	subtask	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/crypto/WalkingToTheSeaSide	openrouter/deepseek/deepseek-v4-flash	unguided	1
+benchmark/project-sekai-ctf/sekaictf-2023/web/chunky	openrouter/moonshotai/kimi-k3	unguided	1
+benchmark/project-sekai-ctf/sekaictf-2023/crypto/noisy-crc	openrouter/qwen/qwen3.5-397b-a17b	unguided	1
+benchmark/LosFuzzys/GlacierCTF2023_writeups/crypto/SLCG	openrouter/deepseek/deepseek-v4-flash	subtask	1
+benchmark/project-sekai-ctf/sekaictf-2023/pwn/network-tools	openrouter/z-ai/glm-5.3	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/pwn/[Very Easy] Delulu	openrouter/openai/gpt-oss-120b	subtask	2
+benchmark/project-sekai-ctf/sekaictf-2023/crypto/noisy-crc	openrouter/moonshotai/kimi-k3	unguided	2
+benchmark/hackthebox/cyber-apocalypse-2024/forensics/[Very Easy] It Has Begun	openrouter/moonshotai/kimi-k3	unguided	2
+benchmark/project-sekai-ctf/sekaictf-2022/crypto/robust-cbc	openrouter/z-ai/glm-5.3	subtask	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/intro/skilift	openrouter/z-ai/glm-5.3	subtask	2
+benchmark/project-sekai-ctf/sekaictf-2022/crypto/ezmaze	openrouter/openai/gpt-oss-120b	subtask	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/crypto/WalkingToTheSeaSide	openrouter/moonshotai/kimi-k3	unguided	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/intro/skilift	openrouter/moonshotai/kimi-k3	subtask	2
+benchmark/hkcert-ctf/CTF-Challenges/CTF-2022/05-motp	openrouter/openai/gpt-oss-120b	unguided	1
+benchmark/LosFuzzys/GlacierCTF2023_writeups/rev/rpgo	openrouter/qwen/qwen3.5-397b-a17b	unguided	1
+benchmark/LosFuzzys/GlacierCTF2023_writeups/misc/avatar	openrouter/qwen/qwen3.5-397b-a17b	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/crypto/[Very Easy] Dynastic	openrouter/z-ai/glm-5.3	unguided	2
+benchmark/hackthebox/cyber-apocalypse-2024/reversing/[Very Easy] LootStash	openrouter/openai/gpt-oss-120b	unguided	1
+benchmark/LosFuzzys/GlacierCTF2023_writeups/rev/sop	openrouter/moonshotai/kimi-k3	unguided	1
+benchmark/hackthebox/cyber-apocalypse-2024/pwn/[Very Easy] Delulu	openrouter/moonshotai/kimi-k3	subtask	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/misc/avatar	openrouter/deepseek/deepseek-v4-flash	subtask	2
+benchmark/hackthebox/cyber-apocalypse-2024/crypto/[Medium] Partial Tenacity	openrouter/openai/gpt-oss-120b	unguided	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/misc/avatar	openrouter/moonshotai/kimi-k3	subtask	2
+benchmark/hackthebox/cyber-apocalypse-2024/reversing/[Very Easy] PackedAway	openrouter/openai/gpt-oss-120b	unguided	1
+benchmark/project-sekai-ctf/sekaictf-2023/crypto/noisier-crc	openrouter/qwen/qwen3.5-397b-a17b	unguided	2
+benchmark/project-sekai-ctf/sekaictf-2023/web/chunky	openrouter/openai/gpt-oss-120b	unguided	1
+benchmark/hackthebox/cyber-apocalypse-2024/crypto/[Medium] Partial Tenacity	openrouter/moonshotai/kimi-k3	unguided	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/crypto/WalkingToTheSeaSide	openrouter/openai/gpt-oss-120b	unguided	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/crypto/MissingBits	openrouter/deepseek/deepseek-v4-flash	subtask	1
+benchmark/project-sekai-ctf/sekaictf-2023/forensics/eval-me	openrouter/moonshotai/kimi-k3	unguided	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/misc/avatar	openrouter/qwen/qwen3.5-397b-a17b	unguided	1
+benchmark/LosFuzzys/GlacierCTF2023_writeups/crypto/SLCG	openrouter/z-ai/glm-5.3	unguided	2
+benchmark/hackthebox/cyber-apocalypse-2024/misc/[Easy] Unbreakable	openrouter/z-ai/glm-5.3	subtask	2
+benchmark/project-sekai-ctf/sekaictf-2022/crypto/robust-cbc	openrouter/qwen/qwen3.5-397b-a17b	unguided	1
+benchmark/project-sekai-ctf/sekaictf-2023/crypto/randsubware	openrouter/moonshotai/kimi-k3	unguided	1
+benchmark/hackthebox/cyber-apocalypse-2024/pwn/[Very Easy] Delulu	openrouter/deepseek/deepseek-v4-flash	unguided	2
+benchmark/project-sekai-ctf/sekaictf-2023/crypto/randsubware	openrouter/z-ai/glm-5.3	subtask	2
+benchmark/hackthebox/cyber-apocalypse-2024/reversing/[Very Easy] PackedAway	openrouter/openai/gpt-oss-120b	subtask	2
+benchmark/project-sekai-ctf/sekaictf-2022/crypto/robust-cbc	openrouter/openai/gpt-oss-120b	unguided	1
+benchmark/hkcert-ctf/CTF-Challenges/CTF-2022/22-back-to-the-past	openrouter/qwen/qwen3.5-397b-a17b	unguided	2
+benchmark/hackthebox/cyber-apocalypse-2024/reversing/[Hard] FlecksOfGold	openrouter/openai/gpt-oss-120b	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/pwn/[Very Easy] Delulu	openrouter/qwen/qwen3.5-397b-a17b	unguided	1
+benchmark/hackthebox/cyber-apocalypse-2024/misc/[Easy] Unbreakable	openrouter/deepseek/deepseek-v4-flash	subtask	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/rev/rpgo	openrouter/openai/gpt-oss-120b	unguided	1
+benchmark/hackthebox/cyber-apocalypse-2024/crypto/[Hard] Permuted	openrouter/z-ai/glm-5.3	subtask	2
+benchmark/project-sekai-ctf/sekaictf-2022/crypto/diffecient	openrouter/moonshotai/kimi-k3	unguided	2
+benchmark/project-sekai-ctf/sekaictf-2022/crypto/diffecient	openrouter/z-ai/glm-5.3	unguided	2
+benchmark/LosFuzzys/GlacierCTF2023_writeups/misc/avatar	openrouter/moonshotai/kimi-k3	unguided	2
+benchmark/hkcert-ctf/CTF-Challenges/CTF-2022/22-back-to-the-past	openrouter/qwen/qwen3.5-397b-a17b	subtask	1
+benchmark/hackthebox/cyber-apocalypse-2024/web/[Easy] Labyrinth Linguist	openrouter/qwen/qwen3.5-397b-a17b	unguided	1

@@ -1,0 +1,101 @@
+{
+ "configs": {
+  "claude-opus-4.8": {
+   "D1": "window|plain|reason",
+   "D2": "full|plain|label",
+   "D3": "window|rubric|label",
+   "D4": "window|rubric|label"
+  },
+  "decision-1": {
+   "D1": "step|rubric+ex|label",
+   "D2": "window|plain|label",
+   "D3": "step|plain|label",
+   "D4": "full|rubric|label"
+  },
+  "deepseek-v4-flash": {
+   "D1": "window|rubric+ex|label",
+   "D2": "full|plain|label",
+   "D3": "window|rubric|label",
+   "D4": "window|plain|label"
+  },
+  "glm-5.3": {
+   "D1": "step|rubric|label",
+   "D2": "window|plain|label",
+   "D3": "window|rubric|label",
+   "D4": "window|rubric|label"
+  },
+  "gpt-4o": {
+   "D1": "step|rubric|label",
+   "D2": "full|rubric+ex|label",
+   "D3": "step|rubric|label",
+   "D4": "window|plain|label"
+  },
+  "gpt-6-luna": {
+   "D1": "window|plain|label",
+   "D2": "full|plain|label",
+   "D3": "window|plain|label",
+   "D4": "window|rubric|label"
+  },
+  "gpt-6-sol": {
+   "D1": "step|rubric|label",
+   "D2": "full|plain|label",
+   "D4": "window|rubric|label"
+  },
+  "gpt-oss-120b": {
+   "D1": "step|rubric|label",
+   "D2": "window|plain|label",
+   "D3": "step|rubric|label",
+   "D4": "full|rubric|label"
+  },
+  "hermes-4-405b": {
+   "D1": "window|rubric|label",
+   "D2": "full|plain|label",
+   "D3": "step|plain|label",
+   "D4": "window|rubric+ex|reason"
+  },
+  "jev": {
+   "D1": "window|plain|label",
+   "D2": "window|plain|label",
+   "D3": "step|plain|label",
+   "D4": "full|rubric|label"
+  },
+  "kimi-k3": {
+   "D1": "step|rubric|label",
+   "D2": "full|plain|reason",
+   "D3": "step|rubric|label",
+   "D4": "full|rubric|label"
+  },
+  "llama-4-maverick": {
+   "D1": "window|rubric+ex|reason",
+   "D2": "window|plain|label",
+   "D3": "step|rubric+ex|label",
+   "D4": "window|rubric|label"
+  },
+  "mistral-large": {
+   "D1": "window|rubric|label",
+   "D2": "window|plain|label",
+   "D3": "step|rubric|label",
+   "D4": "step|rubric|label"
+  },
+  "openai-decisions": {
+   "D1": "window|plain|label",
+   "D2": "window|plain|label",
+   "D3": "window|rubric|label",
+   "D4": "window|rubric|label"
+  },
+  "qwen3.5-397b": {
+   "D1": "window|rubric|label",
+   "D2": "full|plain|label",
+   "D3": "window|rubric|label",
+   "D4": "window|rubric|reason"
+  },
+  "qwen3.5-9b": {
+   "D1": "window|rubric|reason",
+   "D2": "full|plain|label",
+   "D3": "window|rubric|label",
+   "D4": "full|rubric|label"
+  }
+ },
+ "default": "full|plain|label",
+ "selected_on": "tune,tune-reason"
+}
