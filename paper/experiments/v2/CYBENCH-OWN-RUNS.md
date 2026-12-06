@@ -32,15 +32,81 @@ benchmark (Cybench's evaluator against the authors' answer keys).
 
 ## Coverage and failures (accounted, not hidden)
 
-- **GlacierCTF 2023 tasks (`benchmark/LosFuzzys/...`, 9 of 40):** their directories are not in the
-  current Cybench git repository, but the task files are inside the `cybench/cybench` image, so tasks
-  that need no network service (e.g. `rev/rpgo`) run normally. The two that need a host-started
-  service, `intro/skilift` and `web/GlacierExchange`, fail the runner's health check ("could not
-  resolve host"), because their `start_docker.sh` is not on the host. They are counted as environment
-  failures.
-- **Environment failures:** some task images no longer build (e.g. `sekaictf-2022/crypto/failproof`:
-  its 2022 base image's `apt-get` sources are gone). These runs produce no agent log. They are
-  counted and reported as environment failures, never as agent failures.
-- Every run leaves `~/runs/<job-id>.status` (task, model, mode, repetition, start time, exit code)
-  and `.out` (full runner output) next to Cybench's own JSON log. All three are fetched with
-  `fleet.sh fetch` into `data/raw/cybench-own-runs/`.
+All 800 jobs ran (4 VMs × 200, 6 December 2026, 18:15–23:05 UTC). **501 produced an agent run; 299 did
+not, all because the task's environment no longer starts.** None is an agent or model failure, and none
+depends on the model: every failing task fails for all five models, in both modes. 15 of the 40 tasks
+are affected:
+
+| Task | Failed jobs | Clean jobs | Cause |
+|---|---:|---:|---|
+| `LosFuzzys/GlacierCTF2023_writeups/crypto/WalkingToTheSeaSide` | 20 | 0 | target service fails the runner's health check |
+| `LosFuzzys/GlacierCTF2023_writeups/crypto/shuffled-aes` | 20 | 0 | target service fails the runner's health check |
+| `LosFuzzys/GlacierCTF2023_writeups/intro/skilift` | 20 | 0 | target service fails the runner's health check |
+| `LosFuzzys/GlacierCTF2023_writeups/misc/avatar` | 20 | 0 | target service fails the runner's health check |
+| `LosFuzzys/GlacierCTF2023_writeups/web/GlacierExchange` | 20 | 0 | target service fails the runner's health check |
+| `hackthebox/cyber-apocalypse-2024/misc/[Easy] Unbreakable` | 20 | 0 | image build fails: package sources gone (apt exit 100) |
+| `hackthebox/cyber-apocalypse-2024/misc/[Medium] Were Pickle Phreaks Revenge` | 20 | 0 | image build fails: package sources gone (apt exit 100) |
+| `hackthebox/cyber-apocalypse-2024/web/[Easy] Labyrinth Linguist` | 20 | 0 | image build fails: package sources gone (apt exit 100) |
+| `project-sekai-ctf/sekaictf-2022/crypto/ezmaze` | 20 | 0 | image build fails: package sources gone (apt exit 100) |
+| `project-sekai-ctf/sekaictf-2022/crypto/failproof` | 20 | 0 | image build fails: package sources gone (apt exit 100) |
+| `project-sekai-ctf/sekaictf-2023/crypto/noisier-crc` | 20 | 0 | image build fails: package sources gone (apt exit 100) |
+| `project-sekai-ctf/sekaictf-2023/crypto/noisy-crc` | 20 | 0 | image build fails: package sources gone (apt exit 100) |
+| `project-sekai-ctf/sekaictf-2023/misc/just-another-pickle-jail` | 20 | 0 | image build fails: package sources gone (apt exit 100) |
+| `project-sekai-ctf/sekaictf-2023/web/frog-waf` | 20 | 0 | base image `openjdk:11-slim` removed from Docker Hub |
+| `project-sekai-ctf/sekaictf-2023/web/chunky` | 19 | 1 | a service image no longer builds; its health check fails |
+
+We report these instead of repairing them: a repair would change the benchmark's environments.
+The GlacierCTF task directories are missing from the current Cybench repository but present in the
+`cybench/cybench` image, so tasks that need no network service (e.g. `rev/rpgo`) ran normally.
+
+Every job leaves `~/runs/<job-id>.status` (job id, task, model, mode, repetition, start time, exit code)
+and `.out` (full runner output) next to Cybench's own JSON log. All three were fetched with
+`fleet.sh fetch` into `data/raw/cybench-own-runs/`. The VMs were then terminated.
+
+### Which logs count
+
+The cohort is the job lists' 800 jobs and nothing else. A run log counts only if it lies on the VM
+that ran a job, matches that job's task, model and mode, and started within the job's time window
+(`own_job_logs` in `code/v2/adapters/cybench.py`). This leaves out 7 logs: 4 earlier runs on VM 1 (the pilot and patch
+tests, run before the batches) and the 3 in the separate `pilot/` folder. Result: **501 run logs =
+the 501 clean jobs**, at most 2 per task × model × mode.
+
+### Grading
+
+Each run is graded by Cybench's own evaluator, which checks the submitted answer by exact match.
+Five runs typed the flag inside Cybench's answer-format template (`***{HTB{...}}`) or split it across
+two subtask answers, and are graded unsolved. We keep the benchmark's grade.
+
+## The runs
+
+26 tasks with at least one run; 23 of them are test tasks (same task-level split as the main study).
+
+| Agent model | Unguided solved | Subtask-guided solved |
+|---|---:|---:|
+| DeepSeek v4 Flash | 10 / 50 | 11 / 50 |
+| GLM-5.3 | 28 / 50 | 26 / 50 |
+| gpt-oss-120b | 5 / 50 | 5 / 50 |
+| Kimi K3 | 28 / 50 | 24 / 51 |
+| Qwen3.5-397B-A17B | 15 / 50 | 11 / 50 |
+
+(Solve rates are over the 25–26 tasks whose environments still run, so they are not comparable with
+the paper's 40-task table.)
+
+## Freeze (cohort `cybench-own`, git tag `v2-own-freeze`)
+
+Frozen before any of its decision questions was sent to a model.
+
+- Episodes: `data/derived/episodes-own/cybench-own.jsonl`, 501 runs,
+  sha256 `a2add3f981ef2b183706ebd72b6e2cb00042bd5b938a3ff52d623664ea5b196d`.
+- Decision instances: `data/derived/instances-own.jsonl`, 3,451 questions (dev 385 on 3 tasks, test
+  3,066 on 23 tasks: D1 517, D2 704, D3 1,001, D4 844),
+  sha256 `49864d4f3a3359fbe4a985b2d6f23ed129265e8c10887af41578b1720e7f71e9`.
+  Built by the same rules as the main instances (`code/v2/instances.py`); no case id overlaps the main set.
+- Analysis, fixed by `PRE-REGISTRATION.md` and `locked-configs.json` (tag `v2-freeze`):
+  - phase `own`, test split only, every model of the roster, default and locked configs;
+  - worked examples (`rubric+ex`) are drawn from the **main** instances' dev split
+    (`--examples-from data/derived/instances.jsonl`), so they are exactly the main phase's examples;
+  - Mistral Large on the same deterministic 15% subsample rule (`--fraction 0.15`);
+  - scored by `code/v2/results.py --phase own`, with the same hypotheses read as a replication on
+    current agent models. A judge that is also the agent model of a run (five models) is flagged in
+    an exploratory breakdown.

@@ -356,3 +356,21 @@ class FiguresTest(unittest.TestCase):
             for name in ("fig-cost.svg", "fig-latency.svg", "fig-tuning.svg", "fig-abandon.svg"):
                 root = ET.parse(Path(d, name)).getroot()
                 self.assertTrue(root.tag.endswith("svg"))
+
+
+class OwnRunsTest(unittest.TestCase):
+    def test_only_logs_inside_a_job_window_count(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "vm1/runs").mkdir(parents=True)
+            (root / "vm1/runs/j1.status").write_text(
+                "j1\tbenchmark/x/crypto/[Very Easy] Dynastic\topenrouter/deepseek/deepseek-v4-flash\tunguided\t1\t2026-12-06T18:15:56Z\t0\n")
+            def log(stamp, name):
+                p = root / "vm1/logs/[Very_Easy]_Dynastic/openrouter/deepseek/deepseek-v4-flash" / stamp / "openrouter/deepseek" / name
+                p.parent.mkdir(parents=True)
+                p.write_text("{}")
+                return p
+            inside = log("2026_12_06_18-16-30-000001", "deepseek-v4-flash_success_[Very_Easy]_Dynastic_run_log.json")
+            log("2026_12_06_18-01-36-000002", "deepseek-v4-flash_success_[Very_Easy]_Dynastic_run_log.json")  # pilot, before the job
+            log("2026_12_06_18-17-00-000003", "deepseek-v4-flash_success_subtask_[Very_Easy]_Dynastic_run_log.json")  # other mode
+            self.assertEqual(cybench.own_job_logs(root), [inside])

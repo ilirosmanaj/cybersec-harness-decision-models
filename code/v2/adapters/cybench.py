@@ -20,6 +20,8 @@ import argparse
 import json
 import re
 import sys
+from collections import defaultdict
+from datetime import datetime
 from pathlib import Path
 
 from v2 import schema
@@ -130,10 +132,45 @@ OWN_OUT = schema.ROOT / "data" / "derived" / "episodes-own" / "cybench-own.jsonl
 OWN_SOURCE = "study-v2 runs of Cybench's own agent (ca483c6, OpenRouter provider patch) on AWS x86 VMs"
 
 
+_STAMP = re.compile(r"(\d{4})_(\d\d)_(\d\d)_(\d\d)-(\d\d)-(\d\d)")
+_JOB_SECONDS = 3600 + 600  # run_batch.sh timeout plus set-up slack
+
+
+def _norm_task(name):
+    return re.sub(r"[^a-z0-9]+", "", name.lower())
+
+
+def own_job_logs(root):
+    """Run logs that belong to a job of the study's job lists (code/v2/cybench_runs/jobs/shard*.tsv).
+
+    Each job left ``<vm>/runs/<id>.status`` (id, task, model, mode, repetition, start time, exit code). A run
+    log counts only if it sits on that VM, matches the job's task, model and mode, and was started
+    within the job's time window. Pilot and patch-test runs made before the batches are left out."""
+    root = Path(root)
+    jobs = defaultdict(list)
+    for st in root.glob("*/runs/*.status"):
+        _id, task, model, mode, _rep, start, _code = st.read_text().strip().split("\t")
+        t0 = datetime.strptime(start, "%Y-%m-%dT%H:%M:%SZ")
+        jobs[(st.parts[-3], _norm_task(Path(task).name), model.removeprefix("openrouter/"), mode)].append(t0)
+    keep = []
+    for f in sorted(root.rglob("*_run_log.json")):
+        rel = f.relative_to(root)
+        m = _STAMP.search(str(rel))
+        if not m:
+            continue
+        ts = datetime(*map(int, m.groups()))
+        parts = rel.parts  # <vm>/logs/<task>/openrouter/<org>/<model>/<stamp>/...
+        mode = "subtask" if "_subtask_" in f.name else "unguided"
+        key = (parts[0], _norm_task(parts[2]), f"{parts[4]}/{parts[5]}", mode)
+        if any(0 <= (ts - t0).total_seconds() <= _JOB_SECONDS for t0 in jobs.get(key, ())):
+            keep.append(f)
+    return keep
+
+
 def build(logs=LOGS, out=OUT, own=False):
     logs = Path(logs)
     episodes, errors = [], []
-    files = sorted(logs.rglob("*_run_log.json")) if own else sorted(logs.glob("*/*.json"))
+    files = own_job_logs(logs) if own else sorted(logs.glob("*/*.json"))
     for f in files:
         try:
             episodes.append(parse(f, root=logs, source=OWN_SOURCE if own else SOURCE, own_run=own))
