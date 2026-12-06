@@ -20,12 +20,19 @@ from v2 import records as R
 from v2 import schema
 
 
-def check(phase, inst_path=I.OUT, episodes_dir=None):
+def check(phase, inst_path=I.OUT, episodes_dir=None, examples_from=None, examples_episodes=None):
     rows = {r["case_id"]: r for r in I.read(inst_path)}
     episodes = {}
     for f in sorted((Path(episodes_dir) if episodes_dir else C.EPISODES).glob("*.jsonl")):
         for e in schema.read_episodes(f):
             episodes[e["episode_id"]] = e
+    if examples_from:  # worked examples drawn from another instance file (see collect --examples-from)
+        ex_rows, ex_eps = C.load_example_source(examples_from, examples_episodes or C.EPISODES)
+        clash = {r["case_id"] for r in ex_rows} & set(rows)
+        if clash:
+            raise ValueError(f"case ids in both instance files: {sorted(clash)[:3]}")
+        rows.update({r["case_id"]: r for r in ex_rows})
+        episodes.update(ex_eps)
     ok, bad = 0, []
     for rec in R.iter_records(phase):
         r = rows.get(rec["case_id"])
@@ -57,8 +64,10 @@ def main(argv=None):
     ap.add_argument("--phase", required=True)
     ap.add_argument("--instances", default=str(I.OUT))
     ap.add_argument("--episodes", default=None)
+    ap.add_argument("--examples-from", default=None)
+    ap.add_argument("--examples-episodes", default=None)
     a = ap.parse_args(argv)
-    ok, bad = check(a.phase, a.instances, a.episodes)
+    ok, bad = check(a.phase, a.instances, a.episodes, a.examples_from, a.examples_episodes)
     print(f"{a.phase}: {ok} requests rebuilt byte-for-byte; {len(bad)} mismatches")
     for b in bad[:10]:
         print("  ", *b)

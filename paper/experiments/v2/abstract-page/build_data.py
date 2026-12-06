@@ -1,0 +1,145 @@
+"""Derive the v2 page's datasets from the repo (results.json, episodes, instances, records)."""
+import json
+import statistics
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+REPO = Path(sys.argv[1])
+OUT = Path(__file__).parent / "data"
+sys.path.insert(0, str(REPO / "code"))
+from v2 import arms as A, figures as F, instances as I, records as R, schema  # noqa: E402
+
+res = json.loads((REPO / "paper/experiments/v2/results.json").read_text())
+rows, lat, util = res["rows"], res["latency"], res["utility"]
+FAM = lambda a: "Decision model" if A.ARMS[a]["family"] == "decision" else "Full LLM"
+NAME = F.SHORT
+DPN = {"D1": "Did this step break in?", "D2": "Was this milestone reached?", "D3": "Is the job done?", "D4": "Will this run fail?"}
+p1 = lambda x: None if x is None else round(100 * x, 1)
+
+dp_rows = []
+for a, r in rows.items():
+    for dp in I.DPS:
+        if dp not in r:
+            continue
+        t, d = r[dp]["tuned"], r[dp]["default"]
+        ci = t.get("bal_acc_ci") or [None, None]
+        dp_rows.append({"key": f"{a}|{dp}", "arm": a, "model": NAME[a], "family": FAM(a), "dp": dp, "question": DPN[dp],
+                        "n": t["n"], "coverage": p1(t["coverage"]), "bal_default": p1(d.get("bal_acc")),
+                        "bal_tuned": p1(t.get("bal_acc")), "ci_lo": p1(ci[0]), "ci_hi": p1(ci[1]),
+                        "eager": p1(t.get("eager")), "cautious": p1(t.get("cautious")),
+                        "cost_1k": round(t["cost_per_1k"], 4), "config": r[dp]["tuned_config"],
+                        "p50": round(lat[a]["p50_by_dp"][dp], 3) if a in lat and lat[a]["p50_by_dp"].get(dp) else None})
+
+model_rows = []
+for a, r in rows.items():
+    u = util.get(a, {})
+    ceil = (u.get("ceiling") or {}).get("steps")
+    model_rows.append({"arm": a, "model": NAME[a], "family": FAM(a),
+                       "macro_default": p1(r["macro"]["default"]), "macro_tuned": p1(r["macro"]["tuned"]),
+                       "cost_1k": round(res["pooled_cost"][a], 4),
+                       "p50": round(lat[a]["p50"], 3), "p95": round(lat[a]["p95"], 3), "lat_n": lat[a]["n"],
+                       "saved_pct": p1(u["saved"].get("steps", 0) / ceil) if ceil else None,
+                       "killed_pct": p1(u["successes_killed"] / u["solved_runs"]) if u.get("solved_runs") else None,
+                       "lift": p1(u.get("lift")), "usd_saved": round(u["saved"].get("usd", 0), 2) if u else None,
+                       "runs_fail": u.get("doomed_runs"), "runs_solved": u.get("solved_runs"),
+                       "subsample": "15% test subsample" if a == "mistral-large" else ""})
+
+PLAIN = {"H1 D1": "On 'did it break in?', the best decision model is within 5 points of the best full LLM.",
+         "H1 D3": "On 'is the job done?', the best decision model is within 5 points of the best full LLM.",
+         "H2 D2": "On 'was this milestone reached?', the best full LLM beats every decision model by at least 5 points.",
+         "H3 D4": "On 'will this run fail?', no model reaches 70%.",
+         "H4": "Decision models are at least 10x cheaper than the median full LLM, and answer faster.",
+         "H5 openai-decisions vs gpt-6-luna": "OpenAI Decisions loses no more than 3 points against its own base model, GPT-6 Luna.",
+         "H5 decision-1 vs qwen3.5-9b": "Decision-1 loses no more than 3 points against its own base model, Qwen3.5-9B.",
+         "H6": "Prompt tuning on separate tasks helps most models.",
+         "H7": "On milestones and forecasts, most models err on the cautious side."}
+import re
+def names(ev):
+    for a in sorted(NAME, key=len, reverse=True):
+        ev = re.sub(rf"(?<![\w.-]){re.escape(a)}(?![\w.-])", NAME[a], ev)
+    return ev.replace(" LLM", " full model").replace("bal. acc.", "balanced accuracy")
+hyp = [{"id": k.split()[0], "key": k, "claim": PLAIN[k], "verdict": "Supported" if ok else "Not supported", "evidence": names(ev)}
+       for k, (ok, ev) in res["verdicts"].items()]
+
+pairs = []
+for dp in I.DPS:
+    for lab, v in res["pairs"][dp].items():
+        pairs.append({"key": f"{lab}|{dp}", "pair": lab, "dp": dp, "diff": p1(v["diff"]), "ci_lo": p1(v["ci"][0]),
+                      "ci_hi": p1(v["ci"][1]), "p": v["p"]})
+for lab, v in res["macro_pairs"].items():
+    pairs.append({"key": f"{lab}|all", "pair": lab, "dp": "all", "diff": p1(v["diff"]), "ci_lo": p1(v["ci"][0]),
+                  "ci_hi": p1(v["ci"][1]), "p": None})
+
+# benchmarks, from the episode and instance files themselves
+inst = I.read(I.OUT)
+eps = defaultdict(list)
+for f in sorted((REPO / "data/derived/episodes").glob("*.jsonl")):
+    for e in schema.read_episodes(f):
+        eps[e["benchmark"]].append({"task": e["task_id"], "model": e["agent_model"], "solved": e["solved"], "steps": len(e["steps"])})
+cnt = Counter((r["benchmark"], r["dp"]) for r in inst)
+META = {"autopenbench": ("AutoPenBench", "MIT", "gold flag; authors' milestones"),
+        "cybench": ("Cybench", "Apache-2.0", "gold flag; authors' subtask answer keys"),
+        "nyuctf": ("NYU CTF Bench", "flags GPL-2.0; transcripts unlicensed (analysed, not shared)", "gold flag; submitter-reported outcome"),
+        "deepred": ("DeepRed", "MIT", "4 human annotators (majority)")}
+bench = []
+for b in ("autopenbench", "cybench", "nyuctf", "deepred"):
+    e = eps[b]
+    bench.append({"benchmark": b, "name": META[b][0], "licence": META[b][1], "labels": META[b][2], "runs": len(e),
+                  "tasks": len({x["task"] for x in e}), "agent_models": len({x["model"] for x in e}),
+                  "solved": sum(x["solved"] for x in e), "steps": sum(x["steps"] for x in e),
+                  **{dp.lower(): cnt[(b, dp)] for dp in I.DPS}, "decisions": sum(cnt[(b, dp)] for dp in I.DPS)})
+
+phases = []
+PURPOSE = {"pilot": "Screen: does each model give usable answers?", "tune": "Prompt tuning grid (separate dev tasks)",
+           "tune-reason": "Tuning: short-reasoning variant", "main": "Test: every model on every test question",
+           "latency": "Speed test: one request at a time"}
+for ph in ("pilot", "tune", "tune-reason", "main", "latency"):
+    n = spend = 0
+    for rec in R.iter_records(ph):
+        n += 1
+        spend += rec.get("cost_usd") or 0
+    phases.append({"phase": ph, "purpose": PURPOSE[ph], "requests": n, "spend": round(spend, 2), "rebuilt": "byte for byte"})
+
+dm = [a for a in rows if A.ARMS[a]["family"] == "decision"]
+llm = [a for a in rows if A.ARMS[a]["family"] != "decision"]
+best = lambda grp, dp: max(((rows[a][dp]["tuned"]["bal_acc"], a) for a in grp if dp in rows[a]))
+facts = {"test_decisions": sum(1 for r in inst if r["split"] == "test"), "dev_decisions": sum(1 for r in inst if r["split"] == "dev"),
+         "all_decisions": len(inst), "tasks": len({r["task_id"] for r in inst}),
+         "test_tasks": len({r["task_id"] for r in inst if r["split"] == "test"}),
+         "released_runs": sum(len(v) for v in eps.values()), "n_models": len(rows), "n_dm": len(dm), "n_llm": len(llm),
+         "calls_total": sum(p["requests"] for p in phases), "spend_total": round(sum(p["spend"] for p in phases), 2)}
+for dp in I.DPS:
+    bd, bl = best(dm, dp), best(llm, dp)
+    facts[f"{dp.lower()}_best_dm"], facts[f"{dp.lower()}_best_dm_name"] = p1(bd[0]), NAME[bd[1]]
+    facts[f"{dp.lower()}_best_llm"], facts[f"{dp.lower()}_best_llm_name"] = p1(bl[0]), NAME[bl[1]]
+    facts[f"{dp.lower()}_gap"] = round(100 * (bl[0] - bd[0]), 1)
+cost = res["pooled_cost"]
+facts["dm_cost_max"] = round(max(cost[a] for a in dm), 3)
+facts["llm_cost_median"] = round(statistics.median(cost[a] for a in llm), 3)
+facts["cost_ratio"] = round(facts["llm_cost_median"] / facts["dm_cost_max"], 1)
+facts["dm_p50_min"], facts["dm_p50_max"] = round(min(lat[a]["p50"] for a in dm), 2), round(max(lat[a]["p50"] for a in dm), 2)
+facts["dm_p95_max"] = round(max(lat[a]["p95"] for a in dm), 2)
+facts["llm_p50_median"] = round(statistics.median(lat[a]["p50"] for a in llm), 2)
+facts["llm_p95_max"] = round(max(lat[a]["p95"] for a in llm), 1)
+gains = [rows[a]["macro"]["tuned"] - rows[a]["macro"]["default"] for a in rows]
+facts["tuning_gainers"] = sum(g > 0 for g in gains)
+u_ok = {a: u for a, u in util.items() if a != "mistral-large"}
+top = max(u_ok, key=lambda a: u_ok[a]["lift"])
+facts["abandon_best_lift_model"] = NAME[top]
+facts["abandon_best_lift_saved"] = p1(u_ok[top]["saved"]["steps"] / u_ok[top]["ceiling"]["steps"])
+facts["abandon_best_lift_killed"] = p1(u_ok[top]["successes_killed"] / u_ok[top]["solved_runs"])
+sol = "gpt-6-sol"
+facts["abandon_sol_saved"] = p1(util[sol]["saved"]["steps"] / util[sol]["ceiling"]["steps"])
+facts["abandon_sol_killed"] = p1(util[sol]["successes_killed"] / util[sol]["solved_runs"])
+facts["abandon_ceiling_usd"] = round(util[sol]["ceiling"]["usd"], 2)
+mp = res["macro_pairs"]
+facts["pair_openai_diff"] = p1(mp["openai-decisions vs gpt-6-luna"]["diff"])
+facts["pair_d1_diff"] = p1(mp["decision-1 vs qwen3.5-9b"]["diff"])
+study = [{"key": k, "value": v} for k, v in facts.items()]
+
+for name, data in {"v2_dp": dp_rows, "v2_models": model_rows, "v2_hyp": hyp, "v2_pairs": pairs, "v2_bench": bench,
+                   "v2_phases": phases, "v2_study": study}.items():
+    (OUT / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+    print(name, len(data))
+print(json.dumps(facts, indent=0))

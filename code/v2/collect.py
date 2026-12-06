@@ -247,7 +247,8 @@ def run(phase, arm_names, rows, episodes, configs, budget, workers, env, prices,
 
     def exs(dp, state):
         if (dp, state) not in ex_cache:
-            ex_cache[(dp, state)] = examples_for(_ALL, dp, exclude, state, episodes)
+            src_rows, src_eps = _EX if _EX else (_ALL, episodes)
+            ex_cache[(dp, state)] = examples_for(src_rows, dp, exclude, state, src_eps)
         return ex_cache[(dp, state)]
 
     jobs_by_arm = {}
@@ -323,10 +324,24 @@ def run(phase, arm_names, rows, episodes, configs, budget, workers, env, prices,
 
 
 _ALL = []
+_EX = None  # (rows, episodes) to draw worked examples from, when not the scored instance file
+
+
+def load_example_source(inst_path, episodes_dir):
+    """Dev rows and their episodes from another instance file, so a later cohort (e.g. our own
+    Cybench runs) reuses exactly the worked examples of the main phase."""
+    rows = [r for r in I.read(inst_path) if r["split"] == "dev"]
+    need = {r["episode_id"] for r in rows}
+    eps = {}
+    for f in sorted(Path(episodes_dir).glob("*.jsonl")):
+        for e in schema.read_episodes(f):
+            if e["episode_id"] in need:
+                eps[e["episode_id"]] = e
+    return rows, eps
 
 
 def main(argv=None):
-    global _ALL
+    global _ALL, _EX
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--phase", required=True)
     ap.add_argument("--arms", required=True, help="comma list, 'all', or a family: decision/llm")
@@ -343,6 +358,9 @@ def main(argv=None):
     ap.add_argument("--no-default", action="store_true", help="with --locked: only the locked config")
     ap.add_argument("--fraction", type=float, default=None,
                     help="deterministic subsample: keep cases whose hash falls below this fraction (per stratum)")
+    ap.add_argument("--examples-from", default=None,
+                    help="instance file whose dev split supplies the rubric+ex worked examples (default: --instances)")
+    ap.add_argument("--examples-episodes", default=str(EPISODES), help="episode directory for --examples-from")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
 
@@ -359,6 +377,7 @@ def main(argv=None):
         if s not in P.STATES or q not in P.QUESTIONS or o not in P.OUTPUTS:
             sys.exit(f"bad config {s}:{q}:{o}")
     _ALL = I.read(a.instances)
+    _EX = load_example_source(a.examples_from, a.examples_episodes) if a.examples_from else None
     rows = select(_ALL, a.dps.split(","), a.split, a.per_dp, a.benchmarks.split(",") if a.benchmarks else None,
                   salt=a.phase)
     if a.fraction is not None:
