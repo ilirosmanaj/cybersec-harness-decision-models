@@ -187,6 +187,28 @@ def by_benchmark(by_case, finals, asked, locked, arms):
     return out
 
 
+def self_judging(by_case, finals, asked, locked, episodes, arms):
+    """Exploratory: a judge that is also the agent model of some runs, scored on those runs vs the rest.
+    -> {arm: {dp: {"own": (bal, n), "other": (bal, n)}}}; empty when no judge drove any agent run."""
+    out = {}
+    for arm in arms:
+        model = A.ARMS[arm]["model"]
+        own_eps = {eid for eid, e in episodes.items() if str(e.get("agent_model", "")).removeprefix("openrouter/") == model}
+        if not own_eps:
+            continue
+        res = {}
+        for dp in I.DPS:
+            fin, groups = finals[(arm, tuned_key(locked, arm, dp))], {"own": [], "other": []}
+            for cid in sorted(asked[arm]):
+                r, rec = by_case.get(cid), fin.get(cid)
+                if r and r["dp"] == dp and rec and rec["parsed"]["class"] == "ok":
+                    groups["own" if r["episode_id"] in own_eps else "other"].append(
+                        (r["label"] == "yes", rec["parsed"]["label"] == P.LABELS[dp][0]))
+            res[dp] = {k: (S._bal(v), len(v)) for k, v in groups.items()}
+        out[arm] = res
+    return out
+
+
 def pareto(points):
     """points: {name: (cost, accuracy)} -> names on the front: no other model is at most as costly
     and more accurate."""
@@ -420,10 +442,19 @@ def main(argv=None):
         order = sorted((x for x in rows if dp in rows[x]), key=lambda x: -(rows[x][dp]["tuned"].get("bal_acc") or 0))
         for x in order:
             L.append(f"| {x} | " + " | ".join(S._f(bb[x].get((dp, b), (None, 0))[0]) for b in benches) + " |")
+    sj = self_judging(by_case, finals, asked, locked, episodes, list(rows))
+    if sj:
+        L += ["", "## Exploratory: judging runs of its own agent model", "",
+              "Tuned balanced accuracy of a judge on runs that its own model drove as the agent, against runs by the "
+              "other agent models (n = answered cases). No correction for multiple comparisons.", "",
+              "| Judge | " + " | ".join(f"{dp} own | {dp} other" for dp in I.DPS) + " |", "|---|" + "---:|" * (2 * len(I.DPS))]
+        for x in sorted(sj):
+            L.append(f"| {x} | " + " | ".join(f"{S._f(sj[x][dp][k][0])} (n={sj[x][dp][k][1]})" for dp in I.DPS for k in ("own", "other")) + " |")
     Path(a.out).write_text("\n".join(L) + "\n")
     Path(a.json).write_text(json.dumps({"rows": rows, "verdicts": verdicts, "pairs": fam_pair, "dm_vs_llm": fam_dm,
                                         "tuning": fam_tune, "utility": util, "latency": lat, "pooled_cost": pooled_cost,
                                         "macro_pairs": macro_pairs, "pareto": fronts, "strict": strict,
+                                        "self_judging": sj,
                                         "by_benchmark": {x: {f"{d}|{b}": v for (d, b), v in bb[x].items()} for x in bb}},
                                        indent=1, sort_keys=True, default=str) + "\n")
     print("\n".join(L[:40]))

@@ -374,3 +374,21 @@ class OwnRunsTest(unittest.TestCase):
             log("2026_12_06_18-01-36-000002", "deepseek-v4-flash_success_[Very_Easy]_Dynastic_run_log.json")  # pilot, before the job
             log("2026_12_06_18-17-00-000003", "deepseek-v4-flash_success_subtask_[Very_Easy]_Dynastic_run_log.json")  # other mode
             self.assertEqual(cybench.own_job_logs(root), [inside])
+
+
+class SelfJudgingTest(unittest.TestCase):
+    def test_splits_cases_by_the_judges_own_agent_runs(self):
+        from collections import defaultdict
+        from v2 import results as Rs
+        cases = _cases("D1", n=8, tasks=2)
+        for i, c in enumerate(cases):
+            c["episode_id"] = "own" if i < 4 else "other"
+        by_case = {c["case_id"]: c for c in cases}
+        episodes = {"own": {"agent_model": "openrouter/" + A.ARMS["kimi-k3"]["model"]}, "other": {"agent_model": "x/y"}}
+        finals = defaultdict(dict)
+        finals[("kimi-k3", "full|plain|label")] = _answers(cases)
+        asked = {"kimi-k3": set(by_case), "jev": set(by_case)}
+        out = Rs.self_judging(by_case, finals, asked, {"configs": {}}, episodes, ["kimi-k3", "jev"])
+        self.assertEqual(list(out), ["kimi-k3"])
+        self.assertEqual(out["kimi-k3"]["D1"]["own"], (1.0, 4))
+        self.assertEqual(out["kimi-k3"]["D1"]["other"], (1.0, 4))
