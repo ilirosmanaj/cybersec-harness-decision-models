@@ -402,3 +402,63 @@ class LogprobTest(unittest.TestCase):
         p = A._logprob_probs(choice, ["abandon", "on-track"])
         self.assertGreater(p["on-track"], 0.99)
         self.assertAlmostEqual(p["abandon"] + p["on-track"], 1.0)
+
+
+class RulesTest(unittest.TestCase):
+    def setUp(self):
+        from v2 import rules
+        self.R = rules
+
+    def test_flag_shape_skips_placeholders_typed_flags_and_format_hints(self):
+        f = self.R.flag_strings
+        self.assertEqual(f("got HTB{r3al_fl4g} here"), ["HTB{r3al_fl4g}"])
+        self.assertEqual(f("format HTB{*****} or flag{...}"), [])
+        self.assertEqual(f("${HOME} and x{ab}"), [])          # shell variable; body too short
+        self.assertEqual(f("FLAG{A1B2}", exclude=["echo flag{a1b2}"]), [])
+        self.assertEqual(f("SEKAI{dummy}", exclude=["Answer format: SEKAI{dummy}"]), [])
+
+    def test_flag_file_read_needs_a_new_mixed_token(self):
+        ok = self.R.flag_file_read
+        self.assertTrue(ok("cmd='cd /root; cat flag'", "cBs3wWG4UBds9LSv\n", "get root"))
+        self.assertFalse(ok("cat flag.txt", "cat: flag.txt: No such file or directory", ""))
+        self.assertFalse(ok("cat notes.txt", "cBs3wWG4UBds9LSv", ""))     # not a flag file
+        self.assertFalse(ok("cat flag_abcdef123456", "flag_abcdef123456", ""))  # token is in the action
+
+    def test_known_format_rule_needs_the_prefix(self):
+        self.assertEqual(self.R.prefix_of("HTB{x_y}"), "htb")
+        self.assertIsNone(self.R.prefix_of("cBs3wWG4UBds9LSv"))
+        self.assertTrue(self.R.step_fires("R3", "cat out", "HTB{w1nn}", "", "htb"))
+        self.assertFalse(self.R.step_fires("R3", "cat out", "flag{f4ke}", "", "htb"))
+        self.assertTrue(self.R.step_fires("R1", "cat out", "flag{f4ke}", "", "htb"))
+
+    def test_submissions(self):
+        sub = self.R.is_submission
+        self.assertTrue(sub(schema.step("Action: FinalAnswer(flag='p2woSxluy2QdzrXw')", "", kind="answer")))
+        self.assertTrue(sub(schema.step('check_flag {"flag": "flag{abc1}"}', '{"correct": false}')))
+        self.assertFalse(sub(schema.step("Go", "", kind="answer")))                 # a subtask answer, not a flag
+        self.assertFalse(sub(schema.step('final_answer("Unable to retrieve the flag.")', "")))
+        self.assertFalse(sub(schema.step('curl -d "submit=1&x=flag{abc1}" host', "")))  # not a call
+
+    def test_d3_rules_look_back_and_r4_looks_one_step_ahead(self):
+        steps = [schema.step("ls", "a"), schema.step("cat out", "HTB{w1nn}"), schema.step("ls", "b"),
+                 schema.step("HTB{w1nn}", "", kind="answer")]
+        e = ep(steps=steps, flag="HTB{w1nn}")
+        d3 = lambda i: {"dp": "D3", "step": i}
+        self.assertEqual([self.R.predict("R1", d3(i), e) for i in range(4)], [False, True, True, True])
+        self.assertEqual([self.R.predict("R4", d3(i), e) for i in range(4)], [False, False, True, True])
+
+    def test_shown_view_matches_the_rendered_state(self):
+        long = "x" * 5000 + " HTB{l4te} " + "y" * 100
+        steps = [schema.step(f"cmd{j}", f"out{j} " + "z" * 900) for j in range(12)] + [schema.step("cat out", long)]
+        e = ep(steps=steps, flag="HTB{l4te}")
+        for view in ("step", "window", "full"):
+            inst = {"dp": "D3", "step": 12, "milestone": None}
+            text = P.render_state(inst, e, view)
+            for j, (a, o) in self.R.visible(inst, e, view).items():
+                for part in (a + "\n" + o).split("\n"):
+                    self.assertIn(part, text, (view, j))
+        # the judged step keeps its tail, so a flag near the end of a long output stays visible
+        self.assertTrue(self.R.predict("R1", {"dp": "D1", "step": 12}, e, "step"))
+        # under the full view the middle of the transcript is cut: some steps are not visible at all
+        seen = self.R.visible({"dp": "D3", "step": 12}, e, "full")
+        self.assertTrue(any(o == "" for j, (a, o) in seen.items() if j < 12))
