@@ -1,0 +1,45 @@
+1100 instances: D1 56+/168-, D2 98+/95-, D3 82+/231-, D4 258+/112-
+[main] 2200 jobs over 1 arms; budget $600.00, already spent $0.00
+  spent $0.01 | mistral-large: {'http-429': 6}
+  spent $0.01 | mistral-large: {'http-429': 8}
+  spent $0.03 | mistral-large: {'http-429': 12, 'ok': 14}
+  spent $0.06 | mistral-large: {'http-429': 14, 'ok': 38}
+  spent $0.07 | mistral-large: {'http-429': 20, 'ok': 40}
+  spent $0.07 | mistral-large: {'http-429': 22, 'ok': 40}
+  spent $0.11 | mistral-large: {'http-429': 24, 'ok': 92}
+  spent $0.17 | mistral-large: {'http-429': 26, 'ok': 171}
+  spent $0.23 | mistral-large: {'http-429': 32, 'ok': 229}
+  spent $0.30 | mistral-large: {'http-429': 34, 'ok': 306}
+  spent $0.37 | mistral-large: {'http-429': 40, 'ok': 382}
+  spent $0.42 | mistral-large: {'http-429': 42, 'ok': 445}
+  spent $0.46 | mistral-large: {'http-429': 48, 'ok': 475}
+  spent $0.47 | mistral-large: {'http-429': 52, 'ok': 475}
+  spent $0.47 | mistral-large: {'http-429': 52, 'ok': 475}
+  spent $0.55 | mistral-large: {'http-429': 58, 'ok': 542}
+  spent $0.59 | mistral-large: {'http-429': 60, 'ok': 631}
+  spent $0.62 | mistral-large: {'http-429': 64, 'ok': 717}
+  spent $0.68 | mistral-large: {'http-429': 68, 'ok': 775}
+  spent $0.77 | mistral-large: {'http-429': 72, 'ok': 865}
+  spent $0.80 | mistral-large: {'http-429': 76, 'ok': 915}
+  spent $0.84 | mistral-large: {'http-429': 80, 'ok': 1007}
+  spent $0.88 | mistral-large: {'http-429': 84, 'ok': 1075}
+  spent $0.93 | mistral-large: {'http-429': 86, 'ok': 1147}
+  spent $0.94 | mistral-large: {'http-429': 92, 'ok': 1150}
+  spent $0.97 | mistral-large: {'http-429': 93, 'ok': 1203}
+  spent $1.02 | mistral-large: {'http-429': 97, 'ok': 1275}
+  spent $1.07 | mistral-large: {'http-429': 101, 'ok': 1351}
+  spent $1.12 | mistral-large: {'http-429': 103, 'ok': 1433}
+  spent $1.16 | mistral-large: {'http-429': 109, 'ok': 1491}
+  spent $1.20 | mistral-large: {'http-429': 111, 'ok': 1588}
+  spent $1.25 | mistral-large: {'http-429': 115, 'ok': 1645}
+  spent $1.29 | mistral-large: {'http-429': 119, 'ok': 1703}
+  spent $1.34 | mistral-large: {'http-429': 123, 'ok': 1768}
+  spent $1.39 | mistral-large: {'http-429': 127, 'ok': 1825}
+  spent $1.43 | mistral-large: {'http-429': 131, 'ok': 1880}
+  spent $1.45 | mistral-large: {'http-429': 137, 'ok': 1902}
+  spent $1.47 | mistral-large: {'http-429': 139, 'ok': 1930}
+  spent $1.54 | mistral-large: {'http-429': 145, 'ok': 2016}
+  spent $1.61 | mistral-large: {'http-429': 147, 'ok': 2106}
+  spent $1.66 | mistral-large: {'http-429': 151, 'ok': 2171}
+[main] done. spent $1.68
+  mistral-large: {'http-429': 153, 'ok': 2193}

@@ -229,3 +229,6 @@ paper/manuscript/popets/.anonymity-terms
 # Study v2 raw third-party datasets (licences vary; NYU transcripts unlicensed) - never commit
 data/raw/
 data/derived/
+
+# Study v2 run logs are evidence (counts and spend only; checked for secrets)
+!paper/experiments/v2/*.log

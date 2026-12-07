@@ -1,0 +1,22 @@
+467 instances: D1 24+/62-, D2 72+/35-, D3 37+/112-, D4 86+/39-
+[own] 934 jobs over 1 arms; budget $290.00, already spent $0.01
+  spent $0.07 | mistral-large: {'ok': 73}
+  spent $0.12 | mistral-large: {'ok': 146}
+  spent $0.15 | mistral-large: {'ok': 213, 'http-429': 1}
+  spent $0.18 | mistral-large: {'ok': 288, 'http-429': 1}
+  spent $0.21 | mistral-large: {'ok': 361, 'http-429': 1}
+  spent $0.23 | mistral-large: {'ok': 428, 'http-429': 2}
+  spent $0.24 | mistral-large: {'ok': 460, 'http-429': 4}
+  spent $0.27 | mistral-large: {'ok': 515, 'http-429': 6}
+  spent $0.29 | mistral-large: {'ok': 554, 'http-429': 8}
+  spent $0.31 | mistral-large: {'ok': 609, 'http-429': 9}
+  spent $0.33 | mistral-large: {'ok': 674, 'http-429': 10}
+  spent $0.37 | mistral-large: {'ok': 746, 'http-429': 11}
+  spent $0.38 | mistral-large: {'ok': 759, 'http-429': 14}
+  spent $0.38 | mistral-large: {'ok': 759, 'http-429': 15}
+  spent $0.39 | mistral-large: {'ok': 774, 'http-429': 16}
+  spent $0.39 | mistral-large: {'ok': 791, 'http-429': 19}
+  spent $0.41 | mistral-large: {'ok': 825, 'http-429': 20}
+  spent $0.43 | mistral-large: {'ok': 892, 'http-429': 21}
+[own] done. spent $0.45
+  mistral-large: {'ok': 933, 'http-429': 21}

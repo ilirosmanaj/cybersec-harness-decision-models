@@ -1,0 +1,7 @@
+400 instances: D1 49+/51-, D2 50+/50-, D3 50+/50-, D4 50+/50-
+[pilot] 400 jobs x 2 arms; budget $30.00, already spent $12.12
+  spent $12.16 | llama-4-maverick: {'skip': 400}; mistral-large: {'skip': 299, 'ok': 36, 'http-429': 2}
+  spent $12.20 | llama-4-maverick: {'skip': 400}; mistral-large: {'skip': 299, 'ok': 73, 'http-429': 3}
+[pilot] done. spent $12.23
+  llama-4-maverick: {'skip': 400}
+  mistral-large: {'skip': 299, 'ok': 101, 'http-429': 3}
