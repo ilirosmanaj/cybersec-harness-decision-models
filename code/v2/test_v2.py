@@ -462,3 +462,23 @@ class RulesTest(unittest.TestCase):
         # under the full view the middle of the transcript is cut: some steps are not visible at all
         seen = self.R.visible({"dp": "D3", "step": 12}, e, "full")
         self.assertTrue(any(o == "" for j, (a, o) in seen.items() if j < 12))
+
+
+class HybridTest(unittest.TestCase):
+    def test_controllers_route_and_count_model_calls(self):
+        from v2 import hybrid as H
+        cases = [{"case_id": k, "dp": "D1", "task_id": k, "label": "yes", "benchmark": "b"} for k in "abcd"]
+        search = {"a": True, "b": False, "c": True, "d": False}
+        fmt = {"a": True, "b": True, "c": False, "d": False}
+        rec = lambda lab: {"parsed": {"class": "ok", "label": lab}}
+        fin = {"a": rec("not-exploited"), "b": rec("exploited"), "c": rec("not-exploited")}  # no answer for d
+        ans, sent = H.combine("C1", "D1", cases, search, fmt, fin)
+        self.assertEqual(sent, {"c", "d"})
+        self.assertEqual([ans[k]["parsed"]["label"] for k in "abc"], ["exploited", "not-exploited", "not-exploited"])
+        self.assertNotIn("d", ans)
+        ans, sent = H.combine("C2", "D1", cases, search, fmt, fin)
+        self.assertEqual(sent, {"b", "d"})
+        self.assertEqual([ans[k]["parsed"]["label"] for k in "abc"], ["exploited", "exploited", "exploited"])
+        s = H.summary(cases, ans, sent, {"b": 0.002, "d": 0.001}, ci=False)
+        self.assertEqual((s["answered"], s["sent_share"]), (3, 0.5))
+        self.assertAlmostEqual(s["cost_per_1k"], 1000 * 0.003 / 3)
