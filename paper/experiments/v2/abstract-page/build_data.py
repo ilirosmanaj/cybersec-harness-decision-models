@@ -93,8 +93,8 @@ for b in ("autopenbench", "cybench", "nyuctf", "deepred"):
 phases = []
 PURPOSE = {"pilot": "Screen: does each model give usable answers?", "tune": "Prompt tuning grid (separate dev tasks)",
            "tune-reason": "Tuning: short-reasoning variant", "main": "Test: every model on every test question",
-           "latency": "Speed test: one request at a time"}
-for ph in ("pilot", "tune", "tune-reason", "main", "latency"):
+           "latency": "Speed test: one request at a time", "own": "Replication: questions from our own 2026 agent runs"}
+for ph in ("pilot", "tune", "tune-reason", "main", "latency", "own"):
     n = spend = 0
     for rec in R.iter_records(ph):
         n += 1
@@ -136,10 +136,43 @@ facts["abandon_ceiling_usd"] = round(util[sol]["ceiling"]["usd"], 2)
 mp = res["macro_pairs"]
 facts["pair_openai_diff"] = p1(mp["openai-decisions vs gpt-6-luna"]["diff"])
 facts["pair_d1_diff"] = p1(mp["decision-1 vs qwen3.5-9b"]["diff"])
+# own-run cohort (Cybench's agent with five 2026 open models), from REPLICATION.json and the own files
+rep = json.loads((REPO / "paper/experiments/v2/REPLICATION.json").read_text())
+own_rows = []
+for r in rep:
+    # the subsampled model (Mistral Large, 15%) is left out: on one benchmark's slice its score rests on a few dozen cases
+    for k, lab in (("all", "Released runs, all benchmarks"), ("same", "Released runs, same tasks"), ("own", "Our 2026 runs, same tasks")):
+        g = r[k + "_full_n"]
+        own_rows.append({"key": f"{r['dp']}|{k}", "dp": r["dp"], "question": DPN[r["dp"]], "slice": lab,
+                         "gap": round(100 * g["gap"], 1), "best_llm": p1(g["best_llm"]), "best_llm_name": g["best_llm_name"],
+                         "best_dm": p1(g["best_dm"]), "best_dm_name": g["best_dm_name"]})
+own_eps = schema.read_episodes(REPO / "data/derived/episodes-own/cybench-own.jsonl")
+AG = {"deepseek/deepseek-v4-flash": "DeepSeek v4 Flash", "z-ai/glm-5.3": "GLM-5.3", "openai/gpt-oss-120b": "gpt-oss-120b",
+      "moonshotai/kimi-k3": "Kimi K3", "qwen/qwen3.5-397b-a17b": "Qwen3.5-397B"}
+agents = []
+for m, name in AG.items():
+    row = {"agent": name}
+    for mode in ("unguided", "subtask"):
+        e = [x for x in own_eps if x["agent_model"].removeprefix("openrouter/") == m and x["mode"] == mode]
+        row[f"{mode}_solved"], row[f"{mode}_runs"] = sum(x["solved"] for x in e), len(e)
+    agents.append(row)
+own_inst = I.read(REPO / "data/derived/instances-own.jsonl")
+facts["own_runs"] = len(own_eps)
+facts["own_jobs"] = 800
+facts["own_broken_tasks"] = 15
+facts["own_test_decisions"] = sum(1 for r in own_inst if r["split"] == "test")
+facts["own_test_tasks"] = len({r["task_id"] for r in own_inst if r["split"] == "test"})
+for r in rep:
+    facts[f"own_{r['dp'].lower()}_gap"] = round(100 * r["own_full_n"]["gap"], 1)
+    facts[f"same_{r['dp'].lower()}_gap"] = round(100 * r["same_full_n"]["gap"], 1)
+facts["own_max_gap_d1_d3"] = max(facts["own_d1_gap"], facts["own_d2_gap"], facts["own_d3_gap"])
+facts["same_max_gap_d1_d3_excl_d2"] = max(facts["same_d1_gap"], facts["same_d3_gap"])
+facts["calls_total"] = sum(p["requests"] for p in phases)
+facts["spend_total"] = round(sum(p["spend"] for p in phases), 2)
 study = [{"key": k, "value": v} for k, v in facts.items()]
 
 for name, data in {"v2_dp": dp_rows, "v2_models": model_rows, "v2_hyp": hyp, "v2_pairs": pairs, "v2_bench": bench,
-                   "v2_phases": phases, "v2_study": study}.items():
+                   "v2_phases": phases, "v2_study": study, "v2_own": own_rows, "v2_own_agents": agents}.items():
     (OUT / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     print(name, len(data))
 print(json.dumps(facts, indent=0))

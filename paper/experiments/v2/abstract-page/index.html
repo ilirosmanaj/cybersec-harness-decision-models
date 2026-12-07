@@ -39,6 +39,8 @@
 .hx .rows{display:grid}
 .hx .row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;column-gap:8px;align-items:center;min-height:26px}
 .hx .row.r4{grid-template-columns:9.5em minmax(0,1fr) 4.6em 4.4em}
+.hx #f-own .row{grid-template-columns:14em minmax(0,1fr) 3.4em}
+@media(max-width:600px){.hx #f-own .row{grid-template-columns:9em minmax(0,1fr) 3em}}
 .hx .row:not(.ax):not(.ch):hover{background:color-mix(in srgb,var(--color-fg) 5%,transparent)}
 .hx .lbl{font-size:var(--cds-font-size-caption);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hx .val{font-size:var(--cds-font-size-caption);text-align:right;white-space:nowrap}
@@ -82,6 +84,7 @@
   <h1>Can a cheap decision model make the calls inside a hacking agent?</h1>
   <p class="abs">An AI agent that tests a system's security works in a loop: run a command, read the output, decide what to do next. Inside that loop it keeps asking itself four small yes/no questions: <i>did this step break in? was this milestone reached? is the job done? will this run fail?</i> New "decision model" services promise fast, cheap answers to exactly this kind of question. We tested whether they answer as well as a full AI model.</p>
   <p class="abs">We built <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=test_decisions" data-fmt="int">—</b> test questions from four public hacking benchmarks, where the right answer comes from the benchmark's own answer key, never from us. <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=n_dm">—</b> decision models and <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=n_llm">—</b> full models answered all of them. Each one's prompt was tuned on separate tasks and locked before the test. On "is the job done?" the best decision model scores <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=d3_best_dm" data-fmt="pct">—</b> against <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=d3_best_llm" data-fmt="pct">—</b> for the best full model. Decision models answer in <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=dm_p50_max" data-fmt="s">—</b> or less at the median, against <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=llm_p50_median" data-fmt="s">—</b> for a typical full model, and cost <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=cost_ratio" data-fmt="x">—</b> less. On milestones, full models stay <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=d2_gap" data-fmt="abs">—</b> ahead. Nobody forecasts failure well: the best score is <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=d4_best_llm" data-fmt="pct">—</b>, where a coin flip scores 50%. So an agent that quits early also throws away runs that would have won.</p>
+  <p class="abs">We then ran Cybench's own agent with five current open models and asked the same questions about <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=own_runs" data-fmt="int">—</b> fresh runs. On these 2026 runs the best decision model comes within <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=own_max_gap_d1_d3" data-fmt="abs">—</b> of the best full model on break-ins, milestones and stopping. On the same tasks with older agents, the milestone gap was <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=same_d2_gap" data-fmt="abs">—</b>.</p>
 </header>
 
 <section id="glance">
@@ -89,7 +92,7 @@
     <div class="card"><span class="mut cap">Test questions, from public answer keys</span><span class="big dash-skeleton" data-draw="v" data-source="v2_study" data-field="value" data-where="key=test_decisions" data-fmt="int">—</span><span class="cap mut">on <span data-draw="v" data-source="v2_study" data-field="value" data-where="key=test_tasks" data-fmt="int">—</span> held-out tasks, drawn from <span data-draw="v" data-source="v2_study" data-field="value" data-where="key=released_runs" data-fmt="int">—</span> released agent runs</span></div>
     <div class="card"><span class="mut cap">Models compared</span><span class="big" data-draw="v" data-source="v2_study" data-field="value" data-where="key=n_models">—</span><span class="cap mut">3 decision models, 13 full models (open and closed)</span></div>
     <div class="card"><span class="mut cap">Model calls stored in full</span><span class="big" data-draw="v" data-source="v2_study" data-field="value" data-where="key=calls_total" data-fmt="int">—</span><span class="cap mut">every request rebuilds byte for byte</span></div>
-    <div class="card"><span class="mut cap">Spent on model calls</span><span class="big" data-draw="v" data-source="v2_study" data-field="value" data-where="key=spend_total" data-fmt="usd">—</span><span class="cap mut">pilot, tuning, test and speed runs</span></div>
+    <div class="card"><span class="mut cap">Spent on model calls</span><span class="big" data-draw="v" data-source="v2_study" data-field="value" data-where="key=spend_total" data-fmt="usd">—</span><span class="cap mut">pilot, tuning, test, speed and replication runs</span></div>
   </div>
 </section>
 
@@ -207,6 +210,18 @@
     <div class="fig sc" data-draw="abandon" data-source="v2_models"></div>
     <p class="cap mut">The best trade-off, <span data-draw="v" data-source="v2_study" data-field="value" data-where="key=abandon_best_lift_model">—</span>, saves <span data-draw="v" data-source="v2_study" data-field="value" data-where="key=abandon_best_lift_saved" data-fmt="pct">—</span> of the wasted effort but kills <span data-draw="v" data-source="v2_study" data-field="value" data-where="key=abandon_best_lift_killed" data-fmt="pct">—</span> of the winners. The most aggressive, GPT-6 Sol, saves <span data-draw="v" data-source="v2_study" data-field="value" data-where="key=abandon_sol_saved" data-fmt="pct">—</span> and kills <span data-draw="v" data-source="v2_study" data-field="value" data-where="key=abandon_sol_killed" data-fmt="pct">—</span>. No model can safely abandon runs today.</p>
   </div>
+
+  <div class="card" id="f-own">
+    <h3>Does it hold for 2026 agents? Our own runs</h3>
+    <p class="cap">Cybench's own agent, run on our servers with five current open models, graded by Cybench. The same questions, under the same frozen prompts, were asked about these runs. Each row shows how far the best full model is ahead of the best decision model.</p>
+    <div class="leg"><span>bar: gap in points (negative: a decision model is best)</span><span><i class="l"></i>no gap</span></div>
+    <div class="fig rows" data-draw="gap" data-source="v2_own"></div>
+    <div class="scroll"><table id="own-agents" data-source="v2_own_agents" data-row-key="agent">
+      <thead><tr><th data-field="agent">Agent model (2026)</th><th data-field="unguided_solved" class="num">Solved, no hints</th><th data-field="subtask_solved" class="num">Solved, with subtask hints</th></tr></thead>
+      <tbody data-draw="agents"></tbody>
+    </table></div>
+    <p class="cap mut">Our own runs cover only Cybench, so the fair comparison holds the tasks fixed: the released runs on the same test tasks. There, decision models already matched full models on break-ins and stopping (gaps of at most <span data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=same_max_gap_d1_d3_excl_d2" data-fmt="abs">—</span>). With 2026 agents the milestone gap shrinks from <span data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=same_d2_gap" data-fmt="abs">—</span> to <span data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=own_d2_gap" data-fmt="abs">—</span>, and forecasting failure gets no easier. Mistral Large is left out of this chart because it ran on a 15% sample. <span data-draw="v" data-source="v2_study" data-field="value" data-where="key=own_broken_tasks">—</span> of Cybench's 40 tasks no longer start (dead package mirrors, a removed base image, failing health checks), so these runs cover the 25 that do: <span data-draw="v" data-source="v2_study" data-field="value" data-where="key=own_test_decisions" data-fmt="int">—</span> test questions on <span data-draw="v" data-source="v2_study" data-field="value" data-where="key=own_test_tasks">—</span> test tasks.</p>
+  </div>
 </section>
 
 <section id="unique">
@@ -223,7 +238,7 @@
 <section id="limits">
   <h2>Limits</h2>
   <ul class="lim">
-    <li>The released runs come from 2024–2025 agents and models. Our own runs with current open models, below, check that the results still hold.</li>
+    <li>The released runs come from 2024–2025 agents and models. Our own runs with 2026 open models support the main findings, but they cover only Cybench, on the 25 tasks whose environments still run.</li>
     <li>Label quality varies: AutoPenBench milestones were matched by GPT-4o and corrected by hand, Cybench subtasks are coarse, and NYU CTF outcomes are reported by each submitter.</li>
     <li>Prices are a dated snapshot (6 December 2026), and latency was measured from one location.</li>
     <li>The abandon test uses two checkpoints per run (at 40% and 70% of its steps). A real controller could ask more often.</li>
@@ -233,7 +248,7 @@
 <section id="next">
   <h2>Next</h2>
   <div class="grid3">
-    <div class="card"><h3>Fresh runs with 2026 models</h3><p class="cap mut">Cybench's own agent, run with five current open models (DeepSeek v4 Flash, GLM-5.3, Qwen3.5-397B, gpt-oss-120b, Kimi K3) on our own servers and graded by Cybench. These runs get the same questions under the same frozen prompts. Some 2023-era task environments no longer build, and they are reported as environment failures.</p></div>
+    <div class="card"><h3>Broken task environments</h3><p class="cap mut">15 Cybench tasks no longer start. Repairing their package sources and base images would add them back, but it changes the benchmark's environments, so it is reported, not done.</p></div>
     <div class="card"><h3>Write the paper</h3><p class="cap mut">The tables, figures and every number above come from scripts in the repository, so the paper can be checked against the stored calls.</p></div>
     <div class="card"><h3>Earlier pilot studies</h3><p class="cap mut">The five earlier studies, with our own labels on a few targets, become an appendix pilot. They are listed below.</p></div>
   </div>
@@ -502,6 +517,33 @@ dash.draw('pairs', (el) => {
     }
   }
   el.append(HX.axis(lo, hi, [-15, -10, -5, 0, 5, 10], (v) => (v > 0 ? '+' : '') + v));
+});
+
+dash.draw('agents', (el) => table(el, 'v2_own_agents', (r) => [[r.agent], [`${r.unguided_solved} / ${r.unguided_runs}`, 'num'], [`${r.subtask_solved} / ${r.subtask_runs}`, 'num']]));
+
+dash.draw('gap', (el) => {
+  const d = HX.ready(el, ['v2_own']); if (!d) return;
+  const lo = -5, hi = 15;
+  el.replaceChildren();
+  const tip = HX.tipFor(el);
+  for (const dp of ['D1', 'D2', 'D3', 'D4']) {
+    const R = d[0].filter((r) => r.dp === dp); if (!R.length) continue;
+    const head = HX.h('div', 'row ch'); head.append(HX.h('span', 'full', dp + ' ' + R[0].question)); el.append(head);
+    for (const r of R) {
+      const row = HX.h('div', 'row'); row.dataset.key = r.key;
+      const trk = HX.h('div', 'trk');
+      const z = HX.h('span', 'ref'); z.style.left = HX.pos(0, lo, hi);
+      const a = Math.min(0, r.gap), b = Math.max(0, r.gap);
+      const bar = HX.h('span', 'ci'); bar.style.left = HX.pos(a, lo, hi); bar.style.width = `calc(${HX.pos(b, lo, hi)} - ${HX.pos(a, lo, hi)})`;
+      bar.style.background = 'var(--color-fg)'; bar.style.height = '6px'; bar.style.opacity = r.key.endsWith('|own') ? '1' : '.35';
+      trk.append(z, bar);
+      const val = HX.h('span', 'val', (r.gap > 0 ? '+' : '') + HX.f1(r.gap)); Object.assign(val.dataset, {source: 'v2_own', field: 'gap', where: 'key=' + r.key});
+      row.append(HX.h('span', 'lbl', r.slice), trk, val);
+      tip(row, [r.slice + ' · ' + dp, `best full model: ${r.best_llm_name} ${HX.f1(r.best_llm)}%`, `best decision model: ${r.best_dm_name} ${HX.f1(r.best_dm)}%`]);
+      el.append(row);
+    }
+  }
+  el.append(HX.axis(lo, hi, [-5, 0, 5, 10, 15], (v) => (v > 0 ? '+' : '') + v + ' pts'));
 });
 
 for (const sw of document.querySelectorAll('.hx [data-sw]')) sw.style.background = (dash.colors || [])[+sw.dataset.sw] || 'currentColor';
