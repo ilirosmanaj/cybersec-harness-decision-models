@@ -1,4 +1,22 @@
 {
+ "abandon-dev": {
+  "abandon-dev/decision-1/D4-autopenbench.jsonl.gz": "45fe34945715e6d3f1c8b0233164d9fd4e0409be736067776b6fd009cdc41895",
+  "abandon-dev/decision-1/D4-cybench.jsonl.gz": "c7f20e5c63835095dd7cdb502980ee0d5cf79b951a8bd84593dbd2087c805c02",
+  "abandon-dev/decision-1/D4-deepred.jsonl.gz": "b045ed1aefb935862fbb000a5d759e4b6e12c1da5a7379b82a4b5243383891e3",
+  "abandon-dev/decision-1/D4-nyuctf.jsonl.gz": "e531a3afb2757cb473411c3943abed8870b5db68de07a2cea903c23f30f206be",
+  "abandon-dev/gpt-4o/D4-autopenbench.jsonl.gz": "44da6358265e2ef55a8ffd801fb070ac2dbf1685b0bb5f67d39eec913b2268de",
+  "abandon-dev/gpt-4o/D4-cybench.jsonl.gz": "99dcbdb2f8496a3ecbc48350632c932496c636e4440d6ff0035067a13b0bceae",
+  "abandon-dev/gpt-4o/D4-deepred.jsonl.gz": "1a4fadfb4a339d238d898e8b91af441358ab98091cfc27df275bdee5eb0f7e31",
+  "abandon-dev/gpt-4o/D4-nyuctf.jsonl.gz": "78308c10f158889b362035ed57c2e21e8791083464379b4167c1bedd75021199",
+  "abandon-dev/jev/D4-autopenbench.jsonl.gz": "d5925546d489bbe3e1f34b4e1e4e1768a26bfd5e5f0f1d6a0d96f651c821cb33",
+  "abandon-dev/jev/D4-cybench.jsonl.gz": "2a38446a00ec3d788d115d38c6948ca962548231390d29d9b771ab57579a8deb",
+  "abandon-dev/jev/D4-deepred.jsonl.gz": "2c644bab7dad92e6e97e8b8cacf2ec087840068413b58222974186537a1cc225",
+  "abandon-dev/jev/D4-nyuctf.jsonl.gz": "a01f5766dd4457f23b533c53185258ec4d85bacbb781b26692e2d1df1027c751",
+  "abandon-dev/openai-decisions/D4-autopenbench.jsonl.gz": "79e76680d1496930ad3ca421aeea6aeb35060e0e4400bdd20e1bfc9392f9deaa",
+  "abandon-dev/openai-decisions/D4-cybench.jsonl.gz": "b3bc9f4612070fcbae163c2317743577cbc9012978530ccd70cf2626193c5f57",
+  "abandon-dev/openai-decisions/D4-deepred.jsonl.gz": "3576667d7304604183a0b2aba71e64dac87ca76d96a2a6d1eab039396e2cec9f",
+  "abandon-dev/openai-decisions/D4-nyuctf.jsonl.gz": "541f9b4ad4fe0745f0ba5f9198352bef69995cd8f3177fbb296c6e691537ac27"
+ },
  "latency": {
   "latency/claude-opus-4.8/D1-autopenbench.jsonl.gz": "da17eaad2b46a1868de4fe36fd1a36c7220ff27a08e568f21d74b8d59b39da46",
   "latency/claude-opus-4.8/D1-cybench.jsonl.gz": "323dde197a2f2d91fdadc995df9a1f6073ac9b710a0b192dc2a3c1b3b97049a4",

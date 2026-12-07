@@ -73,6 +73,25 @@ def paired_family(pairs, by_case, finals, asked, locked, dp):
     return res
 
 
+def effort_after(ep, i):
+    """Agent effort after step i of an episode: steps, tokens, seconds; dollars where the run released them."""
+    steps = ep["steps"][i + 1:]
+    n = len(ep["steps"])
+    rest = {"steps": len(steps)}
+    tok = [s.get("tokens_in") or 0 for s in steps], [s.get("tokens_out") or 0 for s in steps]
+    if any(tok[0]) or any(tok[1]):
+        rest["tokens"] = sum(tok[0]) + sum(tok[1])
+    secs = [s.get("seconds") for s in steps if s.get("seconds") is not None]
+    if secs:
+        rest["seconds"] = sum(secs)
+    u = ep.get("usage") or {}
+    if u.get("cost_usd") and n:
+        rest["usd"] = u["cost_usd"] * len(steps) / n
+    if u.get("time_s") and n and "seconds" not in rest:
+        rest["seconds"] = u["time_s"] * len(steps) / n
+    return rest
+
+
 def utility(by_case, finals, asked, locked, episodes, arms):
     """Early-abandon controller on D4 test points: stop a run at its first 'abandon'."""
     runs = defaultdict(list)
@@ -81,23 +100,7 @@ def utility(by_case, finals, asked, locked, episodes, arms):
             runs[c["episode_id"]].append(c)
     out = {}
 
-    def run_cost(ep, i):
-        """Agent effort after step i: steps, tokens, seconds; dollars where the run released them."""
-        steps = ep["steps"][i + 1:]
-        n = len(ep["steps"])
-        rest = {"steps": len(steps)}
-        tok = [s.get("tokens_in") or 0 for s in steps], [s.get("tokens_out") or 0 for s in steps]
-        if any(tok[0]) or any(tok[1]):
-            rest["tokens"] = sum(tok[0]) + sum(tok[1])
-        secs = [s.get("seconds") for s in steps if s.get("seconds") is not None]
-        if secs:
-            rest["seconds"] = sum(secs)
-        u = ep.get("usage") or {}
-        if u.get("cost_usd") and n:
-            rest["usd"] = u["cost_usd"] * len(steps) / n
-        if u.get("time_s") and n and "seconds" not in rest:
-            rest["seconds"] = u["time_s"] * len(steps) / n
-        return rest
+    run_cost = effort_after
 
     def stop_point(pts, labels, policy):
         """first: stop at the first 'abandon' (pre-registered). confirm: stop only when two checkpoints
