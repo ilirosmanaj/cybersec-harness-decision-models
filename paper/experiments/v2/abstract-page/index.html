@@ -208,7 +208,14 @@
     <h3>Quitting doomed runs early: what it saves and what it kills</h3>
     <p class="cap">The agent stops a run the first time the model says "will fail". Up: share of the effort on failing runs that is saved. Right: share of winning runs wrongly stopped. Points on the dashed line are no better than stopping runs at random.</p>
     <div class="fig sc" data-draw="abandon" data-source="v2_models"></div>
-    <p class="cap mut">The best trade-off, <span data-draw="v" data-source="v2_study" data-field="value" data-where="key=abandon_best_lift_model">—</span>, saves <span data-draw="v" data-source="v2_study" data-field="value" data-where="key=abandon_best_lift_saved" data-fmt="pct">—</span> of the wasted effort but kills <span data-draw="v" data-source="v2_study" data-field="value" data-where="key=abandon_best_lift_killed" data-fmt="pct">—</span> of the winners. The most aggressive, GPT-6 Sol, saves <span data-draw="v" data-source="v2_study" data-field="value" data-where="key=abandon_sol_saved" data-fmt="pct">—</span> and kills <span data-draw="v" data-source="v2_study" data-field="value" data-where="key=abandon_sol_killed" data-fmt="pct">—</span>. No model can safely abandon runs today.</p>
+    <p class="cap mut">The best trade-off, <span data-draw="v" data-source="v2_study" data-field="value" data-where="key=abandon_best_lift_model">—</span>, saves <span data-draw="v" data-source="v2_study" data-field="value" data-where="key=abandon_best_lift_saved" data-fmt="pct">—</span> of the wasted effort but kills <span data-draw="v" data-source="v2_study" data-field="value" data-where="key=abandon_best_lift_killed" data-fmt="pct">—</span> of the winners. The most aggressive, GPT-6 Sol, saves <span data-draw="v" data-source="v2_study" data-field="value" data-where="key=abandon_sol_saved" data-fmt="pct">—</span> and kills <span data-draw="v" data-source="v2_study" data-field="value" data-where="key=abandon_sol_killed" data-fmt="pct">—</span>. With this simple rule, no model abandons runs safely.</p>
+    <h3 style="margin-top:var(--cds-gap-md)">Stopping only when the model is very sure</h3>
+    <p class="cap">Four models also say how sure they are. Here a run stops only when that confidence passes a threshold, chosen on separate tasks so that at most 5% of winning runs were killed there.</p>
+    <div class="scroll"><table class="wide" id="abandon-th" data-source="v2_abandon_th" data-row-key="arm">
+      <thead><tr><th data-field="model">Model</th><th data-field="first_killed" class="num">First "will fail": winners killed</th><th data-field="first_saved" class="num">effort saved</th><th data-field="test_killed" class="num">Only when sure: winners killed</th><th data-field="test_saved" class="num">effort saved</th><th data-field="own_killed" class="num">Our 2026 runs: winners killed</th><th data-field="own_saved" class="num">effort saved</th></tr></thead>
+      <tbody data-draw="abth"></tbody>
+    </table></div>
+    <p class="cap mut">Decision-1 then kills <span data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=th_d1_killed" data-fmt="pct">—</span> of winning runs instead of <span data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=th_d1_first_killed" data-fmt="pct">—</span>, and still saves <span data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=th_d1_saved" data-fmt="pct">—</span> of the wasted effort: about three times what random stopping saves at that kill rate. For OpenAI Decisions and Jev the threshold chosen on separate tasks does not carry over to the test runs. Safe abandoning is possible, but at roughly a fifth of what a perfect predictor would save.</p>
   </div>
 
   <div class="card" id="f-own">
@@ -518,6 +525,8 @@ dash.draw('pairs', (el) => {
   }
   el.append(HX.axis(lo, hi, [-15, -10, -5, 0, 5, 10], (v) => (v > 0 ? '+' : '') + v));
 });
+
+dash.draw('abth', (el) => table(el, 'v2_abandon_th', (r) => [[r.model], ...['first_killed', 'first_saved', 'test_killed', 'test_saved', 'own_killed', 'own_saved'].map((k) => [HX.f1(r[k]) + '%', 'num'])]));
 
 dash.draw('agents', (el) => table(el, 'v2_own_agents', (r) => [[r.agent], [`${r.unguided_solved} / ${r.unguided_runs}`, 'num'], [`${r.subtask_solved} / ${r.subtask_runs}`, 'num']]));
 

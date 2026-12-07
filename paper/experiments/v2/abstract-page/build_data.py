@@ -169,10 +169,24 @@ facts["own_max_gap_d1_d3"] = max(facts["own_d1_gap"], facts["own_d2_gap"], facts
 facts["same_max_gap_d1_d3_excl_d2"] = max(facts["same_d1_gap"], facts["same_d3_gap"])
 facts["calls_total"] = sum(p["requests"] for p in phases)
 facts["spend_total"] = round(sum(p["spend"] for p in phases), 2)
+# confidence-threshold abandon controller (exploratory), from ABANDON-THRESHOLD.json
+th = json.loads((REPO / "paper/experiments/v2/ABANDON-THRESHOLD.json").read_text())
+th_rows = []
+for arm, r in th.items():
+    t = r["targets"]["0.05"]
+    th_rows.append({"arm": arm, "model": NAME[arm], "family": FAM(arm), "tau": t["tau"],
+                    "first_killed": p1(r["first_abandon_test"]["killed_share"]), "first_saved": p1(r["first_abandon_test"]["saved_share"]),
+                    "test_killed": p1(t["test"]["killed_share"]), "test_saved": p1(t["test"]["saved_share"]),
+                    "own_killed": p1(t["own"]["killed_share"]), "own_saved": p1(t["own"]["saved_share"]),
+                    "upper_saved": p1(r["test_upper_bound_at_5pct"])})
+d1 = th["decision-1"]["targets"]["0.05"]["test"]
+facts["th_d1_killed"], facts["th_d1_saved"] = p1(d1["killed_share"]), p1(d1["saved_share"])
+facts["th_d1_first_killed"] = p1(th["decision-1"]["first_abandon_test"]["killed_share"])
 study = [{"key": k, "value": v} for k, v in facts.items()]
 
 for name, data in {"v2_dp": dp_rows, "v2_models": model_rows, "v2_hyp": hyp, "v2_pairs": pairs, "v2_bench": bench,
-                   "v2_phases": phases, "v2_study": study, "v2_own": own_rows, "v2_own_agents": agents}.items():
+                   "v2_phases": phases, "v2_study": study, "v2_own": own_rows, "v2_own_agents": agents,
+                   "v2_abandon_th": th_rows}.items():
     (OUT / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     print(name, len(data))
 print(json.dumps(facts, indent=0))
