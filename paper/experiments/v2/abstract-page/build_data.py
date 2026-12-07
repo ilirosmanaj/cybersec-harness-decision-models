@@ -202,11 +202,30 @@ facts["rule_d1"] = p1(rb["splits"]["test"]["D1"]["R3"]["raw"]["bal_acc"])
 facts["rule_d3"] = p1(rb["splits"]["test"]["D3"]["R3"]["raw"]["bal_acc"])
 facts["rule_r4_d3"] = p1(rb["splits"]["test"]["D3"]["R4"]["raw"]["bal_acc"])
 facts["rule_ms"] = round(1e3 * rb["splits"]["test"]["seconds_per_case"], 2)
+# search first, model only when needed (exploratory), from RULE-HYBRID.json
+hy = json.loads((REPO / "paper/experiments/v2/RULE-HYBRID.json").read_text())["main"]
+hyb_rows = []
+for dp in ("D1", "D3"):
+    for arm in hy["arms"]:
+        m = hy["dp"][dp]["models"].get(arm)
+        if m:
+            hyb_rows.append({"key": f"{dp}|{arm}", "dp": dp, "question": DPN[dp], "arm": arm, "model": NAME[arm], "family": FAM(arm),
+                             "alone": p1(m["alone"]["bal_acc"]), "c1": p1(m["C1"]["bal_acc"]), "c2": p1(m["C2"]["bal_acc"]),
+                             "c1_sent": p1(m["C1"]["sent_share"]), "c2_sent": p1(m["C2"]["sent_share"]),
+                             "cost_alone": round(m["alone"]["cost_per_1k"], 4), "cost_c1": round(m["C1"]["cost_per_1k"], 4),
+                             "cost_c2": round(m["C2"]["cost_per_1k"], 4),
+                             "subsample": "15% test subsample" if arm == "mistral-large" else ""})
+od1, od3 = (hy["dp"][dp]["models"]["openai-decisions"] for dp in ("D1", "D3"))
+facts["hyb_d1_od"], facts["hyb_d3_od"] = p1(od1["C1"]["bal_acc"]), p1(od3["C1"]["bal_acc"])
+facts["hyb_d1_sent"], facts["hyb_d3_sent"] = p1(od1["C1"]["sent_share"]), p1(od3["C1"]["sent_share"])
+facts["hyb_d1_od_cost_alone"], facts["hyb_d1_od_cost"] = round(od1["alone"]["cost_per_1k"], 3), round(od1["C1"]["cost_per_1k"], 3)
+c1s = [p1(v["C1"]["bal_acc"]) for dp in ("D1", "D3") for a, v in hy["dp"][dp]["models"].items() if a != "mistral-large"]
+facts["hyb_c1_min"], facts["hyb_c1_max"] = min(c1s), max(c1s)
 study = [{"key": k, "value": v} for k, v in facts.items()]
 
 for name, data in {"v2_dp": dp_rows, "v2_models": model_rows, "v2_hyp": hyp, "v2_pairs": pairs, "v2_bench": bench,
                    "v2_phases": phases, "v2_study": study, "v2_own": own_rows, "v2_own_agents": agents,
-                   "v2_abandon_th": th_rows, "v2_rules": rule_rows}.items():
+                   "v2_abandon_th": th_rows, "v2_rules": rule_rows, "v2_hybrid": hyb_rows}.items():
     (OUT / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     print(name, len(data))
 print(json.dumps(facts, indent=0))
