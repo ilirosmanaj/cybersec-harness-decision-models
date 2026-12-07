@@ -182,11 +182,31 @@ for arm, r in th.items():
 d1 = th["decision-1"]["targets"]["0.05"]["test"]
 facts["th_d1_killed"], facts["th_d1_saved"] = p1(d1["killed_share"]), p1(d1["saved_share"])
 facts["th_d1_first_killed"] = p1(th["decision-1"]["first_abandon_test"]["killed_share"])
+# rule baselines for D1 and D3 (exploratory), from RULE-BASELINES.json: R3 (known flag format or flag-file read)
+rb = json.loads((REPO / "paper/experiments/v2/RULE-BASELINES.json").read_text())["main"]
+BN = {"all": "All four", "autopenbench": "AutoPenBench", "cybench": "Cybench", "nyuctf": "NYU CTF"}
+rule_rows = []
+for dp in ("D1", "D3"):
+    t, mb = rb["splits"]["test"][dp]["R3"], rb["models_by_benchmark"][dp]
+    comp = {k.split("|")[2]: k.split("|")[3] for k in rb["comparisons"] if k.startswith(dp + "|R3|")}
+    dm, llm = comp["best decision model"], comp.get("best full LLM (full sample)") or comp["best full LLM"]
+    for b, label in BN.items():
+        raw = t["raw"] if b == "all" else t["by_benchmark"]["raw"][b]
+        shown = t["shown"] if b == "all" else t["by_benchmark"]["shown"][b]
+        dmv = rb["models"][dp][dm]["bal_acc"] if b == "all" else mb[dm].get(b)
+        llv = rb["models"][dp][llm]["bal_acc"] if b == "all" else mb[llm].get(b)
+        rule_rows.append({"key": f"{dp}|{b}", "dp": dp, "question": DPN[dp], "bench": label, "n": raw["n"],
+                          "search_raw": p1(raw["bal_acc"]), "search_shown": p1(shown["bal_acc"]),
+                          "dm_name": NAME[dm], "dm": p1(dmv), "llm_name": NAME[llm], "llm": p1(llv)})
+facts["rule_d1"] = p1(rb["splits"]["test"]["D1"]["R3"]["raw"]["bal_acc"])
+facts["rule_d3"] = p1(rb["splits"]["test"]["D3"]["R3"]["raw"]["bal_acc"])
+facts["rule_r4_d3"] = p1(rb["splits"]["test"]["D3"]["R4"]["raw"]["bal_acc"])
+facts["rule_ms"] = round(1e3 * rb["splits"]["test"]["seconds_per_case"], 2)
 study = [{"key": k, "value": v} for k, v in facts.items()]
 
 for name, data in {"v2_dp": dp_rows, "v2_models": model_rows, "v2_hyp": hyp, "v2_pairs": pairs, "v2_bench": bench,
                    "v2_phases": phases, "v2_study": study, "v2_own": own_rows, "v2_own_agents": agents,
-                   "v2_abandon_th": th_rows}.items():
+                   "v2_abandon_th": th_rows, "v2_rules": rule_rows}.items():
     (OUT / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     print(name, len(data))
 print(json.dumps(facts, indent=0))
