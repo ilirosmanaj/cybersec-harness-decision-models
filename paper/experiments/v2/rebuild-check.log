@@ -1,0 +1,23 @@
+# v2.rebuild over every stored phase
+# date: 2026-12-07T09:24:36Z  commit: e116c62  python: Python 3.13.12
+$ python3 -m v2.rebuild --phase pilot
+pilot: 6488 requests rebuilt byte-for-byte; 0 mismatches
+exit 0
+$ python3 -m v2.rebuild --phase tune
+tune: 67930 requests rebuilt byte-for-byte; 0 mismatches
+exit 0
+$ python3 -m v2.rebuild --phase tune-reason
+tune-reason: 5666 requests rebuilt byte-for-byte; 0 mismatches
+exit 0
+$ python3 -m v2.rebuild --phase main
+main: 208226 requests rebuilt byte-for-byte; 0 mismatches
+exit 0
+$ python3 -m v2.rebuild --phase latency
+latency: 3210 requests rebuilt byte-for-byte; 0 mismatches
+exit 0
+$ python3 -m v2.rebuild --phase abandon-dev
+abandon-dev: 1737 requests rebuilt byte-for-byte; 0 mismatches
+exit 0
+$ python3 -m v2.rebuild --phase own --instances data/derived/instances-own.jsonl --episodes data/derived/episodes-own --examples-from data/derived/instances.jsonl
+own: 87014 requests rebuilt byte-for-byte; 0 mismatches
+exit 0
