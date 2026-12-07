@@ -1,0 +1,235 @@
+{
+ "commit": "109e712",
+ "steps": [
+  {
+   "n": 1,
+   "step": "Benchmarks to common episodes and decision questions",
+   "fixed": "\u2014",
+   "results_commit": "c029d59",
+   "results_date": "2026-12-06T19:54",
+   "plan_first": "\u2014",
+   "results": "DATASETS.md",
+   "command": "python3 -m v2.adapters.{autopenbench,cybench,nyuctf,deepred} build; python3 -m v2.instances build"
+  },
+  {
+   "n": 2,
+   "step": "Pilot screen: valid answers and refusals (dev split)",
+   "fixed": "\u2014",
+   "results_commit": "c029d59",
+   "results_date": "2026-12-06T19:54",
+   "plan_first": "\u2014",
+   "results": "PILOT.md, pilot-scores.json, pilot-scores.md",
+   "command": "python3 -m v2.collect --phase pilot ...; python3 -m v2.pilot"
+  },
+  {
+   "n": 3,
+   "step": "Prompt and state tuning (dev split only)",
+   "fixed": "\u2014",
+   "results_commit": "c029d59",
+   "results_date": "2026-12-06T19:54",
+   "plan_first": "\u2014",
+   "results": "TUNING.md, locked-configs.json, reason-configs.json",
+   "command": "python3 -m v2.collect --phase tune ...; python3 -m v2.tune"
+  },
+  {
+   "n": 4,
+   "step": "Pre-registration and freeze",
+   "fixed": "\u2014",
+   "results_commit": "c029d59",
+   "results_date": "2026-12-06T19:54",
+   "plan_first": "\u2014",
+   "results": "PRE-REGISTRATION.md, MANIFEST.json",
+   "command": "git tag v2-freeze"
+  },
+  {
+   "n": 5,
+   "step": "Test-split collection and latency run",
+   "fixed": "tag v2-freeze @ c029d59 (2026-12-06T19:54)",
+   "results_commit": "be43c9d",
+   "results_date": "2026-12-06T23:37",
+   "plan_first": "yes",
+   "results": "records/main/, records/latency/",
+   "command": "python3 -m v2.collect --phase main ...; python3 -m v2.collect --phase latency ..."
+  },
+  {
+   "n": 6,
+   "step": "Pre-registered analysis (H1-H7)",
+   "fixed": "PRE-REGISTRATION.md @ c029d59 (2026-12-06T19:54)",
+   "results_commit": "be43c9d",
+   "results_date": "2026-12-06T23:37",
+   "plan_first": "yes",
+   "results": "RESULTS.md, results.json, figures/fig-cost.svg, figures/fig-latency.svg, figures/fig-tuning.svg, figures/fig-abandon.svg",
+   "command": "python3 -m v2.results; python3 -m v2.figures"
+  },
+  {
+   "n": 7,
+   "step": "Own Cybench runs with five 2026 open models",
+   "fixed": "tag v2-own-freeze @ 2104d46 (2026-12-07T00:08)",
+   "results_commit": "3ca6cea",
+   "results_date": "2026-12-07T07:29",
+   "plan_first": "yes",
+   "results": "records/own/, RESULTS-OWN.md, results-own.json",
+   "command": "code/v2/cybench_runs/fleet.sh; python3 -m v2.collect --phase own ...; python3 -m v2.results --phase own ..."
+  },
+  {
+   "n": 8,
+   "step": "Replication: released runs vs own runs (exploratory)",
+   "fixed": "\u2014",
+   "results_commit": "3ca6cea",
+   "results_date": "2026-12-07T07:29",
+   "plan_first": "\u2014",
+   "results": "REPLICATION.md, REPLICATION.json",
+   "command": "python3 -m v2.replication"
+  },
+  {
+   "n": 9,
+   "step": "Confidence-threshold abandon controller (exploratory)",
+   "fixed": "ABANDON-THRESHOLD-PLAN.md @ f6f7311 (2026-12-07T08:22)",
+   "results_commit": "f7554c5",
+   "results_date": "2026-12-07T08:27",
+   "plan_first": "yes",
+   "results": "records/abandon-dev/, ABANDON-THRESHOLD.md, ABANDON-THRESHOLD.json, figures/fig-abandon-threshold.svg",
+   "command": "python3 -m v2.collect --phase abandon-dev ...; python3 -m v2.abandon"
+  },
+  {
+   "n": 10,
+   "step": "Rule baselines for D1 and D3 (exploratory)",
+   "fixed": "RULE-BASELINES-PLAN.md @ 1c75578 (2026-12-07T09:54)",
+   "results_commit": "ad9c493",
+   "results_date": "2026-12-07T10:00",
+   "plan_first": "yes",
+   "results": "RULE-BASELINES.md, RULE-BASELINES.json",
+   "command": "python3 -m v2.rules"
+  },
+  {
+   "n": 11,
+   "step": "Search first, model only when needed (exploratory)",
+   "fixed": "RULE-HYBRID-PLAN.md @ 6dc1d57 (2026-12-07T10:19)",
+   "results_commit": "e116c62",
+   "results_date": "2026-12-07T10:23",
+   "plan_first": "yes",
+   "results": "RULE-HYBRID.md, RULE-HYBRID.json",
+   "command": "python3 -m v2.hybrid"
+  }
+ ],
+ "freeze": {
+  "v2-freeze": {
+   "tag_utc": "2026-12-06T18:54:32",
+   "phase": "main",
+   "first_call_utc": "2026-12-06T18:54:43",
+   "seconds_after": 11
+  },
+  "v2-own-freeze": {
+   "tag_utc": "2026-12-06T23:08:56",
+   "phase": "own",
+   "first_call_utc": "2026-12-06T23:09:05",
+   "seconds_after": 10
+  }
+ },
+ "rebuild": {
+  "pilot": {
+   "rebuilt": 6488,
+   "mismatches": 0
+  },
+  "tune": {
+   "rebuilt": 67930,
+   "mismatches": 0
+  },
+  "tune-reason": {
+   "rebuilt": 5666,
+   "mismatches": 0
+  },
+  "main": {
+   "rebuilt": 208226,
+   "mismatches": 0
+  },
+  "latency": {
+   "rebuilt": 3210,
+   "mismatches": 0
+  },
+  "abandon-dev": {
+   "rebuilt": 1737,
+   "mismatches": 0
+  },
+  "own": {
+   "rebuilt": 87014,
+   "mismatches": 0
+  }
+ },
+ "phases": {
+  "abandon-dev": {
+   "files": 16,
+   "records": 1737,
+   "spend": 1.35,
+   "first_call": "2026-12-07T07:23:02.483+00:00",
+   "last_call": "2026-12-07T07:24:19.701+00:00"
+  },
+  "latency": {
+   "files": 240,
+   "records": 3210,
+   "spend": 5.08,
+   "first_call": "2026-12-06T22:18:14.789+00:00",
+   "last_call": "2026-12-06T22:30:25.123+00:00"
+  },
+  "main": {
+   "files": 240,
+   "records": 208226,
+   "spend": 328.82,
+   "first_call": "2026-12-06T18:54:43.309+00:00",
+   "last_call": "2026-12-06T22:09:33.128+00:00"
+  },
+  "own": {
+   "files": 64,
+   "records": 87014,
+   "spend": 92.53,
+   "first_call": "2026-12-06T23:09:05.878+00:00",
+   "last_call": "2026-12-07T00:07:37.885+00:00"
+  },
+  "pilot": {
+   "files": 240,
+   "records": 6488,
+   "spend": 12.23,
+   "first_call": "2026-12-06T17:12:05.333+00:00",
+   "last_call": "2026-12-06T17:19:15.803+00:00"
+  },
+  "smoke": {
+   "files": 17,
+   "records": 37,
+   "spend": 0.07,
+   "first_call": "2026-12-06T16:51:29.253+00:00",
+   "last_call": "2026-12-06T16:52:32.988+00:00"
+  },
+  "smoke2": {
+   "files": 12,
+   "records": 25,
+   "spend": 0.04,
+   "first_call": "2026-12-06T16:52:55.462+00:00",
+   "last_call": "2026-12-06T16:54:16.469+00:00"
+  },
+  "smoke3": {
+   "files": 2,
+   "records": 4,
+   "spend": 0.0,
+   "first_call": "2026-12-06T16:54:35.815+00:00",
+   "last_call": "2026-12-06T16:54:36.771+00:00"
+  },
+  "tune": {
+   "files": 240,
+   "records": 67930,
+   "spend": 91.57,
+   "first_call": "2026-12-06T17:45:45.081+00:00",
+   "last_call": "2026-12-06T18:37:30.617+00:00"
+  },
+  "tune-reason": {
+   "files": 176,
+   "records": 5666,
+   "spend": 14.06,
+   "first_call": "2026-12-06T18:13:34.383+00:00",
+   "last_call": "2026-12-06T18:33:04.769+00:00"
+  }
+ },
+ "records_manifest": {
+  "listed": 1247,
+  "mismatches": 0
+ }
+}

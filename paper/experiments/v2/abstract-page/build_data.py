@@ -43,6 +43,8 @@ for a, r in rows.items():
                        "killed_pct": p1(u["successes_killed"] / u["solved_runs"]) if u.get("solved_runs") else None,
                        "lift": p1(u.get("lift")), "usd_saved": round(u["saved"].get("usd", 0), 2) if u else None,
                        "runs_fail": u.get("doomed_runs"), "runs_solved": u.get("solved_runs"),
+                       "macro_gain": None if r["macro"]["default"] is None or r["macro"]["tuned"] is None
+                       else round(100 * (r["macro"]["tuned"] - r["macro"]["default"]), 1),
                        "subsample": "15% test subsample" if a == "mistral-large" else ""})
 
 PLAIN = {"H1 D1": "On 'did it break in?', the best decision model is within 5 points of the best full LLM.",
@@ -93,8 +95,9 @@ for b in ("autopenbench", "cybench", "nyuctf", "deepred"):
 phases = []
 PURPOSE = {"pilot": "Screen: does each model give usable answers?", "tune": "Prompt tuning grid (separate dev tasks)",
            "tune-reason": "Tuning: short-reasoning variant", "main": "Test: every model on every test question",
-           "latency": "Speed test: one request at a time", "own": "Replication: questions from our own 2026 agent runs"}
-for ph in ("pilot", "tune", "tune-reason", "main", "latency", "own"):
+           "latency": "Speed test: one request at a time", "own": "Replication: questions from our own 2026 agent runs",
+           "abandon-dev": "Abandon threshold: dev questions for the confidence controller"}
+for ph in ("pilot", "tune", "tune-reason", "main", "latency", "own", "abandon-dev"):
     n = spend = 0
     for rec in R.iter_records(ph):
         n += 1
@@ -221,11 +224,52 @@ facts["hyb_d1_sent"], facts["hyb_d3_sent"] = p1(od1["C1"]["sent_share"]), p1(od3
 facts["hyb_d1_od_cost_alone"], facts["hyb_d1_od_cost"] = round(od1["alone"]["cost_per_1k"], 3), round(od1["C1"]["cost_per_1k"], 3)
 c1s = [p1(v["C1"]["bal_acc"]) for dp in ("D1", "D3") for a, v in hy["dp"][dp]["models"].items() if a != "mistral-large"]
 facts["hyb_c1_min"], facts["hyb_c1_max"] = min(c1s), max(c1s)
+# extended report: the model roster with locked prompts, the decision questions, the evidence trail
+locked = json.loads((REPO / "paper/experiments/v2/locked-configs.json").read_text())["configs"]
+GROUP = {"openai-decisions": "Decision model", "decision-1": "Decision model", "jev": "Decision model",
+         "gpt-6-luna": "Base model of OpenAI Decisions", "qwen3.5-9b": "Base model of Decision-1", "gpt-4o": "The agents' own model",
+         "claude-opus-4.8": "Closed frontier", "gpt-6-sol": "Closed frontier"}
+VIEW = {"step": "this step", "window": "last 5 steps", "full": "whole run"}
+WORD = {"plain": "plain", "rubric": "rubric", "rubric+ex": "rubric + 2 examples"}
+OUTM = {"label": "label", "reason": "short reasoning"}
+readable = lambda c: None if not c else " · ".join((VIEW[c.split("|")[0]], WORD[c.split("|")[1]], OUTM[c.split("|")[2]]))
+roster = []
+for a in rows:
+    spec = A.ARMS[a]
+    cfg = {dp: (locked.get(a) or {}).get(dp) or "full|plain|label" for dp in I.DPS}
+    roster.append({"arm": a, "model": NAME[a], "family": FAM(a), "group": GROUP.get(a, "Open weights"),
+                   "provider": {"openai-decisions": "OpenAI Decisions API", "openrouter-decisions": "OpenRouter decisions",
+                                "openai-chat": "OpenAI chat", "openrouter-chat": "OpenRouter chat"}[spec["provider"]],
+                   "model_id": spec["model"], **{dp.lower() + "_cfg": readable(cfg[dp]) for dp in I.DPS},
+                   "subsample": "15% test subsample" if a == "mistral-large" else ""})
+LABEL_FROM = {"D1": "gold flag in this step's output, not typed by the agent", "D2": "authors' milestones, subtask grades, human majority",
+              "D3": "gold flag captured at or before this step", "D4": "the run's graded outcome"}
+dq = []
+for dp in I.DPS:
+    d = [r for r in inst if r["dp"] == dp]
+    dq.append({"dp": dp, "question": DPN[dp], "label_from": LABEL_FROM[dp],
+               "dev_n": sum(r["split"] == "dev" for r in d), "dev_pos": sum(r["split"] == "dev" and r["label"] == "yes" for r in d),
+               "test_n": sum(r["split"] == "test" for r in d), "test_pos": sum(r["split"] == "test" and r["label"] == "yes" for r in d),
+               "test_tasks": len({r["task_id"] for r in d if r["split"] == "test"})})
+ev = json.loads((REPO / "paper/experiments/v2/EVIDENCE.json").read_text())
+evidence = [{"n": x["n"], "step": x["step"], "fixed": x["fixed"], "results": x["results"],
+             "results_commit": x["results_commit"], "results_date": (x["results_date"] or "").replace("T", " "),
+             "plan_first": x["plan_first"], "command": x["command"]} for x in ev["steps"]]
+facts["freeze_gap_s"] = ev["freeze"]["v2-freeze"]["seconds_after"]
+facts["own_freeze_gap_s"] = ev["freeze"]["v2-own-freeze"]["seconds_after"]
+facts["rebuilt_total"] = sum(v["rebuilt"] for v in ev["rebuild"].values())
+facts["rebuilt_mismatches"] = sum(v["mismatches"] for v in ev["rebuild"].values())
+facts["plans_first"] = sum(x["plan_first"] == "yes" for x in ev["steps"])
+facts["plans_checked"] = sum(x["plan_first"] in ("yes", "NO") for x in ev["steps"])
+facts["evidence_commit"] = ev["commit"]
+facts["dev_tasks"] = len({r["task_id"] for r in inst if r["split"] == "dev"})
+facts["n_agent_models"] = len({x["model"] for v in eps.values() for x in v})
 study = [{"key": k, "value": v} for k, v in facts.items()]
 
 for name, data in {"v2_dp": dp_rows, "v2_models": model_rows, "v2_hyp": hyp, "v2_pairs": pairs, "v2_bench": bench,
                    "v2_phases": phases, "v2_study": study, "v2_own": own_rows, "v2_own_agents": agents,
-                   "v2_abandon_th": th_rows, "v2_rules": rule_rows, "v2_hybrid": hyb_rows}.items():
+                   "v2_abandon_th": th_rows, "v2_rules": rule_rows, "v2_hybrid": hyb_rows,
+                   "v2_roster": roster, "v2_dq": dq, "v2_evidence": evidence}.items():
     (OUT / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     print(name, len(data))
 print(json.dumps(facts, indent=0))

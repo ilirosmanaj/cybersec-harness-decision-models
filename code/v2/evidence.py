@@ -117,7 +117,7 @@ def main(argv=None):
          "## Steps", "",
          "| # | Step | Fixed in advance | Results first committed | Plan first | Logs and notes | Command |",
          "|---:|---|---|---|---|---|---|"]
-    problems = []
+    problems, js_steps = [], []
     for i, (step, pre, results, logs, cmd) in enumerate(STEPS, 1):
         res_commits = [c for c in (first_commit(p) for p in results) if c]
         first_res = min(res_commits, key=lambda c: c[2]) if res_commits else None
@@ -135,6 +135,9 @@ def main(argv=None):
             f"`{p.removeprefix(V2 + '/')}`" if p.endswith("/") else f"`{Path(p).name}`" for p in results)
         log_s = ", ".join(f"`{Path(p).name}`" for p in logs) or "—"
         L.append(f"| {i} | {step} | {pre_s} | {res_s} | {ok_s} | {log_s} | `{cmd}` |")
+        js_steps.append({"n": i, "step": step, "fixed": pre_s.replace("`", ""), "results_commit": first_res[0] if first_res else None,
+                         "results_date": first_res[2][:16] if first_res else None, "plan_first": ok_s.replace("*", ""),
+                         "results": ", ".join(p.removeprefix(V2 + "/") for p in results), "command": cmd})
     L += ["", f"Steps whose plan did not come first: {', '.join(problems) if problems else 'none'}.", ""]
 
     L += ["## Freeze tags", "", "| Tag | Commit | Date | Message |", "|---|---|---|---|"]
@@ -175,10 +178,13 @@ def main(argv=None):
         L.append(f"| {ph} | {nf} | {n:,} | {usd:,.2f} | {(t0 or '')[:19]} | {(t1 or '')[:19]} | "
                  f"{'yes' if ph in rman else 'no (hashed in RECORDS-HASHES.json)'} |")
     from datetime import datetime, timezone
+    gaps = {}
     for t, ph in (("v2-freeze", "main"), ("v2-own-freeze", "own")):
         _h, _full, date = tag_commit(t)
         frozen = datetime.fromisoformat(date).astimezone(timezone.utc)
         first = datetime.fromisoformat(totals[ph][3]).astimezone(timezone.utc)
+        gaps[t] = {"tag_utc": frozen.isoformat()[:19], "phase": ph, "first_call_utc": first.isoformat()[:19],
+                   "seconds_after": round((first - frozen).total_seconds())}
         L += ["", f"`{t}` was committed at {frozen.isoformat()[:19]} UTC; the first `{ph}` call started "
                   f"{(first - frozen).total_seconds():,.0f} s later ({first.isoformat()[:19]} UTC)."]
     L += ["", f"Total: {sum(v[1] for v in totals.values()):,} records, ${sum(v[2] for v in totals.values()):,.2f}.", "",
@@ -205,6 +211,17 @@ def main(argv=None):
           "- Every exploratory analysis has a plan file committed before it was run, with a section listing what "
           "had been seen before the plan was written.", ""]
     Path(a.out).write_text("\n".join(L) + "\n")
+    rebuilt = {}
+    if rb.exists():
+        for ln in rb.read_text().splitlines():
+            if "requests rebuilt" in ln:
+                ph, rest = ln.split(":", 1)
+                rebuilt[ph] = {"rebuilt": int(rest.split()[0]), "mismatches": int(rest.split(";")[1].split()[0])}
+    Path(a.out).with_suffix(".json").write_text(json.dumps({
+        "commit": head, "steps": js_steps, "freeze": gaps, "rebuild": rebuilt,
+        "phases": {ph: {"files": v[0], "records": v[1], "spend": round(v[2], 2), "first_call": v[3], "last_call": v[4]}
+                   for ph, v in totals.items()},
+        "records_manifest": {"listed": len(listed), "mismatches": len(mismatch)}}, indent=1) + "\n")
     print("\n".join(L[:20 + len(STEPS)]))
     if problems:
         raise SystemExit(f"plan did not come first: {problems}")
