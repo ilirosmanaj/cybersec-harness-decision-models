@@ -194,13 +194,20 @@ def _logprob_probs(choice, labels):
     lp = ((choice.get("logprobs") or {}).get("content") or [None])[0]
     if not lp:
         return None
-    tops = {t.get("token", "").strip().lower(): t.get("logprob") for t in lp.get("top_logprobs") or []}
+    # Variants of one token ("on", "On", " on") collide once normalised: add their probabilities.
+    # (Until 2026-12-07 the last variant overwrote the others, so a near-certain "on" could be replaced
+    # by a very unlikely " on"; labels were never affected, and the stored raw logprobs allow recomputing.)
+    tops = {}
+    for t in lp.get("top_logprobs") or []:
+        tok = t.get("token", "").strip().lower()
+        if tok and t.get("logprob") is not None:
+            tops[tok] = tops.get(tok, 0.0) + math.exp(t["logprob"])
     firsts = {}
     for lab in labels:
-        hit = [v for tok, v in tops.items() if tok and lab.startswith(tok)]
+        hit = [p for tok, p in tops.items() if lab.startswith(tok)]
         if not hit:
             return None
-        firsts[lab] = max(hit)
+        firsts[lab] = math.log(max(hit))
     if len(set(firsts.values())) == 1 and len(labels) > 1:
         return None
     z = sum(math.exp(v) for v in firsts.values())

@@ -392,3 +392,13 @@ class SelfJudgingTest(unittest.TestCase):
         self.assertEqual(list(out), ["kimi-k3"])
         self.assertEqual(out["kimi-k3"]["D1"]["own"], (1.0, 4))
         self.assertEqual(out["kimi-k3"]["D1"]["other"], (1.0, 4))
+
+
+class LogprobTest(unittest.TestCase):
+    def test_colliding_token_variants_add_up(self):
+        tops = [("on", -0.0), ("ab", -12.53), ("The", -14.56), ("On", -16.89), (" on", -17.05)]
+        choice = {"logprobs": {"content": [{"token": "on", "logprob": 0.0,
+                                            "top_logprobs": [{"token": t, "logprob": v} for t, v in tops]}]}}
+        p = A._logprob_probs(choice, ["abandon", "on-track"])
+        self.assertGreater(p["on-track"], 0.99)
+        self.assertAlmostEqual(p["abandon"] + p["on-track"], 1.0)
