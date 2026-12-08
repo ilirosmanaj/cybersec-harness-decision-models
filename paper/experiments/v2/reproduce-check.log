@@ -1,0 +1,16 @@
+Reproducibility check: every analysis rerun from the stored records (no model calls), 2026-12-08, at commit a02d1e6.
+Command form: PYTHONPATH=code python3.13 -m <module> [args]; outputs compared with the committed files by `git diff`.
+
+module (args)                                         seconds  result
+v2.results                                               1092  RESULTS.md identical; results.json gains one key, "self_judging": {} (written by code added in df8ce35 after this file was last generated; no number changes)
+v2.results --phase own --instances data/derived/instances-own.jsonl --episodes data/derived/episodes-own --out paper/experiments/v2/RESULTS-OWN.md --json paper/experiments/v2/results-own.json
+                                                          465  RESULTS-OWN.md and results-own.json identical
+v2.figures                                                  0  all figures identical
+v2.replication                                             37  REPLICATION.md and REPLICATION.json identical
+v2.abandon                                                247  ABANDON-THRESHOLD.md/.json and fig-abandon-threshold.svg identical
+v2.rules                                                  595  identical except the measured rule run time (seconds_per_case: 0.35 ms -> 3.5 ms per case, raw view), a wall-clock timing on a loaded laptop, not a result
+v2.hybrid                                                 924  RULE-HYBRID.md and RULE-HYBRID.json identical
+
+Not rerun: v2.evidence (it stamps the current commit, so it changes by design).
+The committed files were kept as they were (git checkout) so the hashes in EVIDENCE.json and RECORDS-HASHES.json stay valid.
+Unit tests at the same commit: PYTHONPATH=code python3.13 -m unittest v2.test_v2 -> Ran 38 tests, OK.
