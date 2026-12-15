@@ -4,14 +4,17 @@ import re
 import sys
 from pathlib import Path
 
-S = Path(__file__).parent
-P = S / "v2page"
+# usage: export_v2.py <out.html> <d3.min.js> [data dir, default ./data]
+P = Path(__file__).parent
 OUT = Path(sys.argv[1])
+D3 = Path(sys.argv[2])
+DATA = Path(sys.argv[3]) if len(sys.argv) > 3 else P / "data"
 page = (P / "index.html").read_text()
-d3 = (S / "harness/node_modules/d3/dist/d3.min.js").read_text()
+d3 = D3.read_text()
 assert "</script" not in d3.lower()
-data = {n: json.loads((P / "data" / f"{n}.json").read_text())
-        for n in ("v2_dp", "v2_models", "v2_hyp", "v2_pairs", "v2_bench", "v2_phases", "v2_study", "v2_own", "v2_own_agents", "v2_abandon_th", "v2_rules", "cohorts")}
+data = {n: json.loads((DATA / f"{n}.json").read_text())
+        for n in ("v2_dp", "v2_models", "v2_hyp", "v2_pairs", "v2_bench", "v2_phases", "v2_study", "v2_own", "v2_own_agents",
+                  "v2_abandon_th", "v2_rules", "cohorts", "v2_demo", "v2_demo_sum")}
 data_js = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")
 
 # split the page into its <style>, body markup and scripts; drop the dashboard-only meta lines

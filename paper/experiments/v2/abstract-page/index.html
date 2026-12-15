@@ -75,6 +75,25 @@
 .hx dt{font-weight:var(--cds-font-weight-medium)}
 .hx dd{margin:0}
 @media(max-width:600px){.hx{gap:40px}.hx .flow{flex-direction:column}.hx .fa{transform:rotate(90deg)}.hx .dq-in{grid-template-columns:minmax(0,1fr)}.hx .row{grid-template-columns:7em minmax(0,1fr) 3em}.hx .row.r4{grid-template-columns:7em minmax(0,1fr) 3.8em 3.8em}.hx .big{font-size:1.7rem}.hx dl{grid-template-columns:minmax(0,1fr)}}
+.hx .vs{display:grid;gap:var(--cds-gap-md)}
+.hx .vs-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.hx .vs-tabs button,.hx .vs-go{font:inherit;font-size:var(--cds-font-size-caption);border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:32px}
+.hx .vs-tabs button[aria-pressed="true"]{background:var(--color-fg);color:var(--color-panel);border-color:var(--color-fg)}
+.hx .vs-go{border-radius:var(--cds-radius);font-weight:var(--cds-font-weight-medium);padding:8px 18px;justify-self:start}
+.hx .vs-go:disabled{opacity:.55;cursor:default}
+.hx .vs-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:var(--cds-gap-md)}
+.hx .vs-col{border-top:3px solid currentColor;padding-top:var(--cds-gap-sm);display:grid;gap:var(--cds-gap-sm);align-content:start;min-width:0}
+.hx .vs-col>*{color:var(--color-fg)}
+.hx .vs-clock{font:400 2.2rem/1 var(--font-anthropic-serif);white-space:nowrap}
+.hx .vs-ans{font-size:1.05rem;min-height:1.6em}
+.hx .vs-meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:var(--cds-font-size-caption);margin:0}
+.hx .vs-meta dt{color:var(--color-fg-muted);font-weight:400}
+.hx .vs pre{margin:0;max-height:320px;overflow:auto;font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;background:color-mix(in srgb,var(--color-fg) 5%,transparent);border-radius:6px;padding:10px;white-space:pre-wrap;word-break:break-word}
+.hx .vs details{border-top:none;padding-top:0}
+.hx .vs details summary{font-size:var(--cds-font-size-caption);min-height:28px}
+.hx .vs details[open] summary{margin-bottom:6px}
+.hx .vs [hidden]{display:none}
+.hx .vs-sum{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);max-width:none}
 </style>
 
 <div class="hx">
@@ -82,6 +101,10 @@
 <header class="head" id="abstract">
   <p class="mut cap">PhD study · Study v2 · results on the frozen test split (December 2026)</p>
   <h1>Can a cheap decision model make the calls inside a hacking agent?</h1>
+  <p class="abs">A full AI model (an LLM such as GPT-6 Sol) answers a question by writing text: you give it instructions, it writes a reply word by word, and your program has to read that reply and work out what it meant. You pay for every word it reads and every word it writes. A <b>decision model</b> is built only for choices. You give it the situation and a fixed list of answers, and it returns the answer it picks with a probability for each option, writing no text at all. Below, the same question from our test set goes to each kind of model, with the exact request and the exact response.</p>
+  <div class="card vs" id="vs" data-draw="vs" data-source="v2_demo">
+    <p class="cap mut">Loading the stored calls…</p>
+  </div>
   <p class="abs">An AI agent that tests a system's security works in a loop: run a command, read the output, decide what to do next. Inside that loop it keeps asking itself four small yes/no questions: <i>did this step break in? was this milestone reached? is the job done? will this run fail?</i> New "decision model" services promise fast, cheap answers to exactly this kind of question. We tested whether they answer as well as a full AI model.</p>
   <p class="abs">We built <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=test_decisions" data-fmt="int">—</b> test questions from four public hacking benchmarks, where the right answer comes from the benchmark's own answer key, never from us. <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=n_dm">—</b> decision models and <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=n_llm">—</b> full models answered all of them. Each one's prompt was tuned on separate tasks and locked before the test. On "is the job done?" the best decision model scores <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=d3_best_dm" data-fmt="pct">—</b> against <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=d3_best_llm" data-fmt="pct">—</b> for the best full model, and a free text search for the flag, with no model at all, scores <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=rule_d3" data-fmt="pct">—</b>. Decision models answer in <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=dm_p50_max" data-fmt="s">—</b> or less at the median, against <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=llm_p50_median" data-fmt="s">—</b> for a typical full model, and cost <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=cost_ratio" data-fmt="x">—</b> less. On milestones, full models stay <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=d2_gap" data-fmt="abs">—</b> ahead. Nobody forecasts failure well: the best score is <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=d4_best_llm" data-fmt="pct">—</b>, where a coin flip scores 50%. So an agent that quits early also throws away runs that would have won.</p>
   <p class="abs">We then ran Cybench's own agent with five current open models and asked the same questions about <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=own_runs" data-fmt="int">—</b> fresh runs. On these 2026 runs the best decision model comes within <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=own_max_gap_d1_d3" data-fmt="abs">—</b> of the best full model on break-ins, milestones and stopping. On the same tasks with older agents, the milestone gap was <b data-draw="v" class="dash-skeleton" data-source="v2_study" data-field="value" data-where="key=same_d2_gap" data-fmt="abs">—</b>.</p>
@@ -571,4 +594,83 @@ dash.draw('gap', (el) => {
 });
 
 for (const sw of document.querySelectorAll('.hx [data-sw]')) sw.style.background = (dash.colors || [])[+sw.dataset.sw] || 'currentColor';
+</script>
+
+<script>
+{
+  // Replays stored speed-test calls: each side waits its real measured time, then shows its real answer.
+  const st = {dp: null, run: 0, shown: {}};
+  const h = HX.h;
+  const money = (v) => '$' + (v >= 0.001 ? v.toFixed(4) : v.toPrecision(2));
+  const per1k = (v) => '$' + (1000 * v).toFixed(2) + ' per 1,000 calls';
+  function column(side, colorIdx) {
+    const col = h('div', 'vs-col'); col.style.color = (dash.colors || [])[colorIdx] || 'currentColor';
+    const head = h('div');
+    head.append(h('div', '', side.model), h('div', 'cap mut', `${side.kind} · ${side.api}`));
+    const clock = h('div', 'vs-clock', '0.00 s');
+    const ans = h('div', 'vs-ans mut', 'Not sent yet');
+    const meta = h('dl', 'vs-meta'); meta.hidden = true;
+    const add = (k, v) => meta.append(h('dt', '', k), h('dd', '', v));
+    add('Time', side.latency_s.toFixed(2) + ' s, measured');
+    add('Cost', `${money(side.cost_usd)} (${per1k(side.cost_usd)})`);
+    add('Tokens', `${side.tokens_in} read · ${side.tokens_out} written`);
+    add('Priced', side.cost_source);
+    const req = h('details'); req.append(h('summary', '', 'Exact request'), h('p', 'cap mut', `POST ${side.url} (the API key header is not stored)`), h('pre', '', side.request));
+    const res = h('details'); res.append(h('summary', '', 'Exact response'), h('p', 'cap mut', `HTTP ${side.status} · model ${side.model_id} · record ${side.record_id}`), h('pre', '', side.response));
+    col.append(head, clock, ans, meta, req, res);
+    return {col, clock, ans, meta, side};
+  }
+  function finish(c, gold) {
+    c.clock.textContent = c.side.latency_s.toFixed(2) + ' s';
+    c.ans.className = 'vs-ans';
+    c.ans.replaceChildren(h('span', '', 'Answer: '), h('b', '', c.side.answer), h('span', c.side.correct ? 'ok' : 'no', c.side.correct ? '  ✓ matches the answer key' : `  ✗ answer key says ${gold}`));
+    c.meta.hidden = false;
+  }
+  dash.draw('vs', (el) => {
+    const got = HX.ready(el, ['v2_demo', 'v2_demo_sum', 'v2_study']); if (!got) return;
+    const [rows, [sum], study] = got;
+    const ratio = (study.find((x) => x.key === 'cost_ratio') || {}).value;
+    if (!rows.length) { el.replaceChildren(h('p', 'cap mut', '—')); return; }
+    if (!st.dp) st.dp = rows[0].dp;
+    const r = rows.find((x) => x.dp === st.dp) || rows[0];
+    const run = ++st.run;
+    const tabs = h('div', 'vs-tabs'); tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', 'Pick a question');
+    for (const x of rows) {
+      const b = h('button', '', `${x.dp} · ${x.question}`); b.type = 'button';
+      b.setAttribute('aria-pressed', String(x.dp === r.dp));
+      b.addEventListener('click', () => { st.dp = x.dp; dash.draw('vs'); });
+      tabs.append(b);
+    }
+    const ctx = h('p', 'cap mut', `A real step from a ${r.benchmark} run (test question ${r.case_id}). The benchmark's answer key says: `);
+    ctx.append(h('b', '', r.gold), document.createTextNode('. Each model gets this step with the prompt tuned for it in its own API’s format, so the two requests are not byte-identical.'));
+    const go = h('button', 'vs-go', 'Send to both'); go.type = 'button';
+    const cols = h('div', 'vs-cols');
+    const a = column(r.dm, 0), b = column(r.llm, 1);
+    cols.append(a.col, b.col);
+    const live = h('p', 'cap mut'); live.setAttribute('aria-live', 'polite');
+    const note = h('p', 'vs-sum', `Replay of the study's speed test (6 December 2026, one request at a time): each side waits the time its real call took, then shows the response it really returned. Across all ${sum.pairs} questions both models answered, OpenAI Decisions took ${sum.dm_p50_s.toFixed(2)} s at the median and GPT-6 Sol ${sum.llm_p50_s.toFixed(2)} s; the decision model was faster on ${sum.dm_faster} of ${sum.pairs}. On average they cost ${'$' + sum.dm_cost_1k.toFixed(2)} and ${'$' + sum.llm_cost_1k.toFixed(2)} per 1,000 calls. They gave the same answer on ${sum.same_answer} and matched the answer key on ${sum.dm_correct} and ${sum.llm_correct}. GPT-6 Sol refused or failed ${sum.llm_failed} of the ${sum.questions} speed-test questions; those are left out. The example for each question is the call whose two times sit closest to the two models' medians on it, not a picked one. GPT-6 Sol is the most expensive full model in the study: against the median full model, decision models are only ${ratio}× cheaper, not the ${Math.round(sum.llm_cost_1k / sum.dm_cost_1k)}× seen here.`);
+    const shownKey = r.dp;
+    const play = () => {
+      go.disabled = true; live.textContent = 'Sent to both models.';
+      a.ans.textContent = b.ans.textContent = 'Waiting for the answer…'; a.meta.hidden = b.meta.hidden = true;
+      const t0 = performance.now(), done = new Set();
+      const tick = (now) => {
+        if (run !== st.run) return;
+        const t = Math.max(0, (now - t0) / 1000);
+        for (const c of [a, b]) {
+          if (done.has(c)) continue;
+          if (t >= c.side.latency_s) { done.add(c); finish(c, r.gold); live.textContent = `${c.side.model} answered in ${c.side.latency_s.toFixed(2)} s.`; }
+          else c.clock.textContent = t.toFixed(2) + ' s';
+        }
+        if (done.size < 2) requestAnimationFrame(tick);
+        else { st.shown[shownKey] = true; go.disabled = false; go.textContent = 'Send again'; }
+      };
+      requestAnimationFrame(tick);
+    };
+    go.addEventListener('click', play);
+    if (st.shown[shownKey]) { finish(a, r.gold); finish(b, r.gold); go.textContent = 'Send again'; }
+    el.classList.remove('dash-skeleton');
+    el.replaceChildren(tabs, ctx, go, cols, live, note);
+  });
+}
 </script>
