@@ -17,7 +17,7 @@ from pathlib import Path
 
 from decision_instance import read_jsonl
 
-LABELERS = {"rexha": 0.85, "hamiti": 0.75}  # agreement-with-control probability
+LABELERS = {"labeller_a": 0.85, "labeller_b": 0.75}  # agreement-with-control probability
 
 
 def main() -> None:

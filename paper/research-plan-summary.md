@@ -9,7 +9,7 @@
 
 # Research Plan Summary — Stage 1 Socratic Output (INSIGHT Collection)
 
-Status: **Scope contract accepted 2026-11-14** · RQ(a)+RQ(b) confirmed, RQ(c) demoted · Harness: PentestGPT · Backends: LLM control, rules, OpenAI Decisions, Microsoft Decision-1 · Venue: IEEE conference first · **Hard deadline ≈ 2026-11-28 (2 weeks)** · Labelers named: Shqiperim Krasniqi, Blerim Rexha, Enver Hamiti (consent pending)
+Status: **Scope contract accepted 2026-11-14** · RQ(a)+RQ(b) confirmed, RQ(c) demoted · Harness: PentestGPT · Backends: LLM control, rules, OpenAI Decisions, Microsoft Decision-1 · Venue: IEEE conference first · **Hard deadline ≈ 2026-11-28 (2 weeks)** · Labelers named: Labeller C, Labeller A, Labeller B (consent pending)
 Date: 2026-11-14
 Pipeline: ARS `ars-full` → `academic-pipeline` Stage 1 (RESEARCH) → `deep-research` socratic mode (Layers 1–5 complete)
 Decision record: [ADR-000](decisions/ADR-000-grilling-record.md)

@@ -1,4 +1,4 @@
-# Instances for rexha (blind copy 2)
+# Instances for labeller_a (blind copy 2)
 
 ## 1. `1d9c7cf61bd91f88` [DP-2]
 

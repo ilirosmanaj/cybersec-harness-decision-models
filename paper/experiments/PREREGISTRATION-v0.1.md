@@ -21,7 +21,7 @@ LLM control (PentestGPT Supervisor, Claude backend) · rules baseline (per-DP he
 
 ## Corpus & labels
 
-Self-generated episodes on known-vulnerable apps/benchmarks (list frozen in blueprint update); decontextualized states; blind independent double labelling (Krasniqi, Rexha, Hamiti; pairwise Cohen κ per DP; third adjudicates). Target: hundreds of instances, per-DP counts fixed after pilot κ.
+Self-generated episodes on known-vulnerable apps/benchmarks (list frozen in blueprint update); decontextualized states; blind independent double labelling (Labeller C, Labeller A, Labeller B; pairwise Cohen κ per DP; third adjudicates). Target: hundreds of instances, per-DP counts fixed after pilot κ.
 
 ## Exclusions / integrity
 

@@ -7,7 +7,7 @@
 
 ## What ran
 
-`make_synthetic_labels` (rexha agree_p=0.85, hamiti 0.75 vs LLM-control) →
+`make_synthetic_labels` (labeller_a agree_p=0.85, labeller_b 0.75 vs LLM-control) →
 synthetic adjudication of 6 disagreements → `ingest_labels` → `run_analysis`.
 
 - Inter-labeler agreement: **Cohen κ = 0.544** (n=19) — deliberately mid-range to exercise adjudication (6/19 needed it). Gold assigned 19/19.

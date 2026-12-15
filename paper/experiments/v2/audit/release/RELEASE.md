@@ -114,7 +114,7 @@ Committed third-party text, by benchmark:
   in 6 blank `labelling-*/answers-<surname>.csv` and 6 `cards-<surname>.md` files.
 - The worst case is `paper/experiments/synthetic-fixtures/`. There, 6 CSVs named
   `SYNTHETIC-answers-<surname>.csv` / `SYNTHETIC-adjudication-<surname>.csv` and 2 agreement reports
-  attach machine-generated "labels" and a kappa (0.526 "rexha~hamiti") to real people's names.
+  attach machine-generated "labels" and a kappa (0.526 "labeller_a~labeller_b") to real people's names.
   `code/make_synthetic_labels.py:20` hard-codes the names.
 - ADR-000 also records that they were listed as co-authors, then that they "contributed no labels ...
   and are not authors". That is an authorship history they did not consent to publish.

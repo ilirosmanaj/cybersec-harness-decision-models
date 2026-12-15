@@ -49,7 +49,11 @@ def check(phase, inst_path=I.OUT, episodes_dir=None, examples_from=None, example
         instr, labels = P.question(r["dp"], cfg["question"], exs)
         url, body = A.build_request(rec["arm"], instr, labels, state, cfg["output"])
         h = schema.digest([url, body])
-        stored = schema.digest([rec["request"]["url"], rec["request"]["body"]])
+        sb = rec["request"]["body"]
+        if isinstance(sb, dict) and sb.get("textfree") is True:  # NYU text kept out of git (v2.textfree)
+            stored = sb["sha256"]
+        else:
+            stored = schema.digest([rec["request"]["url"], sb])
         if h == rec["request_sha256"] == stored:
             ok += 1
         elif rec.get("redacted") and h == stored:

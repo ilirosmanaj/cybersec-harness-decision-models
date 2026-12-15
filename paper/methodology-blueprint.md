@@ -41,7 +41,7 @@ Isolation note: upstream runs agents with `SandboxPolicy.FULL_ACCESS` — all li
 
 ## 5. Ground truth (labelling protocol)
 
-- Labelers: Shqiperim Krasniqi, Blerim Rexha, Enver Hamiti (consent + authorship terms FIRST).
+- Labelers: Labeller C, Labeller A, Labeller B (consent + authorship terms FIRST).
 - Independent double labelling, blind to arm outputs and to each other; disagreements adjudicated by the third labeler.
 - Semantics: expert-judgment truth ("an expert would have picked this").
 - Report pairwise Cohen's κ per DP; target hundreds of instances total, stratified across DPs (power check before freeze: per-DP counts drive CI width).

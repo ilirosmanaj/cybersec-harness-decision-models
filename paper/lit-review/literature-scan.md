@@ -24,7 +24,7 @@ See `decision-models-verified.md` (Microsoft Decision-1, OpenAI Decisions API, T
 
 ## Pillar 5 — Labelling methodology
 
-- Independent double labelling with chance-corrected agreement (Cohen's κ for two raters; Fleiss' κ for 3+) and Landis & Koch interpretation bands are the standard our protocol follows (ADR-000 D5). With three named colleagues (Krasniqi, Rexha, Hamiti), pairwise Cohen κ + a designated adjudicator (or Fleiss κ across all three) are both available; final statistic choice goes in the methodology blueprint. [methodology norms discovery-verified; primary citations (Cohen 1960; Landis & Koch 1977; Fleiss 1971) to pull for the bibliography]
+- Independent double labelling with chance-corrected agreement (Cohen's κ for two raters; Fleiss' κ for 3+) and Landis & Koch interpretation bands are the standard our protocol follows (ADR-000 D5). With three named colleagues (Labeller C, Labeller A, Labeller B), pairwise Cohen κ + a designated adjudicator (or Fleiss κ across all three) are both available; final statistic choice goes in the methodology blueprint. [methodology norms discovery-verified; primary citations (Cohen 1960; Landis & Koch 1977; Fleiss 1971) to pull for the bibliography]
 
 ## Methods sources checked for the November 20 audit
 

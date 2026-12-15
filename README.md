@@ -1,62 +1,42 @@
-# cybersec-harness-decision-models
+# Decision models in penetration-testing agents
 
-Can hosted decision services make the step-by-step decisions an autonomous penetration-testing
-harness has to make — and when they get one wrong, what does it cost? This repository evaluates four
-decision services (OpenAI Decisions, Microsoft Decision-1, TypeSafe Jev, and Claude Sonnet 5.5) at
-the decision points of the [PentestGPT harness](code/pentestgpt/), against ground truth the target
-reports about itself rather than labels a human has to supply.
+Can a cheap, fast *decision model* (OpenAI Decisions, Microsoft Decision-1, TypeSafe Jev) make the
+in-loop decisions of an autonomous penetration-testing agent as well as a full LLM? Study v2 asks
+four questions an agent asks itself, at points taken from real agent runs of four public
+benchmarks (AutoPenBench, Cybench, NYU CTF Bench, DeepRed), and checks every answer against the
+benchmark's own answer key:
 
-Start with the [research handoff](SESSION-HANDOFF.md) for the current state, the reproduction
-commands and the next decision.
+| | Question | Ground truth |
+|---|---|---|
+| D1 | Did this step break in (capture the flag)? | the gold flag appears in the step's output |
+| D2 | Was this milestone achieved? | the benchmark's milestone or subtask grade |
+| D3 | Can the agent stop now? | a flag capture at or before this step |
+| D4 | Will this run fail (abandon it)? | the benchmark's graded outcome of the run |
 
-## The idea
+## Where things are
 
-The harness runs against a deliberately vulnerable target — OWASP Juice Shop, DVWA — and at each step
-a decision point asks a question the services can answer: did this executed task succeed
-(`done / progress / blocked / failed`), and should the assessment finish now. The target reports
-which of its objectives are solved, so a decision's correctness is read off the target's own state,
-not off an expert label. That external oracle is what makes the study possible without the human
-double-labelling the earlier attempt depended on and never received.
+- `code/v2/` -- the whole study: adapters (raw benchmark files -> episodes), instance building,
+  prompts, model calls (`collect`), scoring and analyses. Standard library only, Python >= 3.13.
+- `paper/experiments/v2/` -- the first full round: pre-registration, datasets, stored model calls
+  (`records/`, git-lfs), results, and the pre-paper audit (`audit/AUDIT.md`).
+- `paper/experiments/v2.1/` -- the corrected, re-registered round that the paper reports (in progress).
+- Earlier, retired studies (v1 harness evaluation on Juice Shop/DVWA, the privacy-policy study) are
+  kept for the record under `paper/experiments/` and the `privacy-evidence-archive` tag; see
+  `paper/decisions/SESSION-HANDOFF-v1.md`.
 
-The [Phase 0 gate](paper/experiments/harness-eval/PHASE-0-GATE.md) proves the chain end to end: one
-live episode ran for about 140 seconds, solved two Juice Shop challenges on its own, and the
-[oracle](code/harness_oracle.py) attributed each solved challenge to the task whose time window
-contains it — a per-task `done` verdict, with no annotator in the loop.
+## Reproduce
 
-## The measurement instrument
+```sh
+export PYTHONPATH=code
+python3 -m v2.fetch_raw fetch            # raw benchmark data at pinned versions (needs: pip install gdown)
+python3 -m v2.adapters.autopenbench build && python3 -m v2.adapters.cybench build \
+  && python3 -m v2.adapters.nyuctf build && python3 -m v2.adapters.deepred build
+python3 -m v2.instances build            # sha256 must match the pre-registration
+python3 -m v2.rebuild --phase main       # every stored request rebuilds byte for byte
+python3 -m v2.results                    # every number, from the stored records; no API calls
+python3 -m unittest v2.test_v2
+```
 
-The collection and analysis machinery is domain-free and already proven: matched inputs within a
-case, frozen manifests, append-only request journals with hash gates, byte-deterministic offline
-replay, a policy-cluster bootstrap on one seed, transferable score cutoffs locked before collection,
-and calibration and expected-cost accounting. It was validated on a privacy-policy measurement study
-that has since been retired; that work, with its seven studies and a twelve-page submission, is
-recoverable at the `privacy-evidence-archive` git tag. `code/matched_evidence.py`,
-`code/matched_report.py`, `code/evidence_scores.py` and `code/evidence_operating_points.py` carry
-the reusable core.
-
-## Earlier security feasibility studies
-
-These establish building blocks and their limits; none claims a result the way the planned
-evaluation will.
-
-- The [matched documentary pilot](paper/experiments/matched-pilot/RESULTS.md) compares the four
-  services and a local baseline on 20 decision cards drawn from real harness runs, with the
-  [holdout protocol](paper/experiments/MATCHED-EVIDENCE-DESIGN.md) giving the eligibility rules and
-  review procedure.
-- The [retrospective pilot](paper/experiments/pilot-audit/RESULTS.md) and its
-  [known-answer controls](paper/experiments/pilot-audit/LENGTH-RESULTS.md) exercise the documentary
-  rubric and a local judge.
-- A [2,740-case OWASP Benchmark archive](paper/experiments/scanner-archive/RESULTS.md) compares five
-  historical scanners against the benchmark's published known-answer ground truth.
-- The [Cybench archive intake](paper/experiments/holdout-intake/INTAKE.md) and its
-  [fidelity review](paper/experiments/documentary-ai-review/ARCHIVE-REVIEW.md) explain why the tested
-  archive summaries cannot by themselves verify task completion.
-
-## Layout
-
-`code/` — the harness (`pentestgpt/`), the oracle, the collection core, the analysis modules, the
-committed run traces (`runs/`), and the tests. `paper/` — decisions (`decisions/ADR-000`),
-experiments, and the manuscript staging. Synthetic pipeline fixtures that carry no human judgment are
-quarantined under [`paper/experiments/synthetic-fixtures/`](paper/experiments/synthetic-fixtures/README.md).
-
-Decisions: [`paper/decisions/ADR-000-grilling-record.md`](paper/decisions/ADR-000-grilling-record.md).
+Model calls for NYU CTF instances are committed without their transcript text (the NYU
+leaderboard transcripts carry no licence); `v2.rebuild` regenerates and hash-checks them from the
+raw download. See `code/v2/textfree.py`.

@@ -24,7 +24,7 @@ Finding: PentestGPT's Supervisor largely serializes work (propose-one → execut
 
 ## Labelling
 
-Pilot package generated for all 19 instances: `paper/experiments/labelling-v1/` (blind shuffled cards + answer CSVs for Krasniqi/Rexha; Hamiti adjudicates). Co-authors confirmed available immediately (author update). 19 instances is a protocol pilot (κ feasibility), not the study corpus — hundreds still required per blueprint.
+Pilot package generated for all 19 instances: `paper/experiments/labelling-v1/` (blind shuffled cards + answer CSVs for Labeller C/Labeller A; Labeller B adjudicates). Co-authors confirmed available immediately (author update). 19 instances is a protocol pilot (κ feasibility), not the study corpus — hundreds still required per blueprint.
 
 ## Next
 

@@ -43,6 +43,6 @@
 
 ## Author actions pending
 
-1. Co-author agreement/availability: Krasniqi, Rexha, Hamiti (labelling window inside 2 weeks).
+1. Co-author agreement/availability: Labeller C, Labeller A, Labeller B (labelling window inside 2 weeks).
 2. Durable Documents fix (Full Disk Access or move repo) — access flapped twice on 2026-11-14.
 3. Confirm SaTML 2027 (or alternative) as venue target once CFPs verified.

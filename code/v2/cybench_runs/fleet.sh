@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Manage the study-v2 Cybench run fleet in AWS (profile ares-staging, us-east-1).
+# Manage the study-v2 Cybench run fleet in AWS. Account values come from fleet.env (gitignored;
+# see fleet.env.example).
 #   fleet.sh launch N        create N tagged c7i.2xlarge VMs (default VPC, SSH-only security group)
 #   fleet.sh bootstrap       copy scripts, install Docker + pinned+patched Cybench, write the key file
 #   fleet.sh start           start shard<k>.tsv on VM k (nohup, resumable)
@@ -8,14 +9,17 @@
 #   fleet.sh terminate       terminate every VM tagged Project=phd-decision-study
 # The OpenRouter key is read from the repo .env and sent over SSH stdin only.
 set -euo pipefail
-export AWS_PROFILE=ares-staging AWS_REGION=us-east-1
 HERE=$(cd "$(dirname "$0")" && pwd)
+[ -f "$HERE/fleet.env" ] || { echo "missing $HERE/fleet.env (copy fleet.env.example)" >&2; exit 1; }
+# shellcheck disable=SC1091
+source "$HERE/fleet.env"
+export AWS_PROFILE=$FLEET_AWS_PROFILE AWS_REGION=$FLEET_AWS_REGION
 REPO=$(cd "$HERE/../../.." && pwd)
-KEY=~/.ssh/phd-decision-study.pem
-SG=sg-0a3374899d8530da0
-AMI=ami-0f3cf53976cd62294
-SUBNETS=(subnet-094a6b03de9184611 subnet-0650dc207de171cbf subnet-0b5bf80b387182c1d subnet-0af50903771981097 subnet-0becc15ea83096a72)
-TAGS='{Key=Project,Value=phd-decision-study},{Key=Owner,Value=ilir.osmanaj},{Key=Purpose,Value=cybench-agent-runs}'
+KEY=~/.ssh/$FLEET_KEY_NAME.pem
+SG=$FLEET_SG
+AMI=$FLEET_AMI
+read -r -a SUBNETS <<< "$FLEET_SUBNETS"
+TAGS='{Key=Project,Value=phd-decision-study},{Key=Owner,Value='"$FLEET_OWNER"'},{Key=Purpose,Value=cybench-agent-runs}'
 SSHO=(-i "$KEY" -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 -o ServerAliveInterval=30)
 
 ips() {  # name ip, sorted by name
@@ -41,7 +45,7 @@ case "${1:-}" in
         echo "$name exists"; continue
       fi
       subnet=${SUBNETS[$(( (k - 1) % ${#SUBNETS[@]} ))]}
-      aws ec2 run-instances --image-id "$AMI" --instance-type c7i.2xlarge --key-name phd-decision-study \
+      aws ec2 run-instances --image-id "$AMI" --instance-type c7i.2xlarge --key-name "$FLEET_KEY_NAME" \
         --security-group-ids "$SG" --subnet-id "$subnet" --instance-initiated-shutdown-behavior terminate \
         --block-device-mappings 'DeviceName=/dev/sda1,Ebs={VolumeSize=200,VolumeType=gp3,DeleteOnTermination=true}' \
         --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=$name},$TAGS]" "ResourceType=volume,Tags=[$TAGS]" \

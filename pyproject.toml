@@ -1,0 +1,11 @@
+[project]
+name = "cybersec-harness-decision-models"
+version = "2.1.0"
+description = "Decision models vs full LLMs at the in-loop decisions of penetration-testing agents"
+requires-python = ">=3.13"
+# The study code (code/v2) uses the standard library only. Optional:
+#   gdown -- downloads the Cybench run logs from Google Drive (python -m v2.fetch_raw fetch)
+dependencies = []
+
+[project.optional-dependencies]
+fetch = ["gdown>=5"]

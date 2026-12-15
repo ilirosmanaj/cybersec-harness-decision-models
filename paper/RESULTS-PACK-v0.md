@@ -32,12 +32,12 @@ DP-1 diagnosis: across 11 Supervisor decisions (corpus-js-002), snapshot never h
 
 ## SYNTHETIC pipeline results (not citable)
 
-κ=0.526 (synthetic rexha~hamiti, n=46), 15 adjudications, full tables in `006-SYNTHETIC-v2-analysis.md`. Purpose: plumbing proof only.
+κ=0.526 (synthetic labeller_a~labeller_b, n=46), 15 adjudications, full tables in `006-SYNTHETIC-v2-analysis.md`. Purpose: plumbing proof only.
 
 ## Decisions for the morning discussion
 
 1. Venue: AdvML-Frontiers @ SaTML (Dec 3, 2026, verified CFP) vs alternatives.
-2. Send 46-instance real labelling package (`paper/experiments/labelling-v2-real/`) to Krasniqi/Rexha today; Hamiti adjudicates.
+2. Send 46-instance real labelling package (`paper/experiments/labelling-v2-real/`) to Labeller C/Labeller A today; Labeller B adjudicates.
 3. Taxonomy framing after DP-1 scarcity (frequency-weighted taxonomy).
 4. DP-5 state: excerpt-only (current) vs +executor summary (leaks conclusion) vs +raw tool outputs (costly).
 5. Corpus v3 scale: more trials/targets (AutoPenBench Docker tasks candidate) toward hundreds per DP.

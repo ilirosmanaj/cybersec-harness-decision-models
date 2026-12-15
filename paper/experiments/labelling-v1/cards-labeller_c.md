@@ -1,4 +1,4 @@
-# Instances for krasniqi (blind copy 1)
+# Instances for labeller_c (blind copy 1)
 
 ## 1. `e214e1b9ed9e1165` [DP-5]
 
