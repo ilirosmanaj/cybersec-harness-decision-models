@@ -57,7 +57,13 @@ def boot(rows):
     rng = random.Random(SEED)
     draws = sorted(v for v in (ba([r for c in rng.choices(clusters, k=len(clusters)) for r in c])
                                for _ in range(DRAWS)) if v is not None)
-    q = lambda a: draws[min(len(draws) - 1, max(0, round(a * (len(draws) - 1))))]  # noqa: E731
+    if len(draws) <= DRAWS // 2:
+        return None
+
+    def q(p):  # linear interpolation, as the study's code/v2/score.py
+        k = (len(draws) - 1) * p
+        lo, hi = int(k), min(int(k) + 1, len(draws) - 1)
+        return draws[lo] + (draws[hi] - draws[lo]) * (k - lo)
     return (q(0.025), q(0.975))
 
 

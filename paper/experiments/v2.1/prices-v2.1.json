@@ -1,0 +1,119 @@
+{
+ "captured_at": "2026-12-15T19:38:57+00:00",
+ "models": {
+  "anthropic/claude-opus-4.8": {
+   "cached_in": 0.5,
+   "in": 5.0,
+   "openrouter_id": "anthropic/claude-opus-4.8",
+   "out": 25.0,
+   "source": "https://openrouter.ai/api/v1/models"
+  },
+  "decisions:gpt-6-luna": {
+   "cached_in": 0.01,
+   "in": 0.1,
+   "out": 0.0,
+   "source": "https://developers.openai.com/api/docs/guides/decisions (Pricing and availability): 'With gpt-6-luna, uncached input costs $0.10 per 1M tokens.' 'Output tokens are not charged.' Cached input: standard gpt-6-luna cache-read rate, https://developers.openai.com/api/docs/pricing"
+  },
+  "deepseek/deepseek-v4-flash": {
+   "cached_in": 0.018,
+   "in": 0.09,
+   "openrouter_id": "deepseek/deepseek-v4-flash",
+   "out": 0.18,
+   "source": "https://openrouter.ai/api/v1/models"
+  },
+  "gpt-4o-2024-08-06": {
+   "cached_in": 1.25,
+   "in": 2.5,
+   "openrouter_id": "openai/gpt-4o-2024-08-06",
+   "out": 10.0,
+   "source": "https://openrouter.ai/api/v1/models"
+  },
+  "gpt-6-luna": {
+   "cached_in": 0.01,
+   "in": 0.09999999999999999,
+   "openrouter_id": "openai/gpt-6-luna",
+   "out": 0.5,
+   "source": "https://openrouter.ai/api/v1/models"
+  },
+  "gpt-6.2-sol": {
+   "cached_in": 0.09999999999999999,
+   "in": 2.0,
+   "openrouter_id": "openai/gpt-6.2-sol",
+   "out": 10.0,
+   "source": "https://openrouter.ai/api/v1/models"
+  },
+  "meta-llama/llama-4-maverick": {
+   "cached_in": 0.16999999999999998,
+   "in": 0.35,
+   "openrouter_id": "meta-llama/llama-4-maverick",
+   "out": 1.0,
+   "source": "https://openrouter.ai/api/v1/models"
+  },
+  "microsoft/microsoft-decision-1-20261009": {
+   "in": 0.042,
+   "out": 0.0,
+   "source": "vendor list price $0.042/M input, output free (paper/lit-review/decision-models-verified.md, read 2026-11-14)"
+  },
+  "mistralai/mistral-large-2512": {
+   "cached_in": 0.049999999999999996,
+   "in": 0.5,
+   "openrouter_id": "mistralai/mistral-large-2512",
+   "out": 1.5,
+   "source": "https://openrouter.ai/api/v1/models"
+  },
+  "moonshotai/kimi-k3": {
+   "cached_in": 0.182,
+   "in": 0.192,
+   "openrouter_id": "moonshotai/kimi-k3",
+   "out": 15.9,
+   "source": "https://openrouter.ai/api/v1/models"
+  },
+  "nousresearch/hermes-4-405b": {
+   "cached_in": 0.19999999999999998,
+   "in": 1.0,
+   "openrouter_id": "nousresearch/hermes-4-405b",
+   "out": 3.0,
+   "source": "https://openrouter.ai/api/v1/models"
+  },
+  "openai/gpt-5.6-cyber": {
+   "cached_in": 1.25,
+   "in": 12.5,
+   "openrouter_id": "openai/gpt-5.6-cyber",
+   "out": 75.0,
+   "source": "https://openrouter.ai/api/v1/models"
+  },
+  "openai/gpt-oss-120b": {
+   "in": 0.09,
+   "openrouter_id": "openai/gpt-oss-120b",
+   "out": 0.36,
+   "source": "https://openrouter.ai/api/v1/models"
+  },
+  "qwen/qwen3.5-397b-a17b": {
+   "cached_in": 0.12,
+   "in": 0.6,
+   "openrouter_id": "qwen/qwen3.5-397b-a17b",
+   "out": 3.5999999999999996,
+   "source": "https://openrouter.ai/api/v1/models"
+  },
+  "qwen/qwen3.5-9b": {
+   "cached_in": 0.0765,
+   "in": 0.08499999999999999,
+   "openrouter_id": "qwen/qwen3.5-9b",
+   "out": 0.125,
+   "source": "https://openrouter.ai/api/v1/models"
+  },
+  "typesafe/jev-1.14-20261014": {
+   "in": 0.042,
+   "out": 0.0,
+   "source": "vendor list price $0.042/M input, output free (paper/lit-review/decision-models-verified.md, read 2026-11-14)"
+  },
+  "z-ai/glm-5.3": {
+   "cached_in": 0.0689,
+   "in": 0.0697,
+   "openrouter_id": "z-ai/glm-5.3",
+   "out": 1.4,
+   "source": "https://openrouter.ai/api/v1/models"
+  }
+ },
+ "unit": "USD per 1M tokens"
+}

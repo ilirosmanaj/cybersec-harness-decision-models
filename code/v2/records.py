@@ -100,11 +100,19 @@ def spent(phase, root=ROOT):
     return sum((r.get("cost_usd") or 0.0) for r in iter_records(phase, None, root))
 
 
+def order(rec):
+    """Sort key for the attempts of one (arm, case, config): the final record is the highest attempt,
+    then the latest start. (v2 took the last one in file order, which ``pack`` can reshuffle.)"""
+    return (rec.get("attempt") or 0, rec.get("t_start") or "")
+
+
 def final(phase=None, arm=None, root=ROOT):
-    """The last record per (arm, case_id, config) -- what scoring reads."""
+    """The final record per (arm, case_id, config) -- what scoring reads."""
     out = {}
     for r in iter_records(phase, arm, root):
-        out[(r["arm"], r["case_id"], config_key(r["config"]))] = r
+        k = (r["arm"], r["case_id"], config_key(r["config"]))
+        if k not in out or order(r) >= order(out[k]):
+            out[k] = r
     return out
 
 

@@ -556,7 +556,7 @@ class V21FixesTest(unittest.TestCase):
 
     def test_cascade_escalates_below_tau(self):
         from v2 import cascade
-        rows = [("t1", True, True, 0.9, True, 0.001, 0.01), ("t2", False, True, 0.55, False, 0.001, 0.01)]
+        rows = [("t1", "all", True, True, 0.9, True, 0.001, 0.01), ("t2", "all", False, True, 0.55, False, 0.001, 0.01)]
         self.assertEqual(cascade.at(rows, 0.0)["bal_acc"], 0.5)        # decision model alone
         r = cascade.at(rows, 0.6)                                       # the unsure case goes to the LLM
         self.assertEqual((r["bal_acc"], r["escalated"]), (1.0, 0.5))
@@ -635,3 +635,25 @@ class V21AnalysisTest(unittest.TestCase):
         out = m.score(cases, preds)["D1"]
         self.assertEqual((out["balanced_accuracy"], out["coverage"]), (1.0, 0.75))
         self.assertEqual(out["balanced_accuracy_nonanswers_wrong"], 0.75)
+
+
+class V21CollectTest(unittest.TestCase):
+    def test_interleaved_order_is_case_major(self):
+        rows = [{"case_id": "a"}, {"case_id": "b"}]
+        jobs = {arm: [(("full", "plain", "label"), r, None) for r in rows] for arm in ("x", "y", "z")}
+        order = C.interleaved_order(rows, jobs)
+        self.assertEqual([j[1]["case_id"] for _, j in order], ["a"] * 3 + ["b"] * 3)
+        self.assertEqual(sorted(a for a, _ in order[:3]), ["x", "y", "z"])
+
+    def test_fixed_cards_keep_examples_off_tuning_tasks(self):
+        from v2 import cards
+        if not cards.OUT.exists() or not I.OUT.exists():
+            self.skipTest("no built instances")
+        d = cards.load()
+        rows = {r["case_id"]: r for r in I.read()}
+        for dp, ex in d["examples"].items():
+            ex_tasks = {rows[c]["task_id"] for c in ex}
+            tune_tasks = {rows[c]["task_id"] for c in d["tune"] if rows[c]["dp"] == dp}
+            self.assertFalse(ex_tasks & tune_tasks)
+            self.assertEqual({rows[c]["label"] for c in ex}, {"yes", "no"})
+        self.assertTrue(all(rows[c]["split"] == "dev" for c in d["tune"]))

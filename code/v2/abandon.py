@@ -208,8 +208,7 @@ def main(argv=None):
          "Exploratory, following `ABANDON-THRESHOLD-PLAN.md` (committed before any of this was computed). "
          "The threshold τ is chosen on the dev split only and then applied unchanged. *Saved* = share of the "
          "perfect-predictor ceiling of doomed-run steps; *killed* = share of winning runs stopped. "
-         "Intervals: 95%, task-clustered bootstrap. A random controller that stops runs at their first "
-         "checkpoint saves and kills the same share.", ""]
+         "Intervals: 95%, task-clustered bootstrap.", ""]
     for target in TARGETS:
         L += [f"## Target: at most {target:.0%} of winning runs killed (on dev)", "",
               "| Model | τ (dev) | Dev: killed / saved | Test: killed [CI] | Test: saved [CI] | Test: $ saved | "
@@ -225,11 +224,16 @@ def main(argv=None):
                      f"{_pct(t['own']['saved_share'])} {_ci(t['own_ci'][1])} |")
         L.append("")
     L += ["## Compared with the pre-registered first-abandon controller (test)", "",
-          "| Model | First abandon: killed / saved | Threshold (5% target): killed / saved | "
-          "Best possible on the test curve at ≤5% killed (upper bound, tuned on test) |", "|---|---:|---:|---:|"]
+          "Random stopping stops the same share of runs as the first-abandon controller, each at its first "
+          "checkpoint and blind to the outcome, so in expectation it kills and saves that same share. A perfect "
+          "predictor kills 0% and saves 100%.", "",
+          "| Model | First abandon: killed / saved | Random, same stop rate: killed / saved | Perfect: killed / saved | "
+          "Threshold (5% target): killed / saved | "
+          "Best possible on the test curve at ≤5% killed (upper bound, tuned on test) |", "|---|---:|---:|---:|---:|---:|"]
     for arm in MODELS:
         fa, t = res[arm]["first_abandon_test"], res[arm]["targets"][str(TARGETS[0])]["test"]
         L.append(f"| {F.SHORT[arm]} | {_pct(fa['killed_share'])} / {_pct(fa['saved_share'])} | "
+                 f"{_pct(fa['stop_share'])} / {_pct(fa['stop_share'])} | 0% / 100% | "
                  f"{_pct(t['killed_share'])} / {_pct(t['saved_share'])} | {_pct(res[arm]['test_upper_bound_at_5pct'])} |")
     t0 = next(iter(res.values()))["targets"][str(TARGETS[0])]["test"]
     L += ["", f"Test runs with every checkpoint answered: {t0['runs']} ({t0['doomed']} failing, {t0['solved']} winning). "

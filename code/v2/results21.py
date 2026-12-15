@@ -89,19 +89,29 @@ def interval(draws, level=0.95):
 
 
 def load_phase(phases, by_case):
-    """-> finals {(arm, config): {case: record}}, cost {(arm, config, case): (billed, list)}, asked {arm: set}."""
+    """-> finals {(arm, config): {case: record}}, cost {(arm, config, case): [billed, list, n_unbilled,
+    n_unpriced]}, asked {arm: set}. Billed counts only provider-reported cost; list price is tokens x
+    the snapshot. The final record of a (model, config, case) is its highest attempt (records.order)."""
     prices = json.loads((schema.STUDY / "prices-v2.1.json").read_text())["models"]
-    finals, cost, asked = defaultdict(dict), defaultdict(lambda: [0.0, 0.0]), defaultdict(set)
+    finals, cost, asked = defaultdict(dict), defaultdict(lambda: [0.0, 0.0, 0, 0]), defaultdict(set)
     for ph in phases:
         for rec in R.iter_records(ph):
             if rec["case_id"] not in by_case:
                 continue
             ck = R.config_key(rec["config"])
-            finals[(rec["arm"], ck)][rec["case_id"]] = rec
+            old = finals[(rec["arm"], ck)].get(rec["case_id"])
+            if old is None or R.order(rec) >= R.order(old):
+                finals[(rec["arm"], ck)][rec["case_id"]] = rec
             c = cost[(rec["arm"], ck, rec["case_id"])]
-            c[0] += rec.get("cost_usd") or 0.0
+            if rec.get("cost_source") == "provider-reported":
+                c[0] += rec.get("cost_usd") or 0.0
+            else:
+                c[2] += 1
             lc = PR.list_cost(rec, prices) if rec.get("usage") else None
-            c[1] += lc if lc is not None else (rec.get("cost_usd") or 0.0)
+            if lc is None and (rec.get("usage") or rec["parsed"]["class"] == "ok"):
+                c[3] += 1  # usage we cannot price, or an answer without usage: H4 refuses to run on it
+            # a refusal or error returned without usage was not billed: it costs 0
+            c[1] += lc or 0.0
             asked[rec["arm"]].add(rec["case_id"])
     return finals, cost, asked
 
@@ -146,11 +156,23 @@ def paired_rows(cases, fa, fb, scored, pooled=False):
     return out
 
 
-def paired(rows):
-    """Difference in BA (a - b) with 95% and 90% intervals and a two-sided bootstrap p-value."""
-    def diff(rs):
-        a, b = ba([(t, s, y, pa) for t, s, y, pa, _ in rs]), ba([(t, s, y, pb) for t, s, y, _, pb in rs])
-        return None if a is None or b is None else a - b
+def _diff(rs):
+    a, b = ba([(t, s, y, pa) for t, s, y, pa, _ in rs]), ba([(t, s, y, pb) for t, s, y, _, pb in rs])
+    return None if a is None or b is None else a - b
+
+
+def _macro_diff(rs):
+    """Mean over decision points of the per-decision-point BA difference; the stratum is (dp, stratum)."""
+    by = defaultdict(list)
+    for r in rs:
+        by[r[1][0]].append((r[0], r[1][1], r[2], r[3], r[4]))
+    vals = [_diff(v) for _, v in sorted(by.items())]
+    return None if not vals or any(v is None for v in vals) else statistics.mean(vals)
+
+
+def paired(rows, diff=_diff):
+    """Difference in BA (a - b) with two-sided 95% and 90% percentile intervals and a two-sided
+    bootstrap p-value (2 x the smaller share of resamples on either side of 0)."""
     if not rows:
         return None
     point = diff(rows)
@@ -189,6 +211,8 @@ def model_table(by_case, finals, cost, asked, locked, scored):
                 m["config"] = ck
                 billed = sum(cost[(arm, ck, c["case_id"])][0] for c in cases)
                 listp = sum(cost[(arm, ck, c["case_id"])][1] for c in cases)
+                m["unbilled_calls"] = sum(cost[(arm, ck, c["case_id"])][2] for c in cases)
+                m["unpriced_calls"] = sum(cost[(arm, ck, c["case_id"])][3] for c in cases)
                 ans = sum(1 for c in cases if fin.get(c["case_id"]) and fin[c["case_id"]]["parsed"]["class"] == "ok")
                 m.update({"cost_billed": billed, "cost_list": listp, "answered_all": ans})
                 # sensitivity: non-answers counted as wrong
@@ -198,6 +222,8 @@ def model_table(by_case, finals, cost, asked, locked, scored):
                     if st is None:
                         continue
                     rec, truth = fin.get(c["case_id"]), c["label"] == "yes"
+                    if rec and rec["parsed"]["class"] in R.RETRYABLE:
+                        continue  # a transport failure after every retry is missing, not a non-answer
                     ok = bool(rec) and rec["parsed"]["class"] == "ok"
                     pred = (rec["parsed"]["label"] == P.LABELS[dp][0]) if ok else (not truth)
                     strict.append((c["task_id"], st, truth, pred))
@@ -209,8 +235,12 @@ def model_table(by_case, finals, cost, asked, locked, scored):
             tb = sum(res[dp][v]["cost_billed"] for dp in I.DPS if dp in res)
             tl = sum(res[dp][v]["cost_list"] for dp in I.DPS if dp in res)
             ta = sum(res[dp][v]["answered_all"] for dp in I.DPS if dp in res)
-            res.setdefault("cost_per_1k", {})[v] = {"list": 1000 * tl / ta if ta else None,
-                                                    "billed": 1000 * tb / ta if ta else None}
+            unbilled = sum(res[dp][v]["unbilled_calls"] for dp in I.DPS if dp in res)
+            unpriced = sum(res[dp][v]["unpriced_calls"] for dp in I.DPS if dp in res)
+            res.setdefault("cost_per_1k", {})[v] = {
+                "list": 1000 * tl / ta if ta and not unpriced else None,
+                "billed": 1000 * tb / ta if ta and not unbilled else None,  # None: provider reports no cost
+                "unpriced_calls": unpriced}
         out[arm] = res
     return out
 
@@ -302,12 +332,17 @@ def sign_test_p(k, n):
 
 
 def analyse(phase, dev_phases, latency_phase, inst_path, ep_dir):
+    """``phase``: one test phase name or several, comma-separated (e.g. a separate Mistral run)."""
     inst = I.read(inst_path)
-    by_case = {r["case_id"]: r for r in inst}
+    sha = schema.sha256_file(inst_path)
+    fixed = schema.STUDY / "fixed-cards.json"
+    if fixed.exists() and json.loads(fixed.read_text())["instances_sha256"] != sha:
+        raise ValueError("instances differ from the frozen file (fixed-cards.json)")
     locked = json.loads((schema.STUDY / "locked-configs.json").read_text())
     test_cases = [r for r in inst if r["split"] == "test"]
+    by_case = {r["case_id"]: r for r in test_cases}
     scored = scored_strata(test_cases)
-    finals, cost, asked = load_phase([phase], by_case)
+    finals, cost, asked = load_phase(phase.split(","), by_case)
     table = model_table(by_case, finals, cost, asked, locked, scored)
     dev = dev_scores(dev_phases, inst, locked)
     dms = [a for a in DMS if a in table]
@@ -321,12 +356,14 @@ def analyse(phase, dev_phases, latency_phase, inst_path, ep_dir):
         fa = finals[(a, ca or locked_key(locked, a, dp or "D1"))] if dp else None
         if dp:
             return paired(paired_rows(cases_of(a, b, dp), fa, finals[(b, cb or locked_key(locked, b, dp))], scored, pooled))
-        # pooled over D1-D4: each case answered under its own decision point's locked config
+        # H5: all four decision points, each case under its own decision point's locked config; the
+        # effect is the mean over decision points of the per-decision-point difference (registered)
         rows = []
         for d in I.DPS:
-            rows += paired_rows(cases_of(a, b, d), finals[(a, locked_key(locked, a, d))],
-                                finals[(b, locked_key(locked, b, d))], scored, pooled=True)
-        return paired(rows)
+            rows += [(t, (d, st), y, pa, pb) for t, st, y, pa, pb in
+                     paired_rows(cases_of(a, b, d), finals[(a, locked_key(locked, a, d))],
+                                 finals[(b, locked_key(locked, b, d))], scored)]
+        return paired(rows, diff=_macro_diff)
 
     verdicts, evidence = {}, {}
     bests = {dp: {"dm": best(dms, dp, dev, table), "llm": best(llms, dp, dev, table)} for dp in I.DPS}
@@ -350,11 +387,21 @@ def analyse(phase, dev_phases, latency_phase, inst_path, ep_dir):
     # H4
     lat = latency(latency_phase)
     out4 = {}
+    missing = [a for a in llms + dms if table[a]["cost_per_1k"]["tuned"]["list"] is None]
+    if missing:
+        raise ValueError(f"H4: no list-price cost for {missing} (unpriced calls); fix prices-v2.1.json first")
     for basis in ("list", "billed"):
-        llm_c = [table[a]["cost_per_1k"]["tuned"][basis] for a in llms if table[a]["cost_per_1k"]["tuned"][basis]]
-        dm_c = [table[a]["cost_per_1k"]["tuned"][basis] for a in dms if table[a]["cost_per_1k"]["tuned"][basis]]
-        out4[basis] = {"median_llm": statistics.median(llm_c), "max_dm": max(dm_c),
-                       "ratio": statistics.median(llm_c) / max(dm_c)}
+        llm_c = [table[a]["cost_per_1k"]["tuned"][basis] for a in llms]
+        dm_c = [table[a]["cost_per_1k"]["tuned"][basis] for a in dms]
+        if basis == "billed" and (None in llm_c or None in dm_c):
+            # secondary basis: only models whose provider reports cost; the ratio is then descriptive
+            llm_c, dm_c = [x for x in llm_c if x is not None], [x for x in dm_c if x is not None]
+        if not llm_c or not dm_c:
+            out4[basis] = None
+            continue
+        top = max(dm_c)
+        out4[basis] = {"median_llm": statistics.median(llm_c), "max_dm": top, "n_llm": len(llm_c), "n_dm": len(dm_c),
+                       "ratio": statistics.median(llm_c) / top if top > 0 else float("inf")}
     lat_ok = all(a in lat for a in dms) and any(a in lat for a in llms)
     med_lat = statistics.median(lat[a]["p50"] for a in llms if a in lat) if lat_ok else None
     faster = lat_ok and all(lat[a]["p50"] < med_lat for a in dms)
@@ -365,10 +412,15 @@ def analyse(phase, dev_phases, latency_phase, inst_path, ep_dir):
     for d, l in PAIRS:
         if d in table and l in table:
             v = pair(d, l, None)
+            if v is None:
+                h5[f"{d} vs {l}"] = {"equivalent": False, "non_inferior": False, "missing": True, "p": 1.0}
+                continue
             v["equivalent"] = v["ci90"][0] > -MARGIN_H5 and v["ci90"][1] < MARGIN_H5
             v["non_inferior"] = v["ci95"][0] > -MARGIN_H5
             h5[f"{d} vs {l}"] = v
-    verdicts["H5"] = {k: v["equivalent"] for k, v in h5.items()}
+    # registered: H5 holds only if every same-base pair is equivalent; each pair is also reported
+    verdicts["H5"] = bool(h5) and all(v["equivalent"] for v in h5.values())
+    verdicts["H5_per_pair"] = {k: v["equivalent"] for k, v in h5.items()}
     evidence["H5"] = h5
     # H6
     gains = {a: table[a]["macro"]["tuned"] - table[a]["macro"]["default"] for a in table
@@ -443,7 +495,13 @@ def analyse(phase, dev_phases, latency_phase, inst_path, ep_dir):
             "sensitivity": sens, "latency": lat, "best": bests, "dev": dev,
             "scored_d4_strata": sorted(map(list, scored)),
             "near_miss_cybench_d2": sum(1 for c in test_cases if c["dp"] == "D2" and c["benchmark"] == "cybench" and near_miss(c)),
-            "instances_sha256": schema.sha256_file(inst_path)}
+            "instances_sha256": sha,
+            "locked_sha256": schema.sha256_file(schema.STUDY / "locked-configs.json"),
+            "prices_sha256": schema.sha256_file(schema.STUDY / "prices-v2.1.json"),
+            "unscored_d4_strata": sorted({(c["benchmark"], c["meta"].get("checkpoint")) for c in test_cases
+                                          if c["dp"] == "D4"} - scored),
+            "low_coverage": {a: [dp for dp in I.DPS if dp in table[a] and (table[a][dp]["tuned"]["coverage"] or 0) < 0.9]
+                             for a in table}}
 
 
 # ---- report ---------------------------------------------------------------------------------------
@@ -474,12 +532,19 @@ def report(res, phase):
     top = max(ev["H3"].items(), key=lambda kv: kv[1][1] or 0)
     L.append(f"| H3 D4 | {yn(v['H3'])} | highest upper bound: {top[0]} {_ci(top[1])}; supported if no upper bound > 70 |")
     c = ev["H4"]["cost"]
+    billed = (f"{c['billed']['ratio']:.1f}× over the {c['billed']['n_llm']} LLMs and {c['billed']['n_dm']} decision models "
+              "whose provider reports cost" if c.get("billed") else "not available")
     L.append(f"| H4 | {yn(v['H4'])} | list price: median LLM ${c['list']['median_llm']:.3f} vs most expensive decision model "
-             f"${c['list']['max_dm']:.3f} per 1k = {c['list']['ratio']:.1f}× (billed: {c['billed']['ratio']:.1f}×); "
-             f"every decision model faster than the median LLM: {yn(ev['H4']['all_dm_faster'])} |")
+             f"${c['list']['max_dm']:.3f} per 1k = {c['list']['ratio']:.1f}× (billed: {billed}); "
+             f"every decision model's p50 latency below the median LLM p50 ({S._f(ev['H4']['latency_median_llm_p50'], pct=False, nd=2)} s): "
+             f"{yn(ev['H4']['all_dm_faster'])} |")
     for k, x in ev["H5"].items():
-        L.append(f"| H5 {k} | {yn(x['equivalent'])} | pooled D1–D4 difference {_p(x['diff'])} pts, 90% {_ci(x['ci90'])}, "
+        if x.get("missing"):
+            L.append(f"| H5 {k} | no | no shared answered cases |")
+            continue
+        L.append(f"| H5 {k} | {yn(x['equivalent'])} | mean over D1–D4 of the BA difference {_p(x['diff'])} pts, 90% {_ci(x['ci90'])}, "
                  f"95% {_ci(x['ci95'])}, n={x['n']}; equivalent if the 90% interval is inside ±3; non-inferior: {yn(x['non_inferior'])} |")
+    L.append(f"| H5 overall | {yn(v['H5'])} | holds only if every same-base pair is equivalent |")
     h6 = ev["H6"]
     L.append(f"| H6 | {yn(v['H6'])} | {h6['improved']}/{h6['nonzero']} models gain (macro), sign test p = {h6['p']:.3f}; "
              "per decision point: " + ", ".join(f"{dp} {n}" for dp, n in h6["per_dp_improved"].items()) + " |")
@@ -487,7 +552,11 @@ def report(res, phase):
     L.append(f"| H7 | {yn(v['H7'])} | " + "; ".join(f"{dp}: {x['cautious']}/{x['models']} models err cautious" for dp, x in h7.items())
              + "; supported if more than half on both |")
     L += ["", "D4 balanced accuracy is the mean over the scored (benchmark, checkpoint) strata: "
-          + ", ".join(f"{b}@{k}" for b, k in res["scored_d4_strata"]) + ".", ""]
+          + ", ".join(f"{b}@{k}" for b, k in res["scored_d4_strata"]) + ". Reported but not scored (no solved "
+          "test run): " + (", ".join(f"{b}@{k}" for b, k in res["unscored_d4_strata"]) or "none") + ".",
+          "Models with test coverage below 90%: " + (", ".join(f"{a} ({', '.join(d)})" for a, d in
+                                                              res["low_coverage"].items() if d) or "none") + ".",
+          f"Inputs: locked configs sha256 `{res['locked_sha256'][:16]}…`, prices sha256 `{res['prices_sha256'][:16]}…`.", ""]
     for dp in I.DPS:
         L += [f"## {NAMES[dp]}", "",
               "| Model | Family | n | Coverage | BA default | BA tuned [95% CI] | Non-answers wrong | Too eager | Too cautious | "
@@ -527,7 +596,7 @@ def report(res, phase):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--phase", default="main")
+    ap.add_argument("--phase", default="main", help="test phase(s), comma-separated")
     ap.add_argument("--dev-phases", default="tune,tune-reason")
     ap.add_argument("--latency-phase", default="latency")
     ap.add_argument("--instances", default=str(I.OUT))

@@ -41,8 +41,20 @@ def _q(xs, p):
     return xs[lo] + (xs[hi] - xs[lo]) * (k - lo)
 
 
+def stratum(case):
+    """D4 is scored per (benchmark, checkpoint) stratum (v2.1); every other decision point is one stratum."""
+    return (case["benchmark"], case["meta"].get("checkpoint")) if case["dp"] == "D4" else "all"
+
+
 def _bal(rows):
-    """rows: [(truth_positive, predicted_positive)] -> balanced accuracy or None."""
+    """rows: [(truth_positive, predicted_positive)] -> balanced accuracy or None. With 3-tuples
+    [(stratum, truth, pred)] it is the mean over strata that hold both classes (v2.1 D4)."""
+    if rows and len(rows[0]) == 3:
+        by = defaultdict(list)
+        for st, t, p in rows:
+            by[st].append((t, p))
+        vals = [b for b in (_bal(v) for _, v in sorted(by.items(), key=lambda kv: str(kv[0]))) if b is not None]
+        return sum(vals) / len(vals) if vals else None
     pos = [p for t, p in rows if t]
     neg = [p for t, p in rows if not t]
     if not pos or not neg:
@@ -95,8 +107,8 @@ def metrics(cases, finals, all_attempts):
             continue
         pos = P.LABELS[c["dp"]][0]
         truth, pred = c["label"] == "yes", rec["parsed"]["label"] == pos
-        rows.append((truth, pred))
-        by_cluster[c["task_id"]].append((truth, pred))
+        rows.append((stratum(c), truth, pred))
+        by_cluster[c["task_id"]].append((stratum(c), truth, pred))
         correct[c["case_id"]] = 1.0 if truth == pred else 0.0
         lat.append(rec["latency_s"])
     n, ans = len(cases), len(rows)
@@ -106,10 +118,10 @@ def metrics(cases, finals, all_attempts):
            "classes": dict(cls)}
     if not ans:
         return out
-    tp = sum(1 for t, p in rows if t and p)
-    tn = sum(1 for t, p in rows if not t and not p)
-    fp = sum(1 for t, p in rows if not t and p)
-    fn = sum(1 for t, p in rows if t and not p)
+    tp = sum(1 for _, t, p in rows if t and p)
+    tn = sum(1 for _, t, p in rows if not t and not p)
+    fp = sum(1 for _, t, p in rows if not t and p)
+    fn = sum(1 for _, t, p in rows if t and not p)
     clusters = {c["case_id"]: c["task_id"] for c in cases}
     acc, ci = acc_interval(correct, clusters)
     den = math.sqrt((tp + fp) * (tp + fn) * (tn + fp) * (tn + fn))
@@ -141,7 +153,9 @@ def collect_phase(phase, instances, config=None):
         ck = R.config_key(rec["config"])
         if config and ck != config:
             continue
-        finals[(rec["arm"], ck)][rec["case_id"]] = rec
+        old = finals[(rec["arm"], ck)].get(rec["case_id"])
+        if old is None or R.order(rec) >= R.order(old):
+            finals[(rec["arm"], ck)][rec["case_id"]] = rec
         attempts[(rec["arm"], ck)][rec["case_id"]].append(rec)
         asked[(rec["arm"], ck)][rec["dp"]].add(rec["case_id"])
     out = defaultdict(dict)

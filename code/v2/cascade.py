@@ -7,7 +7,10 @@ reports, at that tau, the balanced accuracy, the cost per 1,000 decisions (the d
 every case plus the LLM call for escalated cases, every attempt counted) and the share escalated,
 together with the whole test curve over tau.
 
-Only cases that both models answered under their locked configurations are used.
+Cases the LLM answered under its locked configuration are used. A case the decision model did not
+answer (or answered without a probability) is always escalated. Cost is at list price
+(``prices-v2.1.json``), every attempt counted; D4 balanced accuracy is the mean over its
+(benchmark, checkpoint) strata, as everywhere in v2.1.
 
     python3 -m v2.cascade [--dev-phases tune,tune-reason] [--test-phase main]
 """
@@ -19,6 +22,7 @@ from pathlib import Path
 
 from v2 import arms as A
 from v2 import instances as I
+from v2 import prices as PR
 from v2 import prompts as P
 from v2 import records as R
 from v2 import schema
@@ -30,49 +34,51 @@ MARGIN = 0.01
 def load(phases, wanted):
     """-> {(arm, case_id): (final record, total cost of every attempt)} for each arm's wanted config.
     wanted: {(arm, dp): config_key}."""
+    prices = json.loads((schema.STUDY / "prices-v2.1.json").read_text())["models"]
     fin, cost = {}, defaultdict(float)
     for ph in phases:
         for rec in R.iter_records(ph):
             if wanted.get((rec["arm"], rec["dp"])) != R.config_key(rec["config"]):
                 continue
             k = (rec["arm"], rec["case_id"])
-            fin[k] = rec
-            cost[k] += rec.get("cost_usd") or 0.0
+            if k not in fin or R.order(rec) >= R.order(fin[k]):
+                fin[k] = rec
+            lc = PR.list_cost(rec, prices) if rec.get("usage") else None
+            cost[k] += lc if lc is not None else (rec.get("cost_usd") or 0.0)
     return {k: (v, cost[k]) for k, v in fin.items()}
 
 
 def rows_for(dm, llm, dp, cases, data):
-    """[(task, truth, dm_pred, dm_conf, llm_pred, dm_cost, llm_cost)] on cases both answered."""
+    """[(task, stratum, truth, dm_pred, dm_conf, llm_pred, dm_cost, llm_cost)] on cases the LLM answered.
+    A decision-model non-answer gets confidence -1, so it is escalated at every tau > 0."""
     pos = P.LABELS[dp][0]
     out = []
     for c in cases:
         a, b = data.get((dm, c["case_id"])), data.get((llm, c["case_id"]))
-        if not a or not b or a[0]["parsed"]["class"] != "ok" or b[0]["parsed"]["class"] != "ok":
+        if not a or not b or b[0]["parsed"]["class"] != "ok":
             continue
-        lab = a[0]["parsed"]["label"]
-        conf = (a[0]["parsed"].get("probabilities") or {}).get(lab)
-        if conf is None:
-            continue
-        out.append((c["task_id"], c["label"] == "yes", lab == pos, float(conf), b[0]["parsed"]["label"] == pos,
-                    a[1], b[1]))
+        lab = a[0]["parsed"].get("label") if a[0]["parsed"]["class"] == "ok" else None
+        conf = (a[0]["parsed"].get("probabilities") or {}).get(lab) if lab else None
+        out.append((c["task_id"], S.stratum(c), c["label"] == "yes", lab == pos,
+                    -1.0 if conf is None else float(conf), b[0]["parsed"]["label"] == pos, a[1], b[1]))
     return out
 
 
 def at(rows, tau):
     """Balanced accuracy, cost per 1k and escalation share of the cascade at tau."""
-    preds = [(t, lp if conf < tau else dp_) for _, t, dp_, conf, lp, _, _ in rows]
-    esc = sum(1 for r in rows if r[3] < tau)
-    cost = sum(r[5] + (r[6] if r[3] < tau else 0.0) for r in rows)
+    preds = [(st, t, lp if conf < tau else dp_) for _, st, t, dp_, conf, lp, _, _ in rows]
+    esc = sum(1 for r in rows if r[4] < tau)
+    cost = sum(r[6] + (r[7] if r[4] < tau else 0.0) for r in rows)
     return {"bal_acc": S._bal(preds), "cost_per_1k": 1000 * cost / len(rows) if rows else None,
             "escalated": esc / len(rows) if rows else None}
 
 
 def taus(rows):
-    return sorted({r[3] for r in rows} | {1.0 + 1e-9})
+    return sorted({r[4] for r in rows if r[4] >= 0} | {1.0 + 1e-9})
 
 
 def choose_tau(dev_rows):
-    llm_alone = S._bal([(r[1], r[4]) for r in dev_rows])
+    llm_alone = S._bal([(r[1], r[2], r[5]) for r in dev_rows])
     if llm_alone is None:
         return None, None
     for tau in [0.0] + taus(dev_rows):
@@ -85,7 +91,7 @@ def choose_tau(dev_rows):
 def ci(rows, tau):
     by = defaultdict(list)
     for r in rows:
-        by[r[0]].append((r[1], r[4] if r[3] < tau else r[2]))
+        by[r[0]].append((r[1], r[2], r[5] if r[4] < tau else r[3]))
     return S.bal_interval(by)
 
 

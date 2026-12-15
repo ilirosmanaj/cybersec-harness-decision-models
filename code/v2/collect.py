@@ -30,6 +30,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from v2 import arms as A
+from v2 import cards
 from v2 import instances as I
 from v2 import prompts as P
 from v2 import records as R
@@ -95,6 +96,16 @@ def select(rows, dps, split, per_dp=None, benchmarks=None, salt=""):
             rest = sorted((r for r in pool if r not in picked), key=lambda r: _h(salt, r["case_id"]))
             picked += rest[:short]
         out += picked
+    return out
+
+
+def interleaved_order(rows, jobs_by_arm):
+    """[(arm, job)] case by case in instance order; within a case every arm once, in an order shuffled
+    per case by hash, and all of that arm's jobs for the case (one, with --locked --no-default)."""
+    out = []
+    for r in rows:
+        for arm in sorted(jobs_by_arm, key=lambda a: _h("interleave", r["case_id"], a)):
+            out += [(arm, j) for j in jobs_by_arm[arm] if j[1]["case_id"] == r["case_id"]]
     return out
 
 
@@ -254,7 +265,7 @@ class Budget:
 
 
 def run(phase, arm_names, rows, episodes, configs, budget, workers, env, prices, timeout=TIMEOUT, log=print,
-        configs_for=None, interleave=False):
+        configs_for=None, interleave=False, total_cap=None):
     """``configs`` applies to every arm and decision point; ``configs_for(arm, dp)`` (if given)
     overrides it per arm and decision point (used for locked, tuned configurations)."""
     ex_cache = {}
@@ -262,8 +273,15 @@ def run(phase, arm_names, rows, episodes, configs, budget, workers, env, prices,
 
     def exs(dp, state):
         if (dp, state) not in ex_cache:
-            src_rows, src_eps = _EX if _EX else (_ALL, episodes)
-            ex_cache[(dp, state)] = examples_for(src_rows, dp, exclude, state, src_eps)
+            if _FIXED is not None:  # v2.1: the committed examples, same in every phase
+                by_id = {r["case_id"]: r for r in _ALL}
+                ex_cache[(dp, state)] = [
+                    {"case_id": c, "state": P.render_state(by_id[c], episodes[by_id[c]["episode_id"]], state),
+                     "label": P.label_of(dp, by_id[c]["label"])} for c in _FIXED["examples"][dp]]
+                assert not exclude & set(_FIXED["examples"][dp]), "an example case is also being asked"
+            else:
+                src_rows, src_eps = _EX if _EX else (_ALL, episodes)
+                ex_cache[(dp, state)] = examples_for(src_rows, dp, exclude, state, src_eps)
         return ex_cache[(dp, state)]
 
     jobs_by_arm = {}
@@ -316,6 +334,9 @@ def run(phase, arm_names, rows, episodes, configs, budget, workers, env, prices,
             time.sleep(min(120, 5 * 2 ** (attempt - n0)))
 
     B = Budget(budget, R.spent(phase))
+    if total_cap is not None:  # v2.1: one hard cap across every phase of the study
+        others = R.spent(None) - B.spent
+        B.limit = min(B.limit, total_cap - others)
     log(f"[{phase}] {sum(len(j) for j in jobs_by_arm.values())} jobs over {len(arm_names)} arms; "
         f"budget ${budget:.2f}, already spent ${B.spent:.2f}")
 
@@ -326,10 +347,7 @@ def run(phase, arm_names, rows, episodes, configs, budget, workers, env, prices,
     def drive_interleaved():
         """v2.1 latency run: one request at a time, case by case, every model in a shuffled order per
         case, so all models are timed in the same window under the same network conditions."""
-        order = [(arm, j) for k in range(max(len(v) for v in jobs_by_arm.values()))
-                 for arm in sorted(arm_names, key=lambda a: _h("interleave", k, a))
-                 for j in jobs_by_arm[arm][k:k + 1]]
-        for arm, j in order:
+        for arm, j in interleaved_order(rows, jobs_by_arm):
             one(arm, *j)
 
     threads = ([threading.Thread(target=drive_interleaved, daemon=True)] if interleave else
@@ -349,6 +367,7 @@ def run(phase, arm_names, rows, episodes, configs, budget, workers, env, prices,
 
 
 _ALL = []
+_FIXED = None  # v2.1 fixed-cards.json (examples, tuning cards)
 _EX = None  # (rows, episodes) to draw worked examples from, when not the scored instance file
 
 
@@ -366,7 +385,7 @@ def load_example_source(inst_path, episodes_dir):
 
 
 def main(argv=None):
-    global _ALL, _EX
+    global _ALL, _EX, _FIXED
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--phase", required=True)
     ap.add_argument("--arms", required=True, help="comma list, 'all', or a family: decision/llm")
@@ -391,6 +410,12 @@ def main(argv=None):
     ap.add_argument("--examples-from", default=None,
                     help="instance file whose dev split supplies the rubric+ex worked examples (default: --instances)")
     ap.add_argument("--examples-episodes", default=str(EPISODES), help="episode directory for --examples-from")
+    ap.add_argument("--cards", default=None, choices=("tune",),
+                    help="v2.1: ask exactly the committed tuning cards (fixed-cards.json) instead of --per-dp")
+    ap.add_argument("--no-fixed", action="store_true",
+                    help="v2 behaviour: draw examples per phase instead of using fixed-cards.json")
+    ap.add_argument("--total-cap", type=float, default=None,
+                    help="v2.1: hard cap in USD over every phase in this study's records (1000)")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
 
@@ -408,8 +433,15 @@ def main(argv=None):
             sys.exit(f"bad config {s}:{q}:{o}")
     _ALL = I.read(a.instances)
     _EX = load_example_source(a.examples_from, a.examples_episodes) if a.examples_from else None
-    rows = select(_ALL, a.dps.split(","), a.split, a.per_dp, a.benchmarks.split(",") if a.benchmarks else None,
-                  salt=a.phase)
+    _FIXED = None if a.no_fixed or not cards.OUT.exists() else cards.load()
+    if _FIXED is not None and _FIXED["instances_sha256"] != schema.sha256_file(a.instances):
+        sys.exit("fixed-cards.json was built from a different instance file")
+    if a.cards:
+        want = set(_FIXED[a.cards])
+        rows = [r for r in _ALL if r["case_id"] in want and r["dp"] in a.dps.split(",")]
+    else:
+        rows = select(_ALL, a.dps.split(","), a.split, a.per_dp,
+                      a.benchmarks.split(",") if a.benchmarks else None, salt=a.phase)
     if a.fraction is not None:
         rows = [r for r in rows if int(_h("fraction", r["case_id"])[:8], 16) / 0xFFFFFFFF < a.fraction]
     if a.stratified_fraction is not None:
@@ -448,7 +480,7 @@ def main(argv=None):
     if missing:
         sys.exit(f"missing keys: {missing}")
     run(a.phase, names, rows, episodes, configs, a.budget, a.workers, env, prices, configs_for=configs_for,
-        interleave=a.interleave)
+        interleave=a.interleave, total_cap=a.total_cap)
 
 
 if __name__ == "__main__":

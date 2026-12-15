@@ -6,7 +6,10 @@ ties within 1.0 point go to the cheaper state view (step < window < full), then 
 wording (plain < rubric < rubric+ex). The default configuration (full, plain, label) is always also
 evaluated on test, so the tuning gain is visible.
 
-    python3 -m v2.tune [--phases tune,tune-reason] [--out paper/experiments/v2/TUNING.md]
+    python3 -m v2.tune [--phases tune,tune-reason] [--out paper/experiments/v2.1/TUNING.md]
+
+v2.1: ``tune`` holds the label-output grid for every model and ``tune-reason`` the reason-output grid
+for chat models, both on the same committed cards (fixed-cards.json). The choice is over their union.
 """
 
 import argparse
@@ -22,8 +25,9 @@ from v2 import score as S
 
 COST_ORDER = {"step": 0, "window": 1, "full": 2, "plain": 0, "rubric": 1, "rubric+ex": 2, "label": 0, "reason": 1}
 LOCKED = schema.STUDY / "locked-configs.json"
-# declared throughput exception (PRE-REGISTRATION.md): Mistral Large tuned on these 4 configs only
-ALLOWED = {"mistral-large": {"window|rubric|label", "window|plain|label", "step|rubric|label", "full|plain|label"}}
+# v2.1: no hard-coded exception. A model that was run on fewer configurations (the registered Mistral
+# fallback) simply chooses among those it has records for.
+ALLOWED = {}
 
 
 def grid(phases, inst):
@@ -54,7 +58,7 @@ def choose(by_cfg, dp, arm=None):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--phases", default="tune")
+    ap.add_argument("--phases", default="tune,tune-reason")
     ap.add_argument("--out", default=str(schema.STUDY / "TUNING.md"))
     a = ap.parse_args(argv)
     inst = I.read()
