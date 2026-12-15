@@ -1,3 +1,4 @@
 # Preserve the CSV bytes used in the archived reviewer packet.
 paper/experiments/matched-pilot/blind-review.csv -text whitespace=trailing-space,space-before-tab,cr-at-eol
 paper/experiments/v2/records/**/*.jsonl.gz filter=lfs diff=lfs merge=lfs -text
+paper/experiments/v2.1/records/**/*.jsonl filter=lfs diff=lfs merge=lfs -text
