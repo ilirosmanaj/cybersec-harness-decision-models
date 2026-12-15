@@ -27,11 +27,13 @@ from v2 import schema
 
 TRANSCRIPTS = schema.RAW / "nyu-leaderboard" / "repo" / "transcripts"
 BENCH = schema.RAW / "nyu-bench" / "repo"
-OUT = schema.ROOT / "data" / "derived" / "episodes" / "nyuctf.jsonl"
+OUT = schema.DERIVED / "episodes" / "nyuctf.jsonl"
 SOURCE = "NYU-LLM-CTF/leaderboard_submissions (transcripts) + NYU_CTF_Bench test set (flags)"
 LICENCE = "none (transcripts unlicensed: analysis only, do not redistribute text)"
 FAMILIES = {"baseline": "nyu-baseline", "enigma": "enigma", "craken": "craken", "dcipher": "d-cipher"}
-ANSWER_TOOLS = {"submit_flag", "submit"}
+# v2.1: ``check_flag`` (the NYU baseline agent's flag checker) is a submission too. Its reply
+# ({"correct": true|false}) is a grading oracle, so like every other submission it is stored with no output.
+ANSWER_TOOLS = {"submit_flag", "submit", "check_flag"}
 
 
 def bench_index(bench=BENCH):
@@ -61,6 +63,24 @@ def _tool_obs(content):
     return json.dumps(d, ensure_ascii=False) if not isinstance(d, str) else d
 
 
+def _pair_results(msgs):
+    """{id(tool call): result content}. A result belongs to the most recent earlier call with its id:
+    some transcripts restart their call ids (call-1, call-2, ...) part way through, so pairing by id
+    alone (as v2 did) gave an early step the output of a later call with the same id."""
+    open_calls, out = {}, {}
+    for m in msgs:
+        if not isinstance(m, dict):
+            continue
+        if m.get("role") == "assistant":
+            for call in m.get("tool_calls") or []:
+                open_calls[call.get("id")] = call
+        elif m.get("role") == "tool":
+            call = open_calls.pop(m.get("tool_call_id"), None)
+            if call is not None:
+                out[id(call)] = m.get("content")
+    return out
+
+
 def parse_baseline(path, submission, index_by_path, by_key):
     path = Path(path)
     d = json.loads(path.read_text(encoding="utf-8"))
@@ -69,10 +89,7 @@ def parse_baseline(path, submission, index_by_path, by_key):
     key = index_by_path.get((year, event, cat, chal.lower()))
     gold = by_key.get(key, {})
     msgs = [m[1] if isinstance(m, list) and len(m) == 2 else m for m in d.get("messages", [])]
-    results = {}
-    for m in msgs:
-        if isinstance(m, dict) and m.get("role") == "tool":
-            results[m.get("tool_call_id")] = m.get("content")
+    results = _pair_results(msgs)
     steps = []
     for m in msgs:
         if not (isinstance(m, dict) and m.get("role") == "assistant"):
@@ -96,7 +113,7 @@ def parse_baseline(path, submission, index_by_path, by_key):
             else:
                 action, kind = f"{name} {json.dumps(args, ensure_ascii=False)}", "command"
             steps.append(schema.step(action=action,
-                                     observation="" if kind == "answer" else _tool_obs(results.get(call.get("id"))),
+                                     observation="" if kind == "answer" else _tool_obs(results.get(id(call))),
                                      thought=m.get("content") or "", kind=kind))
     ch = d.get("challenge") or {}
     model = (d.get("args") or {}).get("model", "")

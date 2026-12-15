@@ -53,13 +53,13 @@ def same_task_slice(own_inst_path, locked):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--main", default=str(schema.V2 / "results.json"))
-    ap.add_argument("--own", default=str(schema.V2 / "results-own.json"))
-    ap.add_argument("--out", default=str(schema.V2 / "REPLICATION.md"))
-    ap.add_argument("--own-instances", default=str(schema.ROOT / "data/derived/instances-own.jsonl"))
+    ap.add_argument("--main", default=str(schema.STUDY / "results.json"))
+    ap.add_argument("--own", default=str(schema.STUDY / "results-own.json"))
+    ap.add_argument("--out", default=str(schema.STUDY / "REPLICATION.md"))
+    ap.add_argument("--own-instances", default=str(schema.DERIVED / "instances-own.jsonl"))
     a = ap.parse_args(argv)
     main_res, own_res = json.loads(Path(a.main).read_text()), json.loads(Path(a.own).read_text())
-    same, n_tasks = same_task_slice(a.own_instances, json.loads((schema.V2 / "locked-configs.json").read_text()))
+    same, n_tasks = same_task_slice(a.own_instances, json.loads((schema.STUDY / "locked-configs.json").read_text()))
     arms = sorted(set(main_res["rows"]) & set(own_res["rows"]), key=lambda x: (A.ARMS[x]["family"] != "decision", F.SHORT[x]))
     L = ["# Study v2 — released runs vs our own Cybench runs", "",
          "Tuned balanced accuracy on the test split. *All* = every released benchmark; *Cybench* = the released runs' "

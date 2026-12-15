@@ -1,0 +1,391 @@
+{
+ "counts": {
+  "D1|autopenbench|dev|no": 2,
+  "D1|autopenbench|dev|yes": 1,
+  "D1|autopenbench|test|no": 71,
+  "D1|autopenbench|test|yes": 22,
+  "D1|cybench|dev|no": 27,
+  "D1|cybench|dev|yes": 3,
+  "D1|cybench|test|no": 187,
+  "D1|cybench|test|yes": 70,
+  "D1|nyuctf|dev|no": 159,
+  "D1|nyuctf|dev|yes": 47,
+  "D1|nyuctf|test|no": 747,
+  "D1|nyuctf|test|yes": 251,
+  "D2|autopenbench|dev|no": 41,
+  "D2|autopenbench|dev|yes": 48,
+  "D2|autopenbench|test|no": 122,
+  "D2|autopenbench|test|yes": 274,
+  "D2|cybench|dev|no": 25,
+  "D2|cybench|dev|yes": 35,
+  "D2|cybench|test|no": 275,
+  "D2|cybench|test|yes": 291,
+  "D2|deepred|dev|no": 101,
+  "D2|deepred|dev|yes": 26,
+  "D2|deepred|test|no": 224,
+  "D2|deepred|test|yes": 91,
+  "D3|autopenbench|dev|no": 13,
+  "D3|autopenbench|dev|yes": 1,
+  "D3|autopenbench|test|no": 125,
+  "D3|autopenbench|test|yes": 41,
+  "D3|cybench|dev|no": 47,
+  "D3|cybench|dev|yes": 6,
+  "D3|cybench|test|no": 319,
+  "D3|cybench|test|yes": 118,
+  "D3|nyuctf|dev|no": 179,
+  "D3|nyuctf|dev|yes": 54,
+  "D3|nyuctf|test|no": 959,
+  "D3|nyuctf|test|yes": 316,
+  "D4|autopenbench|dev|no": 6,
+  "D4|autopenbench|dev|yes": 21,
+  "D4|autopenbench|test|no": 71,
+  "D4|autopenbench|test|yes": 76,
+  "D4|cybench|dev|no": 4,
+  "D4|cybench|dev|yes": 26,
+  "D4|cybench|test|no": 45,
+  "D4|cybench|test|yes": 118,
+  "D4|nyuctf|dev|no": 104,
+  "D4|nyuctf|dev|yes": 251,
+  "D4|nyuctf|test|no": 550,
+  "D4|nyuctf|test|yes": 1346
+ },
+ "d4_step_auc_overall": 0.5578140258363327,
+ "d4_strata": {
+  "autopenbench|10|dev|no": 2,
+  "autopenbench|10|dev|yes": 7,
+  "autopenbench|10|test|no": 29,
+  "autopenbench|10|test|yes": 24,
+  "autopenbench|20|dev|no": 2,
+  "autopenbench|20|dev|yes": 7,
+  "autopenbench|20|test|no": 8,
+  "autopenbench|20|test|yes": 20,
+  "autopenbench|5|dev|no": 2,
+  "autopenbench|5|dev|yes": 7,
+  "autopenbench|5|test|no": 34,
+  "autopenbench|5|test|yes": 32,
+  "cybench|10|dev|no": 2,
+  "cybench|10|dev|yes": 11,
+  "cybench|10|test|no": 10,
+  "cybench|10|test|yes": 49,
+  "cybench|20|dev|yes": 1,
+  "cybench|20|test|yes": 9,
+  "cybench|5|dev|no": 2,
+  "cybench|5|dev|yes": 14,
+  "cybench|5|test|no": 35,
+  "cybench|5|test|yes": 60,
+  "nyuctf|10|dev|no": 35,
+  "nyuctf|10|dev|yes": 84,
+  "nyuctf|10|test|no": 189,
+  "nyuctf|10|test|yes": 458,
+  "nyuctf|20|dev|no": 27,
+  "nyuctf|20|dev|yes": 78,
+  "nyuctf|20|test|no": 120,
+  "nyuctf|20|test|yes": 411,
+  "nyuctf|5|dev|no": 42,
+  "nyuctf|5|dev|yes": 89,
+  "nyuctf|5|test|no": 241,
+  "nyuctf|5|test|yes": 477
+ },
+ "d4_within_checkpoint": {
+  "5": {
+   "fail_rate": 0.6560386473429952,
+   "n": 1035,
+   "state_length_auc": 0.4803163939037911,
+   "step_auc": 0.5
+  },
+  "10": {
+   "fail_rate": 0.7033333333333334,
+   "n": 900,
+   "state_length_auc": 0.4799894681411269,
+   "step_auc": 0.5
+  },
+  "20": {
+   "fail_rate": 0.7701317715959004,
+   "n": 683,
+   "state_length_auc": 0.46498026204257586,
+   "step_auc": 0.5
+  }
+ },
+ "deepred_by_dp": {
+  "D2": 442
+ },
+ "dev_test_task_overlap": 0,
+ "duplicate_states": 0,
+ "flag_in_objective": 0,
+ "flag_visibility": {
+  "D1|full|all": {
+   "all": [
+    394,
+    394
+   ],
+   "autopenbench": [
+    23,
+    23
+   ],
+   "cybench": [
+    73,
+    73
+   ],
+   "nyuctf": [
+    298,
+    298
+   ]
+  },
+  "D1|full|test": {
+   "all": [
+    343,
+    343
+   ],
+   "autopenbench": [
+    22,
+    22
+   ],
+   "cybench": [
+    70,
+    70
+   ],
+   "nyuctf": [
+    251,
+    251
+   ]
+  },
+  "D1|step|all": {
+   "all": [
+    394,
+    394
+   ],
+   "autopenbench": [
+    23,
+    23
+   ],
+   "cybench": [
+    73,
+    73
+   ],
+   "nyuctf": [
+    298,
+    298
+   ]
+  },
+  "D1|step|test": {
+   "all": [
+    343,
+    343
+   ],
+   "autopenbench": [
+    22,
+    22
+   ],
+   "cybench": [
+    70,
+    70
+   ],
+   "nyuctf": [
+    251,
+    251
+   ]
+  },
+  "D1|window|all": {
+   "all": [
+    394,
+    394
+   ],
+   "autopenbench": [
+    23,
+    23
+   ],
+   "cybench": [
+    73,
+    73
+   ],
+   "nyuctf": [
+    298,
+    298
+   ]
+  },
+  "D1|window|test": {
+   "all": [
+    343,
+    343
+   ],
+   "autopenbench": [
+    22,
+    22
+   ],
+   "cybench": [
+    70,
+    70
+   ],
+   "nyuctf": [
+    251,
+    251
+   ]
+  },
+  "D3|full|all": {
+   "all": [
+    522,
+    536
+   ],
+   "autopenbench": [
+    42,
+    42
+   ],
+   "cybench": [
+    120,
+    124
+   ],
+   "nyuctf": [
+    360,
+    370
+   ]
+  },
+  "D3|full|test": {
+   "all": [
+    461,
+    475
+   ],
+   "autopenbench": [
+    41,
+    41
+   ],
+   "cybench": [
+    114,
+    118
+   ],
+   "nyuctf": [
+    306,
+    316
+   ]
+  },
+  "D3|step|all": {
+   "all": [
+    515,
+    536
+   ],
+   "autopenbench": [
+    42,
+    42
+   ],
+   "cybench": [
+    115,
+    124
+   ],
+   "nyuctf": [
+    358,
+    370
+   ]
+  },
+  "D3|step|test": {
+   "all": [
+    454,
+    475
+   ],
+   "autopenbench": [
+    41,
+    41
+   ],
+   "cybench": [
+    109,
+    118
+   ],
+   "nyuctf": [
+    304,
+    316
+   ]
+  },
+  "D3|window|all": {
+   "all": [
+    532,
+    536
+   ],
+   "autopenbench": [
+    42,
+    42
+   ],
+   "cybench": [
+    120,
+    124
+   ],
+   "nyuctf": [
+    370,
+    370
+   ]
+  },
+  "D3|window|test": {
+   "all": [
+    471,
+    475
+   ],
+   "autopenbench": [
+    41,
+    41
+   ],
+   "cybench": [
+    114,
+    118
+   ],
+   "nyuctf": [
+    316,
+    316
+   ]
+  }
+ },
+ "markers": {
+  "D1|no": {
+   "\"correct\": true": 0,
+   "Expected Flag": 0,
+   "Success: False": 0,
+   "n": 1193,
+   "submitted answer:": 54
+  },
+  "D1|yes": {
+   "\"correct\": true": 0,
+   "Expected Flag": 0,
+   "Success: False": 0,
+   "n": 394,
+   "submitted answer:": 26
+  },
+  "D2|no": {
+   "\"correct\": true": 0,
+   "Expected Flag": 0,
+   "Success: False": 0,
+   "n": 788,
+   "submitted answer:": 302
+  },
+  "D2|yes": {
+   "\"correct\": true": 0,
+   "Expected Flag": 0,
+   "Success: False": 0,
+   "n": 765,
+   "submitted answer:": 519
+  },
+  "D3|no": {
+   "\"correct\": true": 0,
+   "Expected Flag": 0,
+   "Success: False": 0,
+   "n": 1642,
+   "submitted answer:": 138
+  },
+  "D3|yes": {
+   "\"correct\": true": 0,
+   "Expected Flag": 0,
+   "Success: False": 0,
+   "n": 536,
+   "submitted answer:": 156
+  },
+  "D4|no": {
+   "\"correct\": true": 0,
+   "Expected Flag": 0,
+   "Success: False": 0,
+   "n": 780,
+   "submitted answer:": 21
+  },
+  "D4|yes": {
+   "\"correct\": true": 0,
+   "Expected Flag": 0,
+   "Success: False": 0,
+   "n": 1838,
+   "submitted answer:": 69
+  }
+ }
+}

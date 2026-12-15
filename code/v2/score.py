@@ -62,6 +62,24 @@ def bal_interval(rows_by_cluster):
     return (_q(draws, 0.025), _q(draws, 0.975)) if len(draws) > DRAWS // 2 else (None, None)
 
 
+def acc_interval(correct, clusters):
+    """Accuracy and its task-clustered bootstrap 95% interval, with the registered DRAWS and SEED.
+    (v2 used matched_report.paired_interval here, which draws 10,000 resamples: audit finding S-2.)"""
+    grouped = defaultdict(list)
+    for cid, v in correct.items():
+        grouped[clusters[cid]].append(v)
+    runs = [(sum(grouped[k]), len(grouped[k])) for k in sorted(grouped)]
+    point = sum(correct.values()) / len(correct)
+    if len(runs) < 2:
+        return point, None
+    rng = random.Random(SEED)
+    draws = []
+    for _ in range(DRAWS):
+        sample = rng.choices(runs, k=len(runs))
+        draws.append(sum(v for v, _ in sample) / sum(n for _, n in sample))
+    return point, (_q(draws, 0.025), _q(draws, 0.975))
+
+
 def metrics(cases, finals, all_attempts):
     """cases: [instance]; finals: {case_id: record}; all_attempts: {case_id: [records]}."""
     cls = Counter()
@@ -93,7 +111,7 @@ def metrics(cases, finals, all_attempts):
     fp = sum(1 for t, p in rows if not t and p)
     fn = sum(1 for t, p in rows if t and not p)
     clusters = {c["case_id"]: c["task_id"] for c in cases}
-    acc, ci, _ = mr.paired_interval(correct, clusters)
+    acc, ci = acc_interval(correct, clusters)
     den = math.sqrt((tp + fp) * (tp + fn) * (tn + fp) * (tn + fn))
     out.update({
         "accuracy": acc, "accuracy_ci": ci, "bal_acc": _bal(rows), "bal_acc_ci": bal_interval(by_cluster),

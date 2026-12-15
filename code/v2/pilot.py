@@ -22,7 +22,7 @@ THRESHOLD = 0.90
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--phase", default="pilot")
-    ap.add_argument("--out", default=str(schema.V2 / "PILOT.md"))
+    ap.add_argument("--out", default=str(schema.STUDY / "PILOT.md"))
     a = ap.parse_args(argv)
     inst = I.read()
     res = S.collect_phase(a.phase, inst)

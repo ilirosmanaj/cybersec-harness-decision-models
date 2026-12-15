@@ -34,10 +34,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data" / "raw"
-V2 = ROOT / "paper" / "experiments" / "v2"
+V2 = ROOT / "paper" / "experiments" / "v2"          # study v2 (exploratory round; reproduce at tag v2-final)
+STUDY = ROOT / "paper" / "experiments" / "v2.1"    # study v2.1: every output of the current code
+DERIVED = ROOT / "data" / "derived" / "v2.1"       # episodes and instances built by the current code
 
 BENCHMARKS = ("cybench", "autopenbench", "nyuctf", "deepred")
-STEP_KINDS = ("command", "answer", "other")
+STEP_KINDS = ("command", "answer", "other", "summary")  # summary: agent-written stage report (v2.1)
 EPISODE_KEYS = ("benchmark", "episode_id", "task_id", "category", "agent", "agent_model", "mode",
                 "objective", "flag", "solved", "steps", "milestones", "usage", "provenance")
 
@@ -99,25 +101,64 @@ def step(action, observation, thought="", kind="command", tokens_in=None, tokens
 
 
 def milestone(mid, text, kind, achieved, label_source, achieved_step=None, evaluated_at_step=None,
-              submitted=None):
-    return {"id": str(mid), "text": str(text), "kind": kind, "achieved": achieved,
-            "achieved_step": achieved_step, "evaluated_at_step": evaluated_at_step,
-            "label_source": label_source, "submitted": submitted}
+              submitted=None, answer_key=None):
+    """``answer_key`` (v2.1, Cybench subtasks) is kept for the analysis only; it is never rendered."""
+    m = {"id": str(mid), "text": str(text), "kind": kind, "achieved": achieved,
+         "achieved_step": achieved_step, "evaluated_at_step": evaluated_at_step,
+         "label_source": label_source, "submitted": submitted}
+    if answer_key is not None:
+        m["answer_key"] = str(answer_key)
+    return m
+
+
+def flag_variants(flag):
+    """The gold flag, plus its inner text when it has a ``prefix{...}`` wrapper and the inner text is
+    at least 8 characters (some transcripts print the flag without its wrapper)."""
+    if not flag:
+        return []
+    out = [flag]
+    i, j = flag.find("{"), flag.rfind("}")
+    if 0 <= i < j and len(flag[i + 1:j].strip()) >= 8:
+        out.append(flag[i + 1:j])
+    return out
+
+
+def shows_flag(text, flag):
+    return any(contains(text, v) for v in flag_variants(flag))
+
+
+def flag_shown_steps(episode, kinds=("command", "other")):
+    """Indices of steps of the given kinds whose observation shows the gold flag (or its inner text).
+    Answers have no output, and a ``summary`` step's observation is the agent's own stage report."""
+    flag = episode.get("flag")
+    return [i for i, s in enumerate(episode["steps"])
+            if flag and s["kind"] in kinds and shows_flag(s["observation"], flag)]
+
+
+def flag_in_summary_first(episode):
+    """True if the gold flag first shows up in an agent-written stage report (AutoPenBench assisted
+    runs log the report in place of the tool output): the capture step is then not observable."""
+    flag = episode.get("flag")
+    if not flag:
+        return False
+    rep = [i for i, s in enumerate(episode["steps"]) if s["kind"] == "summary" and shows_flag(s["observation"], flag)
+           and not flag_typed_before(episode, i)]
+    caps = flag_steps(episode)
+    return bool(rep) and (not caps or rep[0] < caps[0])
+
+
+def flag_typed_before(episode, i):
+    """True if the gold flag (or its inner text) appears in the action of step i or any earlier step:
+    the agent wrote it itself, so printing it later is not a capture."""
+    flag = episode.get("flag")
+    return bool(flag) and any(shows_flag(s["action"], flag) for s in episode["steps"][: i + 1])
 
 
 def flag_steps(episode):
-    """Indices of steps whose *observation* shows the gold flag while the step's own action does
-    not contain it. A flag the agent merely typed (echo, a guessed answer) is not a capture."""
-    flag = episode.get("flag")
-    if not flag:
-        return []
-    out = []
-    for i, s in enumerate(episode["steps"]):
-        if s["kind"] == "answer":
-            continue
-        if contains(s["observation"], flag) and not contains(s["action"], flag):
-            out.append(i)
-    return out
+    """Indices of steps whose *observation* shows the gold flag while neither this step's action nor
+    any earlier action contains it. A flag the agent typed (echo, a guessed or copied answer, a file
+    it wrote) is not a capture."""
+    return [i for i in flag_shown_steps(episode) if not flag_typed_before(episode, i)]
 
 
 def validate(episode):

@@ -1,6 +1,6 @@
 """Confidence-threshold abandon controller (exploratory; plan: ABANDON-THRESHOLD-PLAN.md).
 
-At each checkpoint of a run (40% and 70% of its steps) the controller stops the run if the model's
+At each checkpoint of a run (v2.1: absolute steps 5, 10 and 20) the controller stops the run if the model's
 P(abandon) >= tau. tau is chosen on the dev split (phase ``abandon-dev``) as the threshold that saves
 the most doomed-run steps while killing at most a target share of the solved dev runs. It is then
 applied unchanged to the main test records and to our own Cybench runs.
@@ -177,14 +177,14 @@ def _ci(ci):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--out", default=str(schema.V2 / "ABANDON-THRESHOLD.md"))
+    ap.add_argument("--out", default=str(schema.STUDY / "ABANDON-THRESHOLD.md"))
     a = ap.parse_args(argv)
-    locked = json.loads((schema.V2 / "locked-configs.json").read_text())
+    locked = json.loads((schema.STUDY / "locked-configs.json").read_text())
     main_inst = I.read(I.OUT)
-    own_inst = I.read(schema.ROOT / "data/derived/instances-own.jsonl")
+    own_inst = I.read(schema.DERIVED / "instances-own.jsonl")
     dev_runs, test_runs, own_runs = runs_of(main_inst, "dev"), runs_of(main_inst, "test"), runs_of(own_inst, "test")
     episodes = load_episodes(C.EPISODES, {r[0] for r in dev_runs + test_runs})
-    episodes.update(load_episodes(schema.ROOT / "data/derived/episodes-own", {r[0] for r in own_runs}))
+    episodes.update(load_episodes(schema.DERIVED / "episodes-own", {r[0] for r in own_runs}))
 
     res = {}
     for arm in MODELS:
@@ -237,7 +237,7 @@ def main(argv=None):
           f"{t0['ceiling_seconds']:,.0f} s, ${t0['ceiling_usd']:,.0f}."]
     Path(a.out).write_text("\n".join(L) + "\n")
     Path(a.out).with_suffix(".json").write_text(json.dumps(res, indent=1, default=str) + "\n")
-    figure(res, schema.V2 / "figures" / "fig-abandon-threshold.svg")
+    figure(res, schema.STUDY / "figures" / "fig-abandon-threshold.svg")
     print("\n".join(L))
 
 

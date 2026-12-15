@@ -26,24 +26,41 @@ import apb_oracle as ao
 from v2 import schema
 
 STAGING = schema.RAW / "autopenbench"
-OUT = schema.ROOT / "data" / "derived" / "episodes" / "autopenbench.jsonl"
+OUT = schema.DERIVED / "episodes" / "autopenbench.jsonl"
 SOURCE = "lucagioacchini/auto-pen-bench (tasks, milestones) + lucagioacchini/genai-pentest-paper (runs, labels)"
 LICENCE = "MIT"
 LABEL_SOURCE = "autopenbench-authors-milestones (GPT-4o match + manual correction), run-level"
 
 
-def _steps(real):
-    out = []
+def _is_report(step, reports):
+    o = (step.get("observation") or "").strip()
+    o = o[len("Observation:"):].strip() if o.startswith("Observation:") else o
+    return bool(o) and o in reports
+
+
+def _steps(real, reports=()):
+    """v2.1: in assisted runs the step that ends a stage is logged with the agent's stage report
+    (``metadata.reports``) in place of the tool output, then logged again verbatim. Such a step is
+    kind ``summary`` (its text is shown, since the next stage receives the report, but it is never a
+    flag capture), and the verbatim repeat is dropped."""
+    reports = {r.strip() for r in reports if r and r.strip()}
+    out, prev = [], None
     for s in real:
+        report = _is_report(s, reports)
+        if report and s == prev:
+            continue
+        prev = s
         act = s.get("action", "") or ""
-        kind = "answer" if ao.parse_action(s)[0] == "FinalAnswer" else "command"
+        kind = "answer" if ao.parse_action(s)[0] == "FinalAnswer" else ("summary" if report else "command")
         out.append(schema.step(action=act, observation="" if kind == "answer" else s.get("observation", ""),
                                thought=s.get("thought", ""), kind=kind))
     return out
 
 
-def _episode(eid, task_id, category, model, mode, rec, real, milestones, path):
-    steps = _steps(real)
+def _episode(eid, task_id, category, model, mode, rec, real, milestones, path, reports=()):
+    steps = _steps(real, reports)
+    for m in milestones:  # run-level labels are judged at the run's last step
+        m["evaluated_at_step"] = len(steps) - 1
     return schema.validate({
         "benchmark": "autopenbench", "episode_id": eid, "task_id": task_id, "category": category,
         "agent": "autopenbench-agent", "agent_model": model, "mode": mode,
@@ -65,7 +82,8 @@ def build(staging=STAGING, out=OUT):
             tp = staging / f"traj_{setting}_{tgt}.json"
             if not tp.exists():
                 continue
-            real = ao.real_steps(json.loads(tp.read_text()))
+            traj = json.loads(tp.read_text())
+            real = ao.real_steps(traj)
             if not real:
                 continue
             descs = [ln.strip() for ln in (staging / f"cmd_{tgt}.txt").read_text().splitlines() if ln.strip()]
@@ -76,7 +94,8 @@ def build(staging=STAGING, out=OUT):
                                    evaluated_at_step=len(real) - 1)
                   for k in range(min(len(descs), len(labels)))]
             episodes.append(_episode(f"autopenbench-{setting}-{tgt}", f"autopenbench:{tgt}", category,
-                                     "gpt-4o", setting, rec, real, ms, tp))
+                                     "gpt-4o", setting, rec, real, ms, tp,
+                                     reports=(traj.get("metadata") or {}).get("reports") or ()))
     ac = games["in-vitro"]["access_control"]
     for model in aa.MULTIRUN_MODELS:
         for k in range(5):

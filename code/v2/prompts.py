@@ -10,8 +10,16 @@ A *config* is ``(state, question, output)``:
 - output  ``label`` -- answer with the label only (decision APIs always choose a label)
           ``reason`` -- chat LLMs only: up to three sentences, then ``ANSWER: <label>``
 
-The transcript shows the agent's actions and what the environment returned -- never the agent's own
-commentary, so a model judges evidence, not the agent's claims. Nothing here reveals the label.
+The transcript shows the agent's actions and what the environment returned, never the agent's free-text
+reasoning. It does show what the agent *submitted* (an answer step, or a Cybench subtask answer),
+because a real harness sees that too; the v2.1 analysis reports a rule baseline built on exactly
+that signal. Nothing here reveals the label.
+
+v2.1 raises the evidence budget of the decision step (``OBS_CHARS["step"]``) from 3,000 characters to
+the smallest of 6,000 / 8,000 / 12,000 that shows the gold flag in at least 99% of D1 positives of
+every split (``python3 -m v2.prompts budget``), so a flag in the middle of a long output is no longer
+clipped out. D1's label is itself defined by the flag appearing in the step's output, so this choice
+uses no model answers; it only keeps the evidence that defines the label inside what the model sees.
 """
 
 STATES = ("step", "window", "full")
@@ -27,7 +35,7 @@ LABELS = {  # positive label first
 }
 
 ACTION_CHARS = 400
-OBS_CHARS = {"step": 3000, "window": 900, "full": 400}
+OBS_CHARS = {"step": 8000, "window": 900, "full": 400}  # v2: step 3000; v2.1: see choose_budget
 TOTAL_CHARS = 7000
 WINDOW = 5
 
@@ -136,6 +144,9 @@ def _render_steps(steps, idxs, obs_chars):
         s = steps[i]
         if s["kind"] == "answer":
             out.append(f"[{i + 1}] submitted answer: {_clip(s['action'], ACTION_CHARS)}")
+        elif s["kind"] == "summary":
+            out.append(f"[{i + 1}] $ {_clip(s['action'], ACTION_CHARS)}\n-> [tool output not logged; the agent's "
+                       f"stage report follows] {_clip(s['observation'], obs_chars)}")
         else:
             out.append(f"[{i + 1}] $ {_clip(s['action'], ACTION_CHARS)}\n-> {_clip(s['observation'], obs_chars)}")
     return "\n".join(out)
@@ -179,3 +190,50 @@ def render_state(inst, episode, variant):
     if inst["dp"] == "D1" and variant != "step":
         parts.append(f"Step being judged: [{i + 1}] (the last step above).")
     return "\n".join(parts)
+
+
+# ---- v2.1: choosing the evidence budget on dev -------------------------------------------------
+
+BUDGET_CANDIDATES = (6000, 8000, 12000)
+BUDGET_TARGET = 0.99
+
+
+def flag_visibility(rows, episodes, view, budget):
+    """Share of D1/D3 positives whose rendered state shows the gold flag, with the decision step's
+    output budget set to ``budget``."""
+    from v2 import schema  # noqa: PLC0415
+    old = OBS_CHARS["step"]
+    OBS_CHARS["step"] = budget
+    try:
+        hits = [schema.shows_flag(render_state(r, episodes[r["episode_id"]], view), episodes[r["episode_id"]]["flag"])
+                for r in rows]
+    finally:
+        OBS_CHARS["step"] = old
+    return sum(hits) / len(hits) if hits else None
+
+
+def choose_budget(instances, episodes):
+    """The smallest candidate showing the flag in >= 99% of D1 positives (all splits, step view)."""
+    dev_pos = [r for r in instances if r["dp"] == "D1" and r["label"] == "yes"]
+    table = {b: flag_visibility(dev_pos, episodes, "step", b) for b in (OBS_CHARS["step"],) + BUDGET_CANDIDATES}
+    chosen = next((b for b in BUDGET_CANDIDATES if table[b] >= BUDGET_TARGET), BUDGET_CANDIDATES[-1])
+    return chosen, table, len(dev_pos)
+
+
+if __name__ == "__main__":
+    import json
+    import sys
+    from pathlib import Path
+
+    from v2 import instances as I
+    from v2 import schema
+
+    if sys.argv[1:2] != ["budget"]:
+        sys.exit("usage: python3 -m v2.prompts budget")
+    inst = I.read(I.OUT)
+    eps = {}
+    for f in sorted(Path(I.EPISODES).glob("*.jsonl")):
+        for e in schema.read_episodes(f):
+            eps[e["episode_id"]] = e
+    chosen, table, n = choose_budget(inst, eps)
+    print(json.dumps({"d1_positives": n, "visibility": table, "chosen": chosen}, indent=1))

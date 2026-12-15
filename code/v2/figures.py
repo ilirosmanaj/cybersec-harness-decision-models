@@ -260,8 +260,8 @@ def fig_abandon(res):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--results", default=str(schema.V2 / "results.json"))
-    ap.add_argument("--out", default=str(schema.V2 / "figures"))
+    ap.add_argument("--results", default=str(schema.STUDY / "results.json"))
+    ap.add_argument("--out", default=str(schema.STUDY / "figures"))
     a = ap.parse_args(argv)
     res = json.loads(Path(a.results).read_text())
     out = Path(a.out)

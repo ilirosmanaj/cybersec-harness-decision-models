@@ -21,7 +21,7 @@ from v2 import schema
 from v2 import score as S
 
 COST_ORDER = {"step": 0, "window": 1, "full": 2, "plain": 0, "rubric": 1, "rubric+ex": 2, "label": 0, "reason": 1}
-LOCKED = schema.V2 / "locked-configs.json"
+LOCKED = schema.STUDY / "locked-configs.json"
 # declared throughput exception (PRE-REGISTRATION.md): Mistral Large tuned on these 4 configs only
 ALLOWED = {"mistral-large": {"window|rubric|label", "window|plain|label", "step|rubric|label", "full|plain|label"}}
 
@@ -55,7 +55,7 @@ def choose(by_cfg, dp, arm=None):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--phases", default="tune")
-    ap.add_argument("--out", default=str(schema.V2 / "TUNING.md"))
+    ap.add_argument("--out", default=str(schema.STUDY / "TUNING.md"))
     a = ap.parse_args(argv)
     inst = I.read()
     g = grid(a.phases.split(","), inst)

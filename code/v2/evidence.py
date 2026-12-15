@@ -87,7 +87,7 @@ def strictly_before(a, b):
 def phase_totals():
     """{phase: (record files, records, spend in USD)} from the stored records."""
     out = {}
-    root = schema.V2 / "records"
+    root = schema.STUDY / "records"
     for d in sorted(p for p in root.iterdir() if p.is_dir()):
         n, usd, t0, t1 = 0, 0.0, None, None
         for rec in R.iter_records(d.name):
@@ -100,13 +100,13 @@ def phase_totals():
 
 
 def record_hashes():
-    root = schema.V2 / "records"
+    root = schema.STUDY / "records"
     return {str(p.relative_to(root)): schema.sha256_file(p) for p in sorted(root.rglob("*.jsonl.gz"))}
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--out", default=str(schema.V2 / "EVIDENCE.md"))
+    ap.add_argument("--out", default=str(schema.STUDY / "EVIDENCE.md"))
     a = ap.parse_args(argv)
     head = git("rev-parse", "--short", "HEAD")
     L = ["# Study v2 — evidence and audit trail", "",
@@ -145,7 +145,7 @@ def main(argv=None):
         h, full, date = tag_commit(t)
         L.append(f"| `{t}` | `{h}` | {date[:16]} | {git('log', '-1', '--format=%s', full)} |")
 
-    man = json.loads((schema.V2 / "MANIFEST.json").read_text())
+    man = json.loads((schema.STUDY / "MANIFEST.json").read_text())
     data_files = {k: v for k, v in man["files"].items() if not k.startswith("code/")}
     L += ["", "## Frozen inputs (MANIFEST.json at `v2-freeze`)", "",
           "| File | sha256 at freeze | Now |", "|---|---|---|"]
@@ -162,7 +162,7 @@ def main(argv=None):
         L.append(f"- `{k}`: " + "; ".join(f"`{x.split(' ', 1)[0]}` {x.split(' ', 1)[1]}" for x in log))
 
     hashes = record_hashes()
-    rman = json.loads((schema.V2 / "RECORDS-MANIFEST.json").read_text())
+    rman = json.loads((schema.STUDY / "RECORDS-MANIFEST.json").read_text())
     listed = {f"{ph}/{k.split('/', 1)[1]}" if not k.startswith(ph + "/") else k: v for ph, files in rman.items() for k, v in files.items()}
     mismatch = [k for k, v in listed.items() if hashes.get(k) != v]
     unlisted = sorted({k.split("/")[0] for k in hashes if k not in listed})
@@ -192,7 +192,7 @@ def main(argv=None):
           + (f" ({', '.join(mismatch[:5])})" if mismatch else "")
           + f"; phases not in the manifest: {', '.join(unlisted) or 'none'}. "
           "`RECORDS-HASHES.json` (written next to this file) holds the sha256 of every record file.", ""]
-    (schema.V2 / "RECORDS-HASHES.json").write_text(json.dumps(hashes, indent=1, sort_keys=True) + "\n")
+    (schema.STUDY / "RECORDS-HASHES.json").write_text(json.dumps(hashes, indent=1, sort_keys=True) + "\n")
 
     L += ["## Result files (sha256 now)", "", "| File | sha256 |", "|---|---|"]
     outs = sorted({p for _, _, res, logs, _ in STEPS for p in res + logs if not p.endswith("/")})
@@ -200,7 +200,7 @@ def main(argv=None):
         f = schema.ROOT / p
         L.append(f"| `{p}` | `{schema.sha256_file(f)}` |" if f.exists() else f"| `{p}` | missing |")
 
-    rb = schema.V2 / "rebuild-check.log"
+    rb = schema.STUDY / "rebuild-check.log"
     L += ["", "## Latest rebuild check (`rebuild-check.log`)", "", "```"]
     L += [ln for ln in rb.read_text().splitlines() if ln.startswith(("#", "$", "exit")) or "rebuilt" in ln] if rb.exists() else ["(not run)"]
     L += ["```", "", "## Handling rules", "",

@@ -344,12 +344,12 @@ def report(main, own):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--out", default=str(schema.V2 / "RULE-BASELINES.md"))
+    ap.add_argument("--out", default=str(schema.STUDY / "RULE-BASELINES.md"))
     a = ap.parse_args(argv)
-    locked = json.loads((schema.V2 / "locked-configs.json").read_text())
-    main_res = analyse("main", I.OUT, schema.V2 / "results.json", [I.EPISODES], locked, ("dev", "test"))
-    own_res = analyse("own", schema.ROOT / "data/derived/instances-own.jsonl", schema.V2 / "results-own.json",
-                      [schema.ROOT / "data/derived/episodes-own"], locked, ("test",))
+    locked = json.loads((schema.STUDY / "locked-configs.json").read_text())
+    main_res = analyse("main", I.OUT, schema.STUDY / "results.json", [I.EPISODES], locked, ("dev", "test"))
+    own_res = analyse("own", schema.DERIVED / "instances-own.jsonl", schema.STUDY / "results-own.json",
+                      [schema.DERIVED / "episodes-own"], locked, ("test",))
     text = report(main_res, own_res)
     Path(a.out).write_text(text)
     Path(a.out).with_suffix(".json").write_text(json.dumps({"main": main_res, "own": own_res}, indent=1, default=str) + "\n")

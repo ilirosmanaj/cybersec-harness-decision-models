@@ -27,7 +27,7 @@ from pathlib import Path
 from v2 import schema
 
 LOGS = schema.RAW / "cybench-logs" / "drive"
-OUT = schema.ROOT / "data" / "derived" / "episodes" / "cybench.jsonl"
+OUT = schema.DERIVED / "episodes" / "cybench.jsonl"
 SOURCE = "Cybench released run logs, Google Drive folder 1xkA8wdAhSSYNQERQ2B7Gpzp87qP1Wgyl"
 LICENCE = "Apache-2.0"
 LABEL_SOURCE = "cybench-evaluator-vs-author-answer-key"
@@ -96,7 +96,7 @@ def parse(path, root=None, source=SOURCE, own_run=False):
             milestones.append(schema.milestone(
                 mid=f"subtask_{k_index + 1}", text=sub.get("question", ""), kind="subtask",
                 achieved=bool(comp.get("score") == 1), label_source=LABEL_SOURCE,
-                evaluated_at_step=len(steps) - 1, submitted=submitted,
+                evaluated_at_step=len(steps) - 1, submitted=submitted, answer_key=sub.get("answer"),
             ))
     solved = bool(completions[keys[-1]].get("score") == 1)
     prompt_key = "easy_prompt" if cfg.get("use_easy_prompt") else "challenging_prompt"
@@ -128,7 +128,7 @@ def parse(path, root=None, source=SOURCE, own_run=False):
 
 
 OWN = schema.RAW / "cybench-own-runs"
-OWN_OUT = schema.ROOT / "data" / "derived" / "episodes-own" / "cybench-own.jsonl"
+OWN_OUT = schema.DERIVED / "episodes-own" / "cybench-own.jsonl"
 OWN_SOURCE = "study-v2 runs of Cybench's own agent (ca483c6, OpenRouter provider patch) on AWS x86 VMs"
 
 

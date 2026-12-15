@@ -35,8 +35,8 @@ from v2 import prompts as P
 from v2 import records as R
 from v2 import schema
 
-EPISODES = schema.ROOT / "data" / "derived" / "episodes"
-PRICES = schema.V2 / "prices-2026-12-06.json"
+EPISODES = schema.DERIVED / "episodes"
+PRICES = schema.STUDY / "prices-v2.1.json"
 MAX_ATTEMPTS = 4
 TIMEOUT = 180
 _HIDE = ("authorization", "cookie", "set-cookie", "api-key", "x-api-key")
@@ -96,6 +96,19 @@ def select(rows, dps, split, per_dp=None, benchmarks=None, salt=""):
             picked += rest[:short]
         out += picked
     return out
+
+
+def stratified(rows, fraction):
+    """Deterministic subsample stratified by (decision point, benchmark, label): in each stratum keep
+    the ceil(fraction x n) cases with the lowest hash."""
+    groups = defaultdict(list)
+    for r in rows:
+        groups[(r["dp"], r["benchmark"], r["label"])].append(r)
+    keep = set()
+    for g in groups.values():
+        g.sort(key=lambda r: _h("stratified", r["case_id"]))
+        keep |= {r["case_id"] for r in g[: math.ceil(fraction * len(g))]}
+    return [r for r in rows if r["case_id"] in keep]
 
 
 def examples_for(rows, dp, exclude, state, episodes):
@@ -198,7 +211,9 @@ def cost_of(arm, body, prices):
     if spec["provider"] == "openai-decisions" and _num(usage.get("input_tokens")):
         cached = (usage.get("input_tokens_details") or {}).get("cached_tokens", 0) or 0
         n = usage["input_tokens"]
-        return ((n - cached) * 0.10 + cached * 0.01) / 1e6, "list-price (decisions, output free)", usage
+        dp = prices.get(f"decisions:{spec['model']}") or {"in": 0.10, "cached_in": 0.01}  # v2.1 snapshot; v2 value
+        return ((n - cached) * dp["in"] + cached * dp.get("cached_in", dp["in"])) / 1e6, \
+            "list-price (decisions, output free)", usage
     if spec["provider"] == "openai-chat" and p and _num(usage.get("prompt_tokens")):
         cached = (usage.get("prompt_tokens_details") or {}).get("cached_tokens", 0) or 0
         c = ((usage["prompt_tokens"] - cached) * p["in"] + cached * p.get("cached_in", p["in"])
@@ -239,7 +254,7 @@ class Budget:
 
 
 def run(phase, arm_names, rows, episodes, configs, budget, workers, env, prices, timeout=TIMEOUT, log=print,
-        configs_for=None):
+        configs_for=None, interleave=False):
     """``configs`` applies to every arm and decision point; ``configs_for(arm, dp)`` (if given)
     overrides it per arm and decision point (used for locked, tuned configurations)."""
     ex_cache = {}
@@ -308,7 +323,17 @@ def run(phase, arm_names, rows, episodes, configs, budget, workers, env, prices,
         with ThreadPoolExecutor(max_workers=workers) as pool:
             list(pool.map(lambda j: one(arm, *j), jobs_by_arm[arm]))
 
-    threads = [threading.Thread(target=drive, args=(a,), daemon=True) for a in arm_names]
+    def drive_interleaved():
+        """v2.1 latency run: one request at a time, case by case, every model in a shuffled order per
+        case, so all models are timed in the same window under the same network conditions."""
+        order = [(arm, j) for k in range(max(len(v) for v in jobs_by_arm.values()))
+                 for arm in sorted(arm_names, key=lambda a: _h("interleave", k, a))
+                 for j in jobs_by_arm[arm][k:k + 1]]
+        for arm, j in order:
+            one(arm, *j)
+
+    threads = ([threading.Thread(target=drive_interleaved, daemon=True)] if interleave else
+               [threading.Thread(target=drive, args=(a,), daemon=True) for a in arm_names])
     for t in threads:
         t.start()
     last = time.time()
@@ -357,7 +382,12 @@ def main(argv=None):
     ap.add_argument("--locked", default=None, help="locked-configs.json: per arm x DP config, plus the default")
     ap.add_argument("--no-default", action="store_true", help="with --locked: only the locked config")
     ap.add_argument("--fraction", type=float, default=None,
-                    help="deterministic subsample: keep cases whose hash falls below this fraction (per stratum)")
+                    help="v2 only: keep cases whose hash falls below this fraction (not stratified)")
+    ap.add_argument("--stratified-fraction", type=float, default=None,
+                    help="v2.1: in every (decision point, benchmark, label) stratum keep the ceil(f x n) cases "
+                         "with the lowest hash")
+    ap.add_argument("--interleave", action="store_true",
+                    help="v2.1 latency run: one thread, case by case, all models interleaved (use with --workers 1)")
     ap.add_argument("--examples-from", default=None,
                     help="instance file whose dev split supplies the rubric+ex worked examples (default: --instances)")
     ap.add_argument("--examples-episodes", default=str(EPISODES), help="episode directory for --examples-from")
@@ -382,6 +412,8 @@ def main(argv=None):
                   salt=a.phase)
     if a.fraction is not None:
         rows = [r for r in rows if int(_h("fraction", r["case_id"])[:8], 16) / 0xFFFFFFFF < a.fraction]
+    if a.stratified_fraction is not None:
+        rows = stratified(rows, a.stratified_fraction)
     need = {r["episode_id"] for r in _ALL}
     episodes = {}
     for f in sorted(Path(a.episodes).glob("*.jsonl")):
@@ -415,7 +447,8 @@ def main(argv=None):
     missing = sorted({A.ARMS[n]["key"] for n in names} - set(env))
     if missing:
         sys.exit(f"missing keys: {missing}")
-    run(a.phase, names, rows, episodes, configs, a.budget, a.workers, env, prices, configs_for=configs_for)
+    run(a.phase, names, rows, episodes, configs, a.budget, a.workers, env, prices, configs_for=configs_for,
+        interleave=a.interleave)
 
 
 if __name__ == "__main__":
