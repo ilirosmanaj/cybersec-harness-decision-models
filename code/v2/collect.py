@@ -274,9 +274,9 @@ def run(phase, arm_names, rows, episodes, configs, budget, workers, env, prices,
     def exs(dp, state):
         if (dp, state) not in ex_cache:
             if _FIXED is not None:  # v2.1: the committed examples, same in every phase
-                by_id = {r["case_id"]: r for r in _ALL}
+                by_id, ex_eps = _FIXED["_src"]
                 ex_cache[(dp, state)] = [
-                    {"case_id": c, "state": P.render_state(by_id[c], episodes[by_id[c]["episode_id"]], state),
+                    {"case_id": c, "state": P.render_state(by_id[c], ex_eps[by_id[c]["episode_id"]], state),
                      "label": P.label_of(dp, by_id[c]["label"])} for c in _FIXED["examples"][dp]]
                 assert not exclude & set(_FIXED["examples"][dp]), "an example case is also being asked"
             else:
@@ -434,8 +434,15 @@ def main(argv=None):
     _ALL = I.read(a.instances)
     _EX = load_example_source(a.examples_from, a.examples_episodes) if a.examples_from else None
     _FIXED = None if a.no_fixed or not cards.OUT.exists() else cards.load()
-    if _FIXED is not None and _FIXED["instances_sha256"] != schema.sha256_file(a.instances):
-        sys.exit("fixed-cards.json was built from a different instance file")
+    if _FIXED is not None:
+        # the examples always come from the frozen main instance file (also for the own cohort)
+        if _FIXED["instances_sha256"] != schema.sha256_file(I.OUT):
+            sys.exit("fixed-cards.json was built from a different instance file")
+        ex_ids = {c for v in _FIXED["examples"].values() for c in v}
+        ex_rows = {r["case_id"]: r for r in I.read(I.OUT) if r["case_id"] in ex_ids}
+        _FIXED["_src"] = (ex_rows, cards.load_episodes(list(ex_rows.values()), EPISODES))
+        if a.cards and Path(a.instances).resolve() != I.OUT.resolve():
+            sys.exit("--cards selects from the main instance file only")
     if a.cards:
         want = set(_FIXED[a.cards])
         rows = [r for r in _ALL if r["case_id"] in want and r["dp"] in a.dps.split(",")]
