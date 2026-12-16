@@ -105,8 +105,9 @@ def load_phase(phases, by_case):
             c = cost[(rec["arm"], ck, rec["case_id"])]
             if rec.get("cost_source") == "provider-reported":
                 c[0] += rec.get("cost_usd") or 0.0
-            else:
-                c[2] += 1
+            elif rec.get("usage"):
+                c[2] += 1  # billed (it has usage) but the provider reports no cost: no billed figure
+            # a call without usage (HTTP error, refusal without usage) was not billed and costs 0
             lc = PR.list_cost(rec, prices) if rec.get("usage") else None
             if lc is None and (rec.get("usage") or rec["parsed"]["class"] == "ok"):
                 c[3] += 1  # usage we cannot price, or an answer without usage: H4 refuses to run on it
