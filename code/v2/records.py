@@ -27,7 +27,7 @@ from pathlib import Path
 from v2 import schema
 
 ROOT = schema.STUDY / "records"
-RETRYABLE = {"transport-error", "http-429", "http-500", "http-502", "http-503", "http-504", "http-520",
+RETRYABLE = {"transport-error", "http-402", "http-429", "http-500", "http-502", "http-503", "http-504", "http-520",
              "http-524", "http-408"}
 _locks = {}
 _glock = threading.Lock()

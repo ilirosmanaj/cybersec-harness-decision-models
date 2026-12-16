@@ -6,6 +6,7 @@ the data, the prompts, the decision rules or the analysis that decides a hypothe
 | Date | File | Change | Why |
 |---|---|---|---|
 | 2026-12-15 | `code/v2/collect.py` | With fixed cards on, the worked examples are always read from the frozen main instance file, also when the own-cohort instance file is being asked. | Before the change, the registered `own` phase could not run: `collect` refused any instance file other than the main one. The examples are the same committed ones (`fixed-cards.json`), as in v2, where own-cohort examples also came from the main dev set. |
+| 2026-12-16 | `code/v2/records.py` | `http-402` added to `RETRYABLE`. | From 00:07 UTC on 2026-12-16 the OpenRouter account had no credit left, and every OpenRouter call returned HTTP 402 (payment required). A 402 is a fault of our account, not an answer of the model. Before the change, a rerun would have skipped these cases as final and the analysis would have counted them as non-answers (wrong). With the change they are retried, and any still failing at the end is reported as missing, as the registered retry rule says for transient failures. |
 
 ## Run notes (no code or rule change)
 
@@ -20,3 +21,11 @@ the data, the prompts, the decision rules or the analysis that decides a hypothe
   $1,100 depending on the locked setups) exceeded $1,000, and the cap would have stopped the `own`
   phase partway and skipped `abandon-dev` and `latency`. All later phases run with
   `--total-cap 1500`, including the registered latency command. No rule, case set or analysis changes.
+- 2026-12-16, 00:07–01:31 UTC: OpenRouter credit ran out during `main`. Every OpenRouter model has
+  402 records in `main`, `own`, `abandon-dev` and `latency`; the three OpenAI-direct models were not
+  affected. The phases are re-run after the account is topped up. The running total printed by
+  `collect` counts the estimate for each call without usage, so the logged "spent" for these phases is
+  too high; the cap is checked against the records' `cost_usd` (total v2.1 spend at this point: $432).
+- Latency: the registered design measures all 16 models in one interleaved window. The first latency
+  run lost 13 models to the 402s, so it is discarded and the whole latency phase is run again for all
+  16 models, under the phase name `latency-2`. `latency` stays in the records, unused.
