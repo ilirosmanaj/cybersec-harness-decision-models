@@ -249,6 +249,7 @@ def main(argv=None):
 def figure(res, path):
     """Four panels (one per model): the test trade-off curve over every threshold, the random line,
     the pre-registered first-abandon point (hollow) and the dev-chosen thresholds (filled)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
     W, H, pw, ph = 760, 640, 290, 210
     body = [F.text(70, 22, "Stopping only when confident: trade-off on the test split", size=12, weight="bold"),
             f'<line x1="70" x2="90" y1="42" y2="42" stroke="{F.INK}" stroke-width="1.6"/>',

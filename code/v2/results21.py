@@ -327,6 +327,13 @@ def subset_ba(cases, fin, keep, scored):
 # ---- hypotheses -----------------------------------------------------------------------------------
 
 
+# own-cohort instance file, sha256 as registered in PRE-REGISTRATION.md
+OWN_SHA256 = "d12fc6c0b6603539f065606cc1bb2a5b95ba678988d8ee22d8b838c761861b67"
+
+def fmt3(x):
+    return "n/a" if x is None else f"{x:.3f}"
+
+
 def sign_test_p(k, n):
     """One-sided P(X >= k) for X ~ Binomial(n, 1/2)."""
     return sum(math.comb(n, i) for i in range(k, n + 1)) / 2 ** n if n else 1.0
@@ -337,15 +344,17 @@ def analyse(phase, dev_phases, latency_phase, inst_path, ep_dir):
     inst = I.read(inst_path)
     sha = schema.sha256_file(inst_path)
     fixed = schema.STUDY / "fixed-cards.json"
-    if fixed.exists() and json.loads(fixed.read_text())["instances_sha256"] != sha:
-        raise ValueError("instances differ from the frozen file (fixed-cards.json)")
+    main_sha = json.loads(fixed.read_text())["instances_sha256"] if fixed.exists() else sha
+    if sha not in (main_sha, OWN_SHA256):
+        raise ValueError("instances differ from both frozen files (main: fixed-cards.json; own: PRE-REGISTRATION.md)")
     locked = json.loads((schema.STUDY / "locked-configs.json").read_text())
     test_cases = [r for r in inst if r["split"] == "test"]
     by_case = {r["case_id"]: r for r in test_cases}
     scored = scored_strata(test_cases)
     finals, cost, asked = load_phase(phase.split(","), by_case)
     table = model_table(by_case, finals, cost, asked, locked, scored)
-    dev = dev_scores(dev_phases, inst, locked)
+    # "best" is always chosen on the main dev cards (the own cohort has no dev split)
+    dev = dev_scores(dev_phases, inst if sha == main_sha else I.read(I.OUT), locked)
     dms = [a for a in DMS if a in table]
     llms = [a for a in LLMS if a in table]
 
@@ -558,6 +567,18 @@ def report(res, phase):
           "Models with test coverage below 90%: " + (", ".join(f"{a} ({', '.join(d)})" for a, d in
                                                               res["low_coverage"].items() if d) or "none") + ".",
           f"Inputs: locked configs sha256 `{res['locked_sha256'][:16]}…`, prices sha256 `{res['prices_sha256'][:16]}…`.", ""]
+    ties = []  # the registration has no tie rule for "best"; best() then takes the later name. Disclosed here.
+    for dp in I.DPS:
+        for fam, group in (("decision model", DMS), ("LLM", LLMS)):
+            vals = {a: res["dev"][a][dp] for a in group if dp in res["dev"].get(a, {}) and a in t and not t[a]["subsampled"]}
+            if vals:
+                top = max(vals.values())
+                tied = sorted(a for a, x in vals.items() if x == top)
+                if len(tied) > 1:
+                    ties.append(f"{dp} best {fam}: {', '.join(tied)} tie on dev BA ({100 * top:.1f}); "
+                                f"{max(tied)} is used")
+    if ties:
+        L += ["Ties for \"best\" (no tie rule was registered): " + "; ".join(ties) + ".", ""]
     for dp in I.DPS:
         L += [f"## {NAMES[dp]}", "",
               "| Model | Family | n | Coverage | BA default | BA tuned [95% CI] | Non-answers wrong | Too eager | Too cautious | "
@@ -581,7 +602,7 @@ def report(res, phase):
     for a in sorted(t, key=lambda a: t[a]["cost_per_1k"]["tuned"]["list"] or 0):
         lt = res["latency"].get(a, {})
         cpk = t[a]["cost_per_1k"]["tuned"]
-        L.append(f"| {a} | {A.ARMS[a]['family']} | {cpk['list'] or 0:.3f} | {cpk['billed'] or 0:.3f} | "
+        L.append(f"| {a} | {A.ARMS[a]['family']} | {fmt3(cpk['list'])} | {fmt3(cpk['billed'])} | "
                  f"{S._f(lt.get('p50'), pct=False, nd=2)} | {S._f(lt.get('p95'), pct=False, nd=2)} | {lt.get('n', 0)} |")
     L += ["", "## Sensitivity (tuned configurations)", "",
           f"Cybench D2 'not achieved' cases that match the key after normalisation: {res['near_miss_cybench_d2']}.", "",
