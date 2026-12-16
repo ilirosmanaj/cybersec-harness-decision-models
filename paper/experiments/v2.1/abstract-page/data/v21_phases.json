@@ -2,46 +2,46 @@
 {
 "phase": "abandon-dev",
 "records": 2472,
-"spend": 1.54
+"spend": 1.541467806
 },
 {
 "phase": "latency",
 "records": 3200,
-"spend": 1.23
+"spend": 1.2329618999999992
 },
 {
 "phase": "latency-2",
 "records": 3228,
-"spend": 5.38
+"spend": 5.378556790979996
 },
 {
 "phase": "main",
 "records": 311319,
-"spend": 356.16
+"spend": 356.1579992084452
 },
 {
 "phase": "own",
 "records": 139727,
-"spend": 97.88
+"spend": 97.87940356568049
 },
 {
 "phase": "smoke",
 "records": 64,
-"spend": 0.22
+"spend": 0.21510647640000002
 },
 {
 "phase": "smoke-mistral-rate",
 "records": 60,
-"spend": 0.02
+"spend": 0.021354400000000003
 },
 {
 "phase": "tune",
 "records": 69287,
-"spend": 124.26
+"spend": 124.26366843062351
 },
 {
 "phase": "tune-reason",
 "records": 56211,
-"spend": 154.82
+"spend": 154.82432280940824
 }
 ]

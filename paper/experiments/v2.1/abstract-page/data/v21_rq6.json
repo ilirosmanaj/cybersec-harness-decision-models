@@ -1,54 +1,82 @@
 [
 {
-"best_dm": 97.7,
-"best_dm_name": "Jev",
-"best_llm": 97.8,
-"best_llm_name": "DeepSeek V4 Flash",
+"dm_ba": 93.26728426831362,
 "dp": "D1",
-"main_best_dm": 93.5,
-"main_best_llm": 96.9,
-"main_median_llm": 94.7,
-"median_llm": 94.2,
+"gap": -4.5756970381308,
+"gap_ci": [
+-14.178958402871434,
+0.5405405405405352
+],
+"llm_ba": 97.83201598193347,
+"main_gap": -1.972371047378918,
+"main_gap_ci": [
+-5.123914962471068,
+0.4111592470539907
+],
+"median_llm": 94.24515354263167,
 "n": 547,
-"name": "break-in"
+"name": "break-in",
+"reg_dm": "OpenAI Decisions",
+"reg_llm": "DeepSeek V4 Flash"
 },
 {
-"best_dm": 65.0,
-"best_dm_name": "OpenAI Decisions",
-"best_llm": 70.6,
-"best_llm_name": "GPT-6 Sol",
+"dm_ba": 64.97923156801662,
 "dp": "D2",
-"main_best_dm": 77.5,
-"main_best_llm": 81.7,
-"main_median_llm": 77.5,
-"median_llm": 65.1,
+"gap": 1.8767889669529025,
+"gap_ci": [
+-3.93761062472979,
+7.4472362419938865
+],
+"llm_ba": 63.05620608899297,
+"main_gap": -4.013174095050475,
+"main_gap_ci": [
+-6.618100796481174,
+-1.3549909287052224
+],
+"median_llm": 65.08503401360544,
 "n": 680,
-"name": "milestone"
+"name": "milestone",
+"reg_dm": "OpenAI Decisions",
+"reg_llm": "Kimi K3"
 },
 {
-"best_dm": 92.7,
-"best_dm_name": "Jev",
-"best_llm": 97.8,
-"best_llm_name": "GPT-6 Sol",
+"dm_ba": 90.60671054688179,
 "dp": "D3",
-"main_best_dm": 92.0,
-"main_best_llm": 98.3,
-"main_median_llm": 93.2,
-"median_llm": 93.7,
+"gap": -7.156428671036119,
+"gap_ci": [
+-14.19164302216897,
+-2.301687949318988
+],
+"llm_ba": 97.7583321712453,
+"main_gap": -8.11811763181759,
+"main_gap_ci": [
+-13.271311476595812,
+-3.469571430015319
+],
+"median_llm": 93.6702210798701,
 "n": 1095,
-"name": "stop"
+"name": "stop",
+"reg_dm": "OpenAI Decisions",
+"reg_llm": "GPT-6 Sol"
 },
 {
-"best_dm": 63.0,
-"best_dm_name": "OpenAI Decisions",
-"best_llm": 61.3,
-"best_llm_name": "GPT-6 Sol",
+"dm_ba": 62.9984575602232,
 "dp": "D4",
-"main_best_dm": 58.2,
-"main_best_llm": 62.6,
-"main_median_llm": 55.4,
-"median_llm": 52.6,
+"gap": 10.255207651624232,
+"gap_ci": [
+3.6159617550242578,
+17.100090302600414
+],
+"llm_ba": 52.86669284429642,
+"main_gap": -0.502580307404743,
+"main_gap_ci": [
+-5.087981588321541,
+3.5431516156459555
+],
+"median_llm": 52.63982133685523,
 "n": 301,
-"name": "abandon"
+"name": "abandon",
+"reg_dm": "OpenAI Decisions",
+"reg_llm": "Claude Opus 4.8"
 }
 ]

@@ -15,18 +15,41 @@ DATA = HERE / "data"
 DPS = ("D1", "D2", "D3", "D4")
 
 
+LOW_MARK = " †"
+
+
 def load():
-    return {p.stem: json.loads(p.read_text()) for p in sorted(DATA.glob("v21_*.json"))}
+    """Read the datasets; every model below the registered coverage mark gets a dagger after its name,
+    wherever the name appears (charts, tables, tooltips)."""
+    D = {p.stem: json.loads(p.read_text()) for p in sorted(DATA.glob("v21_*.json"))}
+    low = {x["model"] for x in D["v21_facts"]["low_cov"]}
+
+    def mark(o):
+        if isinstance(o, dict):
+            return {k: (v + LOW_MARK if k in ("model", "llm", "dm", "base") and isinstance(v, str) and v in low else mark(v)) for k, v in o.items()}
+        if isinstance(o, list):
+            return [mark(v) for v in o]
+        return o
+    return {k: (v if k in ("v21_facts", "v21_checks") else mark(v)) for k, v in D.items()}
 
 
 e = lambda s: html.escape(str(s), quote=True)
-f1 = lambda v: "–" if v is None else f"{v:.1f}"
+
+
+def f1(v):
+    """One decimal, rounded once from the unrounded value; no negative zero."""
+    if v is None:
+        return "–"
+    s = f"{v:.1f}"
+    return "0.0" if s == "-0.0" else s
+
+
 neg = lambda s: str(s).replace("-", "−")
-pts = lambda v: neg(f"{v:+.1f}") if v else "0.0"
+sgn = lambda v: "0.0" if f"{v:.1f}" in ("0.0", "-0.0") else neg(f"{v:+.1f}")
 usd3 = lambda v: "–" if v is None else f"${v:.3f}"
 num = lambda v: f"{v:,}"
-r1 = lambda v: f"{v:.1f}"
 ci = lambda c: f"[{neg(f1(c[0]))}, {neg(f1(c[1]))}]"
+cis = lambda c: f"[{sgn(c[0])}, {sgn(c[1])}]"
 
 
 def fmt_usd_tick(v):
@@ -357,16 +380,42 @@ def board_table(D):
 
 
 def rq1_table(D):
-    rows = [[f"<b>{r['dp']}</b> {r['name']}", f"{f1(r['best_dm'])} ({e(r['best_dm_name'])})", f1(r["median_llm"]),
-             f"{f1(r['best_llm'])} ({e(r['best_llm_name'])})", ", ".join(map(str, r["dm_ranks"]))] for r in D["v21_rq1"]]
-    return table(["Decision", "Best decision model", "Median LLM", "Best LLM", f"Decision models' ranks (of {len(D['v21_models'])})"], rows, numeric=(1, 2, 3))
+    n = len(D["v21_models"])
+    rows = [[f"<b>{r['dp']}</b> {r['name']}", f1(r["openai-decisions"]), f1(r["decision-1"]), f1(r["jev"]), f1(r["median_llm"]),
+             f"{f1(r['best_llm_test'])} <span class=mut>({e(r['best_llm_test_name'])})</span>",
+             f"<b>{sgn(r['gap'])}</b> {cis(r['gap_ci'])} <span class=mut>vs {e(r['reg_llm'])}</span>",
+             f"{r['rank_reg']} / {r['rank_jev']}"] for r in D["v21_rq1"]]
+    return table(["Decision", "OpenAI Decisions", "Decision-1", "Jev", "Median LLM", "Best LLM on test",
+                  "Registered gap: dev-best DM − dev-best LLM [95%]", f"Rank (of {n}): OpenAI Decisions / Jev"],
+                 rows, numeric=(1, 2, 3, 4, 5, 7), cls="wide")
 
 
 def own_table(D):
-    rows = [[f"<b>{r['dp']}</b> {r['name']}", f"{f1(r['main_best_dm'])} → <b>{f1(r['best_dm'])}</b> ({e(r['best_dm_name'])})",
-             f"{f1(r['main_median_llm'])} → <b>{f1(r['median_llm'])}</b>", f"{f1(r['main_best_llm'])} → <b>{f1(r['best_llm'])}</b> ({e(r['best_llm_name'])})",
-             num(r["n"])] for r in D["v21_rq6"]]
-    return table(["Decision", "Best decision model", "Median LLM", "Best LLM", "Own cases"], rows, numeric=(4,))
+    rows = [[f"<b>{r['dp']}</b> {r['name']}", f"{e(r['reg_dm'])} − {e(r['reg_llm'])}", f"{f1(r['dm_ba'])} / {f1(r['llm_ba'])}",
+             f"<b>{sgn(r['gap'])}</b> {cis(r['gap_ci'])}", f"{sgn(r['main_gap'])} {cis(r['main_gap_ci'])}", f1(r["median_llm"]), num(r["n"])]
+            for r in D["v21_rq6"]]
+    return table(["Decision", "Registered pair (dev-best)", "Own cohort BA (DM / LLM)", "Gap, own cohort [95%]", "Gap, main test set [95%]",
+                  "Median LLM, own", "Own cases"], rows, numeric=(2, 3, 4, 5, 6), cls="wide")
+
+
+def sens_tables(D):
+    f = D["v21_facts"]
+    m = f["bar_h5"]
+    rows = [[e(f"{p['dm']} − {p['base']}"), f"{sgn(p['diff'])} {cis(p['ci90'])}", "yes" if p["equivalent"] else "no",
+             f"{sgn(p['same_diff'])} {cis(p['same_ci90'])}", "yes" if p["same_inside"] else "no", num(p["same_n"])] for p in D["v21_pairs"]]
+    h5 = table(["Same-base pair (H5)", "Registered: own locked setups, 90%", f"Inside ±{m}", "Same default prompt, 90%", f"Inside ±{m}", "Cases"],
+               rows, numeric=(5,), cls="wide")
+    rows = [[e(f"{x['llm']} − {x['dm']}"), f"{sgn(x['reg'])} {cis(x['reg_ci'])}", f"{sgn(x['same'])} {cis(x['same_ci95'])}"] for x in D["v21_sens_h2"]]
+    h2 = table(["D2 gap (H2)", "Registered: own locked setups, 95%", "Same default prompt, 95%"], rows, cls="wide")
+    rows = []
+    for r in D["v21_routing"]:
+        others = ", ".join(f"{e(h)} {f1(v)}%" for h, v in r["others"][:3]) + (f", +{len(r['others']) - 3} more" if len(r["others"]) > 3 else "")
+        rows.append([e(r["model"]), str(r["n_hosts"]), f"{e(r['main_host'])} ({f1(r['main_share'])}%)", others or "–",
+                     *[f"{f1(x['reg'])} → {f1(x['main'])}" for x in r["per_dp"]]])
+    rt = table(["Model (OpenRouter)", "Hosts", "Main host (share of calls)", "Other hosts", "D1: registered → main host only", "D2", "D3", "D4"],
+               rows, numeric=(1, 4, 5, 6, 7), cls="wide",
+               row_cls=lambda r: "dmrow" if any(x["model"] == html.unescape(r[0]) and x["fam"] == "dm" for x in D["v21_routing"]) else "")
+    return h5, h2, rt
 
 
 def bench_table(D):
@@ -381,7 +430,7 @@ def bench_table(D):
 def abandon_table(D):
     f = D["v21_facts"]
     rows = [[e(r["model"]), f"{r['tau']:.3f}", f"{r['killed_n']}/{r['solved']} = {f1(r['killed'])}% {ci(r['killed_ci'])}",
-             f"{f1(r['saved'])}% {ci(r['saved_ci'])}", f"${r['usd_saved']:,}", f"{f1(r['first_killed'])}% / {f1(r['first_saved'])}%"]
+             f"{f1(r['saved'])}% {ci(r['saved_ci'])}", f"${r['usd_saved']:,.0f}", f"{f1(r['first_killed'])}% / {f1(r['first_saved'])}%"]
             for r in D["v21_abandon"]]
     return table(["Model", "Threshold (dev)", "Winning runs killed (test)", "Saved (share of perfect)", "$ saved (test)",
                   "Registered first-abandon rule: killed / saved"], rows, numeric=(1, 4), cls="wide",
@@ -423,9 +472,9 @@ def demo_box(D):
   <p class="cap mut">One stored test case: <b>{e(d['benchmark'])}</b>, decision <b>{d['dp']}</b> ("{e(d['question'])}"), case <code>{e(d['case_id'])}</code>. The benchmark's answer: <b>{e(d['gold'])}</b>. Both calls come from the interleaved latency run (<code>{e(f['lat_phase'])}</code>), sent one at a time. The case is the one, among the {d['candidates']} non-NYU D1 cases both models answered, whose two times are closest to the two models' median times.</p>
   <div class="vs-cols">{col(dm, 'var(--series-1)')}{col(llm, 'var(--series-2)')}</div>
   <div class="vs-ratio">
-    <div><span class="cap mut">This call: GPT-6 Sol vs OpenAI Decisions</span><b>{d['case_cost_ratio']}× the cost</b><span class="cap mut">{d['case_latency_ratio']:.1f}× the time</span></div>
-    <div><span class="cap mut">Whole latency run, medians</span><b>{d['run_latency_ratio_sol']}× slower</b><span class="cap mut">GPT-6 Sol vs OpenAI Decisions; the median LLM is {d['run_latency_ratio_median_llm']}× slower ({d['median_llm_p50']:.2f} s)</span></div>
-    <div><span class="cap mut">Whole test set, list price per 1,000</span><b>{d['cost_ratio_median_llm']}× cheaper</b><span class="cap mut">most expensive decision model {usd3(f['cost_dm_max'])} vs median LLM {usd3(d['median_llm_cost_1k'])} (GPT-6 Sol {usd3(d['sol_cost_1k'])})</span></div>
+    <div><span class="cap mut">This call: GPT-6 Sol vs OpenAI Decisions</span><b>{d['case_cost_ratio']:.1f}× the cost</b><span class="cap mut">{d['case_latency_ratio']:.1f}× the time</span></div>
+    <div><span class="cap mut">Whole latency run, medians</span><b>{d['run_latency_ratio_sol']:.1f}× slower</b><span class="cap mut">GPT-6 Sol vs OpenAI Decisions; the median LLM is {d['run_latency_ratio_median_llm']:.1f}× slower ({d['median_llm_p50']:.2f} s)</span></div>
+    <div><span class="cap mut">Whole test set, list price per 1,000</span><b>{d['cost_ratio_median_llm']:.1f}× cheaper</b><span class="cap mut">most expensive decision model {usd3(f['cost_dm_max'])} vs median LLM {usd3(d['median_llm_cost_1k'])} (GPT-6 Sol {usd3(d['sol_cost_1k'])})</span></div>
   </div>
   <p class="vs-sum">The decision model gets the state and a fixed list of answers, and returns one answer with a probability for each; it writes no text. The LLM gets instructions and the same state, writes a reply, and the harness reads the label from it. List prices from <code>prices-v2.1.json</code> (captured {e(d['prices_captured_at'][:10])}). The recorder never stores the API key; response headers other than content type and date are not stored.</p>
 </div>"""

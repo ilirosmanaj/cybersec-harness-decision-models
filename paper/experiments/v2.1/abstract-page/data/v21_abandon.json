@@ -2,93 +2,97 @@
 {
 "arm": "openai-decisions",
 "fam": "dm",
-"first_killed": 65.9,
-"first_saved": 89.5,
-"killed": 8.0,
+"first_killed": 65.92356687898089,
+"first_killed_n": 207,
+"first_saved": 89.52904902968382,
+"killed": 7.961783439490445,
 "killed_ci": [
-3.8,
-13.2
+3.8166121410396223,
+13.224352106927858
 ],
 "killed_n": 25,
 "model": "OpenAI Decisions",
 "own_killed": 0.0,
-"own_saved": 3.5,
-"saved": 19.5,
+"own_saved": 3.4576888080072794,
+"saved": 19.48491626866574,
 "saved_ci": [
-14.0,
-25.5
+13.990437675695619,
+25.538861952217783
 ],
 "solved": 314,
 "tau": 1.0,
-"usd_saved": 172
+"usd_saved": 171.6111399030761
 },
 {
 "arm": "decision-1",
 "fam": "dm",
-"first_killed": 54.8,
-"first_saved": 74.4,
-"killed": 6.4,
+"first_killed": 54.77707006369427,
+"first_killed_n": 172,
+"first_saved": 74.39090744211354,
+"killed": 6.369426751592357,
 "killed_ci": [
-3.4,
-9.7
+3.4482758620689653,
+9.736927546138071
 ],
 "killed_n": 20,
 "model": "Decision-1",
-"own_killed": 7.6,
-"own_saved": 11.4,
-"saved": 18.3,
+"own_killed": 7.575757575757576,
+"own_saved": 11.373976342129207,
+"saved": 18.34633133829071,
 "saved_ci": [
-12.3,
-24.7
+12.314746556788823,
+24.726752363214125
 ],
 "solved": 314,
-"tau": 0.967,
-"usd_saved": 117
+"tau": 0.9669140222071803,
+"usd_saved": 117.08083369652161
 },
 {
 "arm": "jev",
 "fam": "dm",
-"first_killed": 1.3,
-"first_saved": 9.9,
-"killed": 8.9,
+"first_killed": 1.2738853503184715,
+"first_killed_n": 4,
+"first_saved": 9.890574935009976,
+"killed": 8.9171974522293,
 "killed_ci": [
-4.0,
-14.2
+4.048174872665535,
+14.166830708661415
 ],
 "killed_n": 28,
 "model": "Jev",
-"own_killed": 24.2,
-"own_saved": 15.7,
-"saved": 20.5,
+"own_killed": 24.242424242424242,
+"own_saved": 15.650591446769791,
+"saved": 20.518711081554926,
 "saved_ci": [
-15.0,
-26.6
+14.960503655063839,
+26.629344744455025
 ],
 "solved": 314,
 "tau": 0.35,
-"usd_saved": 183
+"usd_saved": 183.43047902329081
 },
 {
 "arm": "gpt-4o",
 "fam": "llm",
-"first_killed": 53.8,
-"first_saved": 75.3,
-"killed": 14.3,
+"first_killed": 53.82165605095541,
+"first_killed_n": 169,
+"first_saved": 75.28363863531024,
+"killed": 14.331210191082802,
 "killed_ci": [
-9.1,
-19.9
+9.126984126984127,
+19.878888926503937
 ],
 "killed_n": 45,
 "model": "GPT-4o",
-"own_killed": 6.1,
-"own_saved": 15.7,
-"saved": 20.9,
+"own_killed": 6.0606060606060606,
+"own_saved": 15.650591446769791,
+"saved": 20.91368921669387,
 "saved_ci": [
-15.1,
-27.2
+15.10580330745598,
+27.217243419085047
 ],
 "solved": 314,
-"tau": 1.0,
-"usd_saved": 212
+"tau": 0.9999296881688426,
+"usd_saved": 212.05100686170545
 }
 ]

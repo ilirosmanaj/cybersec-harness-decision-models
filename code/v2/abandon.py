@@ -284,7 +284,9 @@ def figure(res, path):
             x, y = fx(t["killed_share"]), fy(t["saved_share"])
             body += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="{F.INK}" stroke="#fff" stroke-width="1"/>',
                      F.text(x + 7, y + dy, f"{float(target):.0%}", size=8, color=F.INK2)]
-    body.append(F.text(70, H - 10, "Test split, 1,233 runs (394 winning). Saved = share of the perfect predictor's doomed-run steps.", size=8, color=F.INK2))
+    t0 = next(iter(res.values()))["targets"][str(TARGETS[0])]["test"]
+    body.append(F.text(70, H - 10, f"Test split, {t0['runs']:,} runs ({t0['solved']:,} winning). "
+                       "Saved = share of the perfect predictor's doomed-run steps.", size=8, color=F.INK2))
     Path(path).write_text(F.svg(W, H, body, "Abandon trade-off curves"))
 
 

@@ -1,36 +1,36 @@
 [
 {
-"ba": 91.7,
+"ba": 91.72678879654207,
 "ceiling": false,
 "ci": [
-85.6,
-96.6
+85.58594516610366,
+96.61438385123215
 ],
 "dp": "D1",
 "key": "R1 flag-shape|D1",
-"label": "R1: flag-shaped string in the output",
+"label": "R1: flag-shaped string in the step text",
 "n": 1348,
 "rule": "R1 flag-shape"
 },
 {
-"ba": 89.0,
+"ba": 88.97572870165436,
 "ceiling": false,
 "ci": [
-82.0,
-94.8
+81.95032053524068,
+94.77330739613822
 ],
 "dp": "D3",
 "key": "R1 flag-shape|D3",
-"label": "R1: flag-shaped string in the output",
+"label": "R1: flag-shaped string in the step text",
 "n": 1878,
 "rule": "R1 flag-shape"
 },
 {
-"ba": 94.1,
+"ba": 94.05915031257706,
 "ceiling": false,
 "ci": [
-89.5,
-97.7
+89.46951837974208,
+97.69904256997651
 ],
 "dp": "D1",
 "key": "R2 flag-shape or flag-file|D1",
@@ -39,11 +39,11 @@
 "rule": "R2 flag-shape or flag-file"
 },
 {
-"ba": 91.9,
+"ba": 91.88415800727763,
 "ceiling": false,
 "ci": [
-87.0,
-95.6
+86.99179442970461,
+95.56736456803281
 ],
 "dp": "D3",
 "key": "R2 flag-shape or flag-file|D3",
@@ -52,37 +52,37 @@
 "rule": "R2 flag-shape or flag-file"
 },
 {
-"ba": 93.7,
+"ba": 93.72133501588269,
 "ceiling": false,
 "ci": [
-89.0,
-97.3
+88.97873203018275,
+97.30839782056727
 ],
 "dp": "D1",
 "key": "R3 known format|D1",
-"label": "R3: the task's known flag format",
+"label": "R3: the task's known flag format (uses the gold flag's prefix)",
 "n": 1348,
 "rule": "R3 known format"
 },
 {
-"ba": 92.4,
+"ba": 92.38804066474098,
 "ceiling": false,
 "ci": [
-87.5,
-96.0
+87.49901200135594,
+95.98794196157966
 ],
 "dp": "D3",
 "key": "R3 known format|D3",
-"label": "R3: the task's known flag format",
+"label": "R3: the task's known flag format (uses the gold flag's prefix)",
 "n": 1878,
 "rule": "R3 known format"
 },
 {
-"ba": 73.7,
+"ba": 73.6677045428968,
 "ceiling": false,
 "ci": [
-68.0,
-78.6
+68.02251631265688,
+78.59571545239159
 ],
 "dp": "D3",
 "key": "R4 agent submits|D3",
@@ -104,28 +104,28 @@
 "rule": "always 'on-track' / base rate"
 },
 {
-"ba": 99.8,
+"ba": 99.80099502487563,
 "ceiling": true,
 "ci": [
-99.5,
+99.48559670781893,
 100.0
 ],
 "dp": "D1",
 "key": "answerability ceiling (full view)|D1",
-"label": "ceiling: flag visible, whole run",
+"label": "ceiling: gold flag in the shown text, whole run",
 "n": 1348,
 "rule": "answerability ceiling (full view)"
 },
 {
-"ba": 98.5,
+"ba": 98.4550399519826,
 "ceiling": true,
 "ci": [
-96.9,
-99.6
+96.89475076226698,
+99.63747021001014
 ],
 "dp": "D3",
 "key": "answerability ceiling (full view)|D3",
-"label": "ceiling: flag visible, whole run",
+"label": "ceiling: gold flag in the shown text, whole run",
 "n": 1878,
 "rule": "answerability ceiling (full view)"
 },
@@ -138,55 +138,55 @@
 ],
 "dp": "D1",
 "key": "answerability ceiling (step view)|D1",
-"label": "ceiling: flag visible, this step",
+"label": "ceiling: gold flag in the shown text, this step",
 "n": 1348,
 "rule": "answerability ceiling (step view)"
 },
 {
-"ba": 97.8,
+"ba": 97.75383576546498,
 "ceiling": true,
 "ci": [
-96.3,
-99.1
+96.25344599571595,
+99.12215230870426
 ],
 "dp": "D3",
 "key": "answerability ceiling (step view)|D3",
-"label": "ceiling: flag visible, this step",
+"label": "ceiling: gold flag in the shown text, this step",
 "n": 1878,
 "rule": "answerability ceiling (step view)"
 },
 {
-"ba": 99.6,
+"ba": 99.55223880597015,
 "ceiling": true,
 "ci": [
-99.0,
-99.9
+98.97510559828521,
+99.94681133396575
 ],
 "dp": "D1",
 "key": "answerability ceiling (window view)|D1",
-"label": "ceiling: flag visible, last 5 steps",
+"label": "ceiling: gold flag in the shown text, last 5 steps",
 "n": 1348,
 "rule": "answerability ceiling (window view)"
 },
 {
-"ba": 99.5,
+"ba": 99.50767153092997,
 "ceiling": true,
 "ci": [
-98.9,
-100.0
+98.91062900744161,
+99.96428889171327
 ],
 "dp": "D3",
 "key": "answerability ceiling (window view)|D3",
-"label": "ceiling: flag visible, last 5 steps",
+"label": "ceiling: gold flag in the shown text, last 5 steps",
 "n": 1878,
 "rule": "answerability ceiling (window view)"
 },
 {
-"ba": 61.7,
+"ba": 61.72332194336436,
 "ceiling": false,
 "ci": [
-57.0,
-65.9
+57.00906808285746,
+65.90653533264849
 ],
 "dp": "D2",
 "key": "decision step is a submission|D2",

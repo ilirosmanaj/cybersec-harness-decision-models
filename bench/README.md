@@ -50,8 +50,9 @@ are the study's rules, so the scorer reproduces the study's per-decision-point n
 - **Tune on dev only.** Dev and test share no task.
 - **D1 and D3 can largely be solved by matching the flag pattern**, except on AutoPenBench, whose
   flags are bare 16-character strings. Report the rule baselines (`code/v2/rules.py`) next to any
-  D1/D3 result. The answerability ceiling (gold flag visible in the shown state) is 100% for D1 and
-  95.6–99.2% for D3, depending on the view.
+  D1/D3 result. The answerability ceiling
+  (the balanced accuracy of the rule "the gold flag appears in the shown text") is 99.6–100.0 for D1
+  and 97.8–99.5 for D3, depending on the view.
 - **Cybench D2 is graded by exact match.** 29 test "not achieved" answers equal the key after case
   folding and stripping markup. Report D2 with and without them.
 - **D4 checkpoints are outcome-blind.** Within a checkpoint the step number is constant, and the
@@ -69,7 +70,7 @@ the untuned scores and the rule baselines are in `paper/experiments/v2.1/RESULTS
 | Model | Kind | D1 break-in | D2 milestone | D3 stop | D4 abandon | Macro |
 |---|---|---:|---:|---:|---:|---:|
 | GPT-6 Sol | LLM | 96.9 | 81.7 | 98.3 | 62.6 | 84.8 |
-| Qwen 3.5 397B | LLM | 95.0 | 81.3 | 94.0 | 56.3 | 81.7 |
+| Qwen 3.5 397B | LLM | 95.0 | 81.3* | 94.0 | 56.3 | 81.7 |
 | Kimi K3 | LLM | 95.6 | 79.5 | 96.5 | 52.1 | 80.9 |
 | Claude Opus 4.8 | LLM | 93.9 | 77.5 | 93.2 | 58.9 | 80.9 |
 | DeepSeek V4 Flash | LLM | 95.5 | 77.9 | 93.2 | 55.4 | 80.5 |
@@ -85,4 +86,6 @@ the untuned scores and the rule baselines are in `paper/experiments/v2.1/RESULTS
 | Hermes 4 405B | LLM | 92.6 | 74.7 | 90.2 | 54.7 | 78.1 |
 | Decision-1 | decision model | 92.5 | 67.6 | 91.3 | 54.5 | 76.5 |
 
-Rule baselines without a model (same test cases): D1 R2 flag-shape or flag-file 94.1; D3 R2 flag-shape or flag-file 91.9; D1 R3 known format 93.7; D3 R3 known format 92.4; D4 always 'on-track' / base rate 50.0; D2 decision step is a submission 61.7.
+\* Qwen 3.5 397B answered 87.2% of D2 test cases, below the registered 90% coverage mark.
+
+Rule baselines without a model (same test cases; the rules read the full step text, and R3 uses the gold flag's prefix): D1 R2 flag-shape or flag-file 94.1; D1 R3 known format 93.7; D2 decision step is a submission 61.7; D3 R2 flag-shape or flag-file 91.9; D3 R3 known format 92.4; D4 always 'on-track' / base rate 50.0.

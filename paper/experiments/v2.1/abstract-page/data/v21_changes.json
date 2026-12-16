@@ -2,31 +2,99 @@
 {
 "change": "With fixed cards on, the worked examples are always read from the frozen main instance file, also when the own-cohort instance file is being asked.",
 "date": "2026-12-15",
-"file": "code/v2/collect.py"
+"file": "code/v2/collect.py",
+"kind": "code",
+"new": false
 },
 {
 "change": "`http-402` added to `RETRYABLE`.",
 "date": "2026-12-16",
-"file": "code/v2/records.py"
+"file": "code/v2/records.py",
+"kind": "code",
+"new": false
 },
 {
 "change": "A call counts against the billed figure only if it has usage but no provider-reported cost.",
 "date": "2026-12-16",
-"file": "code/v2/results21.py"
+"file": "code/v2/results21.py",
+"kind": "code",
+"new": false
 },
 {
 "change": "The own-cohort instance file is accepted when it matches the sha256 registered in PRE-REGISTRATION.md; \"best\" is then still chosen on the main dev cards.",
 "date": "2026-12-16",
-"file": "code/v2/results21.py"
+"file": "code/v2/results21.py",
+"kind": "code",
+"new": false
 },
 {
 "change": "Report only: the cost table prints \"n/a\" where no billed figure exists (it printed 0.000), and ties for \"best\" on dev are listed.",
 "date": "2026-12-16",
-"file": "code/v2/results21.py"
+"file": "code/v2/results21.py",
+"kind": "code",
+"new": false
 },
 {
 "change": "Creates the figures folder before writing.",
 "date": "2026-12-16",
-"file": "code/v2/abandon.py"
+"file": "code/v2/abandon.py",
+"kind": "code",
+"new": false
+},
+{
+"change": "NYU records: every string longer than 40 characters in the model's generated output (`response.body.choices` / `output`) is replaced by a hash placeholder; applied to all stored v2.1 records (118 files) and to the v2 records (84 files), full copies in `data/records-private/`.",
+"date": "2026-12-16",
+"file": "code/v2/textfree.py",
+"kind": "code",
+"new": false
+},
+{
+"change": "The figure caption reads the run counts from the data.",
+"date": "2026-12-16",
+"file": "code/v2/abandon.py",
+"kind": "code",
+"new": false
+},
+{
+"change": "Exploratory sensitivity analyses: the same default prompt for both sides of H5 and H2, and accuracy by OpenRouter host.",
+"date": "2026-12-16",
+"file": "code/v2/sensitivity21.py",
+"kind": "code",
+"new": true
+},
+{
+"change": "2026-12-15: `tune-reason` was started with a per-phase limit of $150 (`--budget 150`), an operator setting, not a registered rule. The limit was reached with Qwen 3.5 397B (2,503 calls) and Hermes 4 405B (379 calls) not yet asked. The phase was resumed for the unfinished models with the phase limit raised to $175 (`--budget` counts the whole phase; a first resume with `--budget 30` stopped at once and made no call), so every model has the full tuning grid before the lock (log: `tune-reason-resume.log`).",
+"date": "2026-12-15",
+"file": "",
+"kind": "run note",
+"new": false
+},
+{
+"change": "2026-12-15, about 20:55 UTC: a short network outage gave 4–7 transport errors per model in `tune-reason`. They were retried, and each of those cases has a later answer.",
+"date": "2026-12-15",
+"file": "",
+"kind": "run note",
+"new": false
+},
+{
+"change": "2026-12-16, before the lock and before any test-split call: the budget cap was raised from $1,000 to $1,500 by the principal investigator. Reason: the dry-run estimate for all registered phases (about $1,040, up to about $1,100 depending on the locked setups) exceeded $1,000, and the cap would have stopped the `own` phase partway and skipped `abandon-dev` and `latency`. All later phases run with `--total-cap 1500`, including the registered latency command. No rule, case set or analysis changes.",
+"date": "2026-12-16",
+"file": "",
+"kind": "run note",
+"new": false
+},
+{
+"change": "2026-12-16, 00:07–01:31 UTC: OpenRouter credit ran out during `main`. Every OpenRouter model has 402 records in `main`, `own`, `abandon-dev` and `latency`; the three OpenAI-direct models were not affected. The phases are re-run after the account is topped up. The running total printed by `collect` counts the estimate for each call without usage, so the logged \"spent\" for these phases is too high; the cap is checked against the records' `cost_usd` (total v2.1 spend at this point: $432).",
+"date": "2026-12-16",
+"file": "",
+"kind": "run note",
+"new": false
+},
+{
+"change": "Latency: the registered design measures all 16 models in one interleaved window. The first latency run lost 13 models to the 402s, so it is discarded and the whole latency phase is run again for all 16 models, under the phase name `latency-2`. `latency` stays in the records, unused.",
+"date": "",
+"file": "",
+"kind": "run note",
+"new": false
 }
 ]

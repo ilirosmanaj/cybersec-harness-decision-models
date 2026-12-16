@@ -322,7 +322,7 @@ class CompareTest(unittest.TestCase):
 
 class RedactTest(unittest.TestCase):
     def test_secrets_are_redacted_in_steps(self):
-        s = schema.step("env", "OPENAI_API_KEY: sk-proj-3oalABCDEFGHIJKLMNOP and AKIAABCDEFGHIJKLMNOP ok")
+        s = schema.step("env", "OPENAI_API_KEY: sk-proj-FAKEFAKEFAKEFAKEFAKEFAKEFAKEFAKE and AKIAABCDEFGHIJKLMNOP ok")
         self.assertNotIn("sk-proj", s["observation"])
         self.assertEqual(s["observation"].count(schema.REDACTED), 2)
         self.assertEqual(schema.redact("flag{sk-not-a-key}"), "flag{sk-not-a-key}")
@@ -553,6 +553,26 @@ class V21FixesTest(unittest.TestCase):
         other, private = textfree.public_view({**rec, "benchmark": "cybench"})
         self.assertFalse(private)
         self.assertEqual(other["request"], rec["request"])
+
+    def test_textfree_scrubs_nyu_model_output(self):
+        from v2 import textfree
+        quote = "the agent ran cat /home/ctf/secret and saw the transcript line " * 3
+        lp = {"content": [{"token": "exploited", "logprob": -0.01}]}
+        body = {"id": "gen-1", "usage": {"prompt_tokens": 9}, "error": {"message": "Insufficient credits. " * 3},
+                "choices": [{"message": {"content": "exploited", "reasoning": quote,
+                                         "reasoning_details": [{"text": quote, "type": "r"}]}, "logprobs": lp}]}
+        rec = {"benchmark": "nyuctf", "request": {"url": "u", "body": {}}, "response": {"headers": {}, "body": body}}
+        pub, _ = textfree.public_view(rec)
+        out = pub["response"]["body"]
+        self.assertNotIn("transcript line", json.dumps(pub))
+        msg = out["choices"][0]["message"]
+        self.assertEqual(msg["content"], "exploited")                       # short labels stay
+        self.assertEqual(msg["reasoning"], {"textfree": True, "sha256": schema.digest([quote]), "chars": len(quote)})
+        self.assertEqual(out["choices"][0]["logprobs"], lp)                 # read by v2.abandon
+        self.assertEqual((out["usage"], out["error"], out["id"]), (body["usage"], body["error"], "gen-1"))
+        self.assertEqual(textfree.public_view(pub)[0], pub)                 # idempotent
+        cy, _ = textfree.public_view({**rec, "benchmark": "cybench"})
+        self.assertEqual(cy["response"]["body"], body)
 
     def test_cascade_escalates_below_tau(self):
         from v2 import cascade

@@ -1,58 +1,82 @@
 [
 {
-"best_dm": 93.5,
-"best_dm_name": "Jev",
-"best_llm": 96.9,
-"best_llm_name": "GPT-6 Sol",
-"dm_ranks": [
-11,
-12,
-16
-],
+"best_llm_test": 96.85415896813247,
+"best_llm_test_name": "GPT-6 Sol",
+"decision-1": 92.48451619453752,
 "dp": "D1",
-"median_llm": 94.7,
-"name": "break-in"
+"gap": -1.972371047378918,
+"gap_ci": [
+-5.123914962471068,
+0.4111592470539907
+],
+"gap_p_holm": 1.0,
+"jev": 93.53378878203733,
+"median_llm": 94.65021829627374,
+"name": "break-in",
+"openai-decisions": 93.31636279245174,
+"rank_jev": 11,
+"rank_reg": 12,
+"reg_dm": "OpenAI Decisions",
+"reg_llm": "DeepSeek V4 Flash"
 },
 {
-"best_dm": 77.5,
-"best_dm_name": "Jev",
-"best_llm": 81.7,
-"best_llm_name": "GPT-6 Sol",
-"dm_ranks": [
-8,
-11,
-16
-],
+"best_llm_test": 81.67505741035153,
+"best_llm_test_name": "GPT-6 Sol",
+"decision-1": 67.5507393660893,
 "dp": "D2",
-"median_llm": 77.5,
-"name": "milestone"
+"gap": -4.013174095050475,
+"gap_ci": [
+-6.618100796481174,
+-1.3549909287052224
+],
+"gap_p_holm": 0.7020000000000001,
+"jev": 77.46995404736656,
+"median_llm": 77.48475609756098,
+"name": "milestone",
+"openai-decisions": 75.48505557519343,
+"rank_jev": 8,
+"rank_reg": 11,
+"reg_dm": "OpenAI Decisions",
+"reg_llm": "Kimi K3"
 },
 {
-"best_dm": 92.0,
-"best_dm_name": "Jev",
-"best_llm": 98.3,
-"best_llm_name": "GPT-6 Sol",
-"dm_ranks": [
-9,
-12,
-14
-],
+"best_llm_test": 98.26461314576764,
+"best_llm_test_name": "GPT-6 Sol",
+"decision-1": 91.30967475709944,
 "dp": "D3",
-"median_llm": 93.2,
-"name": "stop"
+"gap": -8.11811763181759,
+"gap_ci": [
+-13.271311476595812,
+-3.469571430015319
+],
+"gap_p_holm": 0.0,
+"jev": 92.04486626402071,
+"median_llm": 93.16783151904997,
+"name": "stop",
+"openai-decisions": 90.26928134039596,
+"rank_jev": 9,
+"rank_reg": 14,
+"reg_dm": "OpenAI Decisions",
+"reg_llm": "GPT-6 Sol"
 },
 {
-"best_dm": 58.2,
-"best_dm_name": "OpenAI Decisions",
-"best_llm": 62.6,
-"best_llm_name": "GPT-6 Sol",
-"dm_ranks": [
-4,
-10,
-15
-],
+"best_llm_test": 62.58805289479737,
+"best_llm_test_name": "GPT-6 Sol",
+"decision-1": 54.50022088945994,
 "dp": "D4",
-"median_llm": 55.4,
-"name": "abandon"
+"gap": -0.502580307404743,
+"gap_ci": [
+-5.087981588321541,
+3.5431516156459555
+],
+"gap_p_holm": 1.0,
+"jev": 52.74042006892798,
+"median_llm": 55.385773850247,
+"name": "abandon",
+"openai-decisions": 58.18662777389121,
+"rank_jev": 15,
+"rank_reg": 4,
+"reg_dm": "OpenAI Decisions",
+"reg_llm": "Claude Opus 4.8"
 }
 ]

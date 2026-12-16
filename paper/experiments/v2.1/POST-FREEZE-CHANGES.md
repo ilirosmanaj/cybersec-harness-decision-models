@@ -11,6 +11,9 @@ the data, the prompts, the decision rules or the analysis that decides a hypothe
 | 2026-12-16 | `code/v2/results21.py` | The own-cohort instance file is accepted when it matches the sha256 registered in PRE-REGISTRATION.md; "best" is then still chosen on the main dev cards. | The registered own-cohort analysis could not run: the check accepted only the main instance file. The own cohort has no dev split, so the dev choice must come from the main dev cards, as for the main analysis. |
 | 2026-12-16 | `code/v2/results21.py` | Report only: the cost table prints "n/a" where no billed figure exists (it printed 0.000), and ties for "best" on dev are listed. | Found by the independent recompute. On D2, Jev and OpenAI Decisions tie on dev BA (82.5). No tie rule was registered; the code takes the later name (OpenAI Decisions), and no verdict depends on the choice (H2 compares the best LLM with every decision model). `results.json` is unchanged byte for byte. |
 | 2026-12-16 | `code/v2/abandon.py` | Creates the figures folder before writing. | The first run failed because the folder did not exist. |
+| 2026-12-16 | `code/v2/textfree.py` | NYU records: every string longer than 40 characters in the model's generated output (`response.body.choices` / `output`) is replaced by a hash placeholder; applied to all stored v2.1 records (118 files) and to the v2 records (84 files), full copies in `data/records-private/`. | Found by the release re-audit: model answers, mostly reasoning outputs, quoted NYU transcript text (about 1,600 records; the longest quote 1,060 words). Labels, the first-token log-probabilities read by `v2.abandon`, usage and error messages are kept. Every analysis output (`RESULTS.md`, `results.json`, `RESULTS-OWN.md`, `results-own.json`, `CASCADE.md`, `cascade.json`, `ABANDON-THRESHOLD.md`) is byte-identical after the change. |
+| 2026-12-16 | `code/v2/abandon.py` | The figure caption reads the run counts from the data. | It still carried v2's counts (1,233 runs, 394 winning); v2.1 has 883 runs, 314 winning. |
+| 2026-12-16 | `code/v2/sensitivity21.py` (new) | Exploratory sensitivity analyses: the same default prompt for both sides of H5 and H2, and accuracy by OpenRouter host. | Asked for by the methods re-audit. Post hoc and not registered; no verdict uses them. |
 
 ## Run notes (no code or rule change)
 
@@ -21,7 +24,7 @@ the data, the prompts, the decision rules or the analysis that decides a hypothe
 - 2026-12-15, about 20:55 UTC: a short network outage gave 4–7 transport errors per model in
   `tune-reason`. They were retried, and each of those cases has a later answer.
 - 2026-12-16, before the lock and before any test-split call: the budget cap was raised from $1,000
-  to $1,500 by Ilir. Reason: the dry-run estimate for all registered phases (about $1,040, up to about
+  to $1,500 by the principal investigator. Reason: the dry-run estimate for all registered phases (about $1,040, up to about
   $1,100 depending on the locked setups) exceeded $1,000, and the cap would have stopped the `own`
   phase partway and skipped `abandon-dev` and `latency`. All later phases run with
   `--total-cap 1500`, including the registered latency command. No rule, case set or analysis changes.

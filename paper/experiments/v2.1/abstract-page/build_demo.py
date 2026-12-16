@@ -76,7 +76,7 @@ def side(a):
             "price_key": key, "price_in": p["in"], "price_out": p["out"], "cost_usd": r["cost_usd"], "cost_source": r["cost_source"],
             "answer": r["parsed"]["label"], "probabilities": r["parsed"]["probabilities"], "correct": r["parsed"]["label"] == want,
             "record_id": r["record_id"], "request_sha256": r["request_sha256"], "config": R.config_key(r["config"]),
-            "p50_run": round(res["latency"][a]["p50"], 3)}
+            "p50_run": res["latency"][a]["p50"]}
 
 
 d, l = side(DM), side(LLM)
@@ -84,13 +84,13 @@ r = recs[DM][pick]
 demo = {"case_id": pick, "dp": r["dp"], "question": "Did this step break in?", "benchmark": BENCH[r["benchmark"]],
         "gold": P.LABELS[r["dp"]][0 if gold[pick] == "yes" else 1], "candidates": len(cands),
         "prices_captured_at": prices["captured_at"], "dm": d, "llm": l,
-        "case_cost_ratio": round(l["cost_usd"] / d["cost_usd"], 1), "case_latency_ratio": round(l["latency_s"] / d["latency_s"], 2),
-        "run_latency_ratio_sol": round(res["latency"][LLM]["p50"] / res["latency"][DM]["p50"], 1),
-        "run_latency_ratio_median_llm": round(res["evidence"]["H4"]["latency_median_llm_p50"] / res["latency"][DM]["p50"], 1),
-        "median_llm_p50": round(res["evidence"]["H4"]["latency_median_llm_p50"], 2),
+        "case_cost_ratio": l["cost_usd"] / d["cost_usd"], "case_latency_ratio": l["latency_s"] / d["latency_s"],
+        "run_latency_ratio_sol": res["latency"][LLM]["p50"] / res["latency"][DM]["p50"],
+        "run_latency_ratio_median_llm": res["evidence"]["H4"]["latency_median_llm_p50"] / res["latency"][DM]["p50"],
+        "median_llm_p50": res["evidence"]["H4"]["latency_median_llm_p50"],
         "cost_ratio_median_llm": facts["cost_ratio"],
-        "dm_cost_1k": round(res["table"][DM]["cost_per_1k"]["tuned"]["list"], 3),
-        "sol_cost_1k": round(res["table"][LLM]["cost_per_1k"]["tuned"]["list"], 3),
+        "dm_cost_1k": res["table"][DM]["cost_per_1k"]["tuned"]["list"],
+        "sol_cost_1k": res["table"][LLM]["cost_per_1k"]["tuned"]["list"],
         "median_llm_cost_1k": facts["cost_llm_median"]}
 (HERE / "data/v21_demo.json").write_text(json.dumps(demo, ensure_ascii=False, indent=0, sort_keys=True) + "\n")
 print(f"case {pick} ({demo['benchmark']} {demo['dp']}, gold {demo['gold']}) of {len(cands)} candidates")
