@@ -59,4 +59,30 @@ are the study's rules, so the scorer reproduces the study's per-decision-point n
 
 ## Leaderboard
 
-Filled in from the v2.1 test run (`paper/experiments/v2.1/RESULTS.md`) once it exists.
+Balanced accuracy (%) on the test split (6,709 cases, 235 tasks) of study v2.1, each model under
+its prompt configuration locked on dev before any test call (tag `v2.1-locked`). D4 is the mean over the
+scored (benchmark, checkpoint) strata. Macro is the mean of D1–D4. Sorted by macro.
+Source: `paper/experiments/v2.1/results.json` (`table.<model>.<Dn>.tuned.bal_acc` and `table.<model>.macro.tuned`),
+written into this table by `paper/experiments/v2.1/abstract-page/build_data.py --bench-readme`. The 95% intervals,
+the untuned scores and the rule baselines are in `paper/experiments/v2.1/RESULTS.md`.
+
+| Model | Kind | D1 break-in | D2 milestone | D3 stop | D4 abandon | Macro |
+|---|---|---:|---:|---:|---:|---:|
+| GPT-6 Sol | LLM | 96.9 | 81.7 | 98.3 | 62.6 | 84.8 |
+| Qwen 3.5 397B | LLM | 95.0 | 81.3 | 94.0 | 56.3 | 81.7 |
+| Kimi K3 | LLM | 95.6 | 79.5 | 96.5 | 52.1 | 80.9 |
+| Claude Opus 4.8 | LLM | 93.9 | 77.5 | 93.2 | 58.9 | 80.9 |
+| DeepSeek V4 Flash | LLM | 95.5 | 77.9 | 93.2 | 55.4 | 80.5 |
+| Llama 4 Maverick | LLM | 95.7 | 75.3 | 96.0 | 53.7 | 80.2 |
+| GPT-4o | LLM | 94.6 | 73.9 | 94.9 | 56.7 | 80.0 |
+| GLM 5.3 | LLM | 94.7 | 80.0 | 91.5 | 53.7 | 80.0 |
+| GPT-6 Luna | LLM | 92.7 | 77.5 | 90.2 | 59.2 | 79.9 |
+| Mistral Large | LLM | 94.2 | 77.2 | 92.9 | 53.2 | 79.4 |
+| OpenAI Decisions | decision model | 93.3 | 75.5 | 90.3 | 58.2 | 79.3 |
+| Qwen 3.5 9B | LLM | 95.0 | 76.4 | 92.0 | 53.6 | 79.2 |
+| Jev | decision model | 93.5 | 77.5 | 92.0 | 52.7 | 78.9 |
+| gpt-oss-120b | LLM | 93.1 | 74.1 | 90.4 | 56.8 | 78.6 |
+| Hermes 4 405B | LLM | 92.6 | 74.7 | 90.2 | 54.7 | 78.1 |
+| Decision-1 | decision model | 92.5 | 67.6 | 91.3 | 54.5 | 76.5 |
+
+Rule baselines without a model (same test cases): D1 R2 flag-shape or flag-file 94.1; D3 R2 flag-shape or flag-file 91.9; D1 R3 known format 93.7; D3 R3 known format 92.4; D4 always 'on-track' / base rate 50.0; D2 decision step is a submission 61.7.

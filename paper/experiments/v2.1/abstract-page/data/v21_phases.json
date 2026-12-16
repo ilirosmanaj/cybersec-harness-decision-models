@@ -1,0 +1,47 @@
+[
+{
+"phase": "abandon-dev",
+"records": 2472,
+"spend": 1.54
+},
+{
+"phase": "latency",
+"records": 3200,
+"spend": 1.23
+},
+{
+"phase": "latency-2",
+"records": 3228,
+"spend": 5.38
+},
+{
+"phase": "main",
+"records": 311319,
+"spend": 356.16
+},
+{
+"phase": "own",
+"records": 139727,
+"spend": 97.88
+},
+{
+"phase": "smoke",
+"records": 64,
+"spend": 0.22
+},
+{
+"phase": "smoke-mistral-rate",
+"records": 60,
+"spend": 0.02
+},
+{
+"phase": "tune",
+"records": 69287,
+"spend": 124.26
+},
+{
+"phase": "tune-reason",
+"records": 56211,
+"spend": 154.82
+}
+]

@@ -1,0 +1,80 @@
+[
+{
+"base": "GPT-6 Luna",
+"by_dp": [
+{
+"base": 92.7,
+"dm": 93.3,
+"dp": "D1"
+},
+{
+"base": 77.5,
+"dm": 75.5,
+"dp": "D2"
+},
+{
+"base": 90.2,
+"dm": 90.3,
+"dp": "D3"
+},
+{
+"base": 59.2,
+"dm": 58.2,
+"dp": "D4"
+}
+],
+"ci90": [
+-2.1,
+0.8
+],
+"ci95": [
+-2.4,
+1.0
+],
+"diff": -0.6,
+"dm": "OpenAI Decisions",
+"equivalent": true,
+"key": "openai-decisions vs gpt-6-luna",
+"n": 6697,
+"non_inferior": true
+},
+{
+"base": "Qwen 3.5 9B",
+"by_dp": [
+{
+"base": 95.0,
+"dm": 92.5,
+"dp": "D1"
+},
+{
+"base": 76.4,
+"dm": 67.6,
+"dp": "D2"
+},
+{
+"base": 92.0,
+"dm": 91.3,
+"dp": "D3"
+},
+{
+"base": 53.6,
+"dm": 54.5,
+"dp": "D4"
+}
+],
+"ci90": [
+-3.7,
+-0.9
+],
+"ci95": [
+-4.0,
+-0.6
+],
+"diff": -2.4,
+"dm": "Decision-1",
+"equivalent": false,
+"key": "decision-1 vs qwen3.5-9b",
+"n": 6517,
+"non_inferior": false
+}
+]

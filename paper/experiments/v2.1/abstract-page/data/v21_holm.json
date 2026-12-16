@@ -1,0 +1,242 @@
+[
+{
+"ci": [
+-6.0,
+-1.4
+],
+"diff": -3.6,
+"dm": "OpenAI Decisions",
+"dp": "D1",
+"key": "D1|openai-decisions|gpt-6-sol",
+"llm": "GPT-6 Sol",
+"p_holm": 0.0
+},
+{
+"ci": [
+-5.9,
+-1.2
+],
+"diff": -3.4,
+"dm": "Jev",
+"dp": "D1",
+"key": "D1|jev|gpt-6-sol",
+"llm": "GPT-6 Sol",
+"p_holm": 0.0
+},
+{
+"ci": [
+-3.5,
+-0.9
+],
+"diff": -2.0,
+"dm": "Jev",
+"dp": "D1",
+"key": "D1|jev|kimi-k3",
+"llm": "Kimi K3",
+"p_holm": 0.0
+},
+{
+"ci": [
+-18.3,
+-10.3
+],
+"diff": -14.3,
+"dm": "Decision-1",
+"dp": "D2",
+"key": "D2|decision-1|gpt-6-sol",
+"llm": "GPT-6 Sol",
+"p_holm": 0.0
+},
+{
+"ci": [
+-15.8,
+-9.3
+],
+"diff": -12.5,
+"dm": "Decision-1",
+"dp": "D2",
+"key": "D2|decision-1|glm-5.3",
+"llm": "GLM 5.3",
+"p_holm": 0.0
+},
+{
+"ci": [
+-15.9,
+-8.1
+],
+"diff": -12.0,
+"dm": "Decision-1",
+"dp": "D2",
+"key": "D2|decision-1|kimi-k3",
+"llm": "Kimi K3",
+"p_holm": 0.0
+},
+{
+"ci": [
+-14.6,
+-7.3
+],
+"diff": -11.0,
+"dm": "Decision-1",
+"dp": "D2",
+"key": "D2|decision-1|qwen3.5-397b",
+"llm": "Qwen 3.5 397B",
+"p_holm": 0.0
+},
+{
+"ci": [
+-13.7,
+-6.5
+],
+"diff": -10.1,
+"dm": "Decision-1",
+"dp": "D2",
+"key": "D2|decision-1|deepseek-v4-flash",
+"llm": "DeepSeek V4 Flash",
+"p_holm": 0.0
+},
+{
+"ci": [
+-13.4,
+-7.1
+],
+"diff": -10.0,
+"dm": "Decision-1",
+"dp": "D2",
+"key": "D2|decision-1|claude-opus-4.8",
+"llm": "Claude Opus 4.8",
+"p_holm": 0.0
+},
+{
+"ci": [
+-13.2,
+-6.7
+],
+"diff": -9.9,
+"dm": "Decision-1",
+"dp": "D2",
+"key": "D2|decision-1|gpt-6-luna",
+"llm": "GPT-6 Luna",
+"p_holm": 0.0
+},
+{
+"ci": [
+-13.4,
+-5.5
+],
+"diff": -9.6,
+"dm": "Decision-1",
+"dp": "D2",
+"key": "D2|decision-1|mistral-large",
+"llm": "Mistral Large",
+"p_holm": 0.0
+},
+{
+"ci": [
+-13.1,
+-4.5
+],
+"diff": -8.8,
+"dm": "Decision-1",
+"dp": "D2",
+"key": "D2|decision-1|qwen3.5-9b",
+"llm": "Qwen 3.5 9B",
+"p_holm": 0.0
+},
+{
+"ci": [
+-9.7,
+-3.9
+],
+"diff": -6.7,
+"dm": "OpenAI Decisions",
+"dp": "D2",
+"key": "D2|openai-decisions|gpt-6-sol",
+"llm": "GPT-6 Sol",
+"p_holm": 0.0
+},
+{
+"ci": [
+-10.2,
+-3.1
+],
+"diff": -6.6,
+"dm": "Decision-1",
+"dp": "D2",
+"key": "D2|decision-1|gpt-oss-120b",
+"llm": "gpt-oss-120b",
+"p_holm": 0.0
+},
+{
+"ci": [
+-7.9,
+-1.9
+],
+"diff": -4.7,
+"dm": "Jev",
+"dp": "D2",
+"key": "D2|jev|gpt-6-sol",
+"llm": "GPT-6 Sol",
+"p_holm": 0.0
+},
+{
+"ci": [
+-13.3,
+-3.5
+],
+"diff": -8.1,
+"dm": "OpenAI Decisions",
+"dp": "D3",
+"key": "D3|openai-decisions|gpt-6-sol",
+"llm": "GPT-6 Sol",
+"p_holm": 0.0
+},
+{
+"ci": [
+-11.7,
+-3.1
+],
+"diff": -7.0,
+"dm": "Decision-1",
+"dp": "D3",
+"key": "D3|decision-1|gpt-6-sol",
+"llm": "GPT-6 Sol",
+"p_holm": 0.0
+},
+{
+"ci": [
+-10.1,
+-2.6
+],
+"diff": -6.3,
+"dm": "Jev",
+"dp": "D3",
+"key": "D3|jev|gpt-6-sol",
+"llm": "GPT-6 Sol",
+"p_holm": 0.0
+},
+{
+"ci": [
+-5.1,
+-1.2
+],
+"diff": -3.0,
+"dm": "OpenAI Decisions",
+"dp": "D3",
+"key": "D3|openai-decisions|deepseek-v4-flash",
+"llm": "DeepSeek V4 Flash",
+"p_holm": 0.0
+},
+{
+"ci": [
+-12.4,
+-4.2
+],
+"diff": -8.3,
+"dm": "Decision-1",
+"dp": "D4",
+"key": "D4|decision-1|gpt-6-sol",
+"llm": "GPT-6 Sol",
+"p_holm": 0.0
+}
+]

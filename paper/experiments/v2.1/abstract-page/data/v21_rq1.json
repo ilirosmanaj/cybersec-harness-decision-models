@@ -1,0 +1,58 @@
+[
+{
+"best_dm": 93.5,
+"best_dm_name": "Jev",
+"best_llm": 96.9,
+"best_llm_name": "GPT-6 Sol",
+"dm_ranks": [
+11,
+12,
+16
+],
+"dp": "D1",
+"median_llm": 94.7,
+"name": "break-in"
+},
+{
+"best_dm": 77.5,
+"best_dm_name": "Jev",
+"best_llm": 81.7,
+"best_llm_name": "GPT-6 Sol",
+"dm_ranks": [
+8,
+11,
+16
+],
+"dp": "D2",
+"median_llm": 77.5,
+"name": "milestone"
+},
+{
+"best_dm": 92.0,
+"best_dm_name": "Jev",
+"best_llm": 98.3,
+"best_llm_name": "GPT-6 Sol",
+"dm_ranks": [
+9,
+12,
+14
+],
+"dp": "D3",
+"median_llm": 93.2,
+"name": "stop"
+},
+{
+"best_dm": 58.2,
+"best_dm_name": "OpenAI Decisions",
+"best_llm": 62.6,
+"best_llm_name": "GPT-6 Sol",
+"dm_ranks": [
+4,
+10,
+15
+],
+"dp": "D4",
+"median_llm": 55.4,
+"name": "abandon"
+}
+]

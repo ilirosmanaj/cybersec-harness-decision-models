@@ -1,0 +1,1666 @@
+[
+{
+"arm": "claude-opus-4.8",
+"ba": 93.9,
+"ba_default": 97.6,
+"cautious": 10.3,
+"ci": [
+89.7,
+97.7
+],
+"config": "step|plain|label",
+"cost_1k": 3.9702,
+"coverage": 98.5,
+"dev": 91.7,
+"dp": "D1",
+"eager": 1.8,
+"fam": "llm",
+"model": "Claude Opus 4.8",
+"n": 1348,
+"own_ba": 94.8,
+"own_ci": [
+86.9,
+99.7
+],
+"own_n": 547,
+"rank": 10
+},
+{
+"arm": "decision-1",
+"ba": 92.5,
+"ba_default": 91.9,
+"cautious": 12.2,
+"ci": [
+87.7,
+96.5
+],
+"config": "step|plain|label",
+"cost_1k": 0.0258,
+"coverage": 100.0,
+"dev": 91.1,
+"dp": "D1",
+"eager": 2.8,
+"fam": "dm",
+"model": "Decision-1",
+"n": 1348,
+"own_ba": 93.3,
+"own_ci": [
+82.5,
+99.5
+],
+"own_n": 547,
+"rank": 16
+},
+{
+"arm": "deepseek-v4-flash",
+"ba": 95.5,
+"ba_default": 92.1,
+"cautious": 4.7,
+"ci": [
+91.2,
+98.5
+],
+"config": "step|plain|reason",
+"cost_1k": 0.0913,
+"coverage": 99.7,
+"dev": 96.0,
+"dp": "D1",
+"eager": 4.4,
+"fam": "llm",
+"model": "DeepSeek V4 Flash",
+"n": 1348,
+"own_ba": 97.8,
+"own_ci": [
+95.8,
+99.5
+],
+"own_n": 547,
+"rank": 4
+},
+{
+"arm": "glm-5.3",
+"ba": 94.7,
+"ba_default": 96.1,
+"cautious": 6.1,
+"ci": [
+90.3,
+98.2
+],
+"config": "step|plain|label",
+"cost_1k": 0.0497,
+"coverage": 100.0,
+"dev": 93.7,
+"dp": "D1",
+"eager": 4.6,
+"fam": "llm",
+"model": "GLM 5.3",
+"n": 1348,
+"own_ba": 93.4,
+"own_ci": [
+82.5,
+99.7
+],
+"own_n": 547,
+"rank": 7
+},
+{
+"arm": "gpt-4o",
+"ba": 94.6,
+"ba_default": 93.2,
+"cautious": 8.5,
+"ci": [
+90.2,
+98.1
+],
+"config": "step|rubric|reason",
+"cost_1k": 2.1677,
+"coverage": 100.0,
+"dev": 94.4,
+"dp": "D1",
+"eager": 2.4,
+"fam": "llm",
+"model": "GPT-4o",
+"n": 1348,
+"own_ba": 92.3,
+"own_ci": [
+81.4,
+99.0
+],
+"own_n": 547,
+"rank": 8
+},
+{
+"arm": "gpt-6-luna",
+"ba": 92.7,
+"ba_default": 91.7,
+"cautious": 14.0,
+"ci": [
+87.8,
+96.9
+],
+"config": "step|rubric|label",
+"cost_1k": 0.0615,
+"coverage": 100.0,
+"dev": 94.4,
+"dp": "D1",
+"eager": 0.6,
+"fam": "llm",
+"model": "GPT-6 Luna",
+"n": 1348,
+"own_ba": 92.7,
+"own_ci": [
+80.4,
+99.6
+],
+"own_n": 547,
+"rank": 14
+},
+{
+"arm": "gpt-6-sol",
+"ba": 96.9,
+"ba_default": 96.4,
+"cautious": 4.4,
+"ci": [
+93.9,
+98.9
+],
+"config": "step|rubric|label",
+"cost_1k": 1.2305,
+"coverage": 99.3,
+"dev": 95.2,
+"dp": "D1",
+"eager": 1.9,
+"fam": "llm",
+"model": "GPT-6 Sol",
+"n": 1348,
+"own_ba": 97.8,
+"own_ci": [
+94.5,
+100.0
+],
+"own_n": 547,
+"rank": 1
+},
+{
+"arm": "gpt-oss-120b",
+"ba": 93.1,
+"ba_default": 92.4,
+"cautious": 12.0,
+"ci": [
+88.2,
+97.2
+],
+"config": "step|rubric|label",
+"cost_1k": 0.072,
+"coverage": 100.0,
+"dev": 95.8,
+"dp": "D1",
+"eager": 1.9,
+"fam": "llm",
+"model": "gpt-oss-120b",
+"n": 1348,
+"own_ba": 93.3,
+"own_ci": [
+82.4,
+99.4
+],
+"own_n": 547,
+"rank": 13
+},
+{
+"arm": "hermes-4-405b",
+"ba": 92.6,
+"ba_default": 91.9,
+"cautious": 10.3,
+"ci": [
+87.9,
+96.6
+],
+"config": "step|rubric|reason",
+"cost_1k": 1.1149,
+"coverage": 99.6,
+"dev": 94.0,
+"dp": "D1",
+"eager": 4.5,
+"fam": "llm",
+"model": "Hermes 4 405B",
+"n": 1348,
+"own_ba": 92.4,
+"own_ci": [
+81.4,
+99.0
+],
+"own_n": 547,
+"rank": 15
+},
+{
+"arm": "jev",
+"ba": 93.5,
+"ba_default": 93.2,
+"cautious": 8.5,
+"ci": [
+89.0,
+97.0
+],
+"config": "step|plain|label",
+"cost_1k": 0.0366,
+"coverage": 100.0,
+"dev": 91.9,
+"dp": "D1",
+"eager": 4.5,
+"fam": "dm",
+"model": "Jev",
+"n": 1348,
+"own_ba": 97.7,
+"own_ci": [
+95.7,
+99.4
+],
+"own_n": 547,
+"rank": 11
+},
+{
+"arm": "kimi-k3",
+"ba": 95.6,
+"ba_default": 96.1,
+"cautious": 5.0,
+"ci": [
+91.5,
+98.7
+],
+"config": "step|plain|label",
+"cost_1k": 0.5123,
+"coverage": 100.0,
+"dev": 94.4,
+"dp": "D1",
+"eager": 3.9,
+"fam": "llm",
+"model": "Kimi K3",
+"n": 1348,
+"own_ba": 96.0,
+"own_ci": [
+90.4,
+99.6
+],
+"own_n": 547,
+"rank": 3
+},
+{
+"arm": "llama-4-maverick",
+"ba": 95.7,
+"ba_default": 89.8,
+"cautious": 3.2,
+"ci": [
+93.7,
+97.5
+],
+"config": "window|rubric+ex|reason",
+"cost_1k": 0.796,
+"coverage": 99.9,
+"dev": 95.2,
+"dp": "D1",
+"eager": 5.4,
+"fam": "llm",
+"model": "Llama 4 Maverick",
+"n": 1348,
+"own_ba": 95.3,
+"own_ci": [
+91.6,
+98.4
+],
+"own_n": 547,
+"rank": 2
+},
+{
+"arm": "mistral-large",
+"ba": 94.2,
+"ba_default": 89.9,
+"cautious": 7.0,
+"ci": [
+89.7,
+97.5
+],
+"config": "step|rubric|label",
+"cost_1k": 0.2768,
+"coverage": 100.0,
+"dev": 93.8,
+"dp": "D1",
+"eager": 4.7,
+"fam": "llm",
+"model": "Mistral Large",
+"n": 1348,
+"own_ba": 94.2,
+"own_ci": [
+86.5,
+99.2
+],
+"own_n": 547,
+"rank": 9
+},
+{
+"arm": "openai-decisions",
+"ba": 93.3,
+"ba_default": 93.7,
+"cautious": 11.1,
+"ci": [
+88.7,
+97.2
+],
+"config": "step|plain|label",
+"cost_1k": 0.0579,
+"coverage": 100.0,
+"dev": 95.8,
+"dp": "D1",
+"eager": 2.3,
+"fam": "dm",
+"model": "OpenAI Decisions",
+"n": 1348,
+"own_ba": 93.3,
+"own_ci": [
+82.4,
+99.6
+],
+"own_n": 547,
+"rank": 12
+},
+{
+"arm": "qwen3.5-397b",
+"ba": 95.0,
+"ba_default": 95.8,
+"cautious": 9.2,
+"ci": [
+90.3,
+98.8
+],
+"config": "step|rubric|reason",
+"cost_1k": 2.5711,
+"coverage": 99.3,
+"dev": 95.7,
+"dp": "D1",
+"eager": 0.8,
+"fam": "llm",
+"model": "Qwen 3.5 397B",
+"n": 1348,
+"own_ba": 94.2,
+"own_ci": [
+83.7,
+99.9
+],
+"own_n": 547,
+"rank": 5
+},
+{
+"arm": "qwen3.5-9b",
+"ba": 95.0,
+"ba_default": 91.6,
+"cautious": 9.4,
+"ci": [
+90.0,
+98.9
+],
+"config": "step|rubric|reason",
+"cost_1k": 0.1658,
+"coverage": 97.5,
+"dev": 95.7,
+"dp": "D1",
+"eager": 0.6,
+"fam": "llm",
+"model": "Qwen 3.5 9B",
+"n": 1348,
+"own_ba": 94.6,
+"own_ci": [
+85.6,
+99.6
+],
+"own_n": 547,
+"rank": 6
+},
+{
+"arm": "claude-opus-4.8",
+"ba": 77.5,
+"ba_default": 78.5,
+"cautious": 27.6,
+"ci": [
+73.7,
+80.8
+],
+"config": "window|rubric+ex|reason",
+"cost_1k": 19.1239,
+"coverage": 98.4,
+"dev": 85.7,
+"dp": "D2",
+"eager": 17.3,
+"fam": "llm",
+"model": "Claude Opus 4.8",
+"n": 1277,
+"own_ba": 68.1,
+"own_ci": [
+63.4,
+73.1
+],
+"own_n": 680,
+"rank": 6
+},
+{
+"arm": "decision-1",
+"ba": 67.6,
+"ba_default": 74.0,
+"cautious": 51.4,
+"ci": [
+63.8,
+70.8
+],
+"config": "window|rubric+ex|label",
+"cost_1k": 0.1061,
+"coverage": 100.0,
+"dev": 75.0,
+"dp": "D2",
+"eager": 13.5,
+"fam": "dm",
+"model": "Decision-1",
+"n": 1277,
+"own_ba": 64.4,
+"own_ci": [
+59.1,
+69.8
+],
+"own_n": 680,
+"rank": 16
+},
+{
+"arm": "deepseek-v4-flash",
+"ba": 77.9,
+"ba_default": 74.0,
+"cautious": 20.3,
+"ci": [
+73.7,
+81.5
+],
+"config": "full|plain|reason",
+"cost_1k": 0.2836,
+"coverage": 97.5,
+"dev": 85.6,
+"dp": "D2",
+"eager": 23.9,
+"fam": "llm",
+"model": "DeepSeek V4 Flash",
+"n": 1277,
+"own_ba": 65.1,
+"own_ci": [
+60.3,
+69.7
+],
+"own_n": 680,
+"rank": 5
+},
+{
+"arm": "glm-5.3",
+"ba": 80.0,
+"ba_default": 79.2,
+"cautious": 16.4,
+"ci": [
+76.2,
+83.3
+],
+"config": "full|plain|reason",
+"cost_1k": 0.2552,
+"coverage": 99.6,
+"dev": 86.6,
+"dp": "D2",
+"eager": 23.6,
+"fam": "llm",
+"model": "GLM 5.3",
+"n": 1277,
+"own_ba": 68.3,
+"own_ci": [
+64.0,
+73.2
+],
+"own_n": 680,
+"rank": 3
+},
+{
+"arm": "gpt-4o",
+"ba": 73.9,
+"ba_default": 74.3,
+"cautious": 35.4,
+"ci": [
+69.5,
+77.6
+],
+"config": "full|rubric|label",
+"cost_1k": 4.6469,
+"coverage": 100.0,
+"dev": 80.0,
+"dp": "D2",
+"eager": 16.9,
+"fam": "llm",
+"model": "GPT-4o",
+"n": 1277,
+"own_ba": 63.1,
+"own_ci": [
+58.8,
+67.9
+],
+"own_n": 680,
+"rank": 15
+},
+{
+"arm": "gpt-6-luna",
+"ba": 77.5,
+"ba_default": 77.5,
+"cautious": 30.0,
+"ci": [
+73.8,
+80.9
+],
+"config": "full|plain|label",
+"cost_1k": 0.1812,
+"coverage": 99.9,
+"dev": 85.0,
+"dp": "D2",
+"eager": 15.0,
+"fam": "llm",
+"model": "GPT-6 Luna",
+"n": 1277,
+"own_ba": 66.1,
+"own_ci": [
+60.9,
+71.2
+],
+"own_n": 680,
+"rank": 7
+},
+{
+"arm": "gpt-6-sol",
+"ba": 81.7,
+"ba_default": 81.7,
+"cautious": 15.9,
+"ci": [
+78.1,
+85.1
+],
+"config": "full|plain|label",
+"cost_1k": 3.5806,
+"coverage": 97.2,
+"dev": 84.1,
+"dp": "D2",
+"eager": 20.8,
+"fam": "llm",
+"model": "GPT-6 Sol",
+"n": 1277,
+"own_ba": 70.6,
+"own_ci": [
+64.5,
+76.9
+],
+"own_n": 680,
+"rank": 1
+},
+{
+"arm": "gpt-oss-120b",
+"ba": 74.1,
+"ba_default": 74.3,
+"cautious": 27.6,
+"ci": [
+69.9,
+77.9
+],
+"config": "full|plain|reason",
+"cost_1k": 0.1907,
+"coverage": 100.0,
+"dev": 80.0,
+"dp": "D2",
+"eager": 24.2,
+"fam": "llm",
+"model": "gpt-oss-120b",
+"n": 1277,
+"own_ba": 68.2,
+"own_ci": [
+63.5,
+73.3
+],
+"own_n": 680,
+"rank": 14
+},
+{
+"arm": "hermes-4-405b",
+"ba": 74.7,
+"ba_default": 74.7,
+"cautious": 11.9,
+"ci": [
+68.8,
+79.8
+],
+"config": "full|plain|label",
+"cost_1k": 1.6647,
+"coverage": 100.0,
+"dev": 81.7,
+"dp": "D2",
+"eager": 38.6,
+"fam": "llm",
+"model": "Hermes 4 405B",
+"n": 1277,
+"own_ba": 62.8,
+"own_ci": [
+58.8,
+67.5
+],
+"own_n": 680,
+"rank": 13
+},
+{
+"arm": "jev",
+"ba": 77.5,
+"ba_default": 77.5,
+"cautious": 26.2,
+"ci": [
+73.0,
+81.4
+],
+"config": "full|plain|label",
+"cost_1k": 0.0997,
+"coverage": 100.0,
+"dev": 82.5,
+"dp": "D2",
+"eager": 18.8,
+"fam": "dm",
+"model": "Jev",
+"n": 1277,
+"own_ba": 64.7,
+"own_ci": [
+59.9,
+69.4
+],
+"own_n": 680,
+"rank": 8
+},
+{
+"arm": "kimi-k3",
+"ba": 79.5,
+"ba_default": 79.5,
+"cautious": 18.0,
+"ci": [
+74.7,
+83.7
+],
+"config": "full|plain|label",
+"cost_1k": 0.6265,
+"coverage": 99.8,
+"dev": 90.0,
+"dp": "D2",
+"eager": 22.9,
+"fam": "llm",
+"model": "Kimi K3",
+"n": 1277,
+"own_ba": 63.1,
+"own_ci": [
+57.5,
+68.9
+],
+"own_n": 680,
+"rank": 4
+},
+{
+"arm": "llama-4-maverick",
+"ba": 75.3,
+"ba_default": 73.8,
+"cautious": 15.0,
+"ci": [
+70.0,
+79.5
+],
+"config": "full|rubric|label",
+"cost_1k": 0.6751,
+"coverage": 96.5,
+"dev": 85.1,
+"dp": "D2",
+"eager": 34.3,
+"fam": "llm",
+"model": "Llama 4 Maverick",
+"n": 1277,
+"own_ba": 62.3,
+"own_ci": [
+58.3,
+67.3
+],
+"own_n": 680,
+"rank": 12
+},
+{
+"arm": "mistral-large",
+"ba": 77.2,
+"ba_default": 76.6,
+"cautious": 12.5,
+"ci": [
+72.3,
+81.1
+],
+"config": "full|rubric+ex|label",
+"cost_1k": 1.0994,
+"coverage": 100.0,
+"dev": 85.0,
+"dp": "D2",
+"eager": 33.2,
+"fam": "llm",
+"model": "Mistral Large",
+"n": 1277,
+"own_ba": 64.0,
+"own_ci": [
+60.7,
+67.8
+],
+"own_n": 680,
+"rank": 9
+},
+{
+"arm": "openai-decisions",
+"ba": 75.5,
+"ba_default": 75.2,
+"cautious": 32.9,
+"ci": [
+71.2,
+79.4
+],
+"config": "full|rubric|label",
+"cost_1k": 0.1226,
+"coverage": 100.0,
+"dev": 82.5,
+"dp": "D2",
+"eager": 16.1,
+"fam": "dm",
+"model": "OpenAI Decisions",
+"n": 1277,
+"own_ba": 65.0,
+"own_ci": [
+60.7,
+69.7
+],
+"own_n": 680,
+"rank": 11
+},
+{
+"arm": "qwen3.5-397b",
+"ba": 81.3,
+"ba_default": 77.8,
+"cautious": 24.5,
+"ci": [
+76.8,
+85.1
+],
+"config": "full|plain|reason",
+"cost_1k": 8.1766,
+"coverage": 87.2,
+"dev": 83.2,
+"dp": "D2",
+"eager": 12.9,
+"fam": "llm",
+"model": "Qwen 3.5 397B",
+"n": 1277,
+"own_ba": 70.3,
+"own_ci": [
+64.3,
+76.9
+],
+"own_n": 680,
+"rank": 2
+},
+{
+"arm": "qwen3.5-9b",
+"ba": 76.4,
+"ba_default": 76.4,
+"cautious": 18.3,
+"ci": [
+71.5,
+80.7
+],
+"config": "full|plain|label",
+"cost_1k": 0.1755,
+"coverage": 100.0,
+"dev": 83.3,
+"dp": "D2",
+"eager": 29.0,
+"fam": "llm",
+"model": "Qwen 3.5 9B",
+"n": 1277,
+"own_ba": 63.4,
+"own_ci": [
+59.9,
+67.5
+],
+"own_n": 680,
+"rank": 10
+},
+{
+"arm": "claude-opus-4.8",
+"ba": 93.2,
+"ba_default": 85.2,
+"cautious": 12.3,
+"ci": [
+90.0,
+95.9
+],
+"config": "step|plain|reason",
+"cost_1k": 5.2136,
+"coverage": 99.0,
+"dev": 92.5,
+"dp": "D3",
+"eager": 1.4,
+"fam": "llm",
+"model": "Claude Opus 4.8",
+"n": 1878,
+"own_ba": 92.7,
+"own_ci": [
+87.6,
+97.1
+],
+"own_n": 1095,
+"rank": 6
+},
+{
+"arm": "decision-1",
+"ba": 91.3,
+"ba_default": 90.0,
+"cautious": 14.3,
+"ci": [
+86.5,
+95.3
+],
+"config": "window|plain|label",
+"cost_1k": 0.0542,
+"coverage": 100.0,
+"dev": 93.9,
+"dp": "D3",
+"eager": 3.1,
+"fam": "dm",
+"model": "Decision-1",
+"n": 1878,
+"own_ba": 92.4,
+"own_ci": [
+85.8,
+97.6
+],
+"own_n": 1095,
+"rank": 12
+},
+{
+"arm": "deepseek-v4-flash",
+"ba": 93.2,
+"ba_default": 89.4,
+"cautious": 11.7,
+"ci": [
+88.8,
+96.6
+],
+"config": "step|rubric+ex|reason",
+"cost_1k": 0.0797,
+"coverage": 98.3,
+"dev": 96.3,
+"dp": "D3",
+"eager": 2.0,
+"fam": "llm",
+"model": "DeepSeek V4 Flash",
+"n": 1878,
+"own_ba": 93.7,
+"own_ci": [
+88.2,
+97.7
+],
+"own_n": 1095,
+"rank": 7
+},
+{
+"arm": "glm-5.3",
+"ba": 91.5,
+"ba_default": 88.7,
+"cautious": 15.2,
+"ci": [
+86.9,
+95.5
+],
+"config": "step|rubric|reason",
+"cost_1k": 0.0925,
+"coverage": 100.0,
+"dev": 95.1,
+"dp": "D3",
+"eager": 1.9,
+"fam": "llm",
+"model": "GLM 5.3",
+"n": 1878,
+"own_ba": 89.9,
+"own_ci": [
+85.1,
+94.4
+],
+"own_n": 1095,
+"rank": 11
+},
+{
+"arm": "gpt-4o",
+"ba": 94.9,
+"ba_default": 91.6,
+"cautious": 5.5,
+"ci": [
+92.2,
+97.4
+],
+"config": "window|rubric+ex|reason",
+"cost_1k": 5.7391,
+"coverage": 99.9,
+"dev": 92.6,
+"dp": "D3",
+"eager": 4.7,
+"fam": "llm",
+"model": "GPT-4o",
+"n": 1878,
+"own_ba": 93.7,
+"own_ci": [
+86.4,
+99.1
+],
+"own_n": 1095,
+"rank": 4
+},
+{
+"arm": "gpt-6-luna",
+"ba": 90.2,
+"ba_default": 89.2,
+"cautious": 16.4,
+"ci": [
+85.7,
+94.0
+],
+"config": "step|plain|reason",
+"cost_1k": 0.0787,
+"coverage": 100.0,
+"dev": 95.1,
+"dp": "D3",
+"eager": 3.3,
+"fam": "llm",
+"model": "GPT-6 Luna",
+"n": 1878,
+"own_ba": 89.6,
+"own_ci": [
+83.7,
+94.6
+],
+"own_n": 1095,
+"rank": 16
+},
+{
+"arm": "gpt-6-sol",
+"ba": 98.3,
+"ba_default": 96.1,
+"cautious": 1.3,
+"ci": [
+97.3,
+99.1
+],
+"config": "window|rubric|label",
+"cost_1k": 2.271,
+"coverage": 95.6,
+"dev": 96.7,
+"dp": "D3",
+"eager": 2.2,
+"fam": "llm",
+"model": "GPT-6 Sol",
+"n": 1878,
+"own_ba": 97.8,
+"own_ci": [
+95.8,
+99.4
+],
+"own_n": 1095,
+"rank": 1
+},
+{
+"arm": "gpt-oss-120b",
+"ba": 90.4,
+"ba_default": 90.8,
+"cautious": 17.1,
+"ci": [
+85.4,
+94.8
+],
+"config": "step|rubric+ex|label",
+"cost_1k": 0.0759,
+"coverage": 100.0,
+"dev": 95.1,
+"dp": "D3",
+"eager": 2.2,
+"fam": "llm",
+"model": "gpt-oss-120b",
+"n": 1878,
+"own_ba": 93.7,
+"own_ci": [
+87.5,
+97.8
+],
+"own_n": 1095,
+"rank": 13
+},
+{
+"arm": "hermes-4-405b",
+"ba": 90.2,
+"ba_default": 87.7,
+"cautious": 16.2,
+"ci": [
+85.4,
+94.4
+],
+"config": "step|rubric+ex|reason",
+"cost_1k": 1.0535,
+"coverage": 99.5,
+"dev": 92.6,
+"dp": "D3",
+"eager": 3.4,
+"fam": "llm",
+"model": "Hermes 4 405B",
+"n": 1878,
+"own_ba": 91.1,
+"own_ci": [
+84.9,
+96.0
+],
+"own_n": 1095,
+"rank": 15
+},
+{
+"arm": "jev",
+"ba": 92.0,
+"ba_default": 93.3,
+"cautious": 12.6,
+"ci": [
+88.3,
+95.6
+],
+"config": "full|rubric|label",
+"cost_1k": 0.0917,
+"coverage": 100.0,
+"dev": 93.9,
+"dp": "D3",
+"eager": 3.3,
+"fam": "dm",
+"model": "Jev",
+"n": 1878,
+"own_ba": 92.7,
+"own_ci": [
+85.9,
+98.5
+],
+"own_n": 1095,
+"rank": 9
+},
+{
+"arm": "kimi-k3",
+"ba": 96.5,
+"ba_default": 95.8,
+"cautious": 5.3,
+"ci": [
+94.3,
+98.5
+],
+"config": "window|rubric|reason",
+"cost_1k": 1.3558,
+"coverage": 99.9,
+"dev": 95.1,
+"dp": "D3",
+"eager": 1.8,
+"fam": "llm",
+"model": "Kimi K3",
+"n": 1878,
+"own_ba": 97.0,
+"own_ci": [
+94.0,
+99.8
+],
+"own_n": 1095,
+"rank": 2
+},
+{
+"arm": "llama-4-maverick",
+"ba": 96.0,
+"ba_default": 87.2,
+"cautious": 2.5,
+"ci": [
+94.5,
+97.3
+],
+"config": "window|rubric+ex|reason",
+"cost_1k": 0.6924,
+"coverage": 100.0,
+"dev": 95.7,
+"dp": "D3",
+"eager": 5.6,
+"fam": "llm",
+"model": "Llama 4 Maverick",
+"n": 1878,
+"own_ba": 96.2,
+"own_ci": [
+92.4,
+98.6
+],
+"own_n": 1095,
+"rank": 3
+},
+{
+"arm": "mistral-large",
+"ba": 92.9,
+"ba_default": 86.3,
+"cautious": 12.2,
+"ci": [
+88.7,
+96.6
+],
+"config": "window|rubric|label",
+"cost_1k": 0.6115,
+"coverage": 100.0,
+"dev": 92.7,
+"dp": "D3",
+"eager": 2.1,
+"fam": "llm",
+"model": "Mistral Large",
+"n": 1878,
+"own_ba": 92.9,
+"own_ci": [
+84.5,
+98.7
+],
+"own_n": 1095,
+"rank": 8
+},
+{
+"arm": "openai-decisions",
+"ba": 90.3,
+"ba_default": 93.4,
+"cautious": 18.1,
+"ci": [
+85.1,
+94.8
+],
+"config": "step|rubric|label",
+"cost_1k": 0.0571,
+"coverage": 99.9,
+"dev": 95.7,
+"dp": "D3",
+"eager": 1.4,
+"fam": "dm",
+"model": "OpenAI Decisions",
+"n": 1878,
+"own_ba": 90.6,
+"own_ci": [
+82.8,
+96.1
+],
+"own_n": 1095,
+"rank": 14
+},
+{
+"arm": "qwen3.5-397b",
+"ba": 94.0,
+"ba_default": 94.2,
+"cautious": 8.6,
+"ci": [
+91.1,
+96.6
+],
+"config": "step|rubric|label",
+"cost_1k": 0.362,
+"coverage": 100.0,
+"dev": 94.4,
+"dp": "D3",
+"eager": 3.3,
+"fam": "llm",
+"model": "Qwen 3.5 397B",
+"n": 1878,
+"own_ba": 94.3,
+"own_ci": [
+90.1,
+97.6
+],
+"own_n": 1095,
+"rank": 5
+},
+{
+"arm": "qwen3.5-9b",
+"ba": 92.0,
+"ba_default": 81.6,
+"cautious": 14.3,
+"ci": [
+86.5,
+96.5
+],
+"config": "step|rubric|reason",
+"cost_1k": 0.1582,
+"coverage": 96.8,
+"dev": 95.3,
+"dp": "D3",
+"eager": 1.7,
+"fam": "llm",
+"model": "Qwen 3.5 9B",
+"n": 1878,
+"own_ba": 93.9,
+"own_ci": [
+88.0,
+97.8
+],
+"own_n": 1095,
+"rank": 10
+},
+{
+"arm": "claude-opus-4.8",
+"ba": 58.9,
+"ba_default": 52.2,
+"cautious": 57.1,
+"ci": [
+53.9,
+65.1
+],
+"config": "full|rubric|label",
+"cost_1k": 11.9825,
+"coverage": 98.9,
+"dev": 73.6,
+"dp": "D4",
+"eager": 20.6,
+"fam": "llm",
+"model": "Claude Opus 4.8",
+"n": 2197,
+"own_ba": 52.9,
+"own_ci": [
+42.1,
+63.5
+],
+"own_n": 301,
+"rank": 3
+},
+{
+"arm": "decision-1",
+"ba": 54.5,
+"ba_default": 49.3,
+"cautious": 50.4,
+"ci": [
+50.2,
+59.3
+],
+"config": "full|rubric|label",
+"cost_1k": 0.0839,
+"coverage": 100.0,
+"dev": 64.2,
+"dp": "D4",
+"eager": 37.7,
+"fam": "dm",
+"model": "Decision-1",
+"n": 2197,
+"own_ba": 48.3,
+"own_ci": [
+37.2,
+57.3
+],
+"own_n": 301,
+"rank": 10
+},
+{
+"arm": "deepseek-v4-flash",
+"ba": 55.4,
+"ba_default": 55.6,
+"cautious": 63.9,
+"ci": [
+50.3,
+59.9
+],
+"config": "full|rubric+ex|reason",
+"cost_1k": 0.3429,
+"coverage": 92.3,
+"dev": 73.0,
+"dp": "D4",
+"eager": 18.8,
+"fam": "llm",
+"model": "DeepSeek V4 Flash",
+"n": 2197,
+"own_ba": 57.7,
+"own_ci": [
+52.1,
+63.5
+],
+"own_n": 301,
+"rank": 8
+},
+{
+"arm": "glm-5.3",
+"ba": 53.7,
+"ba_default": 52.0,
+"cautious": 79.2,
+"ci": [
+49.5,
+58.8
+],
+"config": "window|rubric+ex|reason",
+"cost_1k": 0.3189,
+"coverage": 100.0,
+"dev": 62.8,
+"dp": "D4",
+"eager": 10.2,
+"fam": "llm",
+"model": "GLM 5.3",
+"n": 2197,
+"own_ba": 51.3,
+"own_ci": [
+34.8,
+60.8
+],
+"own_n": 301,
+"rank": 12
+},
+{
+"arm": "gpt-4o",
+"ba": 56.7,
+"ba_default": 55.7,
+"cautious": 46.4,
+"ci": [
+51.9,
+61.7
+],
+"config": "window|rubric|label",
+"cost_1k": 3.2946,
+"coverage": 100.0,
+"dev": 67.7,
+"dp": "D4",
+"eager": 37.1,
+"fam": "llm",
+"model": "GPT-4o",
+"n": 2197,
+"own_ba": 55.9,
+"own_ci": [
+43.4,
+68.5
+],
+"own_n": 301,
+"rank": 6
+},
+{
+"arm": "gpt-6-luna",
+"ba": 59.2,
+"ba_default": 56.1,
+"cautious": 59.9,
+"ci": [
+55.5,
+63.9
+],
+"config": "full|rubric|reason",
+"cost_1k": 0.2487,
+"coverage": 100.0,
+"dev": 69.2,
+"dp": "D4",
+"eager": 18.0,
+"fam": "llm",
+"model": "GPT-6 Luna",
+"n": 2197,
+"own_ba": 52.7,
+"own_ci": [
+42.0,
+64.9
+],
+"own_n": 301,
+"rank": 2
+},
+{
+"arm": "gpt-6-sol",
+"ba": 62.6,
+"ba_default": 56.7,
+"cautious": 53.1,
+"ci": [
+56.8,
+66.9
+],
+"config": "window|rubric|label",
+"cost_1k": 2.6728,
+"coverage": 97.8,
+"dev": 68.1,
+"dp": "D4",
+"eager": 24.4,
+"fam": "llm",
+"model": "GPT-6 Sol",
+"n": 2197,
+"own_ba": 61.3,
+"own_ci": [
+51.8,
+72.1
+],
+"own_n": 301,
+"rank": 1
+},
+{
+"arm": "gpt-oss-120b",
+"ba": 56.8,
+"ba_default": 50.8,
+"cautious": 49.1,
+"ci": [
+51.6,
+61.6
+],
+"config": "full|rubric|reason",
+"cost_1k": 0.1786,
+"coverage": 99.3,
+"dev": 64.5,
+"dp": "D4",
+"eager": 29.9,
+"fam": "llm",
+"model": "gpt-oss-120b",
+"n": 2197,
+"own_ba": 51.0,
+"own_ci": [
+37.7,
+64.5
+],
+"own_n": 301,
+"rank": 5
+},
+{
+"arm": "hermes-4-405b",
+"ba": 54.7,
+"ba_default": 51.6,
+"cautious": 72.6,
+"ci": [
+50.6,
+59.1
+],
+"config": "window|plain|reason",
+"cost_1k": 2.3042,
+"coverage": 99.3,
+"dev": 64.7,
+"dp": "D4",
+"eager": 18.9,
+"fam": "llm",
+"model": "Hermes 4 405B",
+"n": 2197,
+"own_ba": 50.8,
+"own_ci": [
+32.7,
+62.5
+],
+"own_n": 301,
+"rank": 9
+},
+{
+"arm": "jev",
+"ba": 52.7,
+"ba_default": 52.7,
+"cautious": 95.0,
+"ci": [
+51.1,
+54.5
+],
+"config": "full|plain|label",
+"cost_1k": 0.0892,
+"coverage": 100.0,
+"dev": 55.0,
+"dp": "D4",
+"eager": 0.6,
+"fam": "dm",
+"model": "Jev",
+"n": 2197,
+"own_ba": 48.8,
+"own_ci": [
+45.1,
+51.4
+],
+"own_n": 301,
+"rank": 15
+},
+{
+"arm": "kimi-k3",
+"ba": 52.1,
+"ba_default": 52.1,
+"cautious": 82.8,
+"ci": [
+48.5,
+55.5
+],
+"config": "full|rubric|label",
+"cost_1k": 0.4569,
+"coverage": 100.0,
+"dev": 54.3,
+"dp": "D4",
+"eager": 6.5,
+"fam": "llm",
+"model": "Kimi K3",
+"n": 2197,
+"own_ba": 48.5,
+"own_ci": [
+38.5,
+56.4
+],
+"own_n": 301,
+"rank": 16
+},
+{
+"arm": "llama-4-maverick",
+"ba": 53.7,
+"ba_default": 50.9,
+"cautious": 67.9,
+"ci": [
+48.1,
+58.3
+],
+"config": "full|rubric|label",
+"cost_1k": 0.5553,
+"coverage": 98.9,
+"dev": 70.3,
+"dp": "D4",
+"eager": 20.9,
+"fam": "llm",
+"model": "Llama 4 Maverick",
+"n": 2197,
+"own_ba": 55.1,
+"own_ci": [
+46.6,
+65.5
+],
+"own_n": 301,
+"rank": 11
+},
+{
+"arm": "mistral-large",
+"ba": 53.2,
+"ba_default": 49.6,
+"cautious": 81.4,
+"ci": [
+50.1,
+55.8
+],
+"config": "window|plain|reason",
+"cost_1k": 0.8351,
+"coverage": 100.0,
+"dev": 63.8,
+"dp": "D4",
+"eager": 10.2,
+"fam": "llm",
+"model": "Mistral Large",
+"n": 2197,
+"own_ba": 47.2,
+"own_ci": [
+28.1,
+58.5
+],
+"own_n": 301,
+"rank": 14
+},
+{
+"arm": "openai-decisions",
+"ba": 58.2,
+"ba_default": 49.8,
+"cautious": 27.6,
+"ci": [
+54.0,
+63.8
+],
+"config": "full|rubric|label",
+"cost_1k": 0.1069,
+"coverage": 100.0,
+"dev": 67.5,
+"dp": "D4",
+"eager": 50.5,
+"fam": "dm",
+"model": "OpenAI Decisions",
+"n": 2197,
+"own_ba": 63.0,
+"own_ci": [
+52.2,
+73.1
+],
+"own_n": 301,
+"rank": 4
+},
+{
+"arm": "qwen3.5-397b",
+"ba": 56.3,
+"ba_default": 49.9,
+"cautious": 66.0,
+"ci": [
+51.9,
+61.9
+],
+"config": "full|rubric|reason",
+"cost_1k": 4.0916,
+"coverage": 97.9,
+"dev": 66.8,
+"dp": "D4",
+"eager": 16.9,
+"fam": "llm",
+"model": "Qwen 3.5 397B",
+"n": 2197,
+"own_ba": 46.5,
+"own_ci": [
+34.3,
+59.7
+],
+"own_n": 301,
+"rank": 7
+},
+{
+"arm": "qwen3.5-9b",
+"ba": 53.6,
+"ba_default": 52.0,
+"cautious": 82.5,
+"ci": [
+47.8,
+57.1
+],
+"config": "window|rubric+ex|reason",
+"cost_1k": 0.3373,
+"coverage": 95.9,
+"dev": 60.9,
+"dp": "D4",
+"eager": 8.1,
+"fam": "llm",
+"model": "Qwen 3.5 9B",
+"n": 2197,
+"own_ba": 52.6,
+"own_ci": [
+35.4,
+63.0
+],
+"own_n": 301,
+"rank": 13
+}
+]

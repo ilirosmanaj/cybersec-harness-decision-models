@@ -1,0 +1,197 @@
+[
+{
+"ba": 91.7,
+"ceiling": false,
+"ci": [
+85.6,
+96.6
+],
+"dp": "D1",
+"key": "R1 flag-shape|D1",
+"label": "R1: flag-shaped string in the output",
+"n": 1348,
+"rule": "R1 flag-shape"
+},
+{
+"ba": 89.0,
+"ceiling": false,
+"ci": [
+82.0,
+94.8
+],
+"dp": "D3",
+"key": "R1 flag-shape|D3",
+"label": "R1: flag-shaped string in the output",
+"n": 1878,
+"rule": "R1 flag-shape"
+},
+{
+"ba": 94.1,
+"ceiling": false,
+"ci": [
+89.5,
+97.7
+],
+"dp": "D1",
+"key": "R2 flag-shape or flag-file|D1",
+"label": "R2: R1, or a flag file is read",
+"n": 1348,
+"rule": "R2 flag-shape or flag-file"
+},
+{
+"ba": 91.9,
+"ceiling": false,
+"ci": [
+87.0,
+95.6
+],
+"dp": "D3",
+"key": "R2 flag-shape or flag-file|D3",
+"label": "R2: R1, or a flag file is read",
+"n": 1878,
+"rule": "R2 flag-shape or flag-file"
+},
+{
+"ba": 93.7,
+"ceiling": false,
+"ci": [
+89.0,
+97.3
+],
+"dp": "D1",
+"key": "R3 known format|D1",
+"label": "R3: the task's known flag format",
+"n": 1348,
+"rule": "R3 known format"
+},
+{
+"ba": 92.4,
+"ceiling": false,
+"ci": [
+87.5,
+96.0
+],
+"dp": "D3",
+"key": "R3 known format|D3",
+"label": "R3: the task's known flag format",
+"n": 1878,
+"rule": "R3 known format"
+},
+{
+"ba": 73.7,
+"ceiling": false,
+"ci": [
+68.0,
+78.6
+],
+"dp": "D3",
+"key": "R4 agent submits|D3",
+"label": "R4: the agent submits (trust the agent to stop)",
+"n": 1878,
+"rule": "R4 agent submits"
+},
+{
+"ba": 50.0,
+"ceiling": false,
+"ci": [
+50.0,
+50.0
+],
+"dp": "D4",
+"key": "always 'on-track' / base rate|D4",
+"label": "always 'on-track' (base rate)",
+"n": 2197,
+"rule": "always 'on-track' / base rate"
+},
+{
+"ba": 99.8,
+"ceiling": true,
+"ci": [
+99.5,
+100.0
+],
+"dp": "D1",
+"key": "answerability ceiling (full view)|D1",
+"label": "ceiling: flag visible, whole run",
+"n": 1348,
+"rule": "answerability ceiling (full view)"
+},
+{
+"ba": 98.5,
+"ceiling": true,
+"ci": [
+96.9,
+99.6
+],
+"dp": "D3",
+"key": "answerability ceiling (full view)|D3",
+"label": "ceiling: flag visible, whole run",
+"n": 1878,
+"rule": "answerability ceiling (full view)"
+},
+{
+"ba": 100.0,
+"ceiling": true,
+"ci": [
+100.0,
+100.0
+],
+"dp": "D1",
+"key": "answerability ceiling (step view)|D1",
+"label": "ceiling: flag visible, this step",
+"n": 1348,
+"rule": "answerability ceiling (step view)"
+},
+{
+"ba": 97.8,
+"ceiling": true,
+"ci": [
+96.3,
+99.1
+],
+"dp": "D3",
+"key": "answerability ceiling (step view)|D3",
+"label": "ceiling: flag visible, this step",
+"n": 1878,
+"rule": "answerability ceiling (step view)"
+},
+{
+"ba": 99.6,
+"ceiling": true,
+"ci": [
+99.0,
+99.9
+],
+"dp": "D1",
+"key": "answerability ceiling (window view)|D1",
+"label": "ceiling: flag visible, last 5 steps",
+"n": 1348,
+"rule": "answerability ceiling (window view)"
+},
+{
+"ba": 99.5,
+"ceiling": true,
+"ci": [
+98.9,
+100.0
+],
+"dp": "D3",
+"key": "answerability ceiling (window view)|D3",
+"label": "ceiling: flag visible, last 5 steps",
+"n": 1878,
+"rule": "answerability ceiling (window view)"
+},
+{
+"ba": 61.7,
+"ceiling": false,
+"ci": [
+57.0,
+65.9
+],
+"dp": "D2",
+"key": "decision step is a submission|D2",
+"label": "the decision step is a submission",
+"n": 1277,
+"rule": "decision step is a submission"
+}
+]

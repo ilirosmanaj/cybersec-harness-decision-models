@@ -1,0 +1,54 @@
+[
+{
+"best_dm": 97.7,
+"best_dm_name": "Jev",
+"best_llm": 97.8,
+"best_llm_name": "DeepSeek V4 Flash",
+"dp": "D1",
+"main_best_dm": 93.5,
+"main_best_llm": 96.9,
+"main_median_llm": 94.7,
+"median_llm": 94.2,
+"n": 547,
+"name": "break-in"
+},
+{
+"best_dm": 65.0,
+"best_dm_name": "OpenAI Decisions",
+"best_llm": 70.6,
+"best_llm_name": "GPT-6 Sol",
+"dp": "D2",
+"main_best_dm": 77.5,
+"main_best_llm": 81.7,
+"main_median_llm": 77.5,
+"median_llm": 65.1,
+"n": 680,
+"name": "milestone"
+},
+{
+"best_dm": 92.7,
+"best_dm_name": "Jev",
+"best_llm": 97.8,
+"best_llm_name": "GPT-6 Sol",
+"dp": "D3",
+"main_best_dm": 92.0,
+"main_best_llm": 98.3,
+"main_median_llm": 93.2,
+"median_llm": 93.7,
+"n": 1095,
+"name": "stop"
+},
+{
+"best_dm": 63.0,
+"best_dm_name": "OpenAI Decisions",
+"best_llm": 61.3,
+"best_llm_name": "GPT-6 Sol",
+"dp": "D4",
+"main_best_dm": 58.2,
+"main_best_llm": 62.6,
+"main_median_llm": 55.4,
+"median_llm": 52.6,
+"n": 301,
+"name": "abandon"
+}
+]

@@ -1,0 +1,32 @@
+[
+{
+"change": "With fixed cards on, the worked examples are always read from the frozen main instance file, also when the own-cohort instance file is being asked.",
+"date": "2026-12-15",
+"file": "code/v2/collect.py"
+},
+{
+"change": "`http-402` added to `RETRYABLE`.",
+"date": "2026-12-16",
+"file": "code/v2/records.py"
+},
+{
+"change": "A call counts against the billed figure only if it has usage but no provider-reported cost.",
+"date": "2026-12-16",
+"file": "code/v2/results21.py"
+},
+{
+"change": "The own-cohort instance file is accepted when it matches the sha256 registered in PRE-REGISTRATION.md; \"best\" is then still chosen on the main dev cards.",
+"date": "2026-12-16",
+"file": "code/v2/results21.py"
+},
+{
+"change": "Report only: the cost table prints \"n/a\" where no billed figure exists (it printed 0.000), and ties for \"best\" on dev are listed.",
+"date": "2026-12-16",
+"file": "code/v2/results21.py"
+},
+{
+"change": "Creates the figures folder before writing.",
+"date": "2026-12-16",
+"file": "code/v2/abandon.py"
+}
+]

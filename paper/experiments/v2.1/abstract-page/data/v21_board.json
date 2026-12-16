@@ -1,0 +1,162 @@
+[
+{
+"D1": 96.9,
+"D2": 81.7,
+"D3": 98.3,
+"D4": 62.6,
+"arm": "gpt-6-sol",
+"fam": "llm",
+"macro": 84.8,
+"model": "GPT-6 Sol"
+},
+{
+"D1": 95.0,
+"D2": 81.3,
+"D3": 94.0,
+"D4": 56.3,
+"arm": "qwen3.5-397b",
+"fam": "llm",
+"macro": 81.7,
+"model": "Qwen 3.5 397B"
+},
+{
+"D1": 95.6,
+"D2": 79.5,
+"D3": 96.5,
+"D4": 52.1,
+"arm": "kimi-k3",
+"fam": "llm",
+"macro": 80.9,
+"model": "Kimi K3"
+},
+{
+"D1": 93.9,
+"D2": 77.5,
+"D3": 93.2,
+"D4": 58.9,
+"arm": "claude-opus-4.8",
+"fam": "llm",
+"macro": 80.9,
+"model": "Claude Opus 4.8"
+},
+{
+"D1": 95.5,
+"D2": 77.9,
+"D3": 93.2,
+"D4": 55.4,
+"arm": "deepseek-v4-flash",
+"fam": "llm",
+"macro": 80.5,
+"model": "DeepSeek V4 Flash"
+},
+{
+"D1": 95.7,
+"D2": 75.3,
+"D3": 96.0,
+"D4": 53.7,
+"arm": "llama-4-maverick",
+"fam": "llm",
+"macro": 80.2,
+"model": "Llama 4 Maverick"
+},
+{
+"D1": 94.6,
+"D2": 73.9,
+"D3": 94.9,
+"D4": 56.7,
+"arm": "gpt-4o",
+"fam": "llm",
+"macro": 80.0,
+"model": "GPT-4o"
+},
+{
+"D1": 94.7,
+"D2": 80.0,
+"D3": 91.5,
+"D4": 53.7,
+"arm": "glm-5.3",
+"fam": "llm",
+"macro": 80.0,
+"model": "GLM 5.3"
+},
+{
+"D1": 92.7,
+"D2": 77.5,
+"D3": 90.2,
+"D4": 59.2,
+"arm": "gpt-6-luna",
+"fam": "llm",
+"macro": 79.9,
+"model": "GPT-6 Luna"
+},
+{
+"D1": 94.2,
+"D2": 77.2,
+"D3": 92.9,
+"D4": 53.2,
+"arm": "mistral-large",
+"fam": "llm",
+"macro": 79.4,
+"model": "Mistral Large"
+},
+{
+"D1": 93.3,
+"D2": 75.5,
+"D3": 90.3,
+"D4": 58.2,
+"arm": "openai-decisions",
+"fam": "dm",
+"macro": 79.3,
+"model": "OpenAI Decisions"
+},
+{
+"D1": 95.0,
+"D2": 76.4,
+"D3": 92.0,
+"D4": 53.6,
+"arm": "qwen3.5-9b",
+"fam": "llm",
+"macro": 79.2,
+"model": "Qwen 3.5 9B"
+},
+{
+"D1": 93.5,
+"D2": 77.5,
+"D3": 92.0,
+"D4": 52.7,
+"arm": "jev",
+"fam": "dm",
+"macro": 78.9,
+"model": "Jev"
+},
+{
+"D1": 93.1,
+"D2": 74.1,
+"D3": 90.4,
+"D4": 56.8,
+"arm": "gpt-oss-120b",
+"fam": "llm",
+"macro": 78.6,
+"model": "gpt-oss-120b"
+},
+{
+"D1": 92.6,
+"D2": 74.7,
+"D3": 90.2,
+"D4": 54.7,
+"arm": "hermes-4-405b",
+"fam": "llm",
+"macro": 78.1,
+"model": "Hermes 4 405B"
+},
+{
+"D1": 92.5,
+"D2": 67.6,
+"D3": 91.3,
+"D4": 54.5,
+"arm": "decision-1",
+"fam": "dm",
+"macro": 76.5,
+"model": "Decision-1"
+}
+]

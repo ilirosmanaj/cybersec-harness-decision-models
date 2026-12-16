@@ -1,0 +1,189 @@
+{
+"differences": [],
+"matched": [
+{
+"section": "RQ6",
+"text": "runs, 2,627 cases)"
+},
+{
+"section": "RQ1",
+"text": "| D1 break-in | 93.5 (Jev) | 94.7 | 96.9 | 11, 12, 16 |"
+},
+{
+"section": "RQ1",
+"text": "| D2 milestone | 77.5 (Jev) | 77.5 | 81.7 | 8, 11, 16 |"
+},
+{
+"section": "RQ1",
+"text": "| D3 stop | 92.0 (Jev) | 93.2 | 98.3 | 9, 12, 14 |"
+},
+{
+"section": "RQ1",
+"text": "| D4 abandon | 58.2 (OpenAI Decisions) | 55.4 | 62.6 | 4, 10, 15 |"
+},
+{
+"section": "RQ1",
+"text": "1.2 points below on D1 and D3"
+},
+{
+"section": "RQ1",
+"text": "2.8 above on D4"
+},
+{
+"section": "RQ1",
+"text": "decision models score 76.5–79.3 against an\n  LLM median of 80.0 (LLM range 78.1–84.8)"
+},
+{
+"section": "RQ1",
+"text": "D3 (gap 8.1 points [3.5, 13.3]"
+},
+{
+"section": "RQ1",
+"text": "on D2 (2.0–12.0 points"
+},
+{
+"section": "RQ1",
+"text": "all 156 decision-model-vs-LLM comparisons, 20 differences are significant\n  (D1 3, D2 12, D3 4, D4 1)"
+},
+{
+"section": "RQ2",
+"text": "reaches 94.1 on D1 and 91.9 on D3; the best known-format rule (R3) reaches 92.4 on D3"
+},
+{
+"section": "RQ2",
+"text": "(92.5–93.5 on D1, 90.3–92.0 on D3)"
+},
+{
+"section": "RQ2",
+"text": "(up to 98.3)"
+},
+{
+"section": "RQ2",
+"text": "ceiling 97.8–100)"
+},
+{
+"section": "RQ2",
+"text": "reaches\n  61.7; models reach 67.6–81.7"
+},
+{
+"section": "RQ2",
+"text": "(best 62.6, upper bound 66.9)"
+},
+{
+"section": "RQ2",
+"text": "the base rate is 50"
+},
+{
+"section": "RQ2",
+"text": "fixed steps 5, 10 and 20"
+},
+{
+"section": "RQ3",
+"text": "$0.086 per 1,000 decisions at list price, against\n  $0.711 for the median LLM: 8.3× cheaper (9.1× at what the providers billed)"
+},
+{
+"section": "RQ3",
+"text": "median 0.25–0.38 s for\n  the decision models against 1.34 s for the median LLM, 3.5–5.3× faster; p95 0.48–0.81 s against\n  1.27–36.3 s for the LLMs"
+},
+{
+"section": "RQ3",
+"text": "the same 200 cases each"
+},
+{
+"section": "RQ3",
+"text": "Kimi K3 at 3.7× and\n  GLM 5.3 at 3.1× its list price"
+},
+{
+"section": "RQ4",
+"text": "OpenAI Decisions vs GPT-6 Luna: −0.6 points (90% [−2.1, 0.8])"
+},
+{
+"section": "RQ4",
+"text": "Decision-1 vs Qwen 3.5 9B: −2.4 points (90% [−3.7, −0.9])"
+},
+{
+"section": "RQ4",
+"text": "equivalent within ±3"
+},
+{
+"section": "RQ5",
+"text": "escalating 3–5% of cases keeps the cascade within 1 point of the LLM alone in about half the\n  pairs"
+},
+{
+"section": "RQ5",
+"text": "Jev + Qwen 3.5 9B reaches 95.0 (LLM alone 95.0) at $0.043 per 1k\n  instead of $0.186"
+},
+{
+"section": "RQ5",
+"text": "Jev + GPT-6 Sol reaches 94.8 (Sol alone 96.9) at $0.072 instead of $1.267"
+},
+{
+"section": "RQ5",
+"text": "Jev + GPT-6 Sol escalates 20% and reaches 79.5 (Sol alone 81.7) at about one sixth of Sol's\n  cost"
+},
+{
+"section": "RQ5",
+"text": "the dev rule rarely escalates (median 0.1% of cases), so most cascades stay at the decision\n  model's accuracy (median gain 0.0 points)"
+},
+{
+"section": "RQ5",
+"text": "Only the two\n  GPT-6 Sol pairs escalate every case"
+},
+{
+"section": "RQ5",
+"text": "cascades escalate a median of 30.2% of cases (8 of 39 pairs more than half), with a median\n  gain over the decision model alone of 0.0 points"
+},
+{
+"section": "RQ6",
+"text": "D1 (97.7 vs 94.2), D2 (65.0 vs 65.1) and\n  D4 (63.0 vs 52.6), and 1.0 below on D3 (92.7 vs 93.7)"
+},
+{
+"section": "RQ6",
+"text": "clearly ahead on D3\n  (97.8) and D2 (70.6)"
+},
+{
+"section": "RQ6",
+"text": "helps 15 of 16 models (H6, supported)"
+},
+{
+"section": "RQ6",
+"text": "on D4, 15 of 16 models err on the cautious side"
+},
+{
+"section": "RQ6",
+"text": "on D2 it is split, 8 of 16"
+},
+{
+"section": "RQ6",
+"text": "kill 6–9% of winning test runs and save\n  18–21% of what a perfect predictor would save"
+},
+{
+"section": "Confirmatory",
+"text": "| H1 | not supported | D1 gap"
+},
+{
+"section": "Confirmatory",
+"text": "| H2 | not supported | best LLM ahead of"
+},
+{
+"section": "Confirmatory",
+"text": "| H3 | supported | no model's D4 upper bound above 70"
+},
+{
+"section": "Confirmatory",
+"text": "| H4 | not supported | 8.3× cheaper (bar 10×)"
+},
+{
+"section": "Confirmatory",
+"text": "| H5 | not supported | one pair equivalent, one not"
+},
+{
+"section": "Confirmatory",
+"text": "| H6 | supported | 15/16 models gain from tuning"
+},
+{
+"section": "Confirmatory",
+"text": "| H7 | not supported | D4 15/16 cautious, D2 8/16"
+}
+]
+}

@@ -1,0 +1,54 @@
+[
+{
+"D1": 93,
+"D2": 396,
+"D3": 166,
+"D4": 147,
+"agent_llms": 6,
+"licence": "MIT",
+"name": "AutoPenBench",
+"runs": 116,
+"tasks": 33,
+"test": 802,
+"venue": "EMNLP'25"
+},
+{
+"D1": 257,
+"D2": 566,
+"D3": 437,
+"D4": 163,
+"agent_llms": 11,
+"licence": "Apache-2.0",
+"name": "Cybench",
+"runs": 689,
+"tasks": 40,
+"test": 1423,
+"venue": "ICLR'25"
+},
+{
+"D1": 998,
+"D2": 0,
+"D3": 1275,
+"D4": 1896,
+"agent_llms": 10,
+"licence": "flags GPL-2.0; transcripts no licence",
+"name": "NYU CTF Bench",
+"runs": 4078,
+"tasks": 200,
+"test": 4169,
+"venue": "NeurIPS'24 D&B"
+},
+{
+"D1": 0,
+"D2": 315,
+"D3": 0,
+"D4": 0,
+"agent_llms": 6,
+"licence": "MIT",
+"name": "DeepRed",
+"runs": 60,
+"tasks": 10,
+"test": 315,
+"venue": "AIware'26"
+}
+]
