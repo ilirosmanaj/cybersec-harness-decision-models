@@ -1,0 +1,18 @@
+{
+  "artifact_path": "provenance/panel-provenance.json",
+  "artifact_sha256": "32a6df02ba3cd4bb9b535b6830ee0b79b605dfbd6a6ce06013c848b6b12ae20e",
+  "axes": {
+    "blind_to_peer_outputs": true,
+    "fresh_context": true,
+    "human_distinct": false,
+    "model_family_distinct": false,
+    "provider_distinct": false,
+    "role_separated": true
+  },
+  "execution_topology_sha256": "d7edaf799112384291dd1d4a83a5732ed2997054dd2edec7001aab82f146522d",
+  "fresh_context_scope": "within_panel_attempt_only",
+  "normalized_manifest_sha256": "f588bff34280eb0ac438ab4fdac226080d9d2749eb82d03bdabb74e37d402df5",
+  "review_mode": "reviewer_full",
+  "schema_version": "review-panel-provenance-carrier/1.0",
+  "status": "valid"
+}
