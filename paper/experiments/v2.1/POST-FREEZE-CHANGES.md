@@ -74,5 +74,6 @@ the data, the prompts, the decision rules or the analysis that decides a hypothe
   and the v2.1 data under v2's rules, with v2.1's statistical functions. It reproduces v2 `results.json`
   and `TUNING.md` (526/526 values) and v2.1 `results.json` (563/563) exactly. Deviations (D4 strata
   rebuilt from v2's 40%/70% checkpoints, dev-best ties, v2's price snapshot, v2's latency run) are listed
-  in the report. Result: H1 fails under either change alone, H2 changed through the data corrections,
+  in the report. Result: H1 fails under either change alone, H2 changed through the data change
+  (corrections, fixed tuning cards and re-tuned configurations; 'data' is everything except the rules),
   H7 only through both; H3 would fail on the v2 data under the v2.1 rule (70.7). No verdict changes.
