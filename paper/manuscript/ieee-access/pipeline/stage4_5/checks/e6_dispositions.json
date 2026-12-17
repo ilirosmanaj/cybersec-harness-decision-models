@@ -1,0 +1,371 @@
+{
+ "schema": "stage4_5-e6-dispositions",
+ "standing_choice": "restore unless the new wording is fully supported",
+ "rows": [
+  {
+   "id": "ADV-E6-1",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-2",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-3",
+   "action": "restore",
+   "reason": "Abstract again says 'below the registered tenfold bar' (H4 miss explicit)."
+  },
+  {
+   "id": "ADV-E6-4",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-5",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-6",
+   "action": "restore",
+   "reason": "Abstract again says 'Cascades closed real gaps' (the defined §IV-E criterion)."
+  },
+  {
+   "id": "ADV-E6-7",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-8",
+   "action": "authorize_with_reason",
+   "reason": "Cautious qualifier, fully supported by nonanswer_family.json (13 significant, 3 favour a DM); covered in substance by REV-PM-1. Kept, labelled exploratory in §I and §VII."
+  },
+  {
+   "id": "ADV-E6-9",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-10",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-11",
+   "action": "authorize_with_reason",
+   "reason": "Cautious; covered by REV-33 (judgement as hypothesis); supported by d2_constructs (answer key visible for 38.8-41.9% of Cybench positives)."
+  },
+  {
+   "id": "ADV-E6-12",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-13",
+   "action": "authorize_with_reason",
+   "reason": "Supported by cascade_paired (closed 0/3/2/0) and run_cost; covered in substance by REV-19 and REV-40."
+  },
+  {
+   "id": "ADV-E6-14",
+   "action": "restore",
+   "reason": "Contribution 5 now 'Exploratory paired tests show' (cascade_paired is post hoc, not registered)."
+  },
+  {
+   "id": "ADV-E6-15",
+   "action": "authorize_with_reason",
+   "reason": "Cautious; covered by REV-34; consistent with Tables II/III."
+  },
+  {
+   "id": "ADV-E6-16",
+   "action": "restore",
+   "reason": "'(preprints)' restored for fang2024llm and xu2024autoattacker (both arXiv-only, verified)."
+  },
+  {
+   "id": "ADV-E6-17",
+   "action": "authorize_with_reason",
+   "reason": "Cautious; covered by REV-34; removed sentence was a motivational claim."
+  },
+  {
+   "id": "ADV-E6-18",
+   "action": "restore",
+   "reason": "'covering arXiv postings up to 12 December 2026' restored in §II-G."
+  },
+  {
+   "id": "ADV-E6-19",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-20",
+   "action": "authorize_with_reason",
+   "reason": "Cautious qualifier, matches DATASETS.md; covered by REV-34."
+  },
+  {
+   "id": "ADV-E6-21",
+   "action": "restore",
+   "reason": "The unevidenced rationale ('needed exactly where...') removed; the cautious scope restriction kept: 'are hidden, so the D1 and D3 results describe a harness without a flag checker' (design fact)."
+  },
+  {
+   "id": "ADV-E6-22",
+   "action": "restore",
+   "reason": "'never show the flag in a tool output' restored in §III-B (matches §VI)."
+  },
+  {
+   "id": "ADV-E6-23",
+   "action": "restore",
+   "reason": "Data Availability now says 'full request and response except NYU text, which is replaced by hashes' (textfree.py; POST-FREEZE-CHANGES.md)."
+  },
+  {
+   "id": "ADV-E6-24",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-25",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-26",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-27",
+   "action": "authorize_with_reason",
+   "reason": "Cautious; covered by REV-36; intervals from apb_d1.json; now also labelled exploratory."
+  },
+  {
+   "id": "ADV-E6-28",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-29",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-30",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-31",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-32",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-33",
+   "action": "restore",
+   "reason": "Parity wording removed: 'Jev alone already showed no gap to Qwen 3.5 9B (+0.3 [-3.2, +3.1])' uses the section's defined gap criterion."
+  },
+  {
+   "id": "ADV-E6-34",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-35",
+   "action": "restore",
+   "reason": "'the intervals are wide' and the D2 null (-1.4 to -1.9 against every DM, all spanning zero; RESULTS-OWN.md) restored."
+  },
+  {
+   "id": "ADV-E6-36",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-37",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-38",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-39",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-40",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-41",
+   "action": "restore",
+   "reason": "REV-20 wording restored: 'comparable with the decision models within paired intervals on the sampled cases (91.9)'."
+  },
+  {
+   "id": "ADV-E6-42",
+   "action": "restore",
+   "reason": "Untested 'or stop only on a confirmed capture' removed; GPT-6 Sol's own premature-stop rate (19.6%, sampling.json) added."
+  },
+  {
+   "id": "ADV-E6-43",
+   "action": "restore",
+   "reason": "'No cascade closed a D1 gap at the 1-point margin.' restored in §V-A."
+  },
+  {
+   "id": "ADV-E6-44",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-45",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-46",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-47",
+   "action": "authorize_with_reason",
+   "reason": "Removal is cautious and supported: d4_endings shows that removing limit/crash endings barely lifts D4, so 'precondition' was unsupported. §VII still asks for better D4 labels."
+  },
+  {
+   "id": "ADV-E6-48",
+   "action": "restore",
+   "reason": "Parity verb removed: 'Jev scored 88.4 on AutoPenBench milestones against the median LLM's 88.1'."
+  },
+  {
+   "id": "ADV-E6-49",
+   "action": "restore",
+   "reason": "Hedges restored and term-of-art clash removed: 'recovering about half the gap at about one sixth of Sol's cost'."
+  },
+  {
+   "id": "ADV-E6-50",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-51",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-52",
+   "action": "restore",
+   "reason": "', although our setting differs' restored."
+  },
+  {
+   "id": "ADV-E6-53",
+   "action": "authorize_with_reason",
+   "reason": "Supported by cascade_paired (D2 closed 3, D1 closed 0); covered by REV-19."
+  },
+  {
+   "id": "ADV-E6-54",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-55",
+   "action": "restore",
+   "reason": "Bound corrected: 'the price difference from the median LLM is a few percent of the agent's spend' (run_cost: 6.92% vs 0.38-0.60%); 'at most' was false against GPT-6 Sol (16.46%)."
+  },
+  {
+   "id": "ADV-E6-56",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-57",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-58",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-59",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-60",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-61",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-62",
+   "action": "restore",
+   "reason": "'(exploratory analyses point to one tuning choice)' restored in §VII per REV-1."
+  },
+  {
+   "id": "ADV-E6-63",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-64",
+   "action": "restore",
+   "reason": "New D2 wording is supported (REV-19) and kept; the dropped D1 null restored as 'and none on break-in detection' (closed_1 = 0)."
+  },
+  {
+   "id": "ADV-E6-65",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-66",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-67",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-68",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-69",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-70",
+   "action": "restore",
+   "reason": "Unsupported superiority removed: 'and the registered gap to the dev-best LLM is not significant, though a cascade into GPT-6 Sol stays behind Sol' (H1 D1 +2.0 [-0.4, +5.1]; cascade -2.0 [-3.9, -0.4])."
+  },
+  {
+   "id": "ADV-E6-71",
+   "action": "authorize_with_reason",
+   "reason": "Removal of an unevidenced methodological clause; cautious."
+  },
+  {
+   "id": "ADV-E6-72",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  },
+  {
+   "id": "ADV-E6-73",
+   "action": "none_needed",
+   "reason": "authorised by a claimed roadmap item"
+  }
+ ]
+}

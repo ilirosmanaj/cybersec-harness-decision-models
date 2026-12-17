@@ -1,0 +1,9 @@
+   985  I. Introduction
+  1542  II. Background and Related Work
+  2272  III. Study Design
+  2803  IV. Results
+  1256  V. Discussion
+   769  VI. Threats to Validity
+   267  VII. Conclusion
+  9894  BODY TOTAL
+abstract words: 250

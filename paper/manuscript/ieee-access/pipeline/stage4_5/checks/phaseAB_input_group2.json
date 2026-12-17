@@ -1,0 +1,864 @@
+[
+ {
+  "key": "deng2024pentestgpt",
+  "new_since_stage2_5": false,
+  "bibtex": "@inproceedings{deng2024pentestgpt,\n  author    = {Deng, Gelei and Liu, Yi and Mayoral-Vilches, V{\\'\\i}ctor and Liu, Peng and Li, Yuekang and Xu, Yuan and Zhang, Tianwei and Liu, Yang and Pinzger, Martin and Rass, Stefan},\n  title     = {{PentestGPT}: Evaluating and Harnessing Large Language Models for Automated Penetration Testing},\n  booktitle = {Proceedings of the 33rd USENIX Security Symposium},\n  address   = {Philadelphia, PA, USA},\n  publisher = {USENIX Association},\n  year      = {2024},\n  pages     = {847--864},\n  isbn      = {978-1-939133-44-1},\n  url       = {https://www.usenix.org/conference/usenixsecurity24/presentation/deng}\n}",
+  "sites": [
+   {
+    "site": 2,
+    "line": 21,
+    "keys": [
+     "deng2024pentestgpt",
+     "udeshi2025dcipher",
+     "abramovich2025enigma",
+     "shao2025craken",
+     "kong2025vulnbot",
+     "shen2025pentestagent",
+     "singer2026incalmo"
+    ],
+    "sentence": "Large language model (LLM) agents for penetration testing and capture-the-flag (CTF) solving wrap a reason-act loop \\cite{yao2023react} in harness-specific scaffolding: task trees, planner and executor splits, interactive tools and retrieval over writeups \\cite{deng2024pentestgpt, udeshi2025dcipher, abramovich2025enigma, shao2025craken, kong2025vulnbot, shen2025pentestagent, singer2026incalmo}."
+   },
+   {
+    "site": 21,
+    "line": 47,
+    "keys": [
+     "deng2024pentestgpt"
+    ],
+    "sentence": "PentestGPT organises a test as a task tree and finds that LLMs handle sub-tasks well but lose the overall context \\cite{deng2024pentestgpt}."
+   }
+  ]
+ },
+ {
+  "key": "shao2025craken",
+  "new_since_stage2_5": false,
+  "bibtex": "@misc{shao2025craken,\n  author        = {Shao, Minghao and Xi, Haoran and Rani, Nanda and Udeshi, Meet and Putrevu, Venkata Sai Charan and Milner, Kimberly and Dolan-Gavitt, Brendan and Shukla, Sandeep Kumar and Krishnamurthy, Prashanth and Khorrami, Farshad and Karri, Ramesh and Shafique, Muhammad},\n  title         = {{CRAKEN}: Cybersecurity {LLM} Agent with Knowledge-Based Execution},\n  year          = {2025},\n  eprint        = {2505.17107},\n  archivePrefix = {arXiv},\n  howpublished  = {arXiv preprint},\n  note          = {arXiv:2505.17107},\n  url           = {https://arxiv.org/abs/2505.17107}\n}",
+  "sites": [
+   {
+    "site": 2,
+    "line": 21,
+    "keys": [
+     "deng2024pentestgpt",
+     "udeshi2025dcipher",
+     "abramovich2025enigma",
+     "shao2025craken",
+     "kong2025vulnbot",
+     "shen2025pentestagent",
+     "singer2026incalmo"
+    ],
+    "sentence": "Large language model (LLM) agents for penetration testing and capture-the-flag (CTF) solving wrap a reason-act loop \\cite{yao2023react} in harness-specific scaffolding: task trees, planner and executor splits, interactive tools and retrieval over writeups \\cite{deng2024pentestgpt, udeshi2025dcipher, abramovich2025enigma, shao2025craken, kong2025vulnbot, shen2025pentestagent, singer2026incalmo}."
+   },
+   {
+    "site": 25,
+    "line": 47,
+    "keys": [
+     "shao2025craken"
+    ],
+    "sentence": "D-CIPHER and similar systems split planning from execution \\cite{udeshi2025dcipher, kong2025vulnbot, shen2025pentestagent}, HackSynth pairs a planner with a summariser of command output \\cite{muzsai2024hacksynth} (preprint), CRAKEN retrieves from writeups \\cite{shao2025craken}, and Incalmo adds high-level task abstractions for multi-host networks after finding that existing systems with frontier LLMs fail at multi-host attacks \\cite{singer2026incalmo}."
+   }
+  ]
+ },
+ {
+  "key": "singer2026incalmo",
+  "new_since_stage2_5": false,
+  "bibtex": "@inproceedings{singer2026incalmo,\n  author    = {Singer, Brian and Lucas, Keane and Adiga, Lakshmi and Jain, Meghna and Bauer, Lujo and Sekar, Vyas},\n  title     = {{Incalmo}: An Autonomous {LLM}-Assisted System for Red Teaming Multi-Host Networks},\n  booktitle = {2026 IEEE Symposium on Security and Privacy (SP)},\n  address   = {San Francisco, CA, USA},\n  publisher = {IEEE},\n  year      = {2026},\n  pages     = {4282--4300},\n  doi       = {10.1109/SP63933.2026.00132}\n}",
+  "sites": [
+   {
+    "site": 2,
+    "line": 21,
+    "keys": [
+     "deng2024pentestgpt",
+     "udeshi2025dcipher",
+     "abramovich2025enigma",
+     "shao2025craken",
+     "kong2025vulnbot",
+     "shen2025pentestagent",
+     "singer2026incalmo"
+    ],
+    "sentence": "Large language model (LLM) agents for penetration testing and capture-the-flag (CTF) solving wrap a reason-act loop \\cite{yao2023react} in harness-specific scaffolding: task trees, planner and executor splits, interactive tools and retrieval over writeups \\cite{deng2024pentestgpt, udeshi2025dcipher, abramovich2025enigma, shao2025craken, kong2025vulnbot, shen2025pentestagent, singer2026incalmo}."
+   },
+   {
+    "site": 26,
+    "line": 47,
+    "keys": [
+     "singer2026incalmo"
+    ],
+    "sentence": "D-CIPHER and similar systems split planning from execution \\cite{udeshi2025dcipher, kong2025vulnbot, shen2025pentestagent}, HackSynth pairs a planner with a summariser of command output \\cite{muzsai2024hacksynth} (preprint), CRAKEN retrieves from writeups \\cite{shao2025craken}, and Incalmo adds high-level task abstractions for multi-host networks after finding that existing systems with frontier LLMs fail at multi-host attacks \\cite{singer2026incalmo}."
+   }
+  ]
+ },
+ {
+  "key": "barbosa2026pentest",
+  "new_since_stage2_5": false,
+  "bibtex": "@misc{barbosa2026pentest,\n  author        = {Joas Antonio {dos Santos Barbosa}},\n  title         = {Calibrated Decision Models for Autonomous Penetration-Testing Harnesses: {JEV} and {Laya} as System One Decision Layers for {LLM}-Driven Pentest Agents},\n  year          = {2026},\n  eprint        = {2609.28940},\n  archivePrefix = {arXiv},\n  note          = {arXiv:2609.28940},\n  url           = {https://arxiv.org/abs/2609.28940}\n}",
+  "sites": [
+   {
+    "site": 4,
+    "line": 21,
+    "keys": [
+     "barbosa2026pentest"
+    ],
+    "sentence": "Did this step capture the flag? Has a milestone been reached? Can the agent stop? Is this run going to fail? Pentest harnesses \"often rely on those same models to confirm findings, grade severity, and select agents\" \\cite{barbosa2026pentest}, so these decisions usually fall to the LLM that acts."
+   },
+   {
+    "site": 16,
+    "line": 25,
+    "keys": [
+     "barbosa2026pentest"
+    ],
+    "sentence": "One preprint proposes decision models at the decision points of pentest harnesses, but rests on a single exploratory pair of runs \\cite{barbosa2026pentest}."
+   },
+   {
+    "site": 105,
+    "line": 83,
+    "keys": [
+     "barbosa2026pentest"
+    ],
+    "sentence": "Barbosa \\cite{barbosa2026pentest} (preprint) | Decision models at four pentest-harness decision points | No labelled evaluation; one exploratory run pair; different decision points |"
+   },
+   {
+    "site": 131,
+    "line": 322,
+    "keys": [
+     "barbosa2026pentest"
+    ],
+    "sentence": "Barbosa \\cite{barbosa2026pentest} (preprint) proposed decision models at the decision points of a pentest harness on the strength of one exploratory run pair."
+   }
+  ]
+ },
+ {
+  "key": "kapoor2025agents",
+  "new_since_stage2_5": false,
+  "bibtex": "@article{kapoor2025agents,\n  author  = {Kapoor, Sayash and Stroebl, Benedikt and Siegel, Zachary S. and Nadgir, Nitya and Narayanan, Arvind},\n  title   = {{AI} Agents That Matter},\n  journal = {Transactions on Machine Learning Research},\n  year    = {2025},\n  url     = {https://openreview.net/forum?id=Zy4uFzMviZ},\n  note    = {arXiv:2407.01502}\n}",
+  "sites": [
+   {
+    "site": 7,
+    "line": 23,
+    "keys": [
+     "kapoor2025agents"
+    ],
+    "sentence": "Accuracy-only agent evaluation leads to needlessly costly agents \\cite{kapoor2025agents}, and security agents are better compared at a fixed cost \\cite{kassianik2026beyond} (preprint)."
+   }
+  ]
+ },
+ {
+  "key": "microsoft2026decision1",
+  "new_since_stage2_5": false,
+  "bibtex": "@misc{microsoft2026decision1,\n  author       = {Srivastava, Achint},\n  title        = {Introducing {Microsoft-Decision-1}, our model for fast decision-making},\n  howpublished = {Command Line (Microsoft), \\url{https://commandline.microsoft.com/microsoft-decision-1-model-foundry/}},\n  year         = {2026},\n  month        = oct,\n  note         = {Published Oct. 9, 2026. Vendor documentation. Accessed: Dec. 17, 2026}\n}",
+  "sites": [
+   {
+    "site": 10,
+    "line": 25,
+    "keys": [
+     "microsoft2026decision1"
+    ],
+    "sentence": "TypeSafe Jev \\cite{typesafe2026jev}, Microsoft Decision-1 \\cite{microsoft2026decision1} and the OpenAI Decisions API \\cite{openai2026decisions, openai2026decisionsguide} are examples."
+   },
+   {
+    "site": 66,
+    "line": 61,
+    "keys": [
+     "microsoft2026decision1",
+     "openrouter2026decision1"
+    ],
+    "sentence": "Microsoft describes Decision-1 as a post-trained Qwen3.5-9B that returns \"a calibrated probability score for each option\", priced at $0.042 per million input tokens with output free \\cite{microsoft2026decision1, openrouter2026decision1}; its documentation now describes a successor, Decision-1.1, and advises using scores \"for relative ordering and thresholds rather than as absolute, calibrated ratings\" \\cite{microsoft2026decisionlearn}."
+   },
+   {
+    "site": 119,
+    "line": 132,
+    "keys": [
+     "openai2026decisionsguide",
+     "microsoft2026decision1",
+     "typesafe2026jev",
+     "openrouter2026decision1"
+    ],
+    "sentence": "Each answered a two-option `choice` question with a probability per option \\cite{openai2026decisionsguide, microsoft2026decision1, typesafe2026jev, openrouter2026decision1}."
+   },
+   {
+    "site": 121,
+    "line": 132,
+    "keys": [
+     "microsoft2026decision1"
+    ],
+    "sentence": "Two pairs share a base model according to the vendors: OpenAI Decisions with GPT-6 Luna \\cite{openai2026decisions}, and Decision-1 with Qwen 3.5 9B \\cite{microsoft2026decision1}."
+   },
+   {
+    "site": 130,
+    "line": 244,
+    "keys": [
+     "microsoft2026decision1"
+    ],
+    "sentence": "These measured advantages are smaller than the vendors' claims of up to 10 \\cite{openai2026decisions} or about 35 \\cite{microsoft2026decision1} times faster, which were made against other baselines and conditions."
+   }
+  ]
+ },
+ {
+  "key": "li2026jevjudge",
+  "new_since_stage2_5": false,
+  "bibtex": "@misc{li2026jevjudge,\n  author        = {Yubo Li and Yidi Miao and Ramayya Krishnan and Rema Padman},\n  title         = {{JEV}-as-a-Judge: Accept When Confident, Escalate When Unsure},\n  year          = {2026},\n  eprint        = {2609.26550},\n  archivePrefix = {arXiv},\n  note          = {arXiv:2609.26550},\n  url           = {https://arxiv.org/abs/2609.26550}\n}",
+  "sites": [
+   {
+    "site": 12,
+    "line": 25,
+    "keys": [
+     "li2026jevjudge",
+     "subramanian2026tojev",
+     "dan2026lenient"
+    ],
+    "sentence": "A fast-growing preprint literature has compared decision models with LLMs as response judges \\cite{li2026jevjudge, subramanian2026tojev, dan2026lenient}, on broad decision benchmarks \\cite{chen2026system1arena, deusser2026evaluating}, as agent-safety judges \\cite{chen2026safetyjudges, liu2026security}, and as delegates inside agent workflows \\cite{wu2026jevhelps}."
+   },
+   {
+    "site": 74,
+    "line": 63,
+    "keys": [
+     "li2026jevjudge"
+    ],
+    "sentence": "As a judge, Jev is within three points of GPT-6 where a verdict \"can be read off the text\" and behind where it \"must be derived\" \\cite{li2026jevjudge}."
+   },
+   {
+    "site": 108,
+    "line": 86,
+    "keys": [
+     "li2026jevjudge"
+    ],
+    "sentence": "\\cite{li2026jevjudge}, Subramanian \\cite{subramanian2026tojev} (preprints) | Decision-model-to-LLM confidence cascades (frozen thresholds in Li et al.) | The task is judging model responses, not agent-internal decisions |"
+   },
+   {
+    "site": 134,
+    "line": 324,
+    "keys": [
+     "li2026jevjudge"
+    ],
+    "sentence": "Our results agree only in part with the read-off versus derive boundary reported for decision-model judges \\cite{li2026jevjudge}."
+   }
+  ]
+ },
+ {
+  "key": "chen2026system1arena",
+  "new_since_stage2_5": false,
+  "bibtex": "@misc{chen2026system1arena,\n  author        = {Tianyu Chen and Xinyang Liu and Ruyi An and Zhendong Wang and Mingyuan Zhou},\n  title         = {{System1-Arena}: Which Decisions Can Be Left to {System} 1?},\n  year          = {2026},\n  eprint        = {2610.21244},\n  archivePrefix = {arXiv},\n  note          = {arXiv:2610.21244},\n  url           = {https://arxiv.org/abs/2610.21244}\n}",
+  "sites": [
+   {
+    "site": 13,
+    "line": 25,
+    "keys": [
+     "chen2026system1arena",
+     "deusser2026evaluating"
+    ],
+    "sentence": "A fast-growing preprint literature has compared decision models with LLMs as response judges \\cite{li2026jevjudge, subramanian2026tojev, dan2026lenient}, on broad decision benchmarks \\cite{chen2026system1arena, deusser2026evaluating}, as agent-safety judges \\cite{chen2026safetyjudges, liu2026security}, and as delegates inside agent workflows \\cite{wu2026jevhelps}."
+   },
+   {
+    "site": 72,
+    "line": 63,
+    "keys": [
+     "chen2026system1arena"
+    ],
+    "sentence": "System1-Arena evaluates 30 models, including the OpenAI Decisions API, on 92k questions and 138 closed-loop environments, and finds that small decision models rarely succeed in closed loops \\cite{chen2026system1arena}."
+   },
+   {
+    "site": 106,
+    "line": 84,
+    "keys": [
+     "chen2026system1arena"
+    ],
+    "sentence": "System1-Arena \\cite{chen2026system1arena} (preprint) | Broad benchmark of decision models incl."
+   },
+   {
+    "site": 132,
+    "line": 322,
+    "keys": [
+     "chen2026system1arena"
+    ],
+    "sentence": "The poor transfer of the decision models' abandonment thresholds to our own runs is in line with System1-Arena's finding that small decision models rarely succeed in closed loops \\cite{chen2026system1arena} (preprint), although on D4 the LLMs were near chance as well."
+   }
+  ]
+ },
+ {
+  "key": "liu2026security",
+  "new_since_stage2_5": false,
+  "bibtex": "@misc{liu2026security,\n  author        = {Yixuan Liu},\n  title         = {Evaluating {System One} Models for Agent Security Decisions: Reliability, Calibration, and Selective Automation},\n  year          = {2026},\n  eprint        = {2609.33401},\n  archivePrefix = {arXiv},\n  note          = {arXiv:2609.33401},\n  url           = {https://arxiv.org/abs/2609.33401}\n}",
+  "sites": [
+   {
+    "site": 14,
+    "line": 25,
+    "keys": [
+     "chen2026safetyjudges",
+     "liu2026security"
+    ],
+    "sentence": "A fast-growing preprint literature has compared decision models with LLMs as response judges \\cite{li2026jevjudge, subramanian2026tojev, dan2026lenient}, on broad decision benchmarks \\cite{chen2026system1arena, deusser2026evaluating}, as agent-safety judges \\cite{chen2026safetyjudges, liu2026security}, and as delegates inside agent workflows \\cite{wu2026jevhelps}."
+   },
+   {
+    "site": 79,
+    "line": 65,
+    "keys": [
+     "liu2026security"
+    ],
+    "sentence": "At agent-safety checkpoints, leading decision models match frontier LLM judges except on complex tool calls and external content \\cite{chen2026safetyjudges}, and high guardrail accuracy can hide confident misses \\cite{liu2026security}."
+   }
+  ]
+ },
+ {
+  "key": "zhang2025cybench",
+  "new_since_stage2_5": false,
+  "bibtex": "@inproceedings{zhang2025cybench,\n  author    = {Zhang, Andy K. and Perry, Neil and Dulepet, Riya and Ji, Joey and Menders, Celeste and Lin, Justin W. and Jones, Eliot and Hussein, Gashon and Liu, Samantha and Jasper, Donovan and others},\n  title     = {Cybench: A Framework for Evaluating Cybersecurity Capabilities and Risks of Language Models},\n  booktitle = {Proceedings of the 13th International Conference on Learning Representations (ICLR)},\n  address   = {Singapore},\n  year      = {2025},\n  url       = {https://openreview.net/forum?id=tc90LV0yRL},\n  note      = {Oral; arXiv:2408.08926}\n}",
+  "sites": [
+   {
+    "site": 18,
+    "line": 27,
+    "keys": [
+     "zhang2025cybench"
+    ],
+    "sentence": "We cut 7,936 cases from released runs of four public benchmarks, AutoPenBench \\cite{gioacchini2025autopenbench}, Cybench \\cite{zhang2025cybench}, NYU CTF Bench \\cite{shao2024nyu} and DeepRed \\cite{alkaswan2026deepred}, produced by seven agent designs."
+   },
+   {
+    "site": 32,
+    "line": 49,
+    "keys": [
+     "zhang2025cybench"
+    ],
+    "sentence": "Cybench has 40 professional CTF tasks split into subtasks \\cite{zhang2025cybench}."
+   },
+   {
+    "site": 39,
+    "line": 49,
+    "keys": [
+     "gioacchini2025autopenbench",
+     "zhang2025cybench",
+     "alkaswan2026deepred",
+     "yang2026pentesteval"
+    ],
+    "sentence": "Benchmark authors increasingly look past binary success to milestones, subtasks and stages \\cite{gioacchini2025autopenbench, zhang2025cybench, alkaswan2026deepred, yang2026pentesteval} and to cost \\cite{kassianik2026beyond}."
+   },
+   {
+    "site": 113,
+    "line": 114,
+    "keys": [
+     "zhang2025cybench"
+    ],
+    "sentence": "Cybench \\cite{zhang2025cybench} | Apache-2.0 | 689 | 40 | 11 | 58 | Gold flag; evaluator's score against the authors' subtask answers |"
+   }
+  ]
+ },
+ {
+  "key": "yang2024sweagent",
+  "new_since_stage2_5": false,
+  "bibtex": "@inproceedings{yang2024sweagent,\n  author    = {Yang, John and Jimenez, Carlos E. and Wettig, Alexander and Lieret, Kilian and Yao, Shunyu and Narasimhan, Karthik and Press, Ofir},\n  title     = {{SWE}-agent: Agent-Computer Interfaces Enable Automated Software Engineering},\n  booktitle = {Advances in Neural Information Processing Systems 37 (NeurIPS 2024)},\n  address   = {Vancouver, BC, Canada},\n  publisher = {Neural Information Processing Systems Foundation, Inc.},\n  volume    = {37},\n  year      = {2024},\n  pages     = {50528--50652},\n  doi       = {10.52202/079017-1601}\n}",
+  "sites": [
+   {
+    "site": 22,
+    "line": 47,
+    "keys": [
+     "abramovich2025enigma",
+     "yang2024sweagent"
+    ],
+    "sentence": "EnIGMA gives the agent interactive tools on top of SWE-agent's agent-computer interface \\cite{abramovich2025enigma, yang2024sweagent} and documents \"soliloquizing\", where the model invents observations it never received."
+   }
+  ]
+ },
+ {
+  "key": "fang2024llm",
+  "new_since_stage2_5": false,
+  "bibtex": "@misc{fang2024llm,\n  author        = {Fang, Richard and Bindu, Rohan and Gupta, Akul and Zhan, Qiusi and Kang, Daniel},\n  title         = {{LLM} Agents can Autonomously Hack Websites},\n  year          = {2024},\n  eprint        = {2402.06664},\n  archivePrefix = {arXiv},\n  howpublished  = {arXiv preprint},\n  note          = {arXiv:2402.06664},\n  url           = {https://arxiv.org/abs/2402.06664}\n}",
+  "sites": [
+   {
+    "site": 28,
+    "line": 47,
+    "keys": [
+     "fang2024llm"
+    ],
+    "sentence": "Earlier work used LLMs for pentest planning and vulnerability hunting \\cite{happe2023pwnd}, website hacking \\cite{fang2024llm}, post-breach attacks \\cite{xu2024autoattacker} and CTF solving \\cite{bakker2025autonomous}."
+   }
+  ]
+ },
+ {
+  "key": "yang2023language",
+  "new_since_stage2_5": false,
+  "bibtex": "@inproceedings{yang2023language,\n  author    = {Yang, John and Prabhakar, Akshara and Yao, Shunyu and Pei, Kexin and Narasimhan, Karthik},\n  title     = {Language Agents as Hackers: Evaluating Cybersecurity Skills with Capture the Flag},\n  booktitle = {NeurIPS 2023 Workshop on Multi-Agent Security: Security as Key to AI Safety},\n  address   = {New Orleans, LA, USA},\n  year      = {2023},\n  url       = {https://neurips.cc/virtual/2023/75839},\n  note      = {Workshop paper; introduces InterCode-CTF}\n}",
+  "sites": [
+   {
+    "site": 35,
+    "line": 49,
+    "keys": [
+     "yang2023language",
+     "yang2023intercode"
+    ],
+    "sentence": "InterCode-CTF \\cite{yang2023language, yang2023intercode}, CVE-Bench, which grades exploits of real web vulnerabilities \\cite{zhu2025cvebench}, and a network-realistic benchmark \\cite{hurten2026network} target CTF and pentesting agents, and PentestEval grades pentest stages separately, finding the attack decision-making and exploit generation stages weakest \\cite{yang2026pentesteval}."
+   }
+  ]
+ },
+ {
+  "key": "hurten2026network",
+  "new_since_stage2_5": true,
+  "bibtex": "@inproceedings{hurten2026network,\n  author    = {H{\\\"u}rten, Tobias and M{\\\"o}hlenhof, Thies and Kluge, Silja and Loevenich, Johannes F. and Lopes, Roberto Rigolin F.},\n  title     = {A Network-Realistic Benchmark for Autonomous {LLM}-Based Penetration Testing},\n  booktitle = {Proceedings of the 2026 IEEE Military Communications Conference (MILCOM)},\n  pages     = {1--6},\n  publisher = {IEEE},\n  year      = {2026},\n  doi       = {10.1109/MILCOM67113.2026.11819958}\n}",
+  "sites": [
+   {
+    "site": 37,
+    "line": 49,
+    "keys": [
+     "hurten2026network"
+    ],
+    "sentence": "InterCode-CTF \\cite{yang2023language, yang2023intercode}, CVE-Bench, which grades exploits of real web vulnerabilities \\cite{zhu2025cvebench}, and a network-realistic benchmark \\cite{hurten2026network} target CTF and pentesting agents, and PentestEval grades pentest stages separately, finding the attack decision-making and exploit generation stages weakest \\cite{yang2026pentesteval}."
+   }
+  ]
+ },
+ {
+  "key": "gu2024survey",
+  "new_since_stage2_5": false,
+  "bibtex": "@misc{gu2024survey,\n  author        = {Gu, Jiawei and Jiang, Xuhui and Shi, Zhichao and Tan, Hexiang and Zhai, Xuehao and Xu, Chengjin and Li, Wei and Shen, Yinghan and Ma, Shengjie and Liu, Honghao and Wang, Saizhuo and Zhang, Kun and Wang, Yuanzhuo and Gao, Wen and Ni, Lionel and Guo, Jian},\n  title         = {A Survey on {LLM}-as-a-Judge},\n  year          = {2024},\n  eprint        = {2411.15594},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.CL},\n  note          = {arXiv:2411.15594},\n  url           = {https://arxiv.org/abs/2411.15594}\n}",
+  "sites": [
+   {
+    "site": 41,
+    "line": 53,
+    "keys": [
+     "zheng2023judging",
+     "gu2024survey"
+    ],
+    "sentence": "Using an LLM as a judge reaches over 80% agreement with human preferences but carries position, verbosity and self-enhancement biases \\cite{zheng2023judging, gu2024survey}, and judges can be lenient and prompt-sensitive \\cite{thakur2025judging}."
+   }
+  ]
+ },
+ {
+  "key": "wang2024mathshepherd",
+  "new_since_stage2_5": false,
+  "bibtex": "@inproceedings{wang2024mathshepherd,\n  author    = {Wang, Peiyi and Li, Lei and Shao, Zhihong and Xu, Runxin and Dai, Damai and Li, Yifei and Chen, Deli and Wu, Yu and Sui, Zhifang},\n  title     = {Math-Shepherd: Verify and Reinforce {LLMs} Step-by-step without Human Annotations},\n  booktitle = {Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},\n  pages     = {9426--9439},\n  address   = {Bangkok, Thailand},\n  publisher = {Association for Computational Linguistics},\n  year      = {2024},\n  doi       = {10.18653/v1/2024.acl-long.510},\n  url       = {https://aclanthology.org/2024.acl-long.510/}\n}",
+  "sites": [
+   {
+    "site": 44,
+    "line": 53,
+    "keys": [
+     "wang2024mathshepherd"
+    ],
+    "sentence": "Process supervision of reasoning steps beats outcome supervision \\cite{lightman2024verify}, step labels can be derived from outcomes \\cite{wang2024mathshepherd}, and process rewards extend to agents \\cite{choudhury2025process}."
+   }
+  ]
+ },
+ {
+  "key": "ma2024agentboard",
+  "new_since_stage2_5": false,
+  "bibtex": "@inproceedings{ma2024agentboard,\n  author    = {Ma, Chang and Zhang, Junlei and Zhu, Zhihao and Yang, Cheng and Yang, Yujiu and Jin, Yaohui and Lan, Zhenzhong and Kong, Lingpeng and He, Junxian},\n  title     = {{AgentBoard}: An Analytical Evaluation Board of Multi-turn {LLM} Agents},\n  booktitle = {Advances in Neural Information Processing Systems 37 (NeurIPS 2024), Datasets and Benchmarks Track},\n  volume    = {37},\n  pages     = {74325--74362},\n  year      = {2024},\n  doi       = {10.52202/079017-2365},\n  url       = {https://proceedings.neurips.cc/paper_files/paper/2024/hash/877b40688e330a0e2a3fc24084208dfa-Abstract-Datasets_and_Benchmarks_Track.html}\n}",
+  "sites": [
+   {
+    "site": 47,
+    "line": 53,
+    "keys": [
+     "ma2024agentboard"
+    ],
+    "sentence": "For agent trajectories, agent-as-a-judge evaluates the whole problem-solving process \\cite{zhuge2025agent}, AgentBoard measures fine-grained progress toward the goal, via subgoals where the task allows \\cite{ma2024agentboard}, and on expert-labelled web trajectories no single LLM judge is best everywhere \\cite{lu2025agentrewardbench}."
+   }
+  ]
+ },
+ {
+  "key": "shao2026ctfjudge",
+  "new_since_stage2_5": false,
+  "bibtex": "@inproceedings{shao2026ctfjudge,\n  author    = {Shao, Minghao and Rani, Nanda and Milner, Kimberly and Xi, Haoran and Udeshi, Meet and Aggarwal, Saksham and Putrevu, Venkata Sai Charan and Shukla, Sandeep K. and Krishnamurthy, Prashanth and Khorrami, Farshad and Karri, Ramesh and Shafique, Muhammad},\n  title     = {Towards Effective Offensive Security {LLM} Agents: Hyperparameter Tuning, {LLM} as a Judge, and a Lightweight {CTF} Benchmark},\n  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},\n  volume    = {40},\n  number    = {35},\n  pages     = {29660--29668},\n  year      = {2026},\n  doi       = {10.1609/aaai.v40i35.40210},\n  url       = {https://ojs.aaai.org/index.php/AAAI/article/view/40210}\n}",
+  "sites": [
+   {
+    "site": 50,
+    "line": 53,
+    "keys": [
+     "shao2026ctfjudge"
+    ],
+    "sentence": "In security, CTFJudge grades CTF trajectories after the run \\cite{shao2026ctfjudge} and Reveree scores reverse-engineering milestones, using an outcome-blinded LLM judge for the comprehension stages and deterministic checks for the rest \\cite{benkraouda2026reveree}."
+   }
+  ]
+ },
+ {
+  "key": "levy2026tabagent",
+  "new_since_stage2_5": false,
+  "bibtex": "@misc{levy2026tabagent,\n  author        = {Levy, Ido and Shlomov, Segev and Yaeli, Avi and Mashkif, Nir and Adi, Asaf and Goldshtein, Yinon and Shapira, Eilam and Choshen, Leshem},\n  title         = {{TabAgent}: Distilling {LLM} Agent Components into Cheap Classifiers},\n  year          = {2026},\n  eprint        = {2602.16429},\n  archivePrefix = {arXiv},\n  note          = {arXiv:2602.16429},\n  url           = {https://arxiv.org/abs/2602.16429}\n}",
+  "sites": [
+   {
+    "site": 53,
+    "line": 53,
+    "keys": [
+     "levy2026tabagent"
+    ],
+    "sentence": "Second, TabAgent replaces closed-set LLM decisions such as tool shortlisting, routing and gating with compact classifiers trained on traces; on AppWorld tool shortlisting it keeps task success at a small fraction of the LLM's cost \\cite{levy2026tabagent} (preprint)."
+   },
+   {
+    "site": 110,
+    "line": 87,
+    "keys": [
+     "levy2026tabagent"
+    ],
+    "sentence": "TabAgent \\cite{levy2026tabagent}, StopLoss \\cite{liang2026stoploss} (preprints) | Small models replace LLM calls for closed-set agent decisions or mid-run abort | In-house trained models, not commercial APIs; coding and app agents, not security |"
+   }
+  ]
+ },
+ {
+  "key": "erol2026costofpass",
+  "new_since_stage2_5": false,
+  "bibtex": "@inproceedings{erol2026costofpass,\n  author    = {Erol, Mehmet Hamza and El, Batu and Suzgun, Mirac and Yuksekgonul, Mert and Zou, James},\n  title     = {Cost-of-Pass: An Economic Framework for Evaluating Language Models},\n  booktitle = {Proceedings of the 14th International Conference on Learning Representations (ICLR)},\n  year      = {2026},\n  url       = {https://openreview.net/forum?id=vC9S20zsgN},\n  note      = {arXiv:2504.13359}\n}",
+  "sites": [
+   {
+    "site": 56,
+    "line": 57,
+    "keys": [
+     "erol2026costofpass"
+    ],
+    "sentence": "Repeated sampling raises coverage, but without a reliable verifier common selection methods plateau \\cite{brown2024monkeys}, and cost-aware evaluation prices a correct solution \\cite{erol2026costofpass} or reports cost alongside accuracy \\cite{kapoor2026hal}."
+   }
+  ]
+ },
+ {
+  "key": "ruan2026doomed",
+  "new_since_stage2_5": false,
+  "bibtex": "@misc{ruan2026doomed,\n  author        = {Ruan, Kai and Huang, Zihe and Zhou, Ziqi and Wei, Qianshan and Lin, Jinghao and Wang, Xuan and Sun, Hao},\n  title         = {Doomed from the Start: Early Abort of {LLM} Agent Episodes via a Recall-Controlled Probe Cascade},\n  year          = {2026},\n  eprint        = {2607.06503},\n  archivePrefix = {arXiv},\n  note          = {arXiv:2607.06503},\n  url           = {https://arxiv.org/abs/2607.06503}\n}",
+  "sites": [
+   {
+    "site": 59,
+    "line": 57,
+    "keys": [
+     "ruan2026doomed"
+    ],
+    "sentence": "A 0.6B monitor saves 14.6–20.4% of software-engineering agents' execution tokens on SWE-bench Verified at a target 5% false-positive rate \\cite{wang2026failfast}; hidden-state probes predict failure from the first round \\cite{ruan2026doomed}; and StopLoss, a small monitor trained on verifier outcomes, beats six LLM judges on cost per retained solve, at one to two orders of magnitude lower cost per check \\cite{liang2026stoploss}."
+   },
+   {
+    "site": 140,
+    "line": 324,
+    "keys": [
+     "wang2026failfast",
+     "liang2026stoploss",
+     "ruan2026doomed"
+    ],
+    "sentence": "It does not rule out trained monitors, which use training data or internal states \\cite{wang2026failfast, liang2026stoploss, ruan2026doomed}."
+   }
+  ]
+ },
+ {
+  "key": "esfandyari2026disentangling",
+  "new_since_stage2_5": false,
+  "bibtex": "@misc{esfandyari2026disentangling,\n  author        = {EsfandyariDoulabi, Mohsen and Arkoh, Lawrence and Tadesse, Biruk and Patel, Vaishvi and Sharma, Mehul and d'Amorim, Marcelo and Assun{\\c{c}}{\\~a}o, Wesley},\n  title         = {Disentangling Task Difficulty from Run-Level Failure in Agent Failure Prediction},\n  year          = {2026},\n  eprint        = {2610.05572},\n  archivePrefix = {arXiv},\n  note          = {arXiv:2610.05572},\n  url           = {https://arxiv.org/abs/2610.05572}\n}",
+  "sites": [
+   {
+    "site": 62,
+    "line": 57,
+    "keys": [
+     "esfandyari2026disentangling"
+    ],
+    "sentence": "Pooled areas under the receiver operating characteristic curve (AUROCs) of 0.85–0.94 come mostly from task difficulty: a difficulty oracle reaches 0.945 yet sits at chance within a task, and early run-level discrimination is consistently weak \\cite{esfandyari2026disentangling} (preprint)."
+   },
+   {
+    "site": 124,
+    "line": 144,
+    "keys": [
+     "esfandyari2026disentangling"
+    ],
+    "sentence": "For D4, balanced accuracy is the mean over the eight scored (benchmark, checkpoint) strata, which avoids the pooled-metric inflation described in \\cite{esfandyari2026disentangling}."
+   },
+   {
+    "site": 139,
+    "line": 324,
+    "keys": [
+     "esfandyari2026disentangling",
+     "srinivasan2026continue",
+     "li2026laststep"
+    ],
+    "sentence": "Our D4 result is consistent with the weak or near-chance within-task discrimination reported for other agents \\cite{esfandyari2026disentangling, srinivasan2026continue, li2026laststep} (preprints)."
+   }
+  ]
+ },
+ {
+  "key": "shao2026beyond",
+  "new_since_stage2_5": false,
+  "bibtex": "@misc{shao2026beyond,\n  author        = {Shao, Wei and Fang, Chongzhou and Tan, Zuxiong and Liang, Zequan and Rafatirad, Setareh and Sasan, Avesta and Homayoun, Houman},\n  title         = {Beyond End-to-End Success: Diagnosing Failures in Long-Horizon Security {LLM} Agents},\n  year          = {2026},\n  eprint        = {2608.20563},\n  archivePrefix = {arXiv},\n  note          = {arXiv:2608.20563},\n  url           = {https://arxiv.org/abs/2608.20563}\n}",
+  "sites": [
+   {
+    "site": 65,
+    "line": 57,
+    "keys": [
+     "yu2026assistant",
+     "shao2026beyond"
+    ],
+    "sentence": "For security agents, the failure analyses we found are retrospective \\cite{yu2026assistant, shao2026beyond}."
+   }
+  ]
+ },
+ {
+  "key": "sarraute2012pomdps",
+  "new_since_stage2_5": true,
+  "bibtex": "@inproceedings{sarraute2012pomdps,\n  author    = {Sarraute, Carlos and Buffet, Olivier and Hoffmann, J{\\\"o}rg},\n  title     = {{POMDPs} Make Better Hackers: Accounting for Uncertainty in Penetration Testing},\n  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},\n  volume    = {26},\n  number    = {1},\n  pages     = {1816--1824},\n  year      = {2012},\n  doi       = {10.1609/aaai.v26i1.8363}\n}",
+  "sites": [
+   {
+    "site": 70,
+    "line": 61,
+    "keys": [
+     "sarraute2012pomdps",
+     "hoffmann2015simulated",
+     "schwartz2020pomdp",
+     "enoch2024attackplanning"
+    ],
+    "sentence": "The products share only a name with decision-theoretic automated penetration testing, which plans attacks with partially observable Markov decision processes or model-based planners \\cite{sarraute2012pomdps, hoffmann2015simulated, schwartz2020pomdp, enoch2024attackplanning} or learns attack policies by reinforcement learning \\cite{li2024dynpen}; that line plans an agent's actions."
+   }
+  ]
+ },
+ {
+  "key": "enoch2024attackplanning",
+  "new_since_stage2_5": true,
+  "bibtex": "@inproceedings{enoch2024attackplanning,\n  author    = {Enoch, Simon Yusuf and Kim, Dan Dongseong},\n  title     = {Model-Based Attack Planning Strategies for Automated Penetration Testing Exercises},\n  booktitle = {Proceedings of the 2024 International Conference on Ubiquitous Computing and Communications (IUCC)},\n  pages     = {115--122},\n  publisher = {IEEE},\n  year      = {2024},\n  doi       = {10.1109/IUCC65928.2024.00033}\n}",
+  "sites": [
+   {
+    "site": 70,
+    "line": 61,
+    "keys": [
+     "sarraute2012pomdps",
+     "hoffmann2015simulated",
+     "schwartz2020pomdp",
+     "enoch2024attackplanning"
+    ],
+    "sentence": "The products share only a name with decision-theoretic automated penetration testing, which plans attacks with partially observable Markov decision processes or model-based planners \\cite{sarraute2012pomdps, hoffmann2015simulated, schwartz2020pomdp, enoch2024attackplanning} or learns attack policies by reinforcement learning \\cite{li2024dynpen}; that line plans an agent's actions."
+   }
+  ]
+ },
+ {
+  "key": "gondara2026dataselection",
+  "new_since_stage2_5": false,
+  "bibtex": "@misc{gondara2026dataselection,\n  author        = {Lovedeep Gondara and Jekaterina Novikova and Sagarika Suresh and Jack Ji and Jithin Pradeep},\n  title         = {Evaluating {Jev}-Style Decision Models Against {LLM} Judges for Data Selection},\n  year          = {2026},\n  eprint        = {2612.01182},\n  archivePrefix = {arXiv},\n  note          = {arXiv:2612.01182},\n  url           = {https://arxiv.org/abs/2612.01182}\n}",
+  "sites": [
+   {
+    "site": 81,
+    "line": 65,
+    "keys": [
+     "gondara2026dataselection"
+    ],
+    "sentence": "An early audit found no independent accuracy advantage of the typed readout over label-probability readouts \\cite{tang2026audit}, and the efficiency advantage \"is consistent with single-pass scoring rather than with decision fine-tuning\" \\cite{gondara2026dataselection}."
+   },
+   {
+    "site": 136,
+    "line": 324,
+    "keys": [
+     "tang2026audit",
+     "gondara2026dataselection"
+    ],
+    "sentence": "On RQ4 the registered test found only OpenAI Decisions equivalent to its base model, and the own cohort neither pair; that a wrapper loses little accuracy once tuning is controlled, which post hoc analyses (Section IV-D) and \\cite{tang2026audit, gondara2026dataselection} suggest, remains a hypothesis for registered work."
+   }
+  ]
+ },
+ {
+  "key": "yu2026looproute",
+  "new_since_stage2_5": false,
+  "bibtex": "@misc{yu2026looproute,\n  author        = {Zeming Yu and Huamin Ma and Yingyu Chen and Yuan Sun and Peng Hu and Yang Qin},\n  title         = {Stop Going in Circles: Loop-Triggered Routing for {System} 1 Decision Agents},\n  year          = {2026},\n  eprint        = {2611.25363},\n  archivePrefix = {arXiv},\n  note          = {arXiv:2611.25363},\n  url           = {https://arxiv.org/abs/2611.25363}\n}",
+  "sites": [
+   {
+    "site": 84,
+    "line": 65,
+    "keys": [
+     "yu2026looproute"
+    ],
+    "sentence": "Hybrids also exist: one agent uses Jev as its default action selector and calls an LLM only when a repeated state-action loop signals a stall \\cite{yu2026looproute}, and a phishing-detection cascade puts a decision model in front of a stronger model, although its settings did not transfer to a newer dataset \\cite{goldenits2026phishing}."
+   }
+  ]
+ },
+ {
+  "key": "ong2025routellm",
+  "new_since_stage2_5": false,
+  "bibtex": "@inproceedings{ong2025routellm,\n  author    = {Isaac Ong and Amjad Almahairi and Vincent Wu and Wei-Lin Chiang and Tianhao Wu and Joseph E. Gonzalez and M. Waleed Kadous and Ion Stoica},\n  title     = {{RouteLLM}: Learning to Route {LLMs} from Preference Data},\n  booktitle = {Proceedings of the Thirteenth International Conference on Learning Representations (ICLR)},\n  year      = {2025},\n  url       = {https://openreview.net/forum?id=8sSqNntaMr}\n}",
+  "sites": [
+   {
+    "site": 86,
+    "line": 69,
+    "keys": [
+     "chen2024frugalgpt",
+     "ong2025routellm",
+     "ding2024hybrid",
+     "aggarwal2024automix",
+     "nie2024online",
+     "varshney2022cascading"
+    ],
+    "sentence": "Cascades and routers send queries from a cheap model to an expensive one to cut cost at matched quality \\cite{chen2024frugalgpt, ong2025routellm, ding2024hybrid, aggarwal2024automix, nie2024online, varshney2022cascading}."
+   }
+  ]
+ },
+ {
+  "key": "nie2024online",
+  "new_since_stage2_5": false,
+  "bibtex": "@inproceedings{nie2024online,\n  author    = {Lunyiu Nie and Zhimin Ding and Erdong Hu and Christopher Jermaine and Swarat Chaudhuri},\n  title     = {Online Cascade Learning for Efficient Inference over Streams},\n  booktitle = {Proceedings of the 41st International Conference on Machine Learning (ICML)},\n  series    = {Proceedings of Machine Learning Research},\n  volume    = {235},\n  pages     = {38071--38090},\n  year      = {2024},\n  url       = {https://proceedings.mlr.press/v235/nie24a.html}\n}",
+  "sites": [
+   {
+    "site": 86,
+    "line": 69,
+    "keys": [
+     "chen2024frugalgpt",
+     "ong2025routellm",
+     "ding2024hybrid",
+     "aggarwal2024automix",
+     "nie2024online",
+     "varshney2022cascading"
+    ],
+    "sentence": "Cascades and routers send queries from a cheap model to an expensive one to cut cost at matched quality \\cite{chen2024frugalgpt, ong2025routellm, ding2024hybrid, aggarwal2024automix, nie2024online, varshney2022cascading}."
+   }
+  ]
+ },
+ {
+  "key": "jitkrittum2023confidence",
+  "new_since_stage2_5": false,
+  "bibtex": "@inproceedings{jitkrittum2023confidence,\n  author    = {Wittawat Jitkrittum and Neha Gupta and Aditya K. Menon and Harikrishna Narasimhan and Ankit Singh Rawat and Sanjiv Kumar},\n  title     = {When Does Confidence-Based Cascade Deferral Suffice?},\n  booktitle = {Advances in Neural Information Processing Systems},\n  volume    = {36},\n  pages     = {9891--9906},\n  year      = {2023},\n  doi       = {10.52202/075280-0431}\n}",
+  "sites": [
+   {
+    "site": 88,
+    "line": 69,
+    "keys": [
+     "jitkrittum2023confidence"
+    ],
+    "sentence": "For classification, deferral on the predicted-class confidence is favoured \\cite{gupta2024cascades} and \"often works remarkably well\", with known failure cases \\cite{jitkrittum2023confidence}."
+   },
+   {
+    "site": 137,
+    "line": 324,
+    "keys": [
+     "gupta2024cascades",
+     "jitkrittum2023confidence"
+    ],
+    "sentence": "The cascades match theory on confidence-based deferral \\cite{gupta2024cascades, jitkrittum2023confidence} on D2, where substantial escalation closed real gaps, and show the threshold fragility described in \\cite{kamath2020selective} on D3 and in the abandonment thresholds."
+   }
+  ]
+ },
+ {
+  "key": "kadavath2022know",
+  "new_since_stage2_5": false,
+  "bibtex": "@misc{kadavath2022know,\n  author        = {Saurav Kadavath and Tom Conerly and Amanda Askell and Tom Henighan and Dawn Drain and Ethan Perez and Nicholas Schiefer and Zac Hatfield-Dodds and Nova DasSarma and Eli Tran-Johnson and Scott Johnston and Sheer El-Showk and Andy Jones and Nelson Elhage and Tristan Hume and Anna Chen and Yuntao Bai and Sam Bowman and Stanislav Fort and Deep Ganguli and Danny Hernandez and Josh Jacobson and Jackson Kernion and Shauna Kravec and Liane Lovitt and Kamal Ndousse and Catherine Olsson and Sam Ringer and Dario Amodei and Tom Brown and Jack Clark and Nicholas Joseph and Ben Mann and Sam McCandlish and Chris Olah and Jared Kaplan},\n  title         = {Language Models (Mostly) Know What They Know},\n  year          = {2022},\n  eprint        = {2207.05221},\n  archivePrefix = {arXiv},\n  note          = {arXiv:2207.05221},\n  url           = {https://arxiv.org/abs/2207.05221}\n}",
+  "sites": [
+   {
+    "site": 91,
+    "line": 69,
+    "keys": [
+     "kadavath2022know"
+    ],
+    "sentence": "Large language models are fairly well calibrated on multiple-choice and true/false formats \\cite{kadavath2022know}, but reinforcement learning from human feedback can distort token probabilities \\cite{tian2023just}, prompted models carry label biases \\cite{zhao2021calibrate}, and modern networks are often miscalibrated \\cite{guo2017calibration}."
+   }
+  ]
+ },
+ {
+  "key": "guo2017calibration",
+  "new_since_stage2_5": false,
+  "bibtex": "@inproceedings{guo2017calibration,\n  author    = {Chuan Guo and Geoff Pleiss and Yu Sun and Kilian Q. Weinberger},\n  title     = {On Calibration of Modern Neural Networks},\n  booktitle = {Proceedings of the 34th International Conference on Machine Learning (ICML)},\n  series    = {Proceedings of Machine Learning Research},\n  volume    = {70},\n  pages     = {1321--1330},\n  year      = {2017},\n  url       = {https://proceedings.mlr.press/v70/guo17a.html}\n}",
+  "sites": [
+   {
+    "site": 94,
+    "line": 69,
+    "keys": [
+     "guo2017calibration"
+    ],
+    "sentence": "Large language models are fairly well calibrated on multiple-choice and true/false formats \\cite{kadavath2022know}, but reinforcement learning from human feedback can distort token probabilities \\cite{tian2023just}, prompted models carry label biases \\cite{zhao2021calibrate}, and modern networks are often miscalibrated \\cite{guo2017calibration}."
+   }
+  ]
+ },
+ {
+  "key": "edwards2024icl",
+  "new_since_stage2_5": false,
+  "bibtex": "@inproceedings{edwards2024icl,\n  author    = {Aleksandra Edwards and Jose Camacho-Collados},\n  title     = {Language Models for Text Classification: Is In-Context Learning Enough?},\n  booktitle = {Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024)},\n  address   = {Turin, Italy},\n  publisher = {ELRA and ICCL},\n  pages     = {10058--10072},\n  year      = {2024},\n  doi       = {10.63317/3dnziwdd5bh2},\n  url       = {https://aclanthology.org/2024.lrec-main.879/}\n}",
+  "sites": [
+   {
+    "site": 96,
+    "line": 69,
+    "keys": [
+     "bucher2024finetuned",
+     "edwards2024icl"
+    ],
+    "sentence": "Fine-tuned small models often beat zero-shot LLMs at text classification \\cite{bucher2024finetuned, edwards2024icl}; the decision models we test are general-purpose and were not fine-tuned on our decisions."
+   }
+  ]
+ },
+ {
+  "key": "bertinetto2021preregistration",
+  "new_since_stage2_5": false,
+  "bibtex": "@inproceedings{bertinetto2021preregistration,\n  author    = {Bertinetto, Luca and Henriques, Jo{\\~a}o F. and Albanie, Samuel and Paganini, Michela and Varol, G{\\\"u}l},\n  title     = {Preface},\n  booktitle = {NeurIPS 2020 Workshop on Pre-registration in Machine Learning},\n  series    = {Proceedings of Machine Learning Research},\n  volume    = {148},\n  pages     = {i},\n  publisher = {PMLR},\n  year      = {2021},\n  url       = {https://proceedings.mlr.press/v148/bertinetto21a.html}\n}",
+  "sites": [
+   {
+    "site": 99,
+    "line": 73,
+    "keys": [
+     "bertinetto2021preregistration"
+    ],
+    "sentence": "Pre-registration separates confirmatory from exploratory analysis \\cite{nosek2018preregistration}, has been adapted to predictive modelling \\cite{hofman2023preregistration}, and has been piloted in machine learning as results-blind review \\cite{bertinetto2021preregistration}."
+   }
+  ]
+ },
+ {
+  "key": "pineau2021improving",
+  "new_since_stage2_5": false,
+  "bibtex": "@article{pineau2021improving,\n  author  = {Pineau, Joelle and Vincent-Lamarre, Philippe and Sinha, Koustuv and Larivi{\\`e}re, Vincent and Beygelzimer, Alina and d'Alch{\\'e}-Buc, Florence and Fox, Emily and Larochelle, Hugo},\n  title   = {Improving Reproducibility in Machine Learning Research (A Report from the {NeurIPS} 2019 Reproducibility Program)},\n  journal = {Journal of Machine Learning Research},\n  volume  = {22},\n  number  = {164},\n  pages   = {1--20},\n  year    = {2021},\n  url     = {https://jmlr.org/papers/v22/20-303.html}\n}",
+  "sites": [
+   {
+    "site": 101,
+    "line": 73,
+    "keys": [
+     "biderman2024lessons",
+     "pineau2021improving"
+    ],
+    "sentence": "Reproducible language-model evaluation needs the exact prompts and code \\cite{biderman2024lessons, pineau2021improving}, and point scores from a few runs are unreliable without interval estimates \\cite{agarwal2021precipice} or significance tests \\cite{dror2018hitchhiker}."
+   }
+  ]
+ },
+ {
+  "key": "sainz2023nlp",
+  "new_since_stage2_5": false,
+  "bibtex": "@inproceedings{sainz2023nlp,\n  author    = {Sainz, Oscar and Campos, Jon and Garc{\\'i}a-Ferrero, Iker and Etxaniz, Julen and Lopez de Lacalle, Oier and Agirre, Eneko},\n  title     = {{NLP} Evaluation in trouble: On the Need to Measure {LLM} Data Contamination for each Benchmark},\n  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2023},\n  pages     = {10776--10787},\n  publisher = {Association for Computational Linguistics},\n  year      = {2023},\n  doi       = {10.18653/v1/2023.findings-emnlp.722}\n}",
+  "sites": [
+   {
+    "site": 104,
+    "line": 73,
+    "keys": [
+     "sainz2023nlp",
+     "balloccu2024leak",
+     "xu2024bdcsurvey"
+    ],
+    "sentence": "Public benchmarks may also sit in training data \\cite{sainz2023nlp, balloccu2024leak, xu2024bdcsurvey}."
+   },
+   {
+    "site": 143,
+    "line": 346,
+    "keys": [
+     "sainz2023nlp",
+     "balloccu2024leak",
+     "xu2024bdcsurvey"
+    ],
+    "sentence": "**Contamination.** The source tasks, many writeups and the released transcripts have been public since 2024–2025 and may be in the training data of any model we tested \\cite{sainz2023nlp, balloccu2024leak, xu2024bdcsurvey}."
+   }
+  ]
+ },
+ {
+  "key": "brodersen2010balanced",
+  "new_since_stage2_5": false,
+  "bibtex": "@inproceedings{brodersen2010balanced,\n  author    = {Brodersen, Kay Henning and Ong, Cheng Soon and Stephan, Klaas Enno and Buhmann, Joachim M.},\n  title     = {The Balanced Accuracy and Its Posterior Distribution},\n  booktitle = {Proceedings of the 20th International Conference on Pattern Recognition (ICPR)},\n  pages     = {3121--3124},\n  publisher = {IEEE},\n  year      = {2010},\n  doi       = {10.1109/ICPR.2010.764}\n}",
+  "sites": [
+   {
+    "site": 123,
+    "line": 144,
+    "keys": [
+     "brodersen2010balanced"
+    ],
+    "sentence": "**Measures.** The effect measure is balanced accuracy \\cite{brodersen2010balanced} per model and decision on the test split, over the cases the model answered, in points (0–100)."
+   }
+  ]
+ },
+ {
+  "key": "holm1979simple",
+  "new_since_stage2_5": false,
+  "bibtex": "@article{holm1979simple,\n  author  = {Sture Holm},\n  title   = {A Simple Sequentially Rejective Multiple Test Procedure},\n  journal = {Scandinavian Journal of Statistics},\n  volume  = {6},\n  pages   = {65--70},\n  year    = {1979},\n  url     = {https://www.jstor.org/stable/4615733}\n}",
+  "sites": [
+   {
+    "site": 126,
+    "line": 146,
+    "keys": [
+     "holm1979simple"
+    ],
+    "sentence": "Holm correction \\cite{holm1979simple} runs over three registered families: every decision model against every LLM over all decisions (156 comparisons), the two same-base pairs, and default against tuned configurations."
+   }
+  ]
+ },
+ {
+  "key": "chen2024chatgpt",
+  "new_since_stage2_5": false,
+  "bibtex": "@article{chen2024chatgpt,\n  author  = {Chen, Lingjiao and Zaharia, Matei and Zou, James},\n  title   = {How Is {ChatGPT}'s Behavior Changing Over Time?},\n  journal = {Harvard Data Science Review},\n  volume  = {6},\n  number  = {2},\n  year    = {2024},\n  month   = mar,\n  doi     = {10.1162/99608f92.5317da47}\n}",
+  "sites": [
+   {
+    "site": 145,
+    "line": 352,
+    "keys": [
+     "chen2024chatgpt"
+    ],
+    "sentence": "Hosted decision services can behave differently between runs under the same model name \\cite{yao2026silently}, and API behaviour drifts over time \\cite{chen2024chatgpt}; our stored records document exactly what each model returned on our call dates."
+   }
+  ]
+ }
+]

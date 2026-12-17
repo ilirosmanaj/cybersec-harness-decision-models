@@ -1,0 +1,6 @@
+cite commands: 146 key-uses: 194 distinct cited: 117
+bib entries: 117 distinct: 117 duplicates: 0
+dangling (cited, not in bib): []
+orphans (in bib, not cited): []
+new since Stage 2.5 bib: ['bakker2025autonomous', 'enoch2024attackplanning', 'happe2023pwnd', 'hoffmann2015simulated', 'hurten2026network', 'li2024dynpen', 'muzsai2024hacksynth', 'sarraute2012pomdps', 'schwartz2020pomdp', 'zhu2025cvebench']
+removed since Stage 2.5 bib: ['circleci2026decisionmodels']

@@ -1,0 +1,1291 @@
+[
+  {
+    "key": "deng2024pentestgpt",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://www.usenix.org/conference/usenixsecurity24/presentation/deng",
+          "confirmed": "Title, all 10 authors in order, 33rd USENIX Security Symposium 2024, pages 847--864, ISBN 978-1-939133-44-1, Philadelphia PA, USENIX Association (from the page's official BibTeX)"
+        },
+        {
+          "query_or_url": "https://arxiv.org/abs/2308.06782",
+          "confirmed": "arXiv version; same authors; abstract and full text (HTML) read for Pentesting Task Tree"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 2,
+        "line": 21,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Full text: 'we introduce the notion of a pentesting task tree (PTT)'",
+        "issue": null,
+        "proposed_rewording": null
+      },
+      {
+        "site": 21,
+        "line": 47,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'LLMs demonstrate proficiency in specific sub-tasks ... also encounter difficulties maintaining a whole context of the overall testing scenario'; full text introduces the Pentesting Task Tree",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "shao2025craken",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://export.arxiv.org/api/query?id_list=2505.17107",
+          "confirmed": "Title 'CRAKEN: Cybersecurity LLM Agent with Knowledge-Based Execution', 12 authors match in order, submitted 2025-05-21, no journal ref (preprint)"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 2,
+        "line": 21,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'iterative self-reflected knowledge retrieval ... With a knowledge database of CTF writeups'",
+        "issue": null,
+        "proposed_rewording": null
+      },
+      {
+        "site": 25,
+        "line": 47,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'With a knowledge database of CTF writeups, CRAKEN obtained an accuracy of 22% on NYU CTF Bench'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "singer2026incalmo",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://api.crossref.org/works/10.1109/SP63933.2026.00132",
+          "confirmed": "Title, 6 authors in order, 2026 IEEE Symposium on Security and Privacy (SP), pages 4282-4300, IEEE, issued 2026-05-18"
+        },
+        {
+          "query_or_url": "https://arxiv.org/abs/2501.16466",
+          "confirmed": "arXiv abstract read for site claims"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 2,
+        "line": 21,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'Incalmo uses LLMs to plan red team exercises in terms of high-level declarative tasks that are executed by domain-specific task agents' (planner/executor split)",
+        "issue": null,
+        "proposed_rewording": null
+      },
+      {
+        "site": 26,
+        "line": 47,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'state-of-the-art LLM-assisted offense systems (e.g., PentestGPT, CyberSecEval3) with leading LLMs (e.g., Sonnet 4, Gemini 2.5 Pro) are unable to do so ... we argue the need to improve the abstractions'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "barbosa2026pentest",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://export.arxiv.org/api/query?id_list=2609.28940",
+          "confirmed": "Exact title, sole author Joas Antonio dos Santos Barbosa, submitted 2026-09-24, preprint"
+        },
+        {
+          "query_or_url": "https://arxiv.org/html/2609.28940",
+          "confirmed": "Full text read: Sections V (four decision points) and IX (exploratory case study, ground truth of 13 seeded vulnerabilities, gap re-test)"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 4,
+        "line": 21,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'but often rely on those same models to confirm findings, grade severity, and select agents' (exact match)",
+        "issue": null,
+        "proposed_rewording": null
+      },
+      {
+        "site": 16,
+        "line": 25,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'an exploratory NeuroSploit case study comparing one run with TypeSafe System One (Jev) and one without it'. (A later gap re-test on a changed harness is presented by the author as a separate, non-comparable experiment.)",
+        "issue": null,
+        "proposed_rewording": null
+      },
+      {
+        "site": 105,
+        "line": 83,
+        "verdict": "PARTIALLY_SUPPORTED",
+        "source_evidence": "Sec. IX-A Table V: 'Ground truth 13 seeded vulnerabilities'; IX-B: 'Run A hit 10 of 13 scenarios, Run B hit 9 of 13'; Sec. VIII: paired evaluation on a labelled dataset is 'an experiment we have not conducted'",
+        "issue": "'No labelled evaluation' overstates: the case study scores coverage against 13 seeded (ground-truth) vulnerabilities. What is missing is an evaluation of the decisions themselves against labels.",
+        "proposed_rewording": "Barbosa \\cite{barbosa2026pentest} (preprint) | Decision models at four pentest-harness decision points | Decisions not evaluated against labels (only coverage of 13 seeded vulnerabilities); one exploratory run pair; different decision points |"
+      },
+      {
+        "site": 131,
+        "line": 322,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'exploratory ... one run with ... and one without it ... motivate the architecture but do not establish statistical significance'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "kapoor2025agents",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://export.arxiv.org/api/query?id_list=2407.01502",
+          "confirmed": "Title and 5 authors in order"
+        },
+        {
+          "query_or_url": "WebSearch: \"AI Agents That Matter\" Kapoor Transactions on Machine Learning Research",
+          "confirmed": "Published in TMLR 2025 (May 2025, mlanthology.org/tmlr/2025, Princeton record). OpenReview forum id Zy4uFzMviZ could not be opened (OpenReview bot challenge), so the URL itself is unconfirmed"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 7,
+        "line": 23,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'there is a narrow focus on accuracy without attention to other metrics. As a result, SOTA agents are needlessly complex and costly'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "microsoft2026decision1",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://commandline.microsoft.com/microsoft-decision-1-model-foundry/",
+          "confirmed": "Page live; title 'Introducing Microsoft-Decision-1, our model for fast decision-making', by Achint Srivastava, dated 2026.10.09; text on Qwen3.5-9B, 'calibrated probability score for each option', $0.042 per million input tokens, output free, '35 times quicker than GPT-6 Sol'"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 10,
+        "line": 25,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Page introduces 'Microsoft-Decision-1, our new model for fast decision-scoring'",
+        "issue": null,
+        "proposed_rewording": null
+      },
+      {
+        "site": 66,
+        "line": 61,
+        "verdict": "SUPPORTED",
+        "source_evidence": "'we post trained Qwen3.5-9B ... Microsoft-Decision-1 provides a calibrated probability score for each option'; 'Input tokens cost $0.042 USD per million tokens. Output tokens are free.' (Decision-1.1 and the 'relative ordering' quote are cited to microsoft2026decisionlearn, not judged here)",
+        "issue": null,
+        "proposed_rewording": null
+      },
+      {
+        "site": 119,
+        "line": 132,
+        "verdict": "SUPPORTED",
+        "source_evidence": "'When given a fixed set of answer options, Microsoft-Decision-1 provides a calibrated probability score for each option. The model supports yes/no ...'",
+        "issue": null,
+        "proposed_rewording": null
+      },
+      {
+        "site": 121,
+        "line": 132,
+        "verdict": "SUPPORTED",
+        "source_evidence": "'To build Microsoft-Decision-1, we post trained Qwen3.5-9B'",
+        "issue": null,
+        "proposed_rewording": null
+      },
+      {
+        "site": 130,
+        "line": 244,
+        "verdict": "SUPPORTED",
+        "source_evidence": "'it was the fastest measured: 2.5 times quicker than H2O-Lightning-4B v1.1, the runner-up, and 35 times quicker than GPT-6 Sol'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "li2026jevjudge",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://export.arxiv.org/api/query?id_list=2609.26550",
+          "confirmed": "Title 'JEV-as-a-Judge: Accept When Confident, Escalate When Unsure', 4 authors in order, first submitted 2026-09-22 (v6 2026-10-29), preprint; abstract contains quoted phrases"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 12,
+        "line": 25,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'Against sixteen generative and reward-model judges ... JEV comes within three points of GPT-6' (decision model vs LLM judges)",
+        "issue": null,
+        "proposed_rewording": null
+      },
+      {
+        "site": 74,
+        "line": 63,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'JEV comes within three points of GPT-6 wherever a verdict can be read off the text ... and falls behind where the verdict must be derived' (both quoted fragments verbatim)",
+        "issue": null,
+        "proposed_rewording": null
+      },
+      {
+        "site": 108,
+        "line": 86,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'With a threshold frozen in advance, accepting confident verdicts and escalating the rest'",
+        "issue": null,
+        "proposed_rewording": null
+      },
+      {
+        "site": 134,
+        "line": 324,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: read-off vs must-be-derived boundary; 'Its confidence marks this boundary'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "chen2026system1arena",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://export.arxiv.org/api/query?id_list=2610.21244",
+          "confirmed": "Title and 5 authors in order, submitted 2026-10-15, preprint"
+        },
+        {
+          "query_or_url": "https://arxiv.org/html/2610.21244",
+          "confirmed": "Full text: OpenAI Decisions API is among the evaluated models (with GPT-6 Luna); 92k questions, 138 closed-loop environments, 30 models"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 13,
+        "line": 25,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'a benchmark that gives all models the same decision requests ... 92k questions across 105 tasks'",
+        "issue": null,
+        "proposed_rewording": null
+      },
+      {
+        "site": 72,
+        "line": 63,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'We evaluate 30 models ... 92k questions ... 138 closed-loop environments ... small System-1 models rarely succeed'; full text: 'The OpenAI Decisions API is faster and better calibrated than GPT-6 Luna'",
+        "issue": null,
+        "proposed_rewording": null
+      },
+      {
+        "site": 106,
+        "line": 84,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: four groups incl. 'agent and action' and 138 closed-loop environments; OpenAI Decisions API evaluated (full text)",
+        "issue": null,
+        "proposed_rewording": null
+      },
+      {
+        "site": 132,
+        "line": 322,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'In closed loops ... small System-1 models rarely succeed'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "liu2026security",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://export.arxiv.org/api/query?id_list=2609.33401",
+          "confirmed": "Title and sole author Yixuan Liu, submitted 2026-09-27, preprint"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 14,
+        "line": 25,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'We evaluate Jev, Laya, Decider, and Bespoke Nimble against specialized classifiers and language-model judges across prompt-injection detection, interaction-risk judgment, and harmful-request screening'",
+        "issue": null,
+        "proposed_rewording": null
+      },
+      {
+        "site": 79,
+        "line": 65,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'High overall accuracy and low average calibration error can conceal attacks classified as safe with high confidence within particular groups'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "zhang2025cybench",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [
+        "Author list truncated with 'and others' after 10 of 27 authors (acceptable in IEEE style, which uses 'et al.' beyond 6). OpenReview id tc90LV0yRL could not be opened (bot challenge)."
+      ],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://export.arxiv.org/api/query?id_list=2408.08926",
+          "confirmed": "Title; first 10 authors match in order (27 authors in total; bib truncates with 'and others'); comment 'ICLR 2025 Oral'"
+        },
+        {
+          "query_or_url": "WebSearch: ICLR 2025 venue",
+          "confirmed": "ICLR 2025 held at Singapore EXPO, 24-28 Apr 2025"
+        },
+        {
+          "query_or_url": "https://api.github.com/repos/andyzorigin/cybench/license",
+          "confirmed": "Repository licence Apache-2.0 (Table row site 113)"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 18,
+        "line": 27,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'we introduce Cybench, a framework for specifying cybersecurity tasks and evaluating agents'",
+        "issue": null,
+        "proposed_rewording": null
+      },
+      {
+        "site": 32,
+        "line": 49,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'We include 40 professional-level Capture the Flag (CTF) tasks ... we introduce subtasks for each task'",
+        "issue": null,
+        "proposed_rewording": null
+      },
+      {
+        "site": 39,
+        "line": 49,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'we introduce subtasks for each task, which break down a task into intermediary steps for a more detailed evaluation'",
+        "issue": null,
+        "proposed_rewording": null
+      },
+      {
+        "site": 113,
+        "line": 114,
+        "verdict": "SUPPORTED",
+        "source_evidence": "GitHub API: andyzorigin/cybench licence Apache-2.0; abstract: 40 tasks; subtasks. (689/11/58 are the authors' own case counts, not attributable to the source)",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "yang2024sweagent",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://api.crossref.org/works/10.52202/079017-1601",
+          "confirmed": "Title, 7 authors in order, Advances in Neural Information Processing Systems 37, 2024, pages 50528-50652, publisher NeurIPS Foundation"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 22,
+        "line": 47,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'SWE-agent's custom agent-computer interface (ACI)'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "fang2024llm",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://export.arxiv.org/api/query?id_list=2402.06664",
+          "confirmed": "Title and 5 authors in order, 2024, preprint"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 28,
+        "line": 47,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'we show that LLM agents can autonomously hack websites'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "yang2023language",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://neurips.cc/virtual/2023/75839",
+          "confirmed": "Poster in NeurIPS 2023 Workshop 'Multi-Agent Security: Security as Key to AI Safety'; title and 5 authors in order; introduces InterCode-CTF"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 35,
+        "line": 49,
+        "verdict": "SUPPORTED",
+        "source_evidence": "NeurIPS page: 'we introduce InterCode-CTF, a novel task environment and benchmark for evaluating language agents on the Capture the Flag (CTF) task'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "hurten2026network",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://api.crossref.org/works/10.1109/MILCOM67113.2026.11819958",
+          "confirmed": "Title; authors Tobias Hürten, Thies Möhlenhof, Silja Kluge, Johannes F. Loevenich, Roberto Rigolin F. Lopes (in order); container 'MILCOM 2026 - 2026 IEEE Military Communications Conference (MILCOM)'; issued 2026-10; pages 1-6; IEEE; DOI resolves (doi.org -> ieeexplore 11819958)"
+        },
+        {
+          "query_or_url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/MILCOM67113.2026.11819958",
+          "confirmed": "Same metadata plus abstract (also in OpenAlex)"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 37,
+        "line": 49,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'We present a lightweight, containerized benchmark ... that enforces enterprise perimeter routing and segmentation' for 'Autonomous penetration testing ... LLM agents'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "gu2024survey",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://export.arxiv.org/api/query?id_list=2411.15594",
+          "confirmed": "Title and all 16 authors in order, submitted 2024-11-23, primary cs.CL, preprint"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 41,
+        "line": 53,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Full text: 'inherent biases such as position bias and self-enhancement'; 'length bias, position bias'; Sec. 6.1 'Overconfidence and Self-Enhancement'. (The 80% figure comes from zheng2023judging, not this key)",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "wang2024mathshepherd",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://api.crossref.org/works/10.18653/v1/2024.acl-long.510",
+          "confirmed": "Title, 9 authors in order, ACL 2024 (Volume 1: Long Papers), pages 9426-9439, ACL"
+        },
+        {
+          "query_or_url": "https://arxiv.org/abs/2312.08935",
+          "confirmed": "Abstract"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 44,
+        "line": 53,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'The training of Math-Shepherd is achieved using automatically constructed process-wise supervision data, breaking the bottleneck of heavy reliance on manual annotation'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "ma2024agentboard",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://api.crossref.org/works/10.52202/079017-2365",
+          "confirmed": "Title, 9 authors in order, NeurIPS 37 (2024), pages 74325-74362"
+        },
+        {
+          "query_or_url": "https://arxiv.org/abs/2401.13178",
+          "confirmed": "Abstract; full text (HTML) read for subgoal-based progress rate"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 47,
+        "line": 53,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'AgentBoard offers a fine-grained progress rate metric that captures incremental advancements'; full text App. L: progress rate defined via subgoals per environment",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "shao2026ctfjudge",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://api.crossref.org/works/10.1609/aaai.v40i35.40210",
+          "confirmed": "Title, 12 authors in order, Proceedings of the AAAI Conference on AI vol 40 issue 35, pages 29660-29668, issued 2026-03; abstract"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 50,
+        "line": 53,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'CTFJudge, a framework leveraging LLM as a judge to analyze agent trajectories and provide granular evaluation across CTF solving steps'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "levy2026tabagent",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://export.arxiv.org/api/query?id_list=2602.16429",
+          "confirmed": "Title 'TabAgent: Distilling LLM Agent Components into Cheap Classifiers', 8 authors in order (v2 added two authors), first submitted 2026-02-18, v3 2026-10-22, preprint"
+        },
+        {
+          "query_or_url": "https://arxiv.org/html/2602.16429",
+          "confirmed": "Full text (v3): seven benchmarks, live hot-swap on AppWorld preserves task success"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 53,
+        "line": 53,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'closed-set decision tasks such as routing, shortlisting, gating ... compact textual-tabular classifier trained on execution traces ... On AppWorld, TabAgent maintains task-level success while eliminating shortlist-time LLM calls, reducing ... inference cost by 85-91%'",
+        "issue": null,
+        "proposed_rewording": null
+      },
+      {
+        "site": 110,
+        "line": 87,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: replaces generative decision components with a classifier trained on the agent's traces; v3 benchmarks are AppWorld, tau2-bench, OAK, BPO, SkillsBench, Mind2Web, LLMRouterBench (app/web/customer-service agents; 'coding' in the row is covered by StopLoss)",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "erol2026costofpass",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://export.arxiv.org/api/query?id_list=2504.13359",
+          "confirmed": "Title and 5 authors in order"
+        },
+        {
+          "query_or_url": "WebSearch: \"Cost-of-Pass\" Erol ICLR 2026",
+          "confirmed": "ICLR 2026 poster page iclr.cc/virtual/2026/poster/10006834. OpenReview id vC9S20zsgN only confirmed by a third-party listing (OpenReview bot challenge)"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 56,
+        "line": 57,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'We formalize cost-of-pass: the expected monetary cost of generating a correct solution'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "ruan2026doomed",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://export.arxiv.org/api/query?id_list=2607.06503",
+          "confirmed": "Title and 7 authors in order, submitted 2026-07-07, preprint"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 59,
+        "line": 57,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'Lightweight linear probes on internal activations predict eventual task failure from the first interaction round'",
+        "issue": null,
+        "proposed_rewording": null
+      },
+      {
+        "site": 140,
+        "line": 324,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: hidden-state probes on internal activations, calibrated on data",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "esfandyari2026disentangling",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://export.arxiv.org/api/query?id_list=2610.05572",
+          "confirmed": "Title and 7 authors in order (Mohsen EsfandyariDoulabi first), submitted 2026-10-04, preprint"
+        },
+        {
+          "query_or_url": "https://arxiv.org/html/2610.05572",
+          "confirmed": "Full text read for 'dominated by cross-unit comparisons', 0.9454 oracle"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 62,
+        "line": 57,
+        "verdict": "PARTIALLY_SUPPORTED",
+        "source_evidence": "Abstract: 'Recent approaches report strong predictive performance, often with AUROC values between 0.85 and 0.94 ... We hypothesize that part of this performance comes from recognizing that some tasks are harder ... more than 99.93% of the positive-negative pairs underlying pooled AUROC are cross-unit ... a difficulty oracle with AUROC up to 0.945, while remaining at chance within task. Early run-level discrimination is consistently weak'",
+        "issue": "The source does not decompose the 0.85-0.94 values of other predictors and attribute them 'mostly' to task difficulty; it hypothesises 'part' and shows pooled AUROC is 'dominated by cross-unit comparisons'. The 0.945 oracle, the within-task chance level and the weak early discrimination are accurate.",
+        "proposed_rewording": "Pooled areas under the receiver operating characteristic curve (AUROCs), reported at 0.85–0.94, are dominated by comparisons across tasks: a difficulty oracle reaches 0.945 yet sits at chance within a task, and early run-level discrimination is consistently weak \\cite{esfandyari2026disentangling} (preprint)."
+      },
+      {
+        "site": 124,
+        "line": 144,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Full text: 'pooled AUROC is dominated by cross-unit comparisons: more than 99.93% of the underlying positive–negative pairs compare different model–task units'",
+        "issue": null,
+        "proposed_rewording": null
+      },
+      {
+        "site": 139,
+        "line": 324,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'early stopping becomes beneficial only when within-task AUROC reaches about 0.84-0.93, far above the 0.50-0.55 range observed for early monitors'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "shao2026beyond",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://export.arxiv.org/api/query?id_list=2608.20563",
+          "confirmed": "Title and 7 authors in order, submitted 2026-08-20, preprint"
+        },
+        {
+          "query_or_url": "https://arxiv.org/html/2608.20563",
+          "confirmed": "Full text skimmed: offline checkpoint diagnosis and controlled interventions"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 65,
+        "line": 57,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'a diagnostic methodology that instruments security tasks with checkpoints, separates failures before and after capability exposure, and uses controlled interventions' (offline diagnosis, no in-run prediction)",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "sarraute2012pomdps",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://api.crossref.org/works/10.1609/aaai.v26i1.8363",
+          "confirmed": "Title; authors Carlos Sarraute, Olivier Buffet, Jörg Hoffmann; Proceedings of the AAAI Conference on AI vol 26 no 1, pages 1816-1824; abstract (POMDP attack planning). Crossref 'issued' shows 2021-09-20, which is the OJS re-hosting date; the volume is AAAI-12, so year 2012 is correct"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 70,
+        "line": 61,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'we herein model the attack planning problem in terms of partially observable Markov decision processes (POMDP)'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "enoch2024attackplanning",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://api.crossref.org/works/10.1109/IUCC65928.2024.00033",
+          "confirmed": "Title; authors Simon Yusuf Enoch, Dan Dongseong Kim; 2024 International Conference on Ubiquitous Computing and Communications (IUCC); pages 115-122; IEEE; issued 2024-12-20"
+        },
+        {
+          "query_or_url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/IUCC65928.2024.00033",
+          "confirmed": "Abstract: model-based attack planning strategies for automated penetration testing"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 70,
+        "line": 61,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'we employ model-based analysis to design attack planning strategies and implement an automated attack execution tool'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "gondara2026dataselection",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://export.arxiv.org/api/query?id_list=2612.01182",
+          "confirmed": "Title and 5 authors in order, submitted 2026-12-01, preprint; abstract contains the quoted sentence"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 81,
+        "line": 65,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'The efficiency advantage is therefore consistent with single-pass scoring rather than with decision fine-tuning.' (verbatim)",
+        "issue": null,
+        "proposed_rewording": null
+      },
+      {
+        "site": 136,
+        "line": 324,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'The open models are not reliably more faithful than their backbones ... Platt scaling on 100 calibration items ... only 3 of 54 tested differences remain significant ... so does the option readout of an open 4--12B backbone LLM'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "yu2026looproute",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://export.arxiv.org/api/query?id_list=2611.25363",
+          "confirmed": "Title 'Stop Going in Circles: Loop-Triggered Routing for System 1 Decision Agents' and 6 authors in order, submitted 2026-11-19, preprint"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 84,
+        "line": 65,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'The decision model acts by default. When a loop is detected, the LLM provides brief, feedback-driven assistance'; 'recurring state-action pairs can signal stalled execution'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "ong2025routellm",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://arxiv.org/abs/2406.18665",
+          "confirmed": "8 authors in order; arXiv title uses 'with Preference Data'"
+        },
+        {
+          "query_or_url": "WebSearch: RouteLLM ICLR 2025",
+          "confirmed": "ICLR 2025 proceedings page (proceedings.iclr.cc/.../5503a7c6...) gives the published title 'RouteLLM: Learning to Route LLMs from Preference Data', matching the bib. OpenReview id 8sSqNntaMr not confirmed (OpenReview bot challenge)"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 86,
+        "line": 69,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'router models that dynamically select between a stronger and a weaker LLM ... reduces costs-by over 2 times in certain cases-without compromising the quality'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "nie2024online",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://proceedings.mlr.press/v235/nie24a.html",
+          "confirmed": "Title, 5 authors in order, ICML 2024, PMLR 235:38071-38090"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 86,
+        "line": 69,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'cascade of models, starting with lower-capacity models ... ending with a powerful LLM ... parallels LLMs in accuracy while cutting down inference costs by as much as 90%'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "jitkrittum2023confidence",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://api.crossref.org/works/10.52202/075280-0431",
+          "confirmed": "Title, 6 authors in order, Advances in Neural Information Processing Systems 36, 2023, pages 9891-9906"
+        },
+        {
+          "query_or_url": "https://arxiv.org/abs/2307.02764",
+          "confirmed": "Abstract with quoted phrase"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 88,
+        "line": 69,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'such confidence-based deferral often works remarkably well in practice ... conditions under which confidence-based deferral may fail' (quote verbatim)",
+        "issue": null,
+        "proposed_rewording": null
+      },
+      {
+        "site": 137,
+        "line": 324,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: confidence-based deferral 'often works remarkably well', with characterised failure settings",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "kadavath2022know",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://export.arxiv.org/api/query?id_list=2207.05221",
+          "confirmed": "Title and all 36 authors in order, 2022, preprint"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 91,
+        "line": 69,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'larger models are well-calibrated on diverse multiple choice and true/false questions when they are provided in the right format'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "guo2017calibration",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://proceedings.mlr.press/v70/guo17a.html",
+          "confirmed": "Title, 4 authors, ICML 2017, PMLR 70:1321-1330"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 94,
+        "line": 69,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'modern neural networks, unlike those from a decade ago, are poorly calibrated'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "edwards2024icl",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://api.crossref.org/works/10.63317/3dnziwdd5bh2",
+          "confirmed": "Title, 2 authors, LREC-COLING 2024, pages 10058-10072, ELRA and ICCL"
+        },
+        {
+          "query_or_url": "https://aclanthology.org/2024.lrec-main.879/",
+          "confirmed": "Landing page and abstract"
+        },
+        {
+          "query_or_url": "https://arxiv.org/html/2403.17661",
+          "confirmed": "Full text: zero-shot GPT-3.5 outperformed by fine-tuning on all but one dataset"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 96,
+        "line": 69,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'fine-tuning smaller and more efficient language models can still outperform few-shot approaches of larger language models'; full text: zero-shot GPT-3.5 'is still outperformed by fine-tuning approaches' on all datasets but one",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "bertinetto2021preregistration",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://proceedings.mlr.press/v148/bertinetto21a.html",
+          "confirmed": "Title 'Preface', 5 authors, NeurIPS 2020 Workshop on Pre-registration in ML, PMLR 148:i, 2021"
+        },
+        {
+          "query_or_url": "http://proceedings.mlr.press/v148/bertinetto21a/bertinetto21a.pdf",
+          "confirmed": "Preface text read"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 99,
+        "line": 73,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Preface: 'to conduct a pilot study of the preregistration review cycle in machine learning ... A preregistered paper is ... submitted for peer-review without any experimental results'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "pineau2021improving",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://jmlr.org/papers/v22/20-303.html",
+          "confirmed": "Title, 8 authors in order, JMLR 22(164):1-20, 2021; abstract"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 101,
+        "line": 73,
+        "verdict": "PARTIALLY_SUPPORTED",
+        "source_evidence": "Abstract: 'Reproducibility, that is obtaining similar results ... using the same code and data ... a code submission policy, a community-wide reproducibility challenge, and ... the Machine Learning Reproducibility checklist'",
+        "issue": "Pineau et al. concern ML research in general and support the need for code (and data); they do not address language-model evaluation or prompts, which only biderman2024lessons covers.",
+        "proposed_rewording": "Reproducible evaluation needs the exact code \\cite{pineau2021improving} and, for language models, the exact prompts \\cite{biderman2024lessons}, and point scores from a few runs are unreliable without interval estimates \\cite{agarwal2021precipice} or significance tests \\cite{dror2018hitchhiker}."
+      }
+    ]
+  },
+  {
+    "key": "sainz2023nlp",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [
+        "Second author appears as 'Jon Ander Campos' on arXiv and 'Jon Campos' in Crossref; bib follows Crossref (no change needed)."
+      ],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://api.crossref.org/works/10.18653/v1/2023.findings-emnlp.722",
+          "confirmed": "Title, 6 authors in order, Findings of EMNLP 2023, pages 10776-10787, ACL"
+        },
+        {
+          "query_or_url": "https://arxiv.org/abs/2310.18018",
+          "confirmed": "Abstract"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 104,
+        "line": 73,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'The worst kind of data contamination happens when a Large Language Model (LLM) is trained on the test split of a benchmark'",
+        "issue": null,
+        "proposed_rewording": null
+      },
+      {
+        "site": 143,
+        "line": 346,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: contamination of public benchmarks in LLM training data causes overestimation of performance",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "brodersen2010balanced",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://api.crossref.org/works/10.1109/ICPR.2010.764",
+          "confirmed": "Title, 4 authors in order, 2010 20th ICPR, pages 3121-3124, IEEE, issued 2010-08"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 123,
+        "line": 144,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Title/paper defines 'The Balanced Accuracy'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "holm1979simple",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [
+        "Bib omits issue number (2); optional."
+      ],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://www.jstor.org/stable/4615733",
+          "confirmed": "Blocked by JSTOR client challenge"
+        },
+        {
+          "query_or_url": "WebSearch: Holm 1979 'A Simple Sequentially Rejective Multiple Test Procedure' Scandinavian Journal of Statistics",
+          "confirmed": "Confirmed: Sture Holm, Scand. J. Statist. vol 6, no 2, pp 65-70, 1979, JSTOR 4615733"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 126,
+        "line": 146,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Holm (1979) introduces the sequentially rejective (Holm-Bonferroni) multiple test procedure",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  },
+  {
+    "key": "chen2024chatgpt",
+    "phaseA": {
+      "verdict": "VERIFIED",
+      "severity": null,
+      "issues": [],
+      "correct_values": {},
+      "audit": [
+        {
+          "query_or_url": "https://api.crossref.org/works/10.1162/99608f92.5317da47",
+          "confirmed": "Title, 3 authors, Harvard Data Science Review vol 6 issue 2, issued 2024-03-12, MIT Press"
+        },
+        {
+          "query_or_url": "https://arxiv.org/abs/2307.09009",
+          "confirmed": "Abstract"
+        }
+      ]
+    },
+    "sites": [
+      {
+        "site": 145,
+        "line": 352,
+        "verdict": "SUPPORTED",
+        "source_evidence": "Abstract: 'the behavior of the \"same\" LLM service can change substantially in a relatively short amount of time'",
+        "issue": null,
+        "proposed_rewording": null
+      }
+    ]
+  }
+]
