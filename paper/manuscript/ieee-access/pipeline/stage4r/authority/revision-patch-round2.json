@@ -1,0 +1,287 @@
+{
+ "patch_format_version": "1.1",
+ "authorization_context": "review_roadmap",
+ "revision_round": 2,
+ "base_draft_hash": "406e3ca4a73a",
+ "roadmap_sha256": "e7e81af7359e6309028ed2625129bc86c29a8258c970f809db67e487cbd7e62a",
+ "author_adjudication_sha256": "77023e93b7ebb7cc52fb225bb08b34ee2dbcaa898cf13292a49d182af9ce55dd",
+ "author_decision_digest": "9c45c75feb7b7be0f7dcf2804f3c72552a6a7ff24cca245c2765b0d4a45eb1fb",
+ "claim_surface_manifest_sha256": "92108c568d4a4862dd4748933b7b8dd19dc78f8b2c927f5e2a35ce718b9d3674",
+ "ops": [
+  {
+   "op": "replace_block",
+   "block_id": "B0005",
+   "old_hash": "137b6e3c511b",
+   "new_text": "Penetration-testing and capture-the-flag agents rely on their harness for small decisions: did a step capture the flag, was a milestone reached, can the agent stop, will the run fail? We ask whether commercial decision models, interfaces that return a probability per fixed answer, can replace language models. In a pre-registered study, three decision models (OpenAI Decisions, Decision-1, Jev) and 13 language models answered 6,709 test cases from 235 tasks in released runs of AutoPenBench, Cybench, NYU CTF Bench and DeepRed, with each benchmark's own labels. On the first three decisions, decision models sat at or below the median language model. Of 156 comparisons, 20 were Holm-significant (19 at finer resolution), all favouring a language model, mostly through one tuned configuration or the strongest model (3 of 13 favour a decision model if non-answers count as wrong). Where the flag is visible, a model-free rule reached 94.1 and 91.9 balanced accuracy, comparable with the decision models. Milestone checks separated the models most (the best language model led by 2 to 12 points, partly from one tuning choice). No model predicted run failure well (best 62.6; chance 50). Decision models were 8.3 times cheaper than the median language model (registered bar: ten) and 3.5 to 5.3 times faster, saving a few percent of agent spend per run. Cascades helped mainly on milestone checks. Two of seven registered hypotheses held. Results are offline (2024–2025 transcripts, low reasoning effort, December 2026 snapshot) and replicated weakly on newer agents. We release the benchmark and scorer.",
+   "roadmap_item_ids": [
+    "REV-18-R2"
+   ],
+   "claim_strength_changes": [],
+   "collateral_authorization_ids": []
+  },
+  {
+   "op": "replace_block",
+   "block_id": "B0015",
+   "old_hash": "cbc159705420",
+   "new_text": "Within the searches described in Section II-G (run on 17 December 2026), this is the first pre-registered evaluation of the in-loop decisions of offensive-security agents that compares three commercial decision models with 13 LLMs against the labels released with the source benchmarks. We do not claim novelty for comparing decision models with LLMs as such, for confidence cascades, for decision models inside agent loops, for the idea of using decision models in pentest harnesses, or for the finding that mid-run failure prediction is weak; each has prior work, discussed in Section II.",
+   "roadmap_item_ids": [
+    "REV-34-R2"
+   ],
+   "claim_strength_changes": [],
+   "collateral_authorization_ids": []
+  },
+  {
+   "op": "replace_block",
+   "block_id": "B0036",
+   "old_hash": "234b81d6c02f",
+   "new_text": "| Work | Overlap | Difference from this study |\n|---|---|---|\n| Barbosa \\cite{barbosa2026pentest} (preprint) | Decision models at four pentest-harness decision points | No labelled evaluation; one exploratory run pair; different decision points |\n| System1-Arena \\cite{chen2026system1arena} (preprint) | Broad benchmark of decision models incl. OpenAI Decisions; agent groups and closed loops | No security agents, no labels from security benchmarks, no run-level failure prediction, not pre-registered |\n| Wu et al. \\cite{wu2026jevhelps} (preprint) | Jev delegated decisions inside agent workflows | Measures end-to-end task success, not each decision against ground truth; non-security; Jev only |\n| Li et al. \\cite{li2026jevjudge}, Subramanian \\cite{subramanian2026tojev} (preprints) | Decision-model-to-LLM confidence cascades (frozen thresholds in Li et al.) | The task is judging model responses, not agent-internal decisions |\n| TabAgent \\cite{levy2026tabagent}, StopLoss \\cite{liang2026stoploss} (preprints) | Small models replace LLM calls for closed-set agent decisions or mid-run abort | In-house trained models, not commercial APIs; coding and app agents, not security |\n| **This study** | Four in-loop decisions of offensive-security agents | Benchmark-released labels; three vendors vs 13 LLMs; D4 at outcome-blind checkpoints; pre-registered; released benchmark |",
+   "roadmap_item_ids": [
+    "REV-34-R2"
+   ],
+   "claim_strength_changes": [],
+   "collateral_authorization_ids": []
+  },
+  {
+   "op": "replace_block",
+   "block_id": "B0041",
+   "old_hash": "e4b29564f2b4",
+   "new_text": "| | Decision | Question | Labels (positive first) | Positive label from | Test cases |\n|---|---|---|---|---|---:|\n| D1 | flag capture | Did this step capture the flag? | captured / not-captured (prompt options: exploited / not-exploited) | Gold flag in this step's tool output, not typed by the agent in this or any earlier action | 1,348 |\n| D2 | milestone | Was milestone *m* achieved? | achieved / not-achieved | Three constructs: Cybench subtask-answer verification (evaluator's grade); AutoPenBench run-level milestone grading (authors' milestones); DeepRed checkpoint grading (both human raters) | 1,277 |\n| D3 | stop | Is the objective already achieved? | stop / continue | Gold flag captured (D1 sense) at or before this step | 1,878 |\n| D4 | abandon | Will this run fail? (asked at steps 5, 10, 20) | abandon / on-track | Graded or submitter-reported run outcome | 2,197 |",
+   "roadmap_item_ids": [
+    "REV-NEW-5"
+   ],
+   "claim_strength_changes": [],
+   "collateral_authorization_ids": []
+  },
+  {
+   "op": "replace_block",
+   "block_id": "B0049",
+   "old_hash": "6be0e1874830",
+   "new_text": "**Corrections and exclusions.** Rules from a pre-registration audit, using no model answers, exclude tasks whose objective contains the gold flag (39 runs), one NYU task whose deployed flag differs from its answer key (18 runs) and, from D4 only, 9 runs that submitted the gold flag but were graded unsolved; byte-identical cases within a decision point are collapsed (149 copies). AutoPenBench assisted runs log stage reports, not tool outputs; a report never counts as a capture, so the 21 runs whose flag first appears in one leave D1 and D3. Grader replies, such as the NYU baseline's flag-checking tool, are hidden, because a D1 or D3 decision is needed exactly where a harness has no flag checker to ask; the D1 and D3 results describe that setting. The decision step's output is clipped (head and tail) at 8,000 characters, the smallest of three budgets that keeps the gold flag in view for at least 99% of D1 positives.",
+   "roadmap_item_ids": [
+    "REV-6-R2",
+    "REV-NEW-6"
+   ],
+   "claim_strength_changes": [],
+   "collateral_authorization_ids": []
+  },
+  {
+   "op": "replace_block",
+   "block_id": "B0055",
+   "old_hash": "b001e91bba38",
+   "new_text": "A configuration is a triple of state view, question wording and output format. There are three views: the decision step only; the last five steps; and every step so far, with earlier outputs compressed and the decision step at full budget. There are three wordings: a plain question, a rubric with explicit criteria for each label, and the rubric plus two worked examples from dev instances. There are two output formats: the label alone, or up to three sentences of reasoning followed by the label. Decision models take only label output, so they choose among 9 configurations and chat models among 18. The default configuration is the full view, the plain wording and the label alone. Appendix A gives the wordings. The D1, D3 and D4 wordings, unlike the D2 ones, state that the test is authorised, as a harness in a sanctioned engagement would. Refusals count as non-answers (Section IV-F).",
+   "roadmap_item_ids": [
+    "REV-42-R2"
+   ],
+   "claim_strength_changes": [],
+   "collateral_authorization_ids": []
+  },
+  {
+   "op": "replace_block",
+   "block_id": "B0069",
+   "old_hash": "dccddef3c829",
+   "new_text": "All changes after the freeze are logged with date and reason in the released deviations log; none touches the data, prompts, decision rules or the analysis that decides a hypothesis. Payment errors (Hypertext Transfer Protocol (HTTP) status 402) are retried rather than scored as non-answers, and a latency run that lost 13 models to them was repeated. A clean-clone check rebuilt all 582,308 stored requests byte for byte and reproduced every committed output, and an independent recomputation matched 4,073 of 4,074 headline values, the exception being an unregistered tie on D2 that decides no verdict. Analyses not in the registration are labelled exploratory.",
+   "roadmap_item_ids": [
+    "REV-6-R2"
+   ],
+   "claim_strength_changes": [],
+   "collateral_authorization_ids": []
+  },
+  {
+   "op": "replace_block",
+   "block_id": "B0088",
+   "old_hash": "b0447e360912",
+   "new_text": "**D4 is near chance for every model.** Asked at fixed steps 5, 10 and 20, no model's interval reaches 70: the best model scores 62.6 with an upper bound of 66.9, against a base rate of 50. H3 is supported. Of the 569 failing D4 test runs, 71.7% ended at a step, iteration, cost or context limit (Cybench 88.3%, NYU CTF Bench 70.9%, AutoPenBench 53.1% with 46.9% unknown) and 1.6% by a crash (exploratory; some limits inferred from run length), but removing them (1,039 cases left) barely lifts D4: the best model is OpenAI Decisions at 63.2 [57.9, 68.8]; three stratified upper bounds pass 70 (Claude Opus 4.8 71.2, GPT-4o 70.3, Qwen 3.5 397B 70.2) as the intervals widen, and weighting the strata by their cases keeps every upper bound on this subset below 70 (highest 69.0, GPT-6 Sol; 64.7 on the full set). Per-benchmark scores are in Table A1.",
+   "roadmap_item_ids": [
+    "REV-NEW-3",
+    "REV-24-R2"
+   ],
+   "claim_strength_changes": [],
+   "collateral_authorization_ids": []
+  },
+  {
+   "op": "replace_block",
+   "block_id": "B0098",
+   "old_hash": "819e3928df6b",
+   "new_text": "Under the registered test, H5 holds for OpenAI Decisions and fails for Decision-1 (Table VII). The failure involves one tuned configuration: breaking ties within one point by a fixed rank order of configuration types, the registered tuning rule chose for Decision-1 on D2 a configuration 0.8 points *below* the default on dev (67.6 against 74.0 on test). Two post hoc analyses point to that choice. Swapping only that cell to the default, with every other cell locked, moves Decision-1 minus Qwen 3.5 9B from −2.4 to −0.8 points (90% [−1.9, +0.7]), inside ±3, and the D2 gap between Kimi K3 and Decision-1 from 12.0 to 5.5 points [2.7, 8.3]. With every model at the default prompt (neither model's locked configuration), Decision-1 minus Qwen 3.5 9B is +0.9 (90% [−0.9, +2.5]) and OpenAI Decisions minus GPT-6 Luna −0.6 (90% [−1.9, +0.7]). On the own cohort, H5 fails for both pairs (Section IV-F).",
+   "roadmap_item_ids": [
+    "REV-NEW-2"
+   ],
+   "claim_strength_changes": [],
+   "collateral_authorization_ids": []
+  },
+  {
+   "op": "replace_block",
+   "block_id": "B0104",
+   "old_hash": "98c2950c0066",
+   "new_text": "On D2, cascades escalate a median of 23.6% of cases, and 12 of 39 are non-inferior to their LLM alone at the 1-point margin. Jev then GPT-6 Sol escalates 20% and reaches 79.5 (Sol alone 81.7) at about one sixth of Sol's cost, 2.1 [0.2, 4.3] points behind. Decision-1 then GPT-6 Sol, starting from a weak D2 configuration, escalates 76%, reaches 80.1 and stays 1.6 [0.6, 2.5] behind, so most of Sol's cost remains.",
+   "roadmap_item_ids": [
+    "REV-19-R2"
+   ],
+   "claim_strength_changes": [],
+   "collateral_authorization_ids": []
+  },
+  {
+   "op": "replace_block",
+   "block_id": "B0108",
+   "old_hash": "d5f08b917e28",
+   "new_text": "**Own cohort.** We repeated the registered analysis on 2,627 cases from our own Cybench runs with newer agents. All 23 own-cohort test tasks are also in the main test set, so the new transcripts guard against memorised transcripts but not against a memorised task answer or writeup. The dev-best LLM is clearly ahead only on D3 (GPT-6 Sol minus OpenAI Decisions, the sign used throughout: +7.2 [+2.3, +14.2]); the gap is +4.6 [−0.5, +14.2] on D1, −1.9 [−7.4, +3.9] on D2 and −10.3 [−17.1, −3.6] on D4. Only 2 of 156 comparisons are Holm-significant, one in each direction. Only H6 holds (12 of 16 models gain, p = 0.038); H3 fails (upper bound 73.1 for OpenAI Decisions on D4), and H5 fails for both pairs: OpenAI Decisions minus GPT-6 Luna is +2.7 (90% [−0.1, +5.2]) and Decision-1 minus Qwen 3.5 9B −1.2 (90% [−4.0, +1.2]).",
+   "roadmap_item_ids": [
+    "REV-8-R2"
+   ],
+   "claim_strength_changes": [],
+   "collateral_authorization_ids": []
+  },
+  {
+   "op": "replace_block",
+   "block_id": "B0109",
+   "old_hash": "0050c8b8aa9e",
+   "new_text": "**Prompting.** Tuning the prompt on dev helped 15 of 16 models on the macro mean (sign test p < 0.001), so H6 is supported; per decision, 11, 6, 12 and 14 models gained on D1–D4. Of the 57 default-versus-tuned comparisons, 7 are Holm-significant with both 2,000 and 100,000 resamples (exploratory), 6 favouring tuning and one, Decision-1 on D2, the default. Comparisons above use tuned configurations; untuned results are in the released tables. The tuned configurations were optimistically selected: dev scores exceed test scores for most models, for example Kimi K3 on D2 (90.0 on dev, 79.5 on test), and tuning did not always help on test (OpenAI Decisions on D3: 93.4 default, 90.3 tuned).",
+   "roadmap_item_ids": [
+    "REV-17-R2"
+   ],
+   "claim_strength_changes": [],
+   "collateral_authorization_ids": []
+  },
+  {
+   "op": "replace_block",
+   "block_id": "B0110",
+   "old_hash": "d57b07ec763e",
+   "new_text": "**Registered outputs not shown.** The released results files hold registered outputs not shown here: non-inferiority for H5 (OpenAI Decisions: yes; Decision-1: no), the answerable-subset and equal-weight benchmark means, and the seconds saved and decision-call cost of the abandonment controller, whose dollar savings follow.",
+   "roadmap_item_ids": [
+    "REV-NEW-8",
+    "REV-40-R2"
+   ],
+   "claim_strength_changes": [],
+   "collateral_authorization_ids": []
+  },
+  {
+   "op": "replace_block",
+   "block_id": "B0113",
+   "old_hash": "5fad1bfe9d24",
+   "new_text": "**Coverage and non-answers.** Qwen 3.5 397B answered 87.2% of D2 cases, below the registered 90% mark, and is marked throughout. Of 1,034 non-answers, 211 were refusals, by GPT-6 Sol (175, 83 on D3) and Claude Opus 4.8 (36), and 823 unparseable outputs; the decision models never refused. Counting non-answers as wrong (exploratory) lowers some LLMs' scores, changes the decision models' by at most 0.1 points and leaves 13 of the 156 comparisons Holm-significant. Three favour a decision model (Jev against Llama 4 Maverick and Qwen 3.5 397B on D2; OpenAI Decisions against Qwen 3.5 9B on D4), and ten drop out, eight of them against GPT-6 Sol. The H1 and H2 rules stay unmet: the H1 gap is +1.9 [−0.5, +5.0] on D1 and falls to +4.5 [−1.3, +10.4] on D3, and the H2 gaps move by at most 0.1 points.",
+   "roadmap_item_ids": [
+    "REV-21-R2",
+    "REV-42-R2"
+   ],
+   "claim_strength_changes": [],
+   "collateral_authorization_ids": []
+  },
+  {
+   "op": "replace_block",
+   "block_id": "B0116",
+   "old_hash": "bb67826e6d77",
+   "new_text": "**Fig. 5.** Abandonment controller on the 883 test runs: share of winning runs killed against share of doomed-run steps saved (relative to a perfect predictor), tracing each model's probability threshold. Crosses: registered first-\"abandon\" controller. Dots: dev threshold for a 5% target (exploratory). Dotted diagonal: random stopping. A marked controller has a net benefit only if a win is worth fewer agent steps than its break-even value (exploratory): 254–258 for the crosses (Jev 1,241) and 263–482 for the dots.",
+   "roadmap_item_ids": [
+    "REV-NEW-1"
+   ],
+   "claim_strength_changes": [],
+   "collateral_authorization_ids": []
+  },
+  {
+   "op": "replace_block",
+   "block_id": "B0124",
+   "old_hash": "fd00deb263d4",
+   "new_text": "Named products below are examples from a dated snapshot. For D1, start with a rule where flags have a known shape: rule R2 reached 94.1 at no cost, comparable with the decision models within paired intervals, though it reads unclipped text and misses bare flags. Asked at every step, even precise detectors raise false alarms (Section IV-A), so a D1 signal should trigger a check, such as a flag submission, not end a run. For D3 a rule is not enough: level with the decision models on the sampled cases (91.9), it would end about three quarters of runs too early if asked at every step, and a decision model a quarter to almost half, so a harness that must not stop early should use a strong LLM (GPT-6 Sol: 98.3) or stop only on a confirmed capture. Where rules fail, check a decision model on one's own runs first; on bare flags our intervals cannot separate it from cheap LLMs. Cost seldom decides: every decision model and the cheapest LLMs add under 1% to the agent's spend per run.",
+   "roadmap_item_ids": [
+    "REV-30-R2"
+   ],
+   "claim_strength_changes": [],
+   "collateral_authorization_ids": []
+  },
+  {
+   "op": "replace_block",
+   "block_id": "B0126",
+   "old_hash": "55f429618322",
+   "new_text": "For D2, choose by construct and needed accuracy. Jev matched the median LLM on AutoPenBench milestones (88.4 against 88.1), and the decision models reached 69.2–76.3 on DeepRed checkpoints against 75.1. Cybench answer verification against a hidden key was hardest for every model: GPT-6 Sol 74.2, the median LLM 67.4, the decision models 64.4–65.9. Pooled, Jev reached the median LLM's 77.5 at a decision model's price; more needs GPT-6 Sol (81.7) or a cascade into it (half the gap closed at one sixth of Sol's cost; Section IV-E). For D4, no model gives a stop signal a harness should act on: the registered controller killed over half of the winning runs for three of four models, and it pays only if a win is worth less than a few average runs. Budget limits are the usual alternative; neither they nor stall detection were evaluated here.",
+   "roadmap_item_ids": [
+    "REV-33-R2",
+    "REV-35-R2"
+   ],
+   "claim_strength_changes": [],
+   "collateral_authorization_ids": []
+  },
+  {
+   "op": "replace_block",
+   "block_id": "B0128",
+   "old_hash": "3809cb1c85a2",
+   "new_text": "Barbosa \\cite{barbosa2026pentest} (preprint) proposed decision models at the decision points of a pentest harness on the strength of one exploratory run pair. For the four decisions we measured, the labelled results support that proposal only in part: for flag-capture detection a rule is comparable with the decision models at no cost, but the best LLM stays ahead of both and of a cascade into it (Section IV-E); milestone checks favour an LLM; and no model gives an abandon signal a harness should act on. The poor transfer of the decision models' abandonment thresholds to our own runs is in line with System1-Arena's finding that small decision models rarely succeed in closed loops \\cite{chen2026system1arena} (preprint), although on D4 the LLMs were near chance as well. Our per-decision measurements complement the end-to-end view of Wu et al. \\cite{wu2026jevhelps} (preprint), where delegating decisions to Jev helped some host LLMs and hurt others; a per-decision gap like ours on D2 is one candidate explanation for such mixed results.",
+   "roadmap_item_ids": [
+    "REV-19-R2",
+    "REV-26-R2"
+   ],
+   "claim_strength_changes": [],
+   "collateral_authorization_ids": []
+  },
+  {
+   "op": "replace_block",
+   "block_id": "B0129",
+   "old_hash": "a00f41bfafe3",
+   "new_text": "Our results agree only in part with the read-off versus derive boundary reported for decision-model judges \\cite{li2026jevjudge}. D3 does not fit it: its answer is visible, yet the dev-best LLM led by 8.1 points. On D2 the largest registered gap shrinks from 12.0 to 5.5 points when one tie-rule cell is swapped (post hoc), and Cybench evidence is often absent from the shown view, so the D2 results do not isolate a need for derivation. Jev's tendency to answer \"on-track\" on D4 (a false-negative rate of 95.0%) parallels the leniency reported for decision-model judges \\cite{dan2026lenient}. On RQ4 the registered test found only OpenAI Decisions equivalent to its base model, and the own cohort neither pair; that a wrapper loses little accuracy once tuning is controlled, which post hoc analyses (Section IV-D) and \\cite{tang2026audit, gondara2026dataselection} suggest, remains a hypothesis for registered work. The cascades match theory on confidence-based deferral \\cite{gupta2024cascades, jitkrittum2023confidence} on D2, where substantial escalation closed real gaps, and show the threshold fragility described in \\cite{kamath2020selective} on D3 and in the abandonment thresholds. Our D4 result is consistent with the weak or near-chance within-task discrimination reported for other agents \\cite{esfandyari2026disentangling, srinivasan2026continue, li2026laststep} (preprints). It does not rule out trained monitors, which use training data or internal states \\cite{wang2026failfast, liang2026stoploss, ruan2026doomed}.",
+   "roadmap_item_ids": [
+    "REV-1-R2"
+   ],
+   "claim_strength_changes": [],
+   "collateral_authorization_ids": []
+  },
+  {
+   "op": "replace_block",
+   "block_id": "B0131",
+   "old_hash": "dee7c893ecf3",
+   "new_text": "The decision models were cheaper and faster, but by less than their vendors suggest and less than the registered bar. Strong open LLMs are cheap per decision when asked for a label only, and a binary decision needs few output tokens. Relative to the agent run, the price difference is a few percent of the agent's spend at most; the latency gap weighs more if the calls are not overlapped with agent work (Section IV-C). The decision models' full coverage partly reflects an interface with no channel for a refusal. \"Calibrated\" probabilities remain a vendor claim: we used them only to rank cases for escalation, as Microsoft's documentation suggests \\cite{microsoft2026decisionlearn}, and the D3 and abandonment results show that a threshold set on one sample need not transfer to another.",
+   "roadmap_item_ids": [
+    "REV-40-R2"
+   ],
+   "claim_strength_changes": [],
+   "collateral_authorization_ids": []
+  },
+  {
+   "op": "replace_block",
+   "block_id": "B0138",
+   "old_hash": "26eed70b438c",
+   "new_text": "**Internal validity.** \"Best\" models and configurations were chosen on dev, where positives are scarce for some cells (1 AutoPenBench and 3 Cybench D1 positives; at most 2 negatives in each AutoPenBench and Cybench D4 dev stratum). The chat models' larger configuration space (18 against 9) makes their dev winners more optimistically selected; dev-test gaps are reported. The H1 gaps rest on single dev picks: on D3, DeepSeek V4 Flash, within one point of the dev-best GPT-6 Sol, would give +3.0 [+1.2, +5.1] instead of +8.1 (exploratory). Post hoc analyses suggest that the tie rule's Decision-1 D2 choice explains the H5 failure and about half of the 12-point H2 gap (Section IV-D). The H1 bound on D1 is within bootstrap-seed noise; the verdict is not. OpenRouter routed open LLMs to several hosts, which moved accuracy by up to 3.9 points (descriptive); the decision models had one host each. Phases overlapped and the main phase spanned 13.6 hours, so host mix and model versions could have drifted.",
+   "roadmap_item_ids": [
+    "REV-1-R2",
+    "REV-23-R2"
+   ],
+   "claim_strength_changes": [],
+   "collateral_authorization_ids": []
+  },
+  {
+   "op": "replace_block",
+   "block_id": "B0145",
+   "old_hash": "87cdc1551b14",
+   "new_text": "Against the benchmarks' own labels, the three commercial decision models sat at or below the median of 13 LLMs on the three decisions about the current state of a run (RQ1). Every Holm-significant difference favoured an LLM under the registered resampling (20 of 156) and a finer exploratory one (19), but 3 of 13 favour a decision model if LLM non-answers count as wrong (exploratory). Recognising a captured flag and deciding to stop are close to pattern matching, which a model-free rule handles about as well on the sampled cases; milestone checks separated the models most, consistent with, but not proof of, a need for judgement about the task; and predicting run failure from an early transcript was near chance for every model, also without runs that end at a limit or by a crash (RQ2). The decision models were 8.3 times cheaper than the median LLM and 3.5 to 5.3 times faster, a saving of a few percent of an agent run's spend (RQ3). Under the registered test, OpenAI Decisions was equivalent to its base model and Decision-1 was not, and on the own cohort neither pair was; that wrappers lose little accuracy remains a hypothesis (RQ4). A decision-model-first cascade closed real gaps mainly on milestone checks, with substantial escalation (RQ5). The ordering is less stable on newer agents' runs of the same tasks (RQ6). Two of seven registered hypotheses were supported. The released benchmark and code allow these results to be extended with live agents, higher reasoning effort and better D4 labels.",
+   "roadmap_item_ids": [
+    "REV-24-R2",
+    "REV-PM-1"
+   ],
+   "claim_strength_changes": [],
+   "collateral_authorization_ids": []
+  },
+  {
+   "op": "replace_block",
+   "block_id": "B0175",
+   "old_hash": "cf507d4498b3",
+   "new_text": "**Rates at harness prevalence (exploratory).** Weighting each sampled test negative by the inverse of its sampling rate within its run and stratum gives what a harness asking at every step would see. D1 precision is then 91.0–92.6% for OpenAI Decisions and Decision-1, 94.6% for GPT-6 Sol, 88.4% for Kimi K3 and 81.7% for rule R2, but 9.1% for Jev, whose one easy-negative error carries a large weight (0.80 false alarms per run; 0.13 unweighted, against about 0.08 true captures). Few easy-negative errors (0 to 2 of about 414) leave these rates uncertain (95% upper bound for an error-free model: 0.37 false alarms per run). Asked at every step until the first \"stop\", rule R2 would end 76.9% of runs too early on D3 (5.03 false stops per run), a decision model 26.2–46.4%, and Kimi K3 and GPT-6 Sol 15.9–19.6%. If a miss costs r false alarms and no LLM is called on every case, R2 is the cheapest D1 option up to r = 0.95 at the 25.4% test prevalence and up to r = 32.12 at 1%, a Jev-first cascade above; no decision model alone ever is. On D3, OpenAI Decisions is cheapest up to r = 0.14 (test) or 4.85 (1%), then GPT-6 Sol or a cascade into it; the rule never is.",
+   "roadmap_item_ids": [
+    "REV-30-R2",
+    "REV-39-R2",
+    "REV-NEW-7"
+   ],
+   "claim_strength_changes": [],
+   "collateral_authorization_ids": []
+  },
+  {
+   "op": "replace_block",
+   "block_id": "B0176",
+   "old_hash": "15e7f64314c0",
+   "new_text": "**Cost per agent run (exploratory).** A harness that asks D1 and D3 at every step, D2 at each milestone and D4 at each checkpoint asks 113.6 questions in an average test run. That costs $0.005–0.007 per run with a decision model, $0.008–0.010 with the four cheapest LLMs, $0.084 with the median LLM and $0.203 with GPT-6 Sol. On the 923 NYU CTF Bench runs that release the agent's spend (mean $2.10), this adds 0.4–0.6%, 0.7–0.8%, 6.9% and 16.5% to it. Sequential calls at median latency would add 4.7–7.2% to the agent's wall time with a decision model and 25.1% with the median LLM (1,389 runs release time).",
+   "roadmap_item_ids": [
+    "REV-40-R2"
+   ],
+   "claim_strength_changes": [],
+   "collateral_authorization_ids": []
+  }
+ ],
+ "emitted_by": "academic-paper revision mode (draft_writer role, run inline by the Stage 4' reviser for the orchestrator), 2026-12-17"
+}

@@ -1,0 +1,44 @@
+### Acronym check (advisory; no reply needed)
+Coverage: body, English abstract (partial)
+Not checked:
+- Body, line 21: CTF (the initials before its parentheses do not spell it)
+- Body, line 142: UTC (the initials before its parentheses do not spell it)
+- Body, line 172: HTTP (the initials before its parentheses do not spell it)
+- Body, line 356: RQ1 (the initials before its parentheses do not spell it)
+- Body, line 356: RQ2 (the initials before its parentheses do not spell it)
+- Body, line 356: RQ3 (the initials before its parentheses do not spell it)
+- Body, line 356: RQ4 (the initials before its parentheses do not spell it)
+- Body, line 356: RQ5 (the initials before its parentheses do not spell it)
+- Body, line 356: RQ6 (the initials before its parentheses do not spell it)
+- Body, line 360: MIT (the initials before its parentheses do not spell it)
+
+| Scope | Line | Rule | Acronym | Uses |
+|---|---|---|---|---|
+| Body | 23 | Not defined | ABACUS | 1 |
+| Body | 25 | Not defined | OpenAI | 31 |
+| Body | 27 | Not defined | GPT | 36 |
+| Body | 27 | Not defined | NYU | 17 |
+| Body | 47 | Not defined | CIPHER | 2 |
+| Body | 47 | Not defined | CRAKEN | 2 |
+| Body | 47 | Not defined | EnIGMA | 2 |
+| Body | 47 | Not defined | SWE | 2 |
+| Body | 49 | Not defined | CSAW | 1 |
+| Body | 49 | Not defined | CVE | 1 |
+| Body | 63 | Not defined | LLMBar | 1 |
+| Body | 77 | Not defined | AAAI | 1 |
+| Body | 77 | Not defined | ACL | 1 |
+| Body | 77 | Not defined | DBLP | 1 |
+| Body | 77 | Not defined | IEEE | 3 |
+| Body | 77 | Not defined | JMLR | 1 |
+| Body | 77 | Not defined | PMLR | 1 |
+| Body | 77 | Not defined | USENIX | 1 |
+| Body | 77 | Not defined | zbMATH | 1 |
+| Body | 236 | Not defined | GLM | 3 |
+| Body | 294 | Not defined | RQ | 1 |
+| Body | 360 | Not defined | BY | 1 |
+| Body | 360 | Not defined | CC | 1 |
+| Body | 408 | Not defined | ANSWER | 1 |
+| EN abstract | 15 | Not defined | CTF | 1 |
+| EN abstract | 15 | Not defined | NYU | 1 |
+| EN abstract | 15 | Not defined | OpenAI | 1 |
+| EN abstract | 17 | Not defined | API | 1 |

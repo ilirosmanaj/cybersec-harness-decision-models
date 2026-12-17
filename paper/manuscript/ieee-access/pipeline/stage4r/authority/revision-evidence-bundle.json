@@ -1,0 +1,96 @@
+{
+ "schema_version": "revision-evidence-bundle/1.0",
+ "chain_start": {
+  "first_revision_round": 1,
+  "draft": {
+   "path": "stage4/authority/base/draft.anchored.md",
+   "sha256": "de7a44214f79cb5e593a18a7275e200c0be57e57eb63ce0e2f8add0874b4e9e6"
+  },
+  "block_manifest": {
+   "path": "stage4/authority/base/draft.anchored.block-manifest.json",
+   "sha256": "4708f7700eeb97537bbccb630f830eb0df43e133ff69a2d6241036e290eb72e5"
+  },
+  "integrity_pass_receipt": {
+   "path": "stage4/authority/integrity-pass-receipt.json",
+   "sha256": "85aa282235aeffcbccae41c55b36871ed06d4133197abf536480643a1560c20b"
+  }
+ },
+ "rounds": [
+  {
+   "kind": "review_roadmap",
+   "revision_round": 1,
+   "pre_round_draft": {
+    "path": "stage4/authority/base/draft.anchored.md",
+    "sha256": "de7a44214f79cb5e593a18a7275e200c0be57e57eb63ce0e2f8add0874b4e9e6"
+   },
+   "pre_round_block_manifest": {
+    "path": "stage4/authority/base/draft.anchored.block-manifest.json",
+    "sha256": "4708f7700eeb97537bbccb630f830eb0df43e133ff69a2d6241036e290eb72e5"
+   },
+   "revision_roadmap": {
+    "path": "stage4/authority/revision-roadmap.json",
+    "sha256": "5275906f317a3cb56a590dcf47f6b4972416b2d8cccae9dbba47663d545ccb80"
+   },
+   "claim_surface_manifest": {
+    "path": "stage4/authority/claim-surface-manifest.json",
+    "sha256": "797a9a7b8f574dfbb6d8d8f19a170da2357d4ea27bf269667c29df3796357241"
+   },
+   "author_adjudication": {
+    "path": "stage4/authority/author-adjudication.json",
+    "sha256": "8922051c88406231de0b1766f898c288585a357f98af89bb25cfd6238b41a97d"
+   },
+   "revision_patch": {
+    "path": "stage4/authority/revision-patch-round1.json",
+    "sha256": "6d6ce8aa699ff477f23c1d8f319141f2ca405d29e4db4c3aab974c96651dcd5c"
+   },
+   "apply_report": {
+    "path": "stage4/authority/draft.rev1.md.apply-report.json",
+    "sha256": "22ea620037c92a467e55c9314fa8bdb0e6c9581d42744e5969c9ba7f35d34265"
+   },
+   "post_round_draft": {
+    "path": "stage4/authority/draft.rev1.md",
+    "sha256": "406e3ca4a73a49b07428f9a74d7fffad0fbbd7605d698491eb73e85443cd0f9f"
+   }
+  },
+  {
+   "kind": "review_roadmap",
+   "revision_round": 2,
+   "pre_round_draft": {
+    "path": "stage4/authority/draft.rev1.md",
+    "sha256": "406e3ca4a73a49b07428f9a74d7fffad0fbbd7605d698491eb73e85443cd0f9f"
+   },
+   "pre_round_block_manifest": {
+    "path": "stage4r/authority/draft.rev1.block-manifest.json",
+    "sha256": "e2821437c45eeec97bd8ef1afcc9e28978e94905651b3c49ca4aa9575e2c4efa"
+   },
+   "revision_roadmap": {
+    "path": "stage4r/authority/revision-roadmap.r2.json",
+    "sha256": "e7e81af7359e6309028ed2625129bc86c29a8258c970f809db67e487cbd7e62a"
+   },
+   "claim_surface_manifest": {
+    "path": "stage4r/authority/claim-surface-manifest.json",
+    "sha256": "92108c568d4a4862dd4748933b7b8dd19dc78f8b2c927f5e2a35ce718b9d3674"
+   },
+   "author_adjudication": {
+    "path": "stage4r/authority/author-adjudication.json",
+    "sha256": "77023e93b7ebb7cc52fb225bb08b34ee2dbcaa898cf13292a49d182af9ce55dd"
+   },
+   "revision_patch": {
+    "path": "stage4r/authority/revision-patch-round2.json",
+    "sha256": "895229f19614daaf71e681902f5af3f02e592197dc2f36cdc60e4db0bd94a274"
+   },
+   "apply_report": {
+    "path": "stage4r/authority/draft.rev2.md.apply-report.json",
+    "sha256": "c1697c023be47a50090b48d1a9c4a1180917621070df8124a01f23bd4820fb16"
+   },
+   "post_round_draft": {
+    "path": "stage4r/authority/draft.rev2.md",
+    "sha256": "ff7fbaef2e0eca479088c5a498ad93f061747df42192034bc582c3bbf48d7bf0"
+   }
+  }
+ ],
+ "final_draft": {
+  "path": "stage4r/authority/draft.rev2.md",
+  "sha256": "ff7fbaef2e0eca479088c5a498ad93f061747df42192034bc582c3bbf48d7bf0"
+ }
+}

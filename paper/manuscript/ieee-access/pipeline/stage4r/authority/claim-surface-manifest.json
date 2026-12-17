@@ -1,0 +1,8 @@
+{
+ "schema_version": "claim-surface-manifest/1.0",
+ "revision_round": 2,
+ "roadmap_sha256": "e7e81af7359e6309028ed2625129bc86c29a8258c970f809db67e487cbd7e62a",
+ "base_draft_sha256": "406e3ca4a73a49b07428f9a74d7fffad0fbbd7605d698491eb73e85443cd0f9f",
+ "claim_intent_sources": [],
+ "surfaces": []
+}

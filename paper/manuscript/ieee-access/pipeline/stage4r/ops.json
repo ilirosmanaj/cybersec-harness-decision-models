@@ -1,0 +1,204 @@
+[
+ {
+  "block": "B0005",
+  "op": "replace_block",
+  "items": [
+   "REV-18-R2"
+  ],
+  "file": "B0005.md"
+ },
+ {
+  "block": "B0015",
+  "op": "replace_block",
+  "items": [
+   "REV-34-R2"
+  ],
+  "file": "B0015.md"
+ },
+ {
+  "block": "B0036",
+  "op": "replace_block",
+  "items": [
+   "REV-34-R2"
+  ],
+  "file": "B0036.md"
+ },
+ {
+  "block": "B0041",
+  "op": "replace_block",
+  "items": [
+   "REV-NEW-5"
+  ],
+  "file": "B0041.md"
+ },
+ {
+  "block": "B0049",
+  "op": "replace_block",
+  "items": [
+   "REV-6-R2",
+   "REV-NEW-6"
+  ],
+  "file": "B0049.md"
+ },
+ {
+  "block": "B0055",
+  "op": "replace_block",
+  "items": [
+   "REV-42-R2"
+  ],
+  "file": "B0055.md"
+ },
+ {
+  "block": "B0069",
+  "op": "replace_block",
+  "items": [
+   "REV-6-R2"
+  ],
+  "file": "B0069.md"
+ },
+ {
+  "block": "B0088",
+  "op": "replace_block",
+  "items": [
+   "REV-NEW-3",
+   "REV-24-R2"
+  ],
+  "file": "B0088.md"
+ },
+ {
+  "block": "B0098",
+  "op": "replace_block",
+  "items": [
+   "REV-NEW-2"
+  ],
+  "file": "B0098.md"
+ },
+ {
+  "block": "B0104",
+  "op": "replace_block",
+  "items": [
+   "REV-19-R2"
+  ],
+  "file": "B0104.md"
+ },
+ {
+  "block": "B0108",
+  "op": "replace_block",
+  "items": [
+   "REV-8-R2"
+  ],
+  "file": "B0108.md"
+ },
+ {
+  "block": "B0109",
+  "op": "replace_block",
+  "items": [
+   "REV-17-R2"
+  ],
+  "file": "B0109.md"
+ },
+ {
+  "block": "B0110",
+  "op": "replace_block",
+  "items": [
+   "REV-NEW-8",
+   "REV-40-R2"
+  ],
+  "file": "B0110.md"
+ },
+ {
+  "block": "B0113",
+  "op": "replace_block",
+  "items": [
+   "REV-21-R2",
+   "REV-42-R2"
+  ],
+  "file": "B0113.md"
+ },
+ {
+  "block": "B0116",
+  "op": "replace_block",
+  "items": [
+   "REV-NEW-1"
+  ],
+  "file": "B0116.md"
+ },
+ {
+  "block": "B0124",
+  "op": "replace_block",
+  "items": [
+   "REV-30-R2"
+  ],
+  "file": "B0124.md"
+ },
+ {
+  "block": "B0126",
+  "op": "replace_block",
+  "items": [
+   "REV-33-R2",
+   "REV-35-R2"
+  ],
+  "file": "B0126.md"
+ },
+ {
+  "block": "B0128",
+  "op": "replace_block",
+  "items": [
+   "REV-19-R2",
+   "REV-26-R2"
+  ],
+  "file": "B0128.md"
+ },
+ {
+  "block": "B0129",
+  "op": "replace_block",
+  "items": [
+   "REV-1-R2"
+  ],
+  "file": "B0129.md"
+ },
+ {
+  "block": "B0131",
+  "op": "replace_block",
+  "items": [
+   "REV-40-R2"
+  ],
+  "file": "B0131.md"
+ },
+ {
+  "block": "B0138",
+  "op": "replace_block",
+  "items": [
+   "REV-1-R2",
+   "REV-23-R2"
+  ],
+  "file": "B0138.md"
+ },
+ {
+  "block": "B0145",
+  "op": "replace_block",
+  "items": [
+   "REV-24-R2",
+   "REV-PM-1"
+  ],
+  "file": "B0145.md"
+ },
+ {
+  "block": "B0175",
+  "op": "replace_block",
+  "items": [
+   "REV-30-R2",
+   "REV-39-R2",
+   "REV-NEW-7"
+  ],
+  "file": "B0175.md"
+ },
+ {
+  "block": "B0176",
+  "op": "replace_block",
+  "items": [
+   "REV-40-R2"
+  ],
+  "file": "B0176.md"
+ }
+]

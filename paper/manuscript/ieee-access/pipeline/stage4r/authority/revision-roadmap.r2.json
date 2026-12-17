@@ -1,0 +1,1466 @@
+{
+ "schema_version": "revision-roadmap/1.1",
+ "revision_round": 2,
+ "base_draft_sha256": "406e3ca4a73a49b07428f9a74d7fffad0fbbd7605d698491eb73e85443cd0f9f",
+ "block_manifest_sha256": "e2821437c45eeec97bd8ef1afcc9e28978e94905651b3c49ca4aa9575e2c4efa",
+ "items": [
+  {
+   "id": "REV-1-R2",
+   "source_refs": [
+    {
+     "seat": "EIC",
+     "channel": "finding",
+     "ordinal": 1,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[CARRIED: REV-1 PARTIALLY_ADDRESSED] Residual of Round-1 item REV-1: §V-B's RQ4 sentence opens with the 'loses little accuracy' hypothesis and cites 'as Section IV-D suggests' and the 12.0→5.5 swap without an explicit exploratory/post hoc label, rather than leading with the registered verdict. §VI Internal validity (B0138, unchanged) still attributes the H5 failure and 'most of the 12-point H2 gap' to the tie rule as an established cause. That contradicts §V-D's 'suggest, but cannot establish' and 'about half'.",
+   "reviewer": "EIC",
+   "obligation_class": "should_fix",
+   "severity": "major",
+   "severity_source": "Round-1 driving severity of REV-1; obligation re-graded by the Stage 3' verifier",
+   "evidence_anchor": {
+    "anchor_type": "text",
+    "locator": "§VII ¶1 (B0145)",
+    "quote": "Under the registered test, OpenAI Decisions was equivalent to its base model and Decision-1 was not; exploratory analyses point to one tuning choice, and on the own cohort neither pair was equivalent, so that wrappers lose little accuracy remains a hypothesis (RQ4)."
+   },
+   "confidence": 4,
+   "competence_basis": "Stage 3' routed verifier EIC (Card #1 Journal-Fit Reviewer) applying the committed Phase-1 criterion for REV-1",
+   "cost_scope": {
+    "kind": "sentence",
+    "locator": "B0129, B0138"
+   },
+   "consequence_if_unaddressed": {
+    "code": "acceptance_criterion_unmet",
+    "target": {
+     "kind": "section",
+     "locator": "§VII Conclusion; §V-B; §IV-D; §V-D"
+    }
+   },
+   "target_section": "§VII Conclusion; §V-B; §IV-D; §V-D",
+   "suggested_action": "§V-B's RQ4 sentence opens with the 'loses little accuracy' hypothesis and cites 'as Section IV-D suggests' and the 12.0→5.5 swap without an explicit exploratory/post hoc label, rather than leading with the registered verdict. §VI Internal validity (B0138, unchanged) still attributes the H5 failure and 'most of the 12-point H2 gap' to the tie rule as an established cause. That contradicts §V-D's 'suggest, but cannot establish' and 'about half'.",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The Round-1 criterion for REV-1 is met in full: §VII and §V-B lead the RQ4 statement with the registered H5 result, mention the own-cohort failure of both pairs, and label the matched-default result and the tie-rule attribution as exploratory; no sentence states that the wrappers lose little accuracy as a finding. The residual recorded at Stage 3' is closed.",
+   "proposed_targets": [
+    {
+     "block_id": "B0129",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    },
+    {
+     "block_id": "B0138",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-6-R2",
+   "source_refs": [
+    {
+     "seat": "EIC",
+     "channel": "finding",
+     "ordinal": 2,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[CARRIED: REV-6 PARTIALLY_ADDRESSED] Residual of Round-1 item REV-6: Restore the AutoPenBench stage-report exclusion (21 runs leave D1 and D3) in §III-B, because the D1/D3 case counts depend on it. The budget-cap run note in §III-H could go to the log.",
+   "reviewer": "EIC",
+   "obligation_class": "should_fix",
+   "severity": "minor",
+   "severity_source": "Round-1 driving severity of REV-6; obligation re-graded by the Stage 3' verifier",
+   "evidence_anchor": {
+    "anchor_type": "text",
+    "locator": "§III-H (B0069)",
+    "quote": "All changes after the freeze are logged with date and reason in the released deviations log"
+   },
+   "confidence": 4,
+   "competence_basis": "Stage 3' routed verifier EIC (Card #1 Journal-Fit Reviewer) applying the committed Phase-1 criterion for REV-6",
+   "cost_scope": {
+    "kind": "sentence",
+    "locator": "B0049, B0069"
+   },
+   "consequence_if_unaddressed": {
+    "code": "acceptance_criterion_unmet",
+    "target": {
+     "kind": "section",
+     "locator": "§III-B; §III-H"
+    }
+   },
+   "target_section": "§III-B; §III-H",
+   "suggested_action": "Restore the AutoPenBench stage-report exclusion (21 runs leave D1 and D3) in §III-B, because the D1/D3 case counts depend on it. The budget-cap run note in §III-H could go to the log.",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The Round-1 criterion for REV-6 is met in full: §III-H is a single paragraph that points to the artifact's deviations log, and §III-B is condensed without losing any detail a headline number depends on. The residual recorded at Stage 3' is closed.",
+   "proposed_targets": [
+    {
+     "block_id": "B0049",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    },
+    {
+     "block_id": "B0069",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-8-R2",
+   "source_refs": [
+    {
+     "seat": "EIC",
+     "channel": "finding",
+     "ordinal": 3,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[CARRIED: REV-8 PARTIALLY_ADDRESSED] Residual of Round-1 item REV-8: §IV-F Own cohort reports the registered gap with the opposite sign: decision model minus LLM, so a negative value means the LLM is ahead. It is labelled in the D3 parenthetical but called 'the gap' for D1, D2 and D4.",
+   "reviewer": "EIC",
+   "obligation_class": "consider",
+   "severity": "minor",
+   "severity_source": "Round-1 driving severity of REV-8; obligation re-graded by the Stage 3' verifier",
+   "evidence_anchor": {
+    "anchor_type": "text",
+    "locator": "Table V caption (B0074)",
+    "quote": "The registered gap is the dev-best LLM minus the dev-best decision model, with its 95% interval (positive: the LLM is ahead), as in H1, H2, Table VII and the text."
+   },
+   "confidence": 5,
+   "competence_basis": "Stage 3' routed verifier EIC (Card #1 Journal-Fit Reviewer) applying the committed Phase-1 criterion for REV-8",
+   "cost_scope": {
+    "kind": "sentence",
+    "locator": "B0108"
+   },
+   "consequence_if_unaddressed": {
+    "code": "acceptance_criterion_unmet",
+    "target": {
+     "kind": "section",
+     "locator": "Table V; Table VII; §IV-A"
+    }
+   },
+   "target_section": "Table V; Table VII; §IV-A",
+   "suggested_action": "§IV-F Own cohort reports the registered gap with the opposite sign: decision model minus LLM, so a negative value means the LLM is ahead. It is labelled in the D3 parenthetical but called 'the gap' for D1, D2 and D4.",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The Round-1 criterion for REV-8 is met in full: Tables V and VII and the text use the same sign convention for the registered gap. The residual recorded at Stage 3' is closed.",
+   "proposed_targets": [
+    {
+     "block_id": "B0108",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-12-R2",
+   "source_refs": [
+    {
+     "seat": "EIC",
+     "channel": "finding",
+     "ordinal": 4,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[CARRIED: REV-12 NOT_ADDRESSED] Residual of Round-1 item REV-12: No change: both affiliation lines still lack department and postal details, and both [VERIFY AFFILIATION] comments remain.",
+   "reviewer": "EIC",
+   "obligation_class": "should_fix",
+   "severity": "minor",
+   "severity_source": "Round-1 driving severity of REV-12; obligation re-graded by the Stage 3' verifier",
+   "evidence_anchor": {
+    "anchor_type": "text",
+    "locator": "Front matter affiliations (B0003)",
+    "quote": "¹ University of Prishtina, Prishtina, Kosovo <!-- [VERIFY AFFILIATION]: faculty/department, postal code -->"
+   },
+   "confidence": 5,
+   "competence_basis": "Stage 3' routed verifier EIC (Card #1 Journal-Fit Reviewer) applying the committed Phase-1 criterion for REV-12",
+   "cost_scope": {
+    "kind": "sentence",
+    "locator": "B0002, B0003"
+   },
+   "consequence_if_unaddressed": {
+    "code": "acceptance_criterion_unmet",
+    "target": {
+     "kind": "section",
+     "locator": "Front matter"
+    }
+   },
+   "target_section": "Front matter",
+   "suggested_action": "Complete both affiliations and remove every author comment from the source before submission.",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The Round-1 criterion for REV-12 is met in full: Both affiliations are complete and no [VERIFY ...] comment remains in the source. The residual recorded at Stage 3' is closed.",
+   "proposed_targets": [
+    {
+     "block_id": "B0002",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    },
+    {
+     "block_id": "B0003",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-13-R2",
+   "source_refs": [
+    {
+     "seat": "EIC",
+     "channel": "finding",
+     "ordinal": 5,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[CARRIED: REV-13 PARTIALLY_ADDRESSED] Residual of Round-1 item REV-13: Add an archival DOI and an exact release tag, remove the [VERIFY] placeholder, and state that the repository is public.",
+   "reviewer": "EIC",
+   "obligation_class": "should_fix",
+   "severity": "minor",
+   "severity_source": "Round-1 driving severity of REV-13; obligation re-graded by the Stage 3' verifier",
+   "evidence_anchor": {
+    "anchor_type": "text",
+    "locator": "Data and Code Availability (B0147)",
+    "quote": "stored with Git Large File Storage, git-lfs, which is needed to download them"
+   },
+   "confidence": 5,
+   "competence_basis": "Stage 3' routed verifier EIC (Card #1 Journal-Fit Reviewer) applying the committed Phase-1 criterion for REV-13",
+   "cost_scope": {
+    "kind": "sentence",
+    "locator": "B0147"
+   },
+   "consequence_if_unaddressed": {
+    "code": "acceptance_criterion_unmet",
+    "target": {
+     "kind": "section",
+     "locator": "Data and Code Availability"
+    }
+   },
+   "target_section": "Data and Code Availability",
+   "suggested_action": "Add an archival DOI and an exact release tag, remove the [VERIFY] placeholder, and state that the repository is public.",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The Round-1 criterion for REV-13 is met in full: The statement cites an archival DOI and a release tag, the repository is public, and the git-lfs requirement is stated. The residual recorded at Stage 3' is closed.",
+   "proposed_targets": [
+    {
+     "block_id": "B0147",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-14-R2",
+   "source_refs": [
+    {
+     "seat": "EIC",
+     "channel": "finding",
+     "ordinal": 6,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[CARRIED: REV-14 NOT_ADDRESSED] Residual of Round-1 item REV-14: No substantive change: the reference list is still an unrendered placeholder, and the only addition is an author-input comment marking where the biographies should go. No biographies or photographs were added.",
+   "reviewer": "EIC",
+   "obligation_class": "should_fix",
+   "severity": "minor",
+   "severity_source": "Round-1 driving severity of REV-14; obligation re-graded by the Stage 3' verifier",
+   "evidence_anchor": {
+    "anchor_type": "text",
+    "locator": "References (B0159)",
+    "quote": "<!-- Generated from references.bib (IEEE style) at Stage 5. -->"
+   },
+   "confidence": 4,
+   "competence_basis": "Stage 3' routed verifier EIC (Card #1 Journal-Fit Reviewer) applying the committed Phase-1 criterion for REV-14",
+   "cost_scope": {
+    "kind": "sentence",
+    "locator": "B0159, B0179"
+   },
+   "consequence_if_unaddressed": {
+    "code": "acceptance_criterion_unmet",
+    "target": {
+     "kind": "section",
+     "locator": "References; back matter"
+    }
+   },
+   "target_section": "References; back matter",
+   "suggested_action": "Render the reference list in IEEE style, add the four author biographies with photographs as in the template, and check the order of front and back matter against the template.",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The Round-1 criterion for REV-14 is met in full: The reference list is rendered in IEEE style and four biographies with photographs appear in the template position. The residual recorded at Stage 3' is closed.",
+   "proposed_targets": [
+    {
+     "block_id": "B0159",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    },
+    {
+     "block_id": "B0179",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-15-R2",
+   "source_refs": [
+    {
+     "seat": "EIC",
+     "channel": "finding",
+     "ordinal": 7,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[CARRIED: REV-15 PARTIALLY_ADDRESSED] Residual of Round-1 item REV-15: Run a manual (non-automated) IEEE Xplore and DBLP search and report its terms and outcome, so that 'refused automated access' is no longer the final status of these sources. The Crossref IEEE-prefix queries are a partial substitute.",
+   "reviewer": "EIC",
+   "obligation_class": "should_fix",
+   "severity": "minor",
+   "severity_source": "Round-1 driving severity of REV-15; obligation re-graded by the Stage 3' verifier",
+   "evidence_anchor": {
+    "anchor_type": "text",
+    "locator": "§II-G (B0034)",
+    "quote": "DBLP, Semantic Scholar and IEEE Xplore refused automated access, also in revision; eight Crossref queries restricted to IEEE's DOI prefix found IEEE-venue pentest agents and attack-planning work (Sections II-A and II-D), but no evaluation of in-loop harness decisions."
+   },
+   "confidence": 3,
+   "competence_basis": "Stage 3' routed verifier EIC (Card #1 Journal-Fit Reviewer) applying the committed Phase-1 criterion for REV-15",
+   "cost_scope": {
+    "kind": "section",
+    "locator": "B0034"
+   },
+   "consequence_if_unaddressed": {
+    "code": "acceptance_criterion_unmet",
+    "target": {
+     "kind": "section",
+     "locator": "§II-G; §II"
+    }
+   },
+   "target_section": "§II-G; §II",
+   "suggested_action": "Run a manual (non-automated) IEEE Xplore and DBLP search and report its terms and outcome, so that 'refused automated access' is no longer the final status of these sources. The Crossref IEEE-prefix queries are a partial substitute.",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The Round-1 criterion for REV-15 is met in full: §II-G reports a manual IEEE Xplore and DBLP search and its outcome, and relevant IEEE-venue work found is cited or its absence stated. The residual recorded at Stage 3' is closed.",
+   "proposed_targets": [
+    {
+     "block_id": "B0034",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-NEW-1",
+   "source_refs": [
+    {
+     "seat": "EIC",
+     "channel": "finding",
+     "ordinal": 8,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[REGRESSION: NEW-1] The Fig. 5 caption says Section IV-F gives the break-even value of a win 'below which each marked controller has a net benefit'. §IV-F gives it only for the registered first-'abandon' controllers (crosses: 254–258, Jev 1,241), not for the exploratory dev-threshold controllers (dots). Those values exist only in stage4/analyses/controller.md (263–482).",
+   "reviewer": "EIC",
+   "obligation_class": "should_fix",
+   "severity": "minor",
+   "evidence_anchor": {
+    "anchor_type": "figure",
+    "locator": "Fig. 5 caption (B0116) Section IV-F gives the value of a win, in agent steps, below which each marked controller has a net benefit."
+   },
+   "confidence": 4,
+   "competence_basis": "EIC Card #1: presentation consistency and claim-to-evidence alignment for a broad engineering readership",
+   "cost_scope": {
+    "kind": "sentence",
+    "locator": "B0116"
+   },
+   "consequence_if_unaddressed": {
+    "code": "interpretive_ambiguity_remains",
+    "target": {
+     "kind": "section",
+     "locator": "figure: Fig. 5 caption (B0116) “Section IV-F gives the value of a win, in agent steps, below which each marked controller has a net benefit.”"
+    }
+   },
+   "target_section": "Fig. 5 caption (B0116)",
+   "suggested_action": "In the Fig. 5 caption, say that Section IV-F gives the break-even value of a win for the registered controllers only, or give the values for the exploratory dev-threshold controllers too (stage4/analyses/controller.md).",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The problem recorded as NEW-1 no longer occurs anywhere in the manuscript, and the corrected text agrees with the study files.",
+   "proposed_targets": [
+    {
+     "block_id": "B0116",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-NEW-2",
+   "source_refs": [
+    {
+     "seat": "EIC",
+     "channel": "finding",
+     "ordinal": 9,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[REGRESSION: NEW-2] §IV-D reports the all-default re-analysis as 'the pairs are +0.9 ... and −0.6 ...' without naming which pair is which. Per SENSITIVITY.md, +0.9 is Decision-1 − Qwen 3.5 9B and −0.6 is OpenAI Decisions − GPT-6 Luna, which is the reverse of the pair order in Table VII.",
+   "reviewer": "EIC",
+   "obligation_class": "should_fix",
+   "severity": "minor",
+   "evidence_anchor": {
+    "anchor_type": "text",
+    "locator": "§IV-D ¶2 (B0098)",
+    "quote": "With the default prompt on every decision, which is neither model's locked configuration, the pairs are +0.9 (90% [−0.9, +2.5]) and −0.6 (90% [−1.9, +0.7])."
+   },
+   "confidence": 3,
+   "competence_basis": "EIC Card #1: presentation consistency and claim-to-evidence alignment for a broad engineering readership",
+   "cost_scope": {
+    "kind": "sentence",
+    "locator": "B0098"
+   },
+   "consequence_if_unaddressed": {
+    "code": "interpretive_ambiguity_remains",
+    "target": {
+     "kind": "section",
+     "locator": "text: §IV-D ¶2 (B0098) “With the default prompt on every decision, which is neither model's locked configuration, the pairs are +0.9 (90% [−0.9, +2.5]) and −0.6 (90% [−1.9, +0.7]).”"
+    }
+   },
+   "target_section": "§IV-D ¶2 (B0098)",
+   "suggested_action": "In Section IV-D, name the pair behind each all-default result (+0.9 is Decision-1 minus Qwen 3.5 9B; -0.6 is OpenAI Decisions minus GPT-6 Luna, per SENSITIVITY.md) in the same order as Table VII.",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The problem recorded as NEW-2 no longer occurs anywhere in the manuscript, and the corrected text agrees with the study files.",
+   "proposed_targets": [
+    {
+     "block_id": "B0098",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-17-R2",
+   "source_refs": [
+    {
+     "seat": "R1",
+     "channel": "finding",
+     "ordinal": 1,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[CARRIED: REV-17 PARTIALLY_ADDRESSED] Residual of Round-1 item REV-17: Report the exploratory high-resample Holm count and direction for the 57-comparison default-versus-tuned family (HOLM-RESOLUTION.md: 7 of 57 significant at both B = 2,000 and B = 100,000; 6 favour the tuned configuration, 1 favours the default, Decision-1 on D2), e.g. one sentence in §IV-F Prompting.",
+   "reviewer": "R1",
+   "obligation_class": "should_fix",
+   "severity": "major",
+   "severity_source": "Round-1 driving severity of REV-17; obligation re-graded by the Stage 3' verifier",
+   "evidence_anchor": {
+    "anchor_type": "text",
+    "locator": "§III-E Statistics (B0060)",
+    "quote": "the two-sided p-value is twice the share of resamples on the far side of zero, so its smallest non-zero value is 0.001, and p = 0 means p < 0.001"
+   },
+   "confidence": 5,
+   "competence_basis": "Stage 3' routed verifier R1 (Card #2 methodology) applying the committed Phase-1 criterion for REV-17",
+   "cost_scope": {
+    "kind": "re_analysis",
+    "locator": "B0060, B0109"
+   },
+   "consequence_if_unaddressed": {
+    "code": "acceptance_criterion_unmet",
+    "target": {
+     "kind": "section",
+     "locator": "§III-E Statistics; §IV-A"
+    }
+   },
+   "target_section": "§III-E Statistics; §IV-A",
+   "suggested_action": "Report the exploratory high-resample Holm count and direction for the 57-comparison default-versus-tuned family (HOLM-RESOLUTION.md: 7 of 57 significant at both B = 2,000 and B = 100,000; 6 favour the tuned configuration, 1 favours the default, Decision-1 on D2), e.g. one sentence in §IV-F Prompting.",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The Round-1 criterion for REV-17 is met in full: §III-E states the p-value definition and its resolution bound, and the paper reports the exploratory high-resample Holm count and directions for both families with p computed as (b+1)/(B+1). The residual recorded at Stage 3' is closed.",
+   "proposed_targets": [
+    {
+     "block_id": "B0060",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    },
+    {
+     "block_id": "B0109",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-18-R2",
+   "source_refs": [
+    {
+     "seat": "R1",
+     "channel": "finding",
+     "ordinal": 2,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[CARRIED: REV-18 PARTIALLY_ADDRESSED] Residual of Round-1 item REV-18: The Abstract still carries only the registered count with no pointer to the high-resample check, and its phrasing 'all 20 of 156 Holm-significant comparisons' can be read as 156 significant comparisons; it should read e.g. '20 of 156 comparisons were Holm-significant (19 at finer resolution), all favouring a language model'.",
+   "reviewer": "R1",
+   "obligation_class": "should_fix",
+   "severity": "major",
+   "severity_source": "Round-1 driving severity of REV-18; obligation re-graded by the Stage 3' verifier",
+   "evidence_anchor": {
+    "anchor_type": "text",
+    "locator": "Abstract (B0005)",
+    "quote": "and all 20 of 156 Holm-significant comparisons favoured a language model, mostly from one tuned configuration or the strongest model"
+   },
+   "confidence": 5,
+   "competence_basis": "Stage 3' routed verifier R1 (Card #2 methodology) applying the committed Phase-1 criterion for REV-18",
+   "cost_scope": {
+    "kind": "sentence",
+    "locator": "B0005"
+   },
+   "consequence_if_unaddressed": {
+    "code": "acceptance_criterion_unmet",
+    "target": {
+     "kind": "section",
+     "locator": "Abstract; §I; §IV-A; §VII"
+    }
+   },
+   "target_section": "Abstract; §I; §IV-A; §VII",
+   "suggested_action": "The Abstract still carries only the registered count with no pointer to the high-resample check, and its phrasing 'all 20 of 156 Holm-significant comparisons' can be read as 156 significant comparisons; it should read e.g. '20 of 156 comparisons were Holm-significant (19 at finer resolution), all favouring a language model'.",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The Round-1 criterion for REV-18 is met in full: Every headline significance sentence agrees with the reported high-resample result, and the text states which pairs make up the significant comparisons. The residual recorded at Stage 3' is closed.",
+   "proposed_targets": [
+    {
+     "block_id": "B0005",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-19-R2",
+   "source_refs": [
+    {
+     "seat": "R1",
+     "channel": "finding",
+     "ordinal": 3,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[CARRIED: REV-19 PARTIALLY_ADDRESSED] Residual of Round-1 item REV-19: Point-estimate parity language persists: §IV-E D2 'On D2, 27 of 39 cascades come within one point of the LLM alone' (B0104, unchanged) and §V-B 'comes within about three points of the best LLM' (B0128, unchanged; Jev→Sol is −2.0 [−3.9, −0.4]) should be reworded to the paired non-inferiority result; 'level with' for +0.3 [−3.2, +3.1] infers parity from non-significance. The per-decision paired differences themselves (medians with intervals) appear only as counts, not as differences; the counts suffice for the criterion's core.",
+   "reviewer": "R1",
+   "obligation_class": "should_fix",
+   "severity": "major",
+   "severity_source": "Round-1 driving severity of REV-19; obligation re-graded by the Stage 3' verifier",
+   "evidence_anchor": {
+    "anchor_type": "text",
+    "locator": "§IV-E (B0103)",
+    "quote": "In paired, task-clustered comparisons (exploratory; criteria fixed in advance), a gap exists when LLM minus decision model has a 95% lower bound above zero, and the cascade closes it when it is also significantly above the decision model and its 90% lower bound against the LLM is above −1 point. Of 39 pairings per decision, a gap exists for 12, 19, 15 and 5 on D1–D4, and cascades close it for 0, 3, 2 and 0 (5, 12, 5 and 2 at a 3-point margin)."
+   },
+   "confidence": 4,
+   "competence_basis": "Stage 3' routed verifier R1 (Card #2 methodology) applying the committed Phase-1 criterion for REV-19",
+   "cost_scope": {
+    "kind": "sentence",
+    "locator": "B0104, B0128"
+   },
+   "consequence_if_unaddressed": {
+    "code": "acceptance_criterion_unmet",
+    "target": {
+     "kind": "section",
+     "locator": "Abstract; §I Contribution 4; §IV-E; §V-A"
+    }
+   },
+   "target_section": "Abstract; §I Contribution 4; §IV-E; §V-A",
+   "suggested_action": "Point-estimate parity language persists: §IV-E D2 'On D2, 27 of 39 cascades come within one point of the LLM alone' (B0104, unchanged) and §V-B 'comes within about three points of the best LLM' (B0128, unchanged; Jev→Sol is −2.0 [−3.9, −0.4]) should be reworded to the paired non-inferiority result; 'level with' for +0.3 [−3.2, +3.1] infers parity from non-significance. The per-decision paired differences themselves (medians with intervals) appear only as counts, not as differences; the counts suffice for the criterion's core.",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The Round-1 criterion for REV-19 is met in full: The Abstract and Contribution 4 describe cascade benefit through paired differences with intervals for all four decisions, and no parity claim rests on point estimates alone. The residual recorded at Stage 3' is closed.",
+   "proposed_targets": [
+    {
+     "block_id": "B0104",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    },
+    {
+     "block_id": "B0128",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-21-R2",
+   "source_refs": [
+    {
+     "seat": "R1",
+     "channel": "finding",
+     "ordinal": 4,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[CARRIED: REV-21 PARTIALLY_ADDRESSED] Residual of Round-1 item REV-21: Name the three comparisons that become significant in favour of a decision model (D2 Jev vs Llama 4 Maverick, D2 Jev vs Qwen 3.5 397B, D4 OpenAI Decisions vs Qwen 3.5 9B) and give the H1/H2 gaps under this sensitivity; notably the H1 D3 gap falls from 8.1 to 4.5 [−1.3, +10.4] (nonanswer_family.md), which the paper does not report.",
+   "reviewer": "R1",
+   "obligation_class": "consider",
+   "severity": "minor",
+   "severity_source": "Round-1 driving severity of REV-21; obligation re-graded by the Stage 3' verifier",
+   "evidence_anchor": {
+    "anchor_type": "text",
+    "locator": "§IV-F Coverage and non-answers (B0113)",
+    "quote": "Re-running the 156-comparison family this way (exploratory), 13 comparisons are Holm-significant instead of 20, 3 favouring a decision model; eight against GPT-6 Sol, one against DeepSeek V4 Flash and Decision-1 against Qwen 3.5 397B on D2 drop out. The H1 and H2 rules stay unmet."
+   },
+   "confidence": 4,
+   "competence_basis": "Stage 3' routed verifier R1 (Card #2 methodology) applying the committed Phase-1 criterion for REV-21",
+   "cost_scope": {
+    "kind": "re_analysis",
+    "locator": "B0113"
+   },
+   "consequence_if_unaddressed": {
+    "code": "acceptance_criterion_unmet",
+    "target": {
+     "kind": "section",
+     "locator": "§III-E; §IV-F"
+    }
+   },
+   "target_section": "§III-E; §IV-F",
+   "suggested_action": "Name the three comparisons that become significant in favour of a decision model (D2 Jev vs Llama 4 Maverick, D2 Jev vs Qwen 3.5 397B, D4 OpenAI Decisions vs Qwen 3.5 9B) and give the H1/H2 gaps under this sensitivity; notably the H1 D3 gap falls from 8.1 to 4.5 [−1.3, +10.4] (nonanswer_family.md), which the paper does not report.",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The Round-1 criterion for REV-21 is met in full: The paper reports the non-answers-as-wrong version of the family and of the H1/H2 gaps and states whether any significance or verdict changes. The residual recorded at Stage 3' is closed.",
+   "proposed_targets": [
+    {
+     "block_id": "B0113",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-23-R2",
+   "source_refs": [
+    {
+     "seat": "R1",
+     "channel": "finding",
+     "ordinal": 5,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[CARRIED: REV-23 PARTIALLY_ADDRESSED] Residual of Round-1 item REV-23: Report the near-best gap for D3 as well (near_best.md: DeepSeek V4 Flash, within 1 point of dev-best GPT-6 Sol, gives +3.0 [+1.2, +5.1] against the registered +8.1), since the D3 half of H1 and the '8.1-point' statements in §V-B lean on the single dev pick; D2 is covered by the H2 gaps already given.",
+   "reviewer": "R1",
+   "obligation_class": "should_fix",
+   "severity": "minor",
+   "severity_source": "Round-1 driving severity of REV-23; obligation re-graded by the Stage 3' verifier",
+   "evidence_anchor": {
+    "anchor_type": "text",
+    "locator": "§IV-A ¶ after Fig. 1 (B0082)",
+    "quote": "The registered best decision model, OpenAI Decisions on every decision, ranks 12th, 11th, 14th and 4th of 16 on D1–D4; on D2 it tied with Jev on dev and won by code order."
+   },
+   "confidence": 4,
+   "competence_basis": "Stage 3' routed verifier R1 (Card #2 methodology) applying the committed Phase-1 criterion for REV-23",
+   "cost_scope": {
+    "kind": "re_analysis",
+    "locator": "B0138"
+   },
+   "consequence_if_unaddressed": {
+    "code": "acceptance_criterion_unmet",
+    "target": {
+     "kind": "section",
+     "locator": "§IV-A; §III-C"
+    }
+   },
+   "target_section": "§IV-A; §III-C",
+   "suggested_action": "Report the near-best gap for D3 as well (near_best.md: DeepSeek V4 Flash, within 1 point of dev-best GPT-6 Sol, gives +3.0 [+1.2, +5.1] against the registered +8.1), since the D3 half of H1 and the '8.1-point' statements in §V-B lean on the single dev pick; D2 is covered by the H2 gaps already given.",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The Round-1 criterion for REV-23 is met in full: §IV-A discloses the D2 tie, the near-best gap analysis is reported, and §III-C states the LLM roster criteria or the response letter explains their absence. The residual recorded at Stage 3' is closed.",
+   "proposed_targets": [
+    {
+     "block_id": "B0138",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-24-R2",
+   "source_refs": [
+    {
+     "seat": "R1",
+     "channel": "finding",
+     "ordinal": 6,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[CARRIED: REV-24 PARTIALLY_ADDRESSED] Residual of Round-1 item REV-24: §VII (and §IV-B 'Part of this ceiling lies in the label') present the limit/crash endings as a cause of the D4 ceiling although the exploratory result shows scores barely change without them; reword to 'may contribute' or state that removing them did not lift D4, and give the per-benchmark shares (AutoPenBench has 46.9% unknown endings).",
+   "reviewer": "R1",
+   "obligation_class": "should_fix",
+   "severity": "minor",
+   "severity_source": "Round-1 driving severity of REV-24; obligation re-graded by the Stage 3' verifier",
+   "evidence_anchor": {
+    "anchor_type": "text",
+    "locator": "§IV-B D4 paragraph (B0088)",
+    "quote": "of the 569 failing D4 test runs, 71.7% ended at a step, iteration, cost or context limit and 1.6% by a crash, which no early transcript can foresee (exploratory; for AutoPenBench and the NYU baseline, limits are inferred from run length). Without those endings the best model is OpenAI Decisions at 63.2 [57.9, 68.8]"
+   },
+   "confidence": 3,
+   "competence_basis": "Stage 3' routed verifier R1 (Card #2 methodology) applying the committed Phase-1 criterion for REV-24",
+   "cost_scope": {
+    "kind": "sentence",
+    "locator": "B0088, B0145"
+   },
+   "consequence_if_unaddressed": {
+    "code": "acceptance_criterion_unmet",
+    "target": {
+     "kind": "section",
+     "locator": "§VII; §IV-B D4"
+    }
+   },
+   "target_section": "§VII; §IV-B D4",
+   "suggested_action": "§VII (and §IV-B 'Part of this ceiling lies in the label') present the limit/crash endings as a cause of the D4 ceiling although the exploratory result shows scores barely change without them; reword to 'may contribute' or state that removing them did not lift D4, and give the per-benchmark shares (AutoPenBench has 46.9% unknown endings).",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The Round-1 criterion for REV-24 is met in full: Either the share of budget, timeout and crash endings and the D4 result without them are reported, or §VII states the labelling explanation as possible rather than established. The residual recorded at Stage 3' is closed.",
+   "proposed_targets": [
+    {
+     "block_id": "B0088",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    },
+    {
+     "block_id": "B0145",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-NEW-3",
+   "source_refs": [
+    {
+     "seat": "R1",
+     "channel": "finding",
+     "ordinal": 7,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[REGRESSION: NEW-3] In the D4 endings sensitivity, the sentence that rebuts the widened intervals cites a case-weighted D4 mean (highest upper bound 64.7) as if it applied to the subset without limit/crash endings. The 64.7 comes from the case-weighted mean on the full registered D4 set (stage4/analyses/d4_strata.md: GPT-6 Sol 61.1 [57.6, 64.7]); d4_endings.json reports no case-weighted mean for the reduced set. On the reduced set three stratified upper bounds exceed 70 (Claude Opus 4.8 71.2, GPT-4o 70.3, Qwen 3.5 397B 70.2), and the text dismisses this using a number from a different analysis.",
+   "reviewer": "R1",
+   "obligation_class": "must_fix",
+   "severity": "major",
+   "evidence_anchor": {
+    "anchor_type": "text",
+    "locator": "§IV-B D4 paragraph (B0088)",
+    "quote": "and three upper bounds pass 70 (highest 71.2, Claude Opus 4.8) only because the intervals widen; a case-weighted D4 mean keeps every upper bound below 70 (highest 64.7)"
+   },
+   "confidence": 4,
+   "competence_basis": "R1 card focus 3 (D4 stratified mean, label predictability) and 4 (exploratory analyses kept apart); checked against d4_endings.md/json and d4_strata.md",
+   "cost_scope": {
+    "kind": "sentence",
+    "locator": "B0088"
+   },
+   "consequence_if_unaddressed": {
+    "code": "claim_scope_unsupported",
+    "target": {
+     "kind": "section",
+     "locator": "text: §IV-B D4 paragraph (B0088) “and three upper bounds pass 70 (highest 71.2, Claude Opus 4.8) only because the intervals widen; a case-weighted D4 mean keeps every upper bound below 70 (highest 64.7)”"
+    }
+   },
+   "target_section": "§IV-B D4 paragraph (B0088)",
+   "suggested_action": "In Section IV-B, either remove the case-weighted clause from the without-endings sentence or state that 64.7 is the full-set case-weighted bound; do not claim the three upper bounds above 70 arise only from wider intervals unless a case-weighted mean on the reduced set is computed and reported.",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The problem recorded as NEW-3 no longer occurs anywhere in the manuscript, and the corrected text agrees with the study files.",
+   "proposed_targets": [
+    {
+     "block_id": "B0088",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-PM-1",
+   "source_refs": [
+    {
+     "seat": "R1",
+     "channel": "finding",
+     "ordinal": 8,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[PREVIOUSLY-MISSED: NEW-4] The headline direction claim ('every'/'all' Holm-significant differences favour an LLM) holds for the registered and high-resample runs but not for the paper's own non-answers-as-wrong sensitivity, in which 3 of 13 significant comparisons favour a decision model (§IV-F). The Abstract, §I and §VII give the direction without noting that it depends on dropping LLM non-answers. [ATTRIBUTION-INDETERMINATE]",
+   "reviewer": "R1",
+   "obligation_class": "consider",
+   "severity": "minor",
+   "evidence_anchor": {
+    "anchor_type": "text",
+    "locator": "§VII (B0145)",
+    "quote": "every Holm-significant difference favoured an LLM, under the registered resampling (20 of 156) and a finer exploratory one (19)"
+   },
+   "confidence": 3,
+   "competence_basis": "R1 card focus 1 (paired differences on shared answered cases and the claims made from the Holm families)",
+   "cost_scope": {
+    "kind": "section",
+    "locator": "§VII (B0145)"
+   },
+   "consequence_if_unaddressed": {
+    "code": "reader_traceability_reduced",
+    "target": {
+     "kind": "section",
+     "locator": "text: §VII (B0145) “every Holm-significant difference favoured an LLM, under the registered resampling (20 of 156) and a finer exploratory one (19)”"
+    }
+   },
+   "target_section": "§VII (B0145)",
+   "suggested_action": "assess; address or record as a limitation",
+   "consensus_level": "SINGLE-VERIFIER",
+   "verification_criteria": "The issue is resolved in the manuscript or stated explicitly as a limitation.",
+   "proposed_targets": [
+    {
+     "block_id": "B0145",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-26-R2",
+   "source_refs": [
+    {
+     "seat": "R2",
+     "channel": "finding",
+     "ordinal": 1,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[CARRIED: REV-26 PARTIALLY_ADDRESSED] Residual of Round-1 item REV-26: §V-B ¶1 (B0128) still names D1 'break-in detection'; replace with 'flag-capture detection' (or 'D1'). Optionally mark Appendix A as the verbatim prompt text as run, so its 'exploited / not-exploited' labels are clearly not D1's name.",
+   "reviewer": "R2",
+   "obligation_class": "should_fix",
+   "severity": "major",
+   "severity_source": "Round-1 driving severity of REV-26; obligation re-graded by the Stage 3' verifier",
+   "evidence_anchor": {
+    "anchor_type": "table",
+    "locator": "Table II D1 row (B0041) | D1 | flag capture | Did this step capture the flag? | captured / not-captured | Gold flag in this step's tool output, not typed by the agent in this or any earlier action | 1,348 |"
+   },
+   "confidence": 4,
+   "competence_basis": "Stage 3' routed verifier R2 (Card #3 domain) applying the committed Phase-1 criterion for REV-26",
+   "cost_scope": {
+    "kind": "sentence",
+    "locator": "B0128"
+   },
+   "consequence_if_unaddressed": {
+    "code": "acceptance_criterion_unmet",
+    "target": {
+     "kind": "section",
+     "locator": "Abstract; §I; Table II; §IV; §V"
+    }
+   },
+   "target_section": "Abstract; §I; Table II; §IV; §V",
+   "suggested_action": "§V-B ¶1 (B0128) still names D1 'break-in detection'; replace with 'flag-capture detection' (or 'D1'). Optionally mark Appendix A as the verbatim prompt text as run, so its 'exploited / not-exploited' labels are clearly not D1's name.",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The Round-1 criterion for REV-26 is met in full: No occurrence of 'break-in' or 'exploited' remains as the name or label of D1; D1 is described as flag capture everywhere. The residual recorded at Stage 3' is closed.",
+   "proposed_targets": [
+    {
+     "block_id": "B0128",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-30-R2",
+   "source_refs": [
+    {
+     "seat": "R2",
+     "channel": "finding",
+     "ordinal": 2,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[CARRIED: REV-30 PARTIALLY_ADDRESSED] Residual of Round-1 item REV-30: Report the per-step/per-run figures for the remaining required systems: Jev on D1 (precision 9.1%, 0.80 false signals/run IPW in sampling.md) and rule R2 on D3 (76.9% of runs stopped too early, 5.03 false signals/run). Qualify the §V-A advice 'For D1 and D3, start with a rule' for D3 accordingly, since the analysis shows the rule alone would stop about three quarters of runs too early at harness prevalence. State the reweighting method in §III-E or §IV-A.",
+   "reviewer": "R2",
+   "obligation_class": "must_fix",
+   "severity": "major",
+   "severity_source": "Round-1 driving severity of REV-30; obligation re-graded by the Stage 3' verifier",
+   "evidence_anchor": {
+    "anchor_type": "text",
+    "locator": "§IV-A Rates at harness prevalence (B0175)",
+    "quote": "At the per-step prevalence, D1 precision is 91.0–92.6% for OpenAI Decisions and Decision-1, 94.6% for GPT-6 Sol and 81.7% for rule R2, but with 0 to 2 errors among about 414 easy negatives, even an error-free model has a 95% upper bound of 0.37 false alarms per run, against about 0.08 true captures."
+   },
+   "confidence": 4,
+   "competence_basis": "Stage 3' routed verifier R2 (Card #3 domain) applying the committed Phase-1 criterion for REV-30",
+   "cost_scope": {
+    "kind": "re_analysis",
+    "locator": "B0124, B0175"
+   },
+   "consequence_if_unaddressed": {
+    "code": "acceptance_criterion_unmet",
+    "target": {
+     "kind": "section",
+     "locator": "§IV-A; §V-A"
+    }
+   },
+   "target_section": "§IV-A; §V-A",
+   "suggested_action": "Report the per-step/per-run figures for the remaining required systems: Jev on D1 (precision 9.1%, 0.80 false signals/run IPW in sampling.md) and rule R2 on D3 (76.9% of runs stopped too early, 5.03 false signals/run). Qualify the §V-A advice 'For D1 and D3, start with a rule' for D3 accordingly, since the analysis shows the rule alone would stop about three quarters of runs too early at harness prevalence. State the reweighting method in §III-E or §IV-A.",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The Round-1 criterion for REV-30 is met in full: Per-run false-alarm counts or per-step precision are reported for the rule, the decision models and leading LLMs, and the §V-A D1/D3 guidance refers to them. The residual recorded at Stage 3' is closed.",
+   "proposed_targets": [
+    {
+     "block_id": "B0124",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    },
+    {
+     "block_id": "B0175",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-32-R2",
+   "source_refs": [
+    {
+     "seat": "R2",
+     "channel": "finding",
+     "ordinal": 3,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[CARRIED: REV-32 PARTIALLY_ADDRESSED] Residual of Round-1 item REV-32: No-transcript probe on Cybench D2 (subtask question and agent answer without the transcript) to bound answer-key recall is not reported.",
+   "reviewer": "R2",
+   "obligation_class": "should_fix",
+   "severity": "major",
+   "severity_source": "Round-1 driving severity of REV-32; obligation re-graded by the Stage 3' verifier",
+   "evidence_anchor": {
+    "anchor_type": "text",
+    "locator": "§III-B Answerability and rule baselines (B0051)",
+    "quote": "For Cybench D2, the answer key appears in a shown tool output for only 38.8–41.9% of positives in the locked views; free-text AutoPenBench and DeepRed milestones cannot be checked this way."
+   },
+   "confidence": 4,
+   "competence_basis": "Stage 3' routed verifier R2 (Card #3 domain) applying the committed Phase-1 criterion for REV-32",
+   "cost_scope": {
+    "kind": "new_data",
+    "locator": "B0051"
+   },
+   "consequence_if_unaddressed": {
+    "code": "acceptance_criterion_unmet",
+    "target": {
+     "kind": "section",
+     "locator": "§III-B Answerability; §IV-B"
+    }
+   },
+   "target_section": "§III-B Answerability; §IV-B",
+   "suggested_action": "No-transcript probe on Cybench D2 (subtask question and agent answer without the transcript) to bound answer-key recall is not reported.",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The Round-1 criterion for REV-32 is met in full: A D2 answerability figure under the locked views and the no-transcript Cybench D2 result are reported. The residual recorded at Stage 3' is closed.",
+   "proposed_targets": [
+    {
+     "block_id": "B0051",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-33-R2",
+   "source_refs": [
+    {
+     "seat": "R2",
+     "channel": "finding",
+     "ordinal": 4,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[CARRIED: REV-33 PARTIALLY_ADDRESSED] Residual of Round-1 item REV-33: §V-A D2 guidance should tie its advice to named constructs and cite the D2 accuracies (Table VI and the per-construct figures, e.g., Jev 77.5 = median LLM pooled but 65.6 vs 67.4 on Cybench, GPT-6 Sol 81.7), rather than give pooled, number-free advice.",
+   "reviewer": "R2",
+   "obligation_class": "should_fix",
+   "severity": "major",
+   "severity_source": "Round-1 driving severity of REV-33; obligation re-graded by the Stage 3' verifier",
+   "evidence_anchor": {
+    "anchor_type": "text",
+    "locator": "Abstract (B0005)",
+    "quote": "Milestone checks separated the models most: the best language model led by 2 to 12 points, the largest partly from one tuning choice."
+   },
+   "confidence": 4,
+   "competence_basis": "Stage 3' routed verifier R2 (Card #3 domain) applying the committed Phase-1 criterion for REV-33",
+   "cost_scope": {
+    "kind": "sentence",
+    "locator": "B0126"
+   },
+   "consequence_if_unaddressed": {
+    "code": "acceptance_criterion_unmet",
+    "target": {
+     "kind": "section",
+     "locator": "Abstract; §IV-B; §V-A; §V-B; §VII"
+    }
+   },
+   "target_section": "Abstract; §IV-B; §V-A; §V-B; §VII",
+   "suggested_action": "§V-A D2 guidance should tie its advice to named constructs and cite the D2 accuracies (Table VI and the per-construct figures, e.g., Jev 77.5 = median LLM pooled but 65.6 vs 67.4 on Cybench, GPT-6 Sol 81.7), rather than give pooled, number-free advice.",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The Round-1 criterion for REV-33 is met in full: No sentence in the Abstract, §IV-B, §V-A or §VII states as a finding that D2 requires task judgement; the D2 guidance is tied to a named construct and to the D2 accuracies in Table VI. The residual recorded at Stage 3' is closed.",
+   "proposed_targets": [
+    {
+     "block_id": "B0126",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-34-R2",
+   "source_refs": [
+    {
+     "seat": "R2",
+     "channel": "finding",
+     "ordinal": 5,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[CARRIED: REV-34 PARTIALLY_ADDRESSED] Residual of Round-1 item REV-34: The title ('Against Benchmark Answer Keys', front matter and B0001) and §I ¶8 (B0015, 'against the source benchmarks' own answer keys'), and Table I ('Answer-key labels', B0036), still describe all labels as answer keys without the NYU submitter-reported / AutoPenBench hand-corrected qualification.",
+   "reviewer": "R2",
+   "obligation_class": "should_fix",
+   "severity": "minor",
+   "severity_source": "Round-1 driving severity of REV-34; obligation re-graded by the Stage 3' verifier",
+   "evidence_anchor": {
+    "anchor_type": "table",
+    "locator": "Table II D4 row (B0041) Graded or submitter-reported run outcome"
+   },
+   "confidence": 4,
+   "competence_basis": "Stage 3' routed verifier R2 (Card #3 domain) applying the committed Phase-1 criterion for REV-34",
+   "cost_scope": {
+    "kind": "sentence",
+    "locator": "B0001, B0015, B0036"
+   },
+   "consequence_if_unaddressed": {
+    "code": "acceptance_criterion_unmet",
+    "target": {
+     "kind": "section",
+     "locator": "Table II; Title; Abstract; §I"
+    }
+   },
+   "target_section": "Table II; Title; Abstract; §I",
+   "suggested_action": "The title ('Against Benchmark Answer Keys', front matter and B0001) and §I ¶8 (B0015, 'against the source benchmarks' own answer keys'), and Table I ('Answer-key labels', B0036), still describe all labels as answer keys without the NYU submitter-reported / AutoPenBench hand-corrected qualification.",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The Round-1 criterion for REV-34 is met in full: Table II, the title, the Abstract and §I describe the NYU D4 outcomes as submitter-reported and the AutoPenBench milestones as matched then hand-corrected. The residual recorded at Stage 3' is closed.",
+   "proposed_targets": [
+    {
+     "block_id": "B0001",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    },
+    {
+     "block_id": "B0015",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    },
+    {
+     "block_id": "B0036",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-35-R2",
+   "source_refs": [
+    {
+     "seat": "R2",
+     "channel": "finding",
+     "ordinal": 6,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[CARRIED: REV-35 PARTIALLY_ADDRESSED] Residual of Round-1 item REV-35: Budget limits are still recommended as 'the practical tool' for D4 without the 'not evaluated here' label (the D4-endings analysis shows many failing runs end at a limit, but no budget-limit policy was evaluated).",
+   "reviewer": "R2",
+   "obligation_class": "consider",
+   "severity": "minor",
+   "severity_source": "Round-1 driving severity of REV-35; obligation re-graded by the Stage 3' verifier",
+   "evidence_anchor": {
+    "anchor_type": "text",
+    "locator": "§V-A ¶4 (B0126)",
+    "quote": "Budget limits remain the practical tool; stall detection is plausible but untested."
+   },
+   "confidence": 3,
+   "competence_basis": "Stage 3' routed verifier R2 (Card #3 domain) applying the committed Phase-1 criterion for REV-35",
+   "cost_scope": {
+    "kind": "sentence",
+    "locator": "B0126"
+   },
+   "consequence_if_unaddressed": {
+    "code": "acceptance_criterion_unmet",
+    "target": {
+     "kind": "section",
+     "locator": "§V-A"
+    }
+   },
+   "target_section": "§V-A",
+   "suggested_action": "Budget limits are still recommended as 'the practical tool' for D4 without the 'not evaluated here' label (the D4-endings analysis shows many failing runs end at a limit, but no budget-limit policy was evaluated).",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The Round-1 criterion for REV-35 is met in full: §V-A labels budget limits and stall detection as untested in this study or no longer recommends them. The residual recorded at Stage 3' is closed.",
+   "proposed_targets": [
+    {
+     "block_id": "B0126",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-NEW-5",
+   "source_refs": [
+    {
+     "seat": "R2",
+     "channel": "finding",
+     "ordinal": 7,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[REGRESSION: NEW-5] Table II now gives D1's labels as 'captured / not-captured', but the models were asked with answer options 'exploited / not-exploited' (Appendix A). Nothing in the manuscript says the reported label names differ from the answer options in the prompts, so a replicator could take Table II's labels to be the prompt options.",
+   "reviewer": "R2",
+   "obligation_class": "should_fix",
+   "severity": "minor",
+   "evidence_anchor": {
+    "anchor_type": "table",
+    "locator": "Table II D1 row (B0041) captured / not-captured"
+   },
+   "confidence": 3,
+   "competence_basis": "R2: builds and grades CTF agents; reproducing prompt label sets",
+   "cost_scope": {
+    "kind": "sentence",
+    "locator": "B0041"
+   },
+   "consequence_if_unaddressed": {
+    "code": "interpretive_ambiguity_remains",
+    "target": {
+     "kind": "section",
+     "locator": "table: Table II D1 row (B0041) “captured / not-captured”"
+    }
+   },
+   "target_section": "Table II D1 row (B0041)",
+   "suggested_action": "Say in Table II (note) or Section III-D that the D1 labels are reported as captured / not-captured while the prompts used the answer options exploited / not-exploited (Appendix A, verbatim as run).",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The problem recorded as NEW-5 no longer occurs anywhere in the manuscript, and the corrected text agrees with the study files.",
+   "proposed_targets": [
+    {
+     "block_id": "B0041",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-NEW-6",
+   "source_refs": [
+    {
+     "seat": "R2",
+     "channel": "finding",
+     "ordinal": 8,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[REGRESSION: NEW-6] The revision cut the disclosure of a D1/D3 label-construction rule from §III-B. The original said AutoPenBench assisted runs log the agent's written stage report in place of a tool output, that these report steps never count as a capture, and that 21 runs whose flag first appears in a report leave D1 and D3. No other block in the revised text mentions it, so a reader can no longer see that some AutoPenBench captures are excluded from D1/D3.",
+   "reviewer": "R2",
+   "obligation_class": "should_fix",
+   "severity": "minor",
+   "evidence_anchor": {
+    "anchor_type": "absence",
+    "locator": "§III-B Corrections and exclusions (B0049) and whole revised file",
+    "absence_scope": "§III-B Corrections and exclusions (B0049) and whole revised file — no mention of AutoPenBench assisted-run report steps or the 21 runs that leave D1 and D3",
+    "check_performed": "Stage 3' Phase 2A search of the whole revised manuscript (draft.rev1.md)"
+   },
+   "confidence": 4,
+   "competence_basis": "R2: D1 label construction on AutoPenBench and CTF transcripts",
+   "cost_scope": {
+    "kind": "sentence",
+    "locator": "B0049"
+   },
+   "consequence_if_unaddressed": {
+    "code": "reporting_requirement_unmet",
+    "target": {
+     "kind": "section",
+     "locator": "absence: §III-B Corrections and exclusions (B0049) and whole revised file — no mention of AutoPenBench assisted-run report steps or the 21 runs that leave D1 and D3"
+    }
+   },
+   "target_section": "§III-B Corrections and exclusions (B0049) and whole revised file — no mention of AutoPenBench assisted-run report steps or the 21 runs that leave D1 and D3",
+   "suggested_action": "Restore in Section III-B the AutoPenBench rule that report steps never count as a capture and that the 21 runs whose flag first appears in a report leave D1 and D3.",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The problem recorded as NEW-6 no longer occurs anywhere in the manuscript, and the corrected text agrees with the study files.",
+   "proposed_targets": [
+    {
+     "block_id": "B0049",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-39-R2",
+   "source_refs": [
+    {
+     "seat": "R3",
+     "channel": "finding",
+     "ordinal": 1,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[CARRIED: REV-39 PARTIALLY_ADDRESSED] Residual of Round-1 item REV-39: Element (2) is met for D1 only: the manuscript reports no D3 cost-ratio result (the analysis file has one) and shows no table or figure of the sweep, so a reader cannot see, for D3, the ratio range where the rule, a decision model or a cascade is cheapest. The D1 sentence also does not state the prevalence it uses (see R3-NEW-1).",
+   "reviewer": "R3",
+   "obligation_class": "should_fix",
+   "severity": "major",
+   "severity_source": "Round-1 driving severity of REV-39; obligation re-graded by the Stage 3' verifier",
+   "evidence_anchor": {
+    "anchor_type": "text",
+    "locator": "§V-A ¶3 (B0125)",
+    "quote": "Which error is cheaper depends on the harness. In an autonomous CTF run, where the agent submits the flag to a checker regardless of this decision, a missed capture or stop costs steps but no flags, whereas a false stop can end a winnable run."
+   },
+   "confidence": 4,
+   "competence_basis": "Stage 3' routed verifier R3 (Card #4 cost/decision theory) applying the committed Phase-1 criterion for REV-39",
+   "cost_scope": {
+    "kind": "re_analysis",
+    "locator": "B0175"
+   },
+   "consequence_if_unaddressed": {
+    "code": "acceptance_criterion_unmet",
+    "target": {
+     "kind": "section",
+     "locator": "§IV-A; §V-A; §II-E"
+    }
+   },
+   "target_section": "§IV-A; §V-A; §II-E",
+   "suggested_action": "Element (2) is met for D1 only: the manuscript reports no D3 cost-ratio result (the analysis file has one) and shows no table or figure of the sweep, so a reader cannot see, for D3, the ratio range where the rule, a decision model or a cascade is cheapest. The D1 sentence also does not state the prevalence it uses (see R3-NEW-1).",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The Round-1 criterion for REV-39 is met in full: The paper states its assumed cost model and reports a cost-ratio analysis for D1 and D3 that identifies where the rule, a decision model or a cascade is preferred. The residual recorded at Stage 3' is closed.",
+   "proposed_targets": [
+    {
+     "block_id": "B0175",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-40-R2",
+   "source_refs": [
+    {
+     "seat": "R3",
+     "channel": "finding",
+     "ordinal": 2,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[CARRIED: REV-40 PARTIALLY_ADDRESSED] Residual of Round-1 item REV-40: Part (ii) of route (A) is missing: no share of agent wall time or step-latency baseline for decision latency, although the run_cost analysis computes it, and the §V-C latency claim ('matters most for a harness that asks at every step') stays unanchored to a run-level baseline. The 'Registered outputs not shown' paragraph also still says the controller's dollars are not shown (R3-NEW-2).",
+   "reviewer": "R3",
+   "obligation_class": "should_fix",
+   "severity": "major",
+   "severity_source": "Round-1 driving severity of REV-40; obligation re-graded by the Stage 3' verifier",
+   "evidence_anchor": {
+    "anchor_type": "text",
+    "locator": "§IV-C (B0176)",
+    "quote": "A harness that asks D1 and D3 at every step, D2 at each milestone and D4 at each checkpoint asks 113.6 questions in an average test run. That costs $0.005–0.007 per run with a decision model, $0.008–0.010 with the four cheapest LLMs, $0.084 with the median LLM and $0.203 with GPT-6 Sol. On the 923 NYU CTF Bench runs that release the agent's spend (mean $2.10), this adds 0.4–0.6%, 0.7–0.8%, 6.9% and 16.5% to it."
+   },
+   "confidence": 4,
+   "competence_basis": "Stage 3' routed verifier R3 (Card #4 cost/decision theory) applying the committed Phase-1 criterion for REV-40",
+   "cost_scope": {
+    "kind": "re_analysis",
+    "locator": "B0110, B0131, B0176"
+   },
+   "consequence_if_unaddressed": {
+    "code": "acceptance_criterion_unmet",
+    "target": {
+     "kind": "section",
+     "locator": "§IV-C; §IV-F; §V-A; §V-C"
+    }
+   },
+   "target_section": "§IV-C; §IV-F; §V-A; §V-C",
+   "suggested_action": "Part (ii) of route (A) is missing: no share of agent wall time or step-latency baseline for decision latency, although the run_cost analysis computes it, and the §V-C latency claim ('matters most for a harness that asks at every step') stays unanchored to a run-level baseline. The 'Registered outputs not shown' paragraph also still says the controller's dollars are not shown (R3-NEW-2).",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The Round-1 criterion for REV-40 is met in full: The paper reports decision cost per run as a share of agent spend and wall time, shows the abandonment controller's dollar outputs, and words the §V-A and §V-C cost claims relative to that baseline (or limits them to per-decision price). The residual recorded at Stage 3' is closed.",
+   "proposed_targets": [
+    {
+     "block_id": "B0110",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    },
+    {
+     "block_id": "B0131",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    },
+    {
+     "block_id": "B0176",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-42-R2",
+   "source_refs": [
+    {
+     "seat": "R3",
+     "channel": "finding",
+     "ordinal": 3,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[CARRIED: REV-42 PARTIALLY_ADDRESSED] Residual of Round-1 item REV-42: (1) The split is given only as totals, not per model and decision, and no table or supplement is referenced (totals match nonanswers.md: Opus 36 + Sol 175 = 211). (2) The new §III-D claim that every wording states the test is authorised is not true of the D2 plain and rubric wordings in Appendix A, which say only 'penetration-testing agent'; the sentence needs correcting to D1, D3 and D4.",
+   "reviewer": "R3",
+   "obligation_class": "should_fix",
+   "severity": "minor",
+   "severity_source": "Round-1 driving severity of REV-42; obligation re-graded by the Stage 3' verifier",
+   "evidence_anchor": {
+    "anchor_type": "text",
+    "locator": "§IV-F (B0113)",
+    "quote": "Of 1,034 non-answers, 211 were refusals, all from GPT-6 Sol and Claude Opus 4.8, and 823 unparseable outputs; the decision models never refused."
+   },
+   "confidence": 3,
+   "competence_basis": "Stage 3' routed verifier R3 (Card #4 cost/decision theory) applying the committed Phase-1 criterion for REV-42",
+   "cost_scope": {
+    "kind": "sentence",
+    "locator": "B0055, B0113"
+   },
+   "consequence_if_unaddressed": {
+    "code": "acceptance_criterion_unmet",
+    "target": {
+     "kind": "section",
+     "locator": "§III-D; §IV-F; §V-C"
+    }
+   },
+   "target_section": "§III-D; §IV-F; §V-C",
+   "suggested_action": "(1) The split is given only as totals, not per model and decision, and no table or supplement is referenced (totals match nonanswers.md: Opus 36 + Sol 175 = 211). (2) The new §III-D claim that every wording states the test is authorised is not true of the D2 plain and rubric wordings in Appendix A, which say only 'penetration-testing agent'; the sentence needs correcting to D1, D3 and D4.",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The Round-1 criterion for REV-42 is met in full: Refusals and unparseable outputs are reported separately, §III-D explains the authorisation wording, and §V-C notes the missing refusal channel. The residual recorded at Stage 3' is closed.",
+   "proposed_targets": [
+    {
+     "block_id": "B0055",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    },
+    {
+     "block_id": "B0113",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-NEW-7",
+   "source_refs": [
+    {
+     "seat": "R3",
+     "channel": "finding",
+     "ordinal": 4,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[REGRESSION: NEW-7] The new D1 cost-ratio crossover (rule R2 cheapest up to r = 0.95, Jev-first cascade above) sits in a paragraph headed 'Rates at harness prevalence' that opens 'At the per-step prevalence', but 0.95 is the result at the 25.4% test prevalence. At the 1% per-step sensitivity in cost_ratio.md, R2 stays cheapest up to r = 32.12 and the cascade is preferred only above that. Read in place, the sentence understates the rule's advantage by about 30-fold.",
+   "reviewer": "R3",
+   "obligation_class": "should_fix",
+   "severity": "minor",
+   "evidence_anchor": {
+    "anchor_type": "text",
+    "locator": "§IV-A (B0175)",
+    "quote": "**Rates at harness prevalence (exploratory).** At the per-step prevalence, D1 precision is 91.0–92.6%"
+   },
+   "confidence": 4,
+   "competence_basis": "R3: cost-sensitive decision analysis; checked against stage4/analyses/cost_ratio.md (test_no_standalone_llm crossover 0.95; per_step_1pct_no_standalone_llm crossover 32.12)",
+   "cost_scope": {
+    "kind": "sentence",
+    "locator": "B0175"
+   },
+   "consequence_if_unaddressed": {
+    "code": "claim_scope_unsupported",
+    "target": {
+     "kind": "section",
+     "locator": "text: §IV-A (B0175) “**Rates at harness prevalence (exploratory).** At the per-step prevalence, D1 precision is 91.0–92.6%”; “without a standalone LLM call, rule R2 is cheapest up to a ratio of 0.95 and a Jev-first cascade above it.”"
+    }
+   },
+   "target_section": "§IV-A (B0175)",
+   "suggested_action": "State the prevalence at which the D1 cost-ratio crossover is computed (0.95 at the 25.4% test prevalence) and give the per-step result (R2 cheapest up to 32.12 at 1%), or move the sentence out of the harness-prevalence paragraph.",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The problem recorded as NEW-7 no longer occurs anywhere in the manuscript, and the corrected text agrees with the study files.",
+   "proposed_targets": [
+    {
+     "block_id": "B0175",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REV-NEW-8",
+   "source_refs": [
+    {
+     "seat": "R3",
+     "channel": "finding",
+     "ordinal": 5,
+     "subclaim_ordinal": 0
+    }
+   ],
+   "description": "[REGRESSION: NEW-8] The unchanged 'Registered outputs not shown' paragraph still lists 'the seconds, dollars and decision-call cost of the abandonment controller' among registered outputs not shown, but revised §IV-F now shows the controller's dollar savings ($852.76 etc. of $985.95). The two blocks now contradict each other. The seconds and decision-call cost are still not shown.",
+   "reviewer": "R3",
+   "obligation_class": "should_fix",
+   "severity": "minor",
+   "evidence_anchor": {
+    "anchor_type": "text",
+    "locator": "§IV-F (B0110)",
+    "quote": "The released results files hold registered outputs not shown here: non-inferiority for H5 (OpenAI Decisions: yes; Decision-1: no), the answerable-subset and equal-weight benchmark means, and the seconds, dollars and decision-call cost of the abandonment controller."
+   },
+   "confidence": 5,
+   "competence_basis": "R3: run-level cost accounting; values checked against stage4/analyses/controller.md (registered outputs from ABANDON-THRESHOLD.json)",
+   "cost_scope": {
+    "kind": "sentence",
+    "locator": "B0110"
+   },
+   "consequence_if_unaddressed": {
+    "code": "interpretive_ambiguity_remains",
+    "target": {
+     "kind": "section",
+     "locator": "text: §IV-F (B0110) “The released results files hold registered outputs not shown here: non-inferiority for H5 (OpenAI Decisions: yes; Decision-1: no), the answerable-subset and equal-weight benchmark means, and the seconds, dollars and decision-call cost of the abandonment controller.”"
+    }
+   },
+   "target_section": "§IV-F (B0110)",
+   "suggested_action": "Update the Registered outputs not shown paragraph in Section IV-F: the controller dollar savings are now shown; list only the seconds and decision-call cost as not shown, or show them.",
+   "consensus_level": "SINGLE-REVIEWER",
+   "verification_criteria": "The problem recorded as NEW-8 no longer occurs anywhere in the manuscript, and the corrected text agrees with the study files.",
+   "proposed_targets": [
+    {
+     "block_id": "B0110",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ]
+  }
+ ],
+ "total_items": 30,
+ "obligation_counts": {
+  "must_fix": 2,
+  "should_fix": 24,
+  "consider": 4
+ },
+ "editorial_decision": "Major Revision",
+ "consensus_summary": "Stage 3' re-review (contract 1.1). Decision state user_review_required (G2(a): dissent DIS-1 on must_fix REV-27 awaits a user adjudication, cross-model off). Under both adjudication outcomes the checker derives Major Revision (B3: regression NEW-3 of severity major; B4: REV-30 residual graded must_fix); reject_recommended false. This roadmap carries the 22 residuals of PARTIALLY/NOT_ADDRESSED rows, the 7 regression new issues, and the indeterminate new issue as REV-PM-1. Items are single-verifier findings of the routed seat (SINGLE-REVIEWER), not panel consensus.",
+ "dissenting_opinions": [
+  "DIS-1 (REV-27, R2 seat): the committed criterion's response-letter clause (answer the DA's grader-reply scope point) cannot be checked at Phase 2A; the seat applied a manuscript-side replacement (FULLY_ADDRESSED). Phase 2B found the letter silent on the point; under the original criterion REV-27 would be PARTIALLY_ADDRESSED with a consider-level residual. Pending user adjudication; not carried as an item."
+ ]
+}

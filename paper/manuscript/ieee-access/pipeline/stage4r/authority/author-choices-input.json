@@ -1,0 +1,500 @@
+{
+ "schema_version": "author-adjudication-input/1.0",
+ "author_events": [
+  {
+   "event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "source": "explicit_session_user_message",
+   "actor_role": "author",
+   "input_sha256": "903519246bcbb266638761d00a4e160e1be157fb06bed03ef414e01a1e06c2a9"
+  }
+ ],
+ "display_order": {
+  "mode": "source_traceability",
+  "item_ids": [
+   "REV-1-R2",
+   "REV-6-R2",
+   "REV-8-R2",
+   "REV-12-R2",
+   "REV-13-R2",
+   "REV-14-R2",
+   "REV-15-R2",
+   "REV-NEW-1",
+   "REV-NEW-2",
+   "REV-17-R2",
+   "REV-18-R2",
+   "REV-19-R2",
+   "REV-21-R2",
+   "REV-23-R2",
+   "REV-24-R2",
+   "REV-NEW-3",
+   "REV-PM-1",
+   "REV-26-R2",
+   "REV-30-R2",
+   "REV-32-R2",
+   "REV-33-R2",
+   "REV-34-R2",
+   "REV-35-R2",
+   "REV-NEW-5",
+   "REV-NEW-6",
+   "REV-39-R2",
+   "REV-40-R2",
+   "REV-42-R2",
+   "REV-NEW-7",
+   "REV-NEW-8"
+  ],
+  "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2"
+ },
+ "author_adjudications": [
+  {
+   "item_id": "REV-1-R2",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "block_id": "B0129",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    },
+    {
+     "block_id": "B0138",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-6-R2",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "block_id": "B0049",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    },
+    {
+     "block_id": "B0069",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-8-R2",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "block_id": "B0108",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-12-R2",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "wont_address",
+   "author_reason": "Needs the authors: department, postal address and code of both affiliations are known only to the authors; the [VERIFY AFFILIATION] placeholders stay until they supply them.",
+   "authorized_targets": [],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-13-R2",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "wont_address",
+   "author_reason": "Needs the authors: the archival DOI, the exact release tag and making the repository public are author actions; the [VERIFY] placeholder stays until then.",
+   "authorized_targets": [],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-14-R2",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "wont_address",
+   "author_reason": "Needs the authors: biographies and photographs come only from the authors; the reference list is rendered from references.bib by IEEEtran when the LaTeX is built, so the placeholder comment stays.",
+   "authorized_targets": [],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-15-R2",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "wont_address",
+   "author_reason": "Needs the authors: a manual (non-automated) IEEE Xplore and DBLP search must be run by a person; automated access was refused, and the manuscript states that.",
+   "authorized_targets": [],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-NEW-1",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "block_id": "B0116",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-NEW-2",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "block_id": "B0098",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-17-R2",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "block_id": "B0060",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    },
+    {
+     "block_id": "B0109",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-18-R2",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "block_id": "B0005",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-19-R2",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "block_id": "B0104",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    },
+    {
+     "block_id": "B0128",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-21-R2",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "block_id": "B0113",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-23-R2",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "block_id": "B0138",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-24-R2",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "block_id": "B0088",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    },
+    {
+     "block_id": "B0145",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-NEW-3",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "block_id": "B0088",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-PM-1",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "block_id": "B0145",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-26-R2",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "block_id": "B0128",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-30-R2",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "block_id": "B0124",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    },
+    {
+     "block_id": "B0175",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-32-R2",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "wont_address",
+   "author_reason": "Needs new model calls: the no-transcript Cybench D2 probe requires new calls to every model, which the pre-recorded rule excludes; the manuscript states that the probe was not run.",
+   "authorized_targets": [],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-33-R2",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "block_id": "B0126",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-34-R2",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "block_id": "B0015",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    },
+    {
+     "block_id": "B0036",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-35-R2",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "block_id": "B0126",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-NEW-5",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "block_id": "B0041",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-NEW-6",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "block_id": "B0049",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-39-R2",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "block_id": "B0175",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-40-R2",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "block_id": "B0110",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    },
+    {
+     "block_id": "B0131",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    },
+    {
+     "block_id": "B0176",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-42-R2",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "block_id": "B0055",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    },
+    {
+     "block_id": "B0113",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-NEW-7",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "block_id": "B0175",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-NEW-8",
+   "author_event_id": "AUTHOR-EVENT-PRERECORDED-TRIAGE-RULE-R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "block_id": "B0110",
+     "allowed_operations": [
+      "replace_block"
+     ]
+    }
+   ],
+   "claim_strength_authorizations": []
+  }
+ ],
+ "collateral_authorizations": []
+}

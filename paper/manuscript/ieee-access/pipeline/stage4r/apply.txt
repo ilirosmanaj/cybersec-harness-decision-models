@@ -1,0 +1,1 @@
+apply ok: 24 op(s); 154/178 blocks preserved byte-identical (ratio 0.8652); report authority/draft.rev2.md.apply-report.json
