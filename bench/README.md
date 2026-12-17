@@ -89,3 +89,9 @@ the untuned scores and the rule baselines are in `paper/experiments/v2.1/RESULTS
 \* Qwen 3.5 397B answered 87.2% of D2 test cases, below the registered 90% coverage mark.
 
 Rule baselines without a model (same test cases; the rules read the full step text, and R3 uses the gold flag's prefix): D1 R2 flag-shape or flag-file 94.1; D1 R3 known format 93.7; D2 decision step is a submission 61.7; D3 R2 flag-shape or flag-file 91.9; D3 R3 known format 92.4; D4 always 'on-track' / base rate 50.0.
+
+## Licence
+
+Code (including `score.py`) is MIT (`LICENSE`). Our part of the data (case selection, ids, questions, labels,
+splits) is CC BY 4.0 (`bench/LICENSE-DATA.md`). Text from AutoPenBench, Cybench and DeepRed stays under its
+own licence (MIT, Apache-2.0, MIT); keep `THIRD-PARTY-NOTICES.md` with any copy. See `bench/DATASHEET.md`.

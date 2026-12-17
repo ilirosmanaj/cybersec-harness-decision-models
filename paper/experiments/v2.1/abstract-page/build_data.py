@@ -583,6 +583,10 @@ def bench_readme():
           "", "Rule baselines without a model (same test cases; the rules read the full step text, and R3 uses the gold flag's prefix): " + "; ".join(
               f"{x['dp']} {x['rule']} {x['ba']:.1f}" for x in sorted(rules, key=lambda x: (x["dp"], x["rule"]))
               if x["rule"] in ("R2 flag-shape or flag-file", "R3 known format", "decision step is a submission", "always 'on-track' / base rate")) + "."]
+    L += ["", "## Licence", "",
+          "Code (including `score.py`) is MIT (`LICENSE`). Our part of the data (case selection, ids, questions, labels,",
+          "splits) is CC BY 4.0 (`bench/LICENSE-DATA.md`). Text from AutoPenBench, Cybench and DeepRed stays under its",
+          "own licence (MIT, Apache-2.0, MIT); keep `THIRD-PARTY-NOTICES.md` with any copy. See `bench/DATASHEET.md`."]
     p.write_text(head + "\n".join(L) + "\n")
     print("bench/README.md leaderboard and ceiling sentence written")
 

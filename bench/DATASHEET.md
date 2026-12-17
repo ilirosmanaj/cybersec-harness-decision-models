@@ -71,8 +71,8 @@ two disagree, those files win.
 
 - `release/cases.jsonl` with `score.py` (standalone scorer, the study's rules) and `make_release.py`.
 - NYU CTF transcripts are not redistributed; the cases are rebuilt locally from the public download.
-- Licence of the release: to be fixed before publication (the source licences above apply to the text
-  they cover).
+- Licence: code MIT (`LICENSE`), our data CC BY 4.0 (`bench/LICENSE-DATA.md`); the source text keeps
+  its own licence (`THIRD-PARTY-NOTICES.md`).
 
 ## Maintenance
 
