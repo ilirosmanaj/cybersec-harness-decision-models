@@ -1,10 +1,3 @@
-# IEEE's fonts and logos are not ours to redistribute; re-download via SOURCE.md
-t1-*
-*.pfb
-*.tfm
-*.map
-*.fd
-logo.png
-notaglinelogo.png
-bullet.png
-access-sample-official.pdf
+# Everything in the official IEEE Access template package is tracked, fonts and logos included,
+# so the paper compiles from a fresh clone. These files are IEEE's: remove them before the
+# repository goes public (see SOURCE.md).

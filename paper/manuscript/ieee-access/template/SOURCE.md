@@ -33,7 +33,9 @@ The class, the .bst and the fonts are byte-identical to the zip and must stay th
 
 **Consequence:** keep this folder out of any public release, such as the MIT / CC BY artifact repo or a
 Zenodo deposit. IEEE's licence for the fonts and logos is not ours to grant. Before publishing anything,
-exclude `paper/manuscript/ieee-access/template/` (at least `t1-*` and the logos), or gitignore it.
+exclude `paper/manuscript/ieee-access/template/` (at least `t1-*` and the logos). Since 2026-12-17 the whole
+package, fonts and logos included, is tracked in this private repository at Ilir's request, so a fresh clone
+compiles; removing it is a step in building the public repository.
 
 ## sha256 of each file in this folder
 

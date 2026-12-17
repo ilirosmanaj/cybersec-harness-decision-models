@@ -10,7 +10,7 @@ The final manuscript (ARS pipeline Stage 5), in the IEEE Access LaTeX class.
 | `references.bib` | The bibliography: the 118 keys of the Stage 4.5 bib, cleaned for IEEEtran (0 BibTeX warnings). |
 | `main.pdf` | The compiled paper: 20 pages, pdfLaTeX + BibTeX. |
 | `figures/` | Figs. 1–5 (PDF) and `make_figures.py`, which generated them from the study outputs. |
-| `template/` | The official IEEE Access template (`ACCESS_latex_template_20260513`). Do not edit or redistribute it; see `template/NOTES.md` and `template/SOURCE.md`. |
+| `template/` | The official IEEE Access template (`ACCESS_latex_template_20260513`). Tracked in full (fonts and logos too) while the repository is private; remove before it goes public. Do not edit it; see `template/NOTES.md` and `template/SOURCE.md`. |
 | `OVERLEAF.md` | How to compile this in Overleaf, and the placeholders to fill. |
 | `pipeline/` | The ARS pipeline record. `LEDGER.md` is the run ledger. There is one folder per stage (`stage1` research, `stage2` draft, `stage2_5` integrity, `stage3`/`stage3r` reviews, `stage4`/`stage4r` revisions, `stage4_5` final integrity, `stage5` this conversion). |
 | `pipeline/stage5/` | `md2tex.py` (the converter), `build.sh` (regenerate and compile), `check_faithfulness.py` and its output, `CHECKPOINTS.md` (the decisions taken at this stage), `tortured_phrase_advisory.json` (the #660 advisory, `not_checked`), and the build logs. |

@@ -1,9 +1,9 @@
 ---
-title: "Decision Models or LLMs for the In-Loop Decisions of Offensive-Security Agents? A Pre-Registered Evaluation Against Benchmark Answer Keys"
+title: "Decision Models or LLMs for the In-Loop Decisions of Offensive-Security Agents? A Pre-Registered Evaluation"
 citation-style: IEEE (numeric); citations are LaTeX cite commands with keys from references.bib
 ---
 
-# Decision Models or LLMs for the In-Loop Decisions of Offensive-Security Agents? A Pre-Registered Evaluation Against Benchmark Answer Keys
+# Decision Models or LLMs for the In-Loop Decisions of Offensive-Security Agents? A Pre-Registered Evaluation
 
 **Ilir Osmanaj**¹ (corresponding author; ilir.osmanaj@student.uni-pr.edu), **Shqiperim Krasniqi**¹ (shqiperim.krasniqi2@student.uni-pr.edu), **Kastriot Fetahaj**² (kastriot.fetahaj@kosova-cyber-team.com), **Blerim Rexha**¹ (blerim.rexha@uni-pr.edu)
 

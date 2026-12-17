@@ -348,7 +348,7 @@ FRONT = r"""% Decision Models or LLMs for the In-Loop Decisions of Offensive-Sec
 \history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
 \doi{10.1109/ACCESS.2024.0429000}
 
-\title{Decision Models or LLMs for the In-Loop Decisions of Offensive-Security Agents? A Pre-Registered Evaluation Against Benchmark Answer Keys}
+\title{Decision Models or LLMs for the In-Loop Decisions of Offensive-Security Agents? A Pre-Registered Evaluation}
 \author{\uppercase{Ilir Osmanaj}\authorrefmark{1},
 \uppercase{Shqiperim Krasniqi}\authorrefmark{1},
 \uppercase{Kastriot Fetahaj}\authorrefmark{2}, AND
