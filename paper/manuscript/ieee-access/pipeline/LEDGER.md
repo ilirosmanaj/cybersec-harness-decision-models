@@ -1,0 +1,19 @@
+# ARS pipeline run ledger: v2.1 paper (IEEE Access)
+
+Started 2026-12-17. Plan: /Users/ilirosmanaj/.claude-j/plans/ok-so-i-will-happy-backus.md
+
+## Standing authority (Ilir, in his own words, 2026-12-17)
+
+"do most questions in advance and keep writing. I want you to be fully autonomous and when I wake up,
+to have this ready"
+
+Pre-recorded answers: entry at Stage 1 (research) then Stage 2 (full); CRediT "usual PhD split"; no
+funding; ~9,000 words; outline and reviewer cards approved as generated; Minor/Major -> revise and
+re-review; Reject -> stop; integrity items unresolved after 3 rounds -> Acknowledged Limitations +
+morning report; outputs LaTeX + compiled PDF only (Stage 6 skipped, no DOCX); fetch official IEEE
+Access template.
+
+## Events
+- 2026-12-17T01:42:18Z Stage 1 RESEARCH dispatched (deep-research full, literature base). Template fetch dispatched in parallel (authorised by Ilir).
+- 2026-12-17T01:47:01Z Template fetched from ieeeaccess.ieee.org (sha256 60c7efc9…); sample compiles with pdflatex (class unchanged). IEEE fonts/logos gitignored (not redistributable).
+- 2026-12-17T02:04:37Z Stage 1 done: 76 core + 46 supplementary verified sources, 12 dropped. FINDING: decision-model-vs-LLM comparison, cascades and decision models in agents already exist in recent preprints (closest: Barbosa arXiv:2609.28940; System1-Arena arXiv:2610.21244; Wu et al. arXiv:2611.39088; Li et al. arXiv:2609.26550; Subramanian arXiv:2611.00505; TabAgent arXiv:2602.16429; StopLoss arXiv:2610.25525). Orchestrator re-checked all seven on arxiv.org: all exist with the stated titles. Novelty narrowed to: offensive-security in-loop decisions with benchmark answer-key labels, three vendor APIs together, mid-run failure prediction for security agents, pre-registered design + released benchmark. Auto-continue under standing authority (FULL checkpoint).

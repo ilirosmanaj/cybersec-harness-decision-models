@@ -1,0 +1,10 @@
+# IEEE's fonts and logos are not ours to redistribute; re-download via SOURCE.md
+t1-*
+*.pfb
+*.tfm
+*.map
+*.fd
+logo.png
+notaglinelogo.png
+bullet.png
+access-sample-official.pdf
