@@ -19,7 +19,7 @@ two disagree, those files win.
   about one point of one stored agent run, with a binary label.
 - **Sources.** Released agent runs of four public benchmarks: AutoPenBench (MIT), Cybench
   (Apache-2.0), NYU CTF Bench (flags GPL-2.0; transcripts carry no licence) and DeepRed (MIT): 4,943
-  runs of 7 agent designs, with 6–11 agent LLMs per benchmark.
+  runs of 7 agent designs, with 3–11 agent LLMs per benchmark.
 - **Per decision point:** D1 1,587, D2 1,553, D3 2,178, D4 2,618 cases. Counts by benchmark, split and
   label are in `DATASETS.md`.
 - **Labels.** Never ours: the gold flag (D1, D3), the benchmark authors' milestones, the evaluator's

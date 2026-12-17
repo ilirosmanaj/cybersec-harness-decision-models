@@ -56,7 +56,7 @@ are the study's rules, so the scorer reproduces the study's per-decision-point n
 - **Cybench D2 is graded by exact match.** 29 test "not achieved" answers equal the key after case
   folding and stripping markup. Report D2 with and without them.
 - **D4 checkpoints are outcome-blind.** Within a checkpoint the step number is constant, and the
-  length of the shown state separates the outcomes with an AUC of only 0.47 to 0.48.
+  length of the shown state separates the outcomes with an AUC of only 0.465 to 0.480.
 
 ## Leaderboard
 

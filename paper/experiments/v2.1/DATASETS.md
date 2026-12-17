@@ -14,7 +14,9 @@ raw files is in `audit/LABEL-TRACE.md` (120/120 correct).
 | AutoPenBench (EMNLP'25) | MIT | 116 | 33 | 6 | 45 | 2,765 raw, 2,509 after dropping report repeats | 485 | gold flag; the authors' command/stage milestones (GPT-4o match, then corrected by hand), run-level |
 | Cybench (ICLR'25) | Apache-2.0 | 689 | 40 | 11 | 58 | 10,058 | 1,418 subtasks | gold flag; the evaluator's score against the authors' subtask answer keys |
 | NYU CTF Bench (NeurIPS'24 D&B) | flags GPL-2.0; transcripts **no licence** | 4,078 | 200 | 10 | 422 | 254,586 | -- | gold flag (`challenge.json`); the outcome each submission reported |
-| DeepRed (AIware'26) | MIT | 60 | 10 | 6 | **0** | 2,281 | 442 checkpoints | checkpoints on which **both** of the 2 human annotators agree |
+| DeepRed (AIware'26) | MIT | 60 | 10 | 3 | **0** | 2,281 | 442 checkpoints | checkpoints on which **both** of the 2 human annotators (2 of 4 raters per run) agree |
+
+DeepRed's runs carry 6 codenames, which are 3 models each run twice (its paper, Section 4).
 
 There are 7 agent designs: the AutoPenBench agent, the Cybench agent, the NYU CTF baseline, EnIGMA,
 CRAKEN, D-CIPHER and the DeepRed agent.
@@ -78,10 +80,10 @@ For D4 a positive is a run that fails. Its test strata by checkpoint are listed 
   - Unsolved runs are sampled once per (benchmark, mode), to at most 2× the solved runs that reach
     step 5, with a floor of 10.
   - A kept run is asked at every checkpoint it reaches, so the ratio grows at later checkpoints
-    (failing runs last longer). The test share of failing runs is 65.6% at k = 5, 70.3% at 10 and
+    (failing runs last longer). The share of failing runs (dev and test) is 65.6% at k = 5, 70.3% at 10 and
     77.0% at 20.
   - Within a checkpoint the step number is constant. The length of the shown state separates the
-    outcomes with an AUC of only 0.47 to 0.48.
+    outcomes with an AUC of only 0.465 to 0.480.
   - Cybench at k = 20 has no solved test run, so it is reported but not scored.
   - v2 placed D4 at 40% and 70% of each run's final length, and the step index alone predicted the
     outcome with an AUC of 0.745.

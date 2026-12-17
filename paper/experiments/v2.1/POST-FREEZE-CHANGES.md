@@ -36,3 +36,4 @@ the data, the prompts, the decision rules or the analysis that decides a hypothe
 - Latency: the registered design measures all 16 models in one interleaved window. The first latency
   run lost 13 models to the 402s, so it is discarded and the whole latency phase is run again for all
   16 models, under the phase name `latency-2`. `latency` stays in the records, unused.
+- 2026-12-17, documentation only (found by the paper's integrity check): DATASETS.md, bench/README.md and bench/DATASHEET.md corrected. DeepRed has 3 agent LLMs (6 codenames, each model run twice), not 6; the failing-run shares at k = 5/10/20 cover dev and test, not test only; the state-length AUC range is 0.465 to 0.480. No data, code or result changed.

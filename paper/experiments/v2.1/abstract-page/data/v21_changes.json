@@ -96,5 +96,12 @@
 "file": "",
 "kind": "run note",
 "new": false
+},
+{
+"change": "2026-12-17, documentation only (found by the paper's integrity check): DATASETS.md, bench/README.md and bench/DATASHEET.md corrected. DeepRed has 3 agent LLMs (6 codenames, each model run twice), not 6; the failing-run shares at k = 5/10/20 cover dev and test, not test only; the state-length AUC range is 0.465 to 0.480. No data, code or result changed.",
+"date": "2026-12-17",
+"file": "",
+"kind": "run note",
+"new": false
 }
 ]

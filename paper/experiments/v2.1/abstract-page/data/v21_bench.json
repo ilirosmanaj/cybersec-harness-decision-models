@@ -43,7 +43,7 @@
 "D2": 315,
 "D3": 0,
 "D4": 0,
-"agent_llms": 6,
+"agent_llms": 3,
 "licence": "MIT",
 "name": "DeepRed",
 "runs": 60,
