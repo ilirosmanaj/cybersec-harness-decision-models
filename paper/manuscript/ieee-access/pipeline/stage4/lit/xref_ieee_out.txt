@@ -1,0 +1,65 @@
+== Q: LLM agent penetration testing evaluation benchmark 55945
+   ASIC-Agent: An Autonomous Multi-Agent System for ASIC Design with Benchmark Evaluation | 2025 IEEE International Conference on LLM-Aided Design (ICLA | 2025 | 10.1109/iclad65226.2025.00033
+   A Network-Realistic Benchmark for Autonomous LLM-Based Penetration Testing | MILCOM 2026 - 2026 IEEE Military Communications Conference ( | 2026 | 10.1109/milcom67113.2026.11819958
+   MoJian Core: An LLM-First Agent Kernel for Authorized Penetration Testing | 2026 6th International Conference on Electronic Information  | 2026 | 10.1109/eiecs72464.2026.11805664
+   CFA-Bench: Cybersecurity Forensic Llm Agent Benchmark and Testing | 2025 IEEE European Symposium on Security and Privacy Worksho | 2025 | 10.1109/eurospw67616.2025.00031
+   Contamination Percolation in Multi-Agent LLM Systems: A Measurement Framework and Benchmark | IEEE Access | 2026 | 10.1109/access.2026.3717722
+   AutoQABench: A Three-Level UX Benchmark for Automated Evaluation of Open-Ended LLM Responses | 2026 IEEE International Conference on Artificial Intelligenc | 2026 | 10.1109/aitest70988.2026.00011
+   Evaluation of the Choice of LLM in a Multi-Agent Solution for GUI-Test Generation | 2025 IEEE Conference on Software Testing, Verification and V | 2025 | 10.1109/icst62969.2025.10989038
+   LLM-Driven Automated Penetration Testing: Architectures, Benchmarks, and Safety Considerations | 2025 10th International Conference on Smart Structures and S | 2025 | 10.1109/icsss66939.2025.11346427
+   AUDY: A Semi-Autonomous LLM-Driven Agent for Localized Automated Infrastructure Penetration Testing | 2026 10th International Conference on Information Technology | 2026 | 10.1109/icitisee73069.2026.11804263
+   MASTEST: A LLM-Based Multi-Agent System For Testing RESTful APIs | 2026 IEEE International Conference on Artificial Intelligenc | 2026 | 10.1109/aitest70988.2026.00043
+   Metamorphic Testing of Multi-Agent LLM Systems: A Trace-Based Behavioral Oracle Framework | 2026 IEEE International Conference on Artificial Intelligenc | 2026 | 10.1109/aitest70988.2026.00036
+   AgentLeak: A Benchmark for Internal-Channel Privacy Leakage in Multi-Agent LLM Systems | IEEE Access | 2026 | 10.1109/access.2026.3704541
+== Q: automated penetration testing reinforcement learning planning 238476
+   Automated Penetration Testing Based on Adversarial Inverse Reinforcement Learning | 2024 International Russian Smart Industry Conference (SmartI | 2024 | 10.1109/smartindustrycon61328.2024.10515504
+   Metasploit Based Automated Penetration Testing Using Reinforcement Learning | 2024 First International Conference for Women in Computing ( | 2024 | 10.1109/incowoco64194.2024.10863399
+   Causal Tensor Decomposition for Interpretable Security-Aware Reinforcement Learning in Automated Web Penetrati | 2026 IEEE 7th KhPI Week on Advanced Technology (KhPIWeek) | 2026 | 10.1109/khpiweek61439.2026.11815561
+   Model-Based Attack Planning Strategies for Automated Penetration Testing Exercises | 2024 International Conference on Ubiquitous Computing and Co | 2024 | 10.1109/iucc65928.2024.00033
+   DynPen: Automated Penetration Testing in Dynamic Network Scenarios Using Deep Reinforcement Learning | IEEE Transactions on Information Forensics and Security | 2024 | 10.1109/tifs.2024.3461950
+   SetTron: Towards Better Generalisation in Penetration Testing with Reinforcement Learning | GLOBECOM 2023 - 2023 IEEE Global Communications Conference | 2023 | 10.1109/globecom54140.2023.10437804
+   Integration of Reinforcement Learning Based Behavior Planning With Sampling Based Motion Planning for Automate | 2023 IEEE Intelligent Vehicles Symposium (IV) | 2023 | 10.1109/iv55152.2023.10186736
+   Knowledge-Informed Auto-Penetration Testing Based on Reinforcement Learning with Reward Machine | 2024 International Joint Conference on Neural Networks (IJCN | 2024 | 10.1109/ijcnn60899.2024.10650368
+   HyLEAR: Hybrid Deep Reinforcement Learning and Planning for Safe and Comfortable Automated Driving | 2023 IEEE Intelligent Vehicles Symposium (IV) | 2023 | 10.1109/iv55152.2023.10186781
+   Adaptive REST API Testing with Reinforcement Learning | 2023 38th IEEE/ACM International Conference on Automated Sof | 2023 | 10.1109/ase56229.2023.00218
+   Advanced Reinforcement Learning Based Penetration Testing | 2024 International Conference on Electronics, Computing, Com | 2024 | 10.1109/iceccc61767.2024.10593902
+   Safe Planning with Game-Theoretic Formulation, Reachability Analysis and Reinforcement Learning | 2023 IEEE International Automated Vehicle Validation Confere | 2023 | 10.1109/iavvc57316.2023.10328041
+== Q: LLM judge agent trajectory verification 35514
+   Lost in the Trajectory: Serial-Position Bias in LLM-as-Judge Step-Level Error Attribution on Agent Trajectorie | 2026 5th International Conference on Artificial Intelligence | 2026 | 10.1109/aiotc71250.2026.11688433
+   Plan-Execute-Generate-Judge: A Self Verifying Multi Agent LLM Framework for Complex NoSQL Querying | 2025 IEEE International Conference on Big Data (BigData) | 2025 | 10.1109/bigdata66926.2025.11400819
+   Trust-Aware Runtime Verification for Autonomous LLM Agent Systems | 2026 International Conference on Artificial Intelligence, Sy | 2026 | 10.1109/icaiset66439.2026.11541707
+   Don't Send the Whole Trajectory: Federated LLM-as-a-Judge with Zero PII Exposure | 2026 17th International Conference on Information and Commun | 2026 | 10.1109/ictc71249.2026.11797317
+   TrustMem: Fail-Closed Deletion Verification for Multi-Projection LLM-Agent Memory | 2026 18th International Conference on Frontiers of Informati | 2026 | 10.1109/fitat70831.2026.11832578
+   LLM4VV: Exploring LLM-as-a-Judge for Validation and Verification Testsuites | SC24-W: Workshops of the International Conference for High P | 2024 | 10.1109/scw63240.2024.00238
+   OpenMAIR: An LLM-as-a-Judge Multi-Agent System for Automated Security Incident Response | 2026 3rd International Conference On Cryptography And Inform | 2026 | 10.1109/vcris72801.2026.11818263
+   TrajGenAgent: A Hierarchical LLM Agent for Human Mobility Trajectory Generation | 2026 27th IEEE International Conference on Mobile Data Manag | 2026 | 10.1109/mdm71479.2026.00026
+   An Efficient LLM Agent Framework for Cost Optimization through Token Optimization and Trajectory Reduction | 2026 International Conference on NextGen Data Science and An | 2026 | 10.1109/icndsa68777.2026.11652295
+   Autonomous Operation Trajectory Planning for Maglev Train: A Case Based on LLM-Agent | 2025 IEEE 28th International Conference on Intelligent Trans | 2025 | 10.1109/itsc60802.2025.11423120
+   LLM-Based Adaptive Hybrid Retrieval for Multi-Agent Based Claim Verification | 2026 IEEE International Conference on Computing (ICOCO) | 2026 | 10.1109/icoco71370.2026.11792831
+   PhD Forum: Talk to Your Agent: LLM-Based Trajectory Grounding and Behavioral Correction in RL | 2026 IEEE International Conference on Smart Computing Worksh | 2026 | 10.1109/smartcomp-companion70724.2026.00092
+== Q: early termination failure prediction LLM agent 77424
+   AI Agent for Early Heart Failure Prediction using Enhanced Machine Learning Techniques | 2025 International Conference on Artificial intelligence and | 2025 | 10.1109/icaiet65052.2025.11210950
+   AI-Enhanced SaaS Reliability: LLM-Based Log Parsing, OOV Detection, and Early Failure Prediction | 2026 5th OPJU International Technology Conference (OTCON) on | 2026 | 10.1109/otcon69332.2026.11629787
+   LLM Dual-Agent for Taste Preference Prediction | 2025 4th International Conference on Cloud Computing, Big Da | 2025 | 10.1109/cbase67452.2025.11335473
+   Coarse-to-Fine Failure Attribution for Long-Horizon LLM Multi-Agent Systems | 2026 2nd International Conference on Mechatronics, Robotics, | 2026 | 10.1109/mrai70020.2026.11621223
+   LLM-Driven Agent for Adaptive Multimodal Beam Prediction in Millimeter-Wave Communications | 2026 15th International Conference on Communications, Circui | 2026 | 10.1109/icccas70754.2026.11672334
+   Benchmarking Multi-Agent LLM and Single Agent LLM Efficiency for Contextual Text Generation | 2026 International Conference on Intelligent Systems in Engi | 2026 | 10.1109/icisessc68634.2026.11542788
+   CommCP: Efficient Multi-Agent Coordination via LLM-Based Communication with Conformal Prediction | 2026 IEEE International Conference on Robotics and Automatio | 2026 | 10.1109/icra57385.2026.11696967
+   CHICO-Agent: An LLM Agent for the Cross-layer Optimization of 2.5D and 3D Chiplet-based Systems | 2026 IEEE International Conference on LLM-Aided Design (ICLA | 2026 | 10.1109/iclad71857.2026.00029
+   Spec2RTL-Agent: Automated Hardware Code Generation from Complex Specifications Using LLM Agent Systems | 2025 IEEE International Conference on LLM-Aided Design (ICLA | 2025 | 10.1109/iclad65226.2025.00013
+   Decision Tree Based Early Termination Algorithm for Affine Prediction in AVS3 | 2023 IEEE 25th International Workshop on Multimedia Signal P | 2023 | 10.1109/mmsp59012.2023.10337694
+   Containing the Cascade: A Benchmark and Reference Mediator for Failure Propagation in Tool-Using LLM Multi-Age | 2026 5th International Conference on Electronics Representat | 2026 | 10.1109/icera72709.2026.11666599
+   MARBLE: A Multi-Agent Rule-Based LLM Reasoning Engine for Accident Severity Prediction | IEEE Transactions on Intelligent Transportation Systems | 2026 | 10.1109/tits.2026.3715630
+== Q: LLM cascade routing cost classification 71106
+   Fault-Controlled Routing: Proactive Failure Avoidance for Cost-Effective and Robust LLM Reasoning | 2026 International Joint Conference on Neural Networks (IJCN | 2026 | 10.1109/ijcnn69854.2026.11730022
+   Difficulty-Aware Hybrid Routing for Cost-Efficient Long-Context LLM Inference | 2026 6th International Conference on Intelligent Communicati | 2026 | 10.1109/icicc71012.2026.11637729
+   A Hybrid ML-LLM Cascade System for Cost-Efficient Phishing Webpage Detection | 2026 10th International Young Engineers Forum on Electrical  | 2026 | 10.1109/yef-ece70590.2026.11614634
+   Adaptive LLM Routing for Scientific Workflows: Predicting Query Complexity to Optimize Cost | 2025 IEEE International Performance, Computing, and Communic | 2025 | 10.1109/ipccc66453.2025.11304643
+   Cost-Aware LLM Cascades for Zero-Shot Multi-Class Mental Health Classification on Reddit | 2026 25th International Conference on Machine Learning and A | 2026 | 10.1109/icmla69890.2026.00102
+   When Does a Bounded Voice Reply Need an LLM? Accuracy, Latency, and Cost of Local Classification | 2026 International Conference on Emerging Trends in Engineer | 2026 | 10.1109/etecom71863.2026.11811178
+   A Cost-Efficient Routing Pipeline for Multilingual Short-Text Classification Using Small Language Models | 2026 16th International Conference on Advanced Computer Info | 2026 | 10.1109/acit69831.2026.11700134
+   Adaptive Token Routing for Heterogeneous LLM Inference in Edge-Cloud Continuum | SoutheastCon 2026 | 2026 | 10.1109/southeastcon63549.2026.11476596
+   Compute-Matched Depth Routing for Budget-Conditioned Anytime LLM Inference | 2026 IEEE Smart World Congress (SWC) | 2026 | 10.1109/swc69865.2026.11764116
+   Simultaneous Feeder Routing and Conductor Sizing for System Cost Reduction in Rural Distribution Networks: A C | IEEE Access | 2025 | 10.1109/access.2025.3636991
+   A Sketch Calibrated Cascade for Cost Bounded Text Classification on Large Review Streams | 2026 International Conference on Advanced Computing Technolo | 2026 | 10.1109/icact70625.2026.11748740
+   Domain-Aware LLM Routing During Generation | 2024 IEEE International Conference on Big Data (BigData) | 2024 | 10.1109/bigdata62323.2024.10825152

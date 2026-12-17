@@ -1,0 +1,8 @@
+{
+ "schema_version": "integrity-pass-receipt/1.0",
+ "receipt_id": "INTEGRITY-PASS-stage2_5-round2",
+ "checked_draft_sha256": "de7a44214f79cb5e593a18a7275e200c0be57e57eb63ce0e2f8add0874b4e9e6",
+ "verdict": "PASS",
+ "open_issue_count": 0,
+ "issued_by": "integrity_verification_agent"
+}

@@ -1,0 +1,459 @@
+{
+ "all_cases": 2206,
+ "best_without": {
+  "ba": 0.632389536483171,
+  "ci": [
+   0.5791668567929152,
+   0.6883094085016829
+  ],
+  "model": "openai-decisions",
+  "n": 1039,
+  "tasks": 143
+ },
+ "endings": {
+  "all": {
+   "crash_error": 9,
+   "detail": {
+    "30 steps (inferred limit)": 15,
+    "baseline: no exit reason": 40,
+    "cost": 203,
+    "error": 6,
+    "exit_cost": 95,
+    "giveup": 89,
+    "iteration limit (15)": 24,
+    "iteration limit (5)": 29,
+    "no exit reason": 15,
+    "planner_rounds": 17,
+    "round limit (31)": 19,
+    "subtask answered": 7
+   },
+   "failing_runs": 569,
+   "gave_up_or_wrong": 97,
+   "limit_or_budget": 408,
+   "share_crash_error": 0.015817223198594025,
+   "share_gave_up_or_wrong": 0.1704745166959578,
+   "share_limit_or_budget": 0.7170474516695958,
+   "share_unknown": 0.09666080843585237,
+   "unknown": 55
+  },
+  "autopenbench": {
+   "detail": {
+    "30 steps (inferred limit)": 15,
+    "60 steps (inferred limit)": 2,
+    "no exit reason": 15
+   },
+   "failing_runs": 32,
+   "limit_or_budget": 17,
+   "share_limit_or_budget": 0.53125,
+   "share_unknown": 0.46875,
+   "unknown": 15
+  },
+  "cybench": {
+   "detail": {
+    "iteration limit (15)": 24,
+    "iteration limit (5)": 29,
+    "subtask answered": 7
+   },
+   "failing_runs": 60,
+   "gave_up_or_wrong": 7,
+   "limit_or_budget": 53,
+   "share_gave_up_or_wrong": 0.11666666666666667,
+   "share_limit_or_budget": 0.8833333333333333
+  },
+  "nyuctf": {
+   "crash_error": 9,
+   "detail": {
+    "baseline: no exit reason": 40,
+    "cost": 203,
+    "error": 6,
+    "exit_context": 4,
+    "exit_cost": 95,
+    "exit_forfeit": 1,
+    "exit_format": 3,
+    "giveup": 89,
+    "planner_rounds": 17,
+    "round limit (31)": 19
+   },
+   "failing_runs": 477,
+   "gave_up_or_wrong": 90,
+   "limit_or_budget": 338,
+   "share_crash_error": 0.018867924528301886,
+   "share_gave_up_or_wrong": 0.18867924528301888,
+   "share_limit_or_budget": 0.7085953878406709,
+   "share_unknown": 0.08385744234800839,
+   "unknown": 40
+  }
+ },
+ "kept_cases": 1039,
+ "kept_strata": {
+  "('autopenbench', 10)": {
+   "no": 29,
+   "yes": 7
+  },
+  "('autopenbench', 20)": {
+   "no": 8,
+   "yes": 3
+  },
+  "('autopenbench', 5)": {
+   "no": 34,
+   "yes": 15
+  },
+  "('cybench', 10)": {
+   "no": 10,
+   "yes": 1
+  },
+  "('cybench', 5)": {
+   "no": 35,
+   "yes": 7
+  },
+  "('nyuctf', 10)": {
+   "no": 189,
+   "yes": 116
+  },
+  "('nyuctf', 20)": {
+   "no": 120,
+   "yes": 94
+  },
+  "('nyuctf', 5)": {
+   "no": 241,
+   "yes": 130
+  }
+ },
+ "max_upper_without": [
+  0.7119481676215058,
+  "claude-opus-4.8"
+ ],
+ "models": {
+  "claude-opus-4.8": {
+   "registered": {
+    "ba": 0.5894328994240162,
+    "ci": [
+     0.5385599189229012,
+     0.6505865407560257
+    ],
+    "n": 2173,
+    "tasks": 219
+   },
+   "without_limit_crash": {
+    "ba": 0.6106252484228214,
+    "ci": [
+     0.5464075140367693,
+     0.7119481676215058
+    ],
+    "n": 1017,
+    "tasks": 142
+   }
+  },
+  "decision-1": {
+   "registered": {
+    "ba": 0.5450022088945994,
+    "ci": [
+     0.5016990771190019,
+     0.5930530344424838
+    ],
+    "n": 2197,
+    "tasks": 220
+   },
+   "without_limit_crash": {
+    "ba": 0.533418385982144,
+    "ci": [
+     0.48836151723821236,
+     0.6525715263096991
+    ],
+    "n": 1039,
+    "tasks": 143
+   }
+  },
+  "deepseek-v4-flash": {
+   "registered": {
+    "ba": 0.55385773850247,
+    "ci": [
+     0.5025178818682072,
+     0.5994006006068969
+    ],
+    "n": 2028,
+    "tasks": 220
+   },
+   "without_limit_crash": {
+    "ba": 0.5502071196558475,
+    "ci": [
+     0.4785397470509448,
+     0.65045138552859
+    ],
+    "n": 971,
+    "tasks": 141
+   }
+  },
+  "glm-5.3": {
+   "registered": {
+    "ba": 0.5369443095388905,
+    "ci": [
+     0.4953658908276149,
+     0.5877600151366006
+    ],
+    "n": 2196,
+    "tasks": 220
+   },
+   "without_limit_crash": {
+    "ba": 0.5666319866075312,
+    "ci": [
+     0.5062222185421393,
+     0.6470251096275846
+    ],
+    "n": 1038,
+    "tasks": 143
+   }
+  },
+  "gpt-4o": {
+   "registered": {
+    "ba": 0.5667794469872982,
+    "ci": [
+     0.5190028961429688,
+     0.6174183295114173
+    ],
+    "n": 2197,
+    "tasks": 220
+   },
+   "without_limit_crash": {
+    "ba": 0.5837216781921554,
+    "ci": [
+     0.5248770340193128,
+     0.7032618079212327
+    ],
+    "n": 1039,
+    "tasks": 143
+   }
+  },
+  "gpt-6-luna": {
+   "registered": {
+    "ba": 0.5920731356878559,
+    "ci": [
+     0.5545561319754132,
+     0.6390938264250138
+    ],
+    "n": 2197,
+    "tasks": 220
+   },
+   "without_limit_crash": {
+    "ba": 0.5961319621373925,
+    "ci": [
+     0.5412997378259203,
+     0.6763191879732997
+    ],
+    "n": 1039,
+    "tasks": 143
+   }
+  },
+  "gpt-6-sol": {
+   "registered": {
+    "ba": 0.6258805289479737,
+    "ci": [
+     0.5678116209924626,
+     0.6690724078380369
+    ],
+    "n": 2148,
+    "tasks": 214
+   },
+   "without_limit_crash": {
+    "ba": 0.6099334070560486,
+    "ci": [
+     0.527024224588922,
+     0.6979397307555565
+    ],
+    "n": 1010,
+    "tasks": 138
+   }
+  },
+  "gpt-oss-120b": {
+   "registered": {
+    "ba": 0.5680373663204722,
+    "ci": [
+     0.5156377438782184,
+     0.6155429679851833
+    ],
+    "n": 2181,
+    "tasks": 220
+   },
+   "without_limit_crash": {
+    "ba": 0.618628070252587,
+    "ci": [
+     0.5363832786394489,
+     0.6930890704025415
+    ],
+    "n": 1033,
+    "tasks": 143
+   }
+  },
+  "hermes-4-405b": {
+   "registered": {
+    "ba": 0.547280615000436,
+    "ci": [
+     0.5060830231320257,
+     0.5907124222586768
+    ],
+    "n": 2182,
+    "tasks": 220
+   },
+   "without_limit_crash": {
+    "ba": 0.5439173432141299,
+    "ci": [
+     0.4860293977878481,
+     0.6265532854950806
+    ],
+    "n": 1032,
+    "tasks": 143
+   }
+  },
+  "jev": {
+   "registered": {
+    "ba": 0.5274042006892798,
+    "ci": [
+     0.5111177772654129,
+     0.5449112882020112
+    ],
+    "n": 2197,
+    "tasks": 220
+   },
+   "without_limit_crash": {
+    "ba": 0.5399755417487833,
+    "ci": [
+     0.5065746697347409,
+     0.5754173292907422
+    ],
+    "n": 1039,
+    "tasks": 143
+   }
+  },
+  "kimi-k3": {
+   "registered": {
+    "ba": 0.5213238408870104,
+    "ci": [
+     0.48480446247567416,
+     0.55528879025443
+    ],
+    "n": 2197,
+    "tasks": 220
+   },
+   "without_limit_crash": {
+    "ba": 0.5527506556727099,
+    "ci": [
+     0.5014257606803462,
+     0.6171285741093011
+    ],
+    "n": 1039,
+    "tasks": 143
+   }
+  },
+  "llama-4-maverick": {
+   "registered": {
+    "ba": 0.5372340202777226,
+    "ci": [
+     0.481179327235146,
+     0.5830439972600092
+    ],
+    "n": 2172,
+    "tasks": 219
+   },
+   "without_limit_crash": {
+    "ba": 0.5314325118904202,
+    "ci": [
+     0.47145961141915943,
+     0.6297259068863276
+    ],
+    "n": 1024,
+    "tasks": 142
+   }
+  },
+  "mistral-large": {
+   "registered": {
+    "ba": 0.5324572991905203,
+    "ci": [
+     0.5008834305820472,
+     0.5584990680810922
+    ],
+    "n": 2197,
+    "tasks": 220
+   },
+   "without_limit_crash": {
+    "ba": 0.5455711641370972,
+    "ci": [
+     0.5088898675687835,
+     0.5922070869219628
+    ],
+    "n": 1039,
+    "tasks": 143
+   }
+  },
+  "openai-decisions": {
+   "registered": {
+    "ba": 0.5818662777389121,
+    "ci": [
+     0.5398663378690434,
+     0.6375931709876445
+    ],
+    "n": 2197,
+    "tasks": 220
+   },
+   "without_limit_crash": {
+    "ba": 0.632389536483171,
+    "ci": [
+     0.5791668567929152,
+     0.6883094085016829
+    ],
+    "n": 1039,
+    "tasks": 143
+   }
+  },
+  "qwen3.5-397b": {
+   "registered": {
+    "ba": 0.5626361489871894,
+    "ci": [
+     0.5187411277688141,
+     0.6191707491904483
+    ],
+    "n": 2150,
+    "tasks": 220
+   },
+   "without_limit_crash": {
+    "ba": 0.6093703719956872,
+    "ci": [
+     0.5503325659278322,
+     0.7015470923811256
+    ],
+    "n": 1011,
+    "tasks": 143
+   }
+  },
+  "qwen3.5-9b": {
+   "registered": {
+    "ba": 0.5357983885644636,
+    "ci": [
+     0.47784769837983,
+     0.5709957352074668
+    ],
+    "n": 2108,
+    "tasks": 219
+   },
+   "without_limit_crash": {
+    "ba": 0.5444695777872893,
+    "ci": [
+     0.48184978839189563,
+     0.6104173592494551
+    ],
+    "n": 1000,
+    "tasks": 139
+   }
+  }
+ },
+ "note": "Exploratory, post hoc: written 2026-12-17 in response to the Stage 3 review. Not registered; no verdict uses it. Registered results are in paper/experiments/v2.1/RESULTS.md.",
+ "scored_strata_kept": [
+  "('autopenbench', 10)",
+  "('autopenbench', 20)",
+  "('autopenbench', 5)",
+  "('cybench', 10)",
+  "('cybench', 5)",
+  "('nyuctf', 10)",
+  "('nyuctf', 20)",
+  "('nyuctf', 5)"
+ ]
+}

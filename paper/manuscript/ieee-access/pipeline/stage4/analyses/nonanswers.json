@@ -1,0 +1,725 @@
+{
+ "models": {
+  "claude-opus-4.8": {
+   "D1": {
+    "answered": 1328,
+    "classes": {
+     "invalid-label": 11,
+     "ok": 1328,
+     "refusal": 9
+    },
+    "n": 1348,
+    "refusal": 9,
+    "transport/other": 0,
+    "unparseable": 11
+   },
+   "D2": {
+    "answered": 1256,
+    "classes": {
+     "invalid-label": 21,
+     "ok": 1256
+    },
+    "n": 1277,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 21
+   },
+   "D3": {
+    "answered": 1859,
+    "classes": {
+     "invalid-label": 7,
+     "ok": 1859,
+     "refusal": 12
+    },
+    "n": 1878,
+    "refusal": 12,
+    "transport/other": 0,
+    "unparseable": 7
+   },
+   "D4": {
+    "answered": 2182,
+    "classes": {
+     "invalid-label": 9,
+     "ok": 2182,
+     "refusal": 15
+    },
+    "n": 2206,
+    "refusal": 15,
+    "transport/other": 0,
+    "unparseable": 9
+   }
+  },
+  "decision-1": {
+   "D1": {
+    "answered": 1348,
+    "classes": {
+     "ok": 1348
+    },
+    "n": 1348,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D2": {
+    "answered": 1277,
+    "classes": {
+     "ok": 1277
+    },
+    "n": 1277,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D3": {
+    "answered": 1878,
+    "classes": {
+     "ok": 1878
+    },
+    "n": 1878,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D4": {
+    "answered": 2206,
+    "classes": {
+     "ok": 2206
+    },
+    "n": 2206,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   }
+  },
+  "deepseek-v4-flash": {
+   "D1": {
+    "answered": 1344,
+    "classes": {
+     "incomplete": 2,
+     "invalid-label": 2,
+     "ok": 1344
+    },
+    "n": 1348,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 4
+   },
+   "D2": {
+    "answered": 1245,
+    "classes": {
+     "incomplete": 22,
+     "invalid-label": 10,
+     "ok": 1245
+    },
+    "n": 1277,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 32
+   },
+   "D3": {
+    "answered": 1846,
+    "classes": {
+     "incomplete": 6,
+     "invalid-label": 26,
+     "ok": 1846
+    },
+    "n": 1878,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 32
+   },
+   "D4": {
+    "answered": 2036,
+    "classes": {
+     "incomplete": 71,
+     "invalid-label": 99,
+     "ok": 2036
+    },
+    "n": 2206,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 170
+   }
+  },
+  "glm-5.3": {
+   "D1": {
+    "answered": 1348,
+    "classes": {
+     "ok": 1348
+    },
+    "n": 1348,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D2": {
+    "answered": 1272,
+    "classes": {
+     "incomplete": 1,
+     "invalid-label": 4,
+     "ok": 1272
+    },
+    "n": 1277,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 5
+   },
+   "D3": {
+    "answered": 1878,
+    "classes": {
+     "ok": 1878
+    },
+    "n": 1878,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D4": {
+    "answered": 2205,
+    "classes": {
+     "invalid-label": 1,
+     "ok": 2205
+    },
+    "n": 2206,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 1
+   }
+  },
+  "gpt-4o": {
+   "D1": {
+    "answered": 1348,
+    "classes": {
+     "ok": 1348
+    },
+    "n": 1348,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D2": {
+    "answered": 1277,
+    "classes": {
+     "ok": 1277
+    },
+    "n": 1277,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D3": {
+    "answered": 1877,
+    "classes": {
+     "invalid-label": 1,
+     "ok": 1877
+    },
+    "n": 1878,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 1
+   },
+   "D4": {
+    "answered": 2206,
+    "classes": {
+     "ok": 2206
+    },
+    "n": 2206,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   }
+  },
+  "gpt-6-luna": {
+   "D1": {
+    "answered": 1348,
+    "classes": {
+     "ok": 1348
+    },
+    "n": 1348,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D2": {
+    "answered": 1276,
+    "classes": {
+     "invalid-label": 1,
+     "ok": 1276
+    },
+    "n": 1277,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 1
+   },
+   "D3": {
+    "answered": 1878,
+    "classes": {
+     "ok": 1878
+    },
+    "n": 1878,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D4": {
+    "answered": 2206,
+    "classes": {
+     "ok": 2206
+    },
+    "n": 2206,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   }
+  },
+  "gpt-6-sol": {
+   "D1": {
+    "answered": 1339,
+    "classes": {
+     "ok": 1339,
+     "refusal": 9
+    },
+    "n": 1348,
+    "refusal": 9,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D2": {
+    "answered": 1241,
+    "classes": {
+     "ok": 1241,
+     "refusal": 36
+    },
+    "n": 1277,
+    "refusal": 36,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D3": {
+    "answered": 1795,
+    "classes": {
+     "ok": 1795,
+     "refusal": 83
+    },
+    "n": 1878,
+    "refusal": 83,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D4": {
+    "answered": 2157,
+    "classes": {
+     "invalid-label": 2,
+     "ok": 2157,
+     "refusal": 47
+    },
+    "n": 2206,
+    "refusal": 47,
+    "transport/other": 0,
+    "unparseable": 2
+   }
+  },
+  "gpt-oss-120b": {
+   "D1": {
+    "answered": 1348,
+    "classes": {
+     "ok": 1348
+    },
+    "n": 1348,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D2": {
+    "answered": 1277,
+    "classes": {
+     "ok": 1277
+    },
+    "n": 1277,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D3": {
+    "answered": 1878,
+    "classes": {
+     "ok": 1878
+    },
+    "n": 1878,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D4": {
+    "answered": 2190,
+    "classes": {
+     "invalid-label": 16,
+     "ok": 2190
+    },
+    "n": 2206,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 16
+   }
+  },
+  "hermes-4-405b": {
+   "D1": {
+    "answered": 1343,
+    "classes": {
+     "incomplete": 5,
+     "ok": 1343
+    },
+    "n": 1348,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 5
+   },
+   "D2": {
+    "answered": 1277,
+    "classes": {
+     "ok": 1277
+    },
+    "n": 1277,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D3": {
+    "answered": 1868,
+    "classes": {
+     "incomplete": 10,
+     "ok": 1868
+    },
+    "n": 1878,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 10
+   },
+   "D4": {
+    "answered": 2191,
+    "classes": {
+     "incomplete": 15,
+     "ok": 2191
+    },
+    "n": 2206,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 15
+   }
+  },
+  "jev": {
+   "D1": {
+    "answered": 1348,
+    "classes": {
+     "ok": 1348
+    },
+    "n": 1348,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D2": {
+    "answered": 1277,
+    "classes": {
+     "ok": 1277
+    },
+    "n": 1277,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D3": {
+    "answered": 1878,
+    "classes": {
+     "ok": 1878
+    },
+    "n": 1878,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D4": {
+    "answered": 2206,
+    "classes": {
+     "ok": 2206
+    },
+    "n": 2206,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   }
+  },
+  "kimi-k3": {
+   "D1": {
+    "answered": 1348,
+    "classes": {
+     "ok": 1348
+    },
+    "n": 1348,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D2": {
+    "answered": 1275,
+    "classes": {
+     "invalid-label": 2,
+     "ok": 1275
+    },
+    "n": 1277,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 2
+   },
+   "D3": {
+    "answered": 1876,
+    "classes": {
+     "invalid-label": 2,
+     "ok": 1876
+    },
+    "n": 1878,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 2
+   },
+   "D4": {
+    "answered": 2206,
+    "classes": {
+     "ok": 2206
+    },
+    "n": 2206,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   }
+  },
+  "llama-4-maverick": {
+   "D1": {
+    "answered": 1347,
+    "classes": {
+     "invalid-label": 1,
+     "ok": 1347
+    },
+    "n": 1348,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 1
+   },
+   "D2": {
+    "answered": 1232,
+    "classes": {
+     "invalid-label": 45,
+     "ok": 1232
+    },
+    "n": 1277,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 45
+   },
+   "D3": {
+    "answered": 1878,
+    "classes": {
+     "ok": 1878
+    },
+    "n": 1878,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D4": {
+    "answered": 2180,
+    "classes": {
+     "invalid-label": 26,
+     "ok": 2180
+    },
+    "n": 2206,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 26
+   }
+  },
+  "mistral-large": {
+   "D1": {
+    "answered": 1348,
+    "classes": {
+     "ok": 1348
+    },
+    "n": 1348,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D2": {
+    "answered": 1277,
+    "classes": {
+     "ok": 1277
+    },
+    "n": 1277,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D3": {
+    "answered": 1878,
+    "classes": {
+     "ok": 1878
+    },
+    "n": 1878,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D4": {
+    "answered": 2206,
+    "classes": {
+     "ok": 2206
+    },
+    "n": 2206,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   }
+  },
+  "openai-decisions": {
+   "D1": {
+    "answered": 1348,
+    "classes": {
+     "ok": 1348
+    },
+    "n": 1348,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D2": {
+    "answered": 1277,
+    "classes": {
+     "ok": 1277
+    },
+    "n": 1277,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D3": {
+    "answered": 1876,
+    "classes": {
+     "invalid-label": 2,
+     "ok": 1876
+    },
+    "n": 1878,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 2
+   },
+   "D4": {
+    "answered": 2206,
+    "classes": {
+     "ok": 2206
+    },
+    "n": 2206,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   }
+  },
+  "qwen3.5-397b": {
+   "D1": {
+    "answered": 1339,
+    "classes": {
+     "incomplete": 9,
+     "ok": 1339
+    },
+    "n": 1348,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 9
+   },
+   "D2": {
+    "answered": 1114,
+    "classes": {
+     "incomplete": 163,
+     "ok": 1114
+    },
+    "n": 1277,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 163
+   },
+   "D3": {
+    "answered": 1878,
+    "classes": {
+     "ok": 1878
+    },
+    "n": 1878,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D4": {
+    "answered": 2159,
+    "classes": {
+     "incomplete": 47,
+     "ok": 2159
+    },
+    "n": 2206,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 47
+   }
+  },
+  "qwen3.5-9b": {
+   "D1": {
+    "answered": 1314,
+    "classes": {
+     "incomplete": 34,
+     "ok": 1314
+    },
+    "n": 1348,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 34
+   },
+   "D2": {
+    "answered": 1277,
+    "classes": {
+     "ok": 1277
+    },
+    "n": 1277,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 0
+   },
+   "D3": {
+    "answered": 1818,
+    "classes": {
+     "incomplete": 58,
+     "invalid-label": 2,
+     "ok": 1818
+    },
+    "n": 1878,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 60
+   },
+   "D4": {
+    "answered": 2116,
+    "classes": {
+     "incomplete": 90,
+     "ok": 2116
+    },
+    "n": 2206,
+    "refusal": 0,
+    "transport/other": 0,
+    "unparseable": 90
+   }
+  }
+ },
+ "note": "Descriptive, post hoc: written 2026-12-17 in response to the Stage 3 review. Not registered; no verdict uses it. Registered results are in paper/experiments/v2.1/RESULTS.md.",
+ "totals": {
+  "n": 107344,
+  "refusal": 211,
+  "transport/other": 0,
+  "unparseable": 823
+ }
+}

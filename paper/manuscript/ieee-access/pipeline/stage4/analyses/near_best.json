@@ -1,0 +1,313 @@
+{
+ "dev": {
+  "D1": {
+   "claude-opus-4.8": 0.9166666666666667,
+   "decision-1": 0.9107142857142858,
+   "deepseek-v4-flash": 0.9595238095238094,
+   "glm-5.3": 0.9369047619047619,
+   "gpt-4o": 0.9444444444444444,
+   "gpt-6-luna": 0.9444444444444444,
+   "gpt-6-sol": 0.9523809523809523,
+   "gpt-oss-120b": 0.9583333333333333,
+   "hermes-4-405b": 0.9404761904761905,
+   "jev": 0.9186507936507937,
+   "kimi-k3": 0.9444444444444444,
+   "llama-4-maverick": 0.9523092369477911,
+   "mistral-large": 0.9384920634920635,
+   "openai-decisions": 0.9583333333333333,
+   "qwen3.5-397b": 0.9571428571428571,
+   "qwen3.5-9b": 0.9571428571428571
+  },
+  "D2": {
+   "claude-opus-4.8": 0.857183908045977,
+   "decision-1": 0.75,
+   "deepseek-v4-flash": 0.8559322033898304,
+   "glm-5.3": 0.8659604519774011,
+   "gpt-4o": 0.8,
+   "gpt-6-luna": 0.8500000000000001,
+   "gpt-6-sol": 0.8408192090395481,
+   "gpt-oss-120b": 0.8,
+   "hermes-4-405b": 0.8166666666666667,
+   "jev": 0.825,
+   "kimi-k3": 0.8999999999999999,
+   "llama-4-maverick": 0.8510015408320493,
+   "mistral-large": 0.8500000000000001,
+   "openai-decisions": 0.825,
+   "qwen3.5-397b": 0.8315886699507389,
+   "qwen3.5-9b": 0.8333333333333333
+  },
+  "D3": {
+   "claude-opus-4.8": 0.925,
+   "decision-1": 0.9385612843470207,
+   "deepseek-v4-flash": 0.9634146341463414,
+   "glm-5.3": 0.9512195121951219,
+   "gpt-4o": 0.9259030564989195,
+   "gpt-6-luna": 0.9512195121951219,
+   "gpt-6-sol": 0.9674145299145299,
+   "gpt-oss-120b": 0.9507564062982402,
+   "hermes-4-405b": 0.9263661623958012,
+   "jev": 0.9390243902439024,
+   "kimi-k3": 0.9512195121951219,
+   "llama-4-maverick": 0.9566224143254091,
+   "mistral-large": 0.9268292682926829,
+   "openai-decisions": 0.9570855202222909,
+   "qwen3.5-397b": 0.9444272923741897,
+   "qwen3.5-9b": 0.952965952965953
+  },
+  "D4": {
+   "claude-opus-4.8": 0.7362887112887113,
+   "decision-1": 0.6419755591630592,
+   "deepseek-v4-flash": 0.7295950577200577,
+   "glm-5.3": 0.6275737283549784,
+   "gpt-4o": 0.6769457972582973,
+   "gpt-6-luna": 0.6918368957431458,
+   "gpt-6-sol": 0.6812984758297258,
+   "gpt-oss-120b": 0.6453113726551226,
+   "hermes-4-405b": 0.6469220883283383,
+   "jev": 0.5497023809523809,
+   "kimi-k3": 0.5426136363636364,
+   "llama-4-maverick": 0.7031464195526695,
+   "mistral-large": 0.6379509379509379,
+   "openai-decisions": 0.675290854978355,
+   "qwen3.5-397b": 0.667786238797752,
+   "qwen3.5-9b": 0.6085091991341991
+  }
+ },
+ "gaps": {
+  "D1|deepseek-v4-flash|openai-decisions": {
+   "ci90": [
+    -0.0013955053334662971,
+    0.04557851467968231
+   ],
+   "ci95": [
+    -0.004111592470539907,
+    0.051239149624710684
+   ],
+   "diff": 0.01972371047378918,
+   "n": 1344,
+   "p": 0.132,
+   "tasks": 196
+  },
+  "D1|gpt-6-sol|openai-decisions": {
+   "ci90": [
+    0.01597220553648587,
+    0.05505766593646218
+   ],
+   "ci95": [
+    0.013685509049330483,
+    0.0600203422394321
+   ],
+   "diff": 0.035631749048314565,
+   "n": 1339,
+   "p": 0.0,
+   "tasks": 195
+  },
+  "D1|gpt-oss-120b|openai-decisions": {
+   "ci90": [
+    -0.022997404842827803,
+    0.015461778419429037
+   ],
+   "ci95": [
+    -0.02672210074188021,
+    0.017730177839294474
+   ],
+   "diff": -0.0023831280913219066,
+   "n": 1348,
+   "p": 0.839,
+   "tasks": 196
+  },
+  "D1|llama-4-maverick|openai-decisions": {
+   "ci90": [
+    -0.0021307983701574834,
+    0.054583051517120715
+   ],
+   "ci95": [
+    -0.00552790034832522,
+    0.06115230832008548
+   ],
+   "diff": 0.023920353571138198,
+   "n": 1347,
+   "p": 0.146,
+   "tasks": 196
+  },
+  "D1|qwen3.5-397b|openai-decisions": {
+   "ci90": [
+    4.664088509302929e-05,
+    0.02692141525900148
+   ],
+   "ci95": [
+    -0.002264626915436854,
+    0.029320227496972186
+   ],
+   "diff": 0.013390455698147896,
+   "n": 1339,
+   "p": 0.099,
+   "tasks": 196
+  },
+  "D1|qwen3.5-9b|openai-decisions": {
+   "ci90": [
+    -0.001437106672907851,
+    0.02403063732554735
+   ],
+   "ci95": [
+    -0.003790881673891341,
+    0.02632846834516581
+   ],
+   "diff": 0.011155169487602867,
+   "n": 1314,
+   "p": 0.162,
+   "tasks": 196
+  },
+  "D2|kimi-k3|jev": {
+   "ci90": [
+    0.0034950837758678955,
+    0.03499703022556294
+   ],
+   "ci95": [
+    7.954439652588471e-05,
+    0.037521043414517855
+   ],
+   "diff": 0.020296724944595,
+   "n": 1275,
+   "p": 0.049,
+   "tasks": 69
+  },
+  "D2|kimi-k3|openai-decisions": {
+   "ci90": [
+    0.017391235075206516,
+    0.06210061615928865
+   ],
+   "ci95": [
+    0.013549909287052214,
+    0.06618100796481172
+   ],
+   "diff": 0.04013174095050476,
+   "n": 1275,
+   "p": 0.006,
+   "tasks": 69
+  },
+  "D3|deepseek-v4-flash|openai-decisions": {
+   "ci90": [
+    0.01415485788690976,
+    0.04758593449381305
+   ],
+   "ci95": [
+    0.012099674568926667,
+    0.05093644862207437
+   ],
+   "diff": 0.029703614233949627,
+   "n": 1844,
+   "p": 0.0,
+   "tasks": 221
+  },
+  "D3|gpt-6-sol|openai-decisions": {
+   "ci90": [
+    0.04026045543668899,
+    0.12429421999211153
+   ],
+   "ci95": [
+    0.03469571430015319,
+    0.13271311476595812
+   ],
+   "diff": 0.0811811763181759,
+   "n": 1793,
+   "p": 0.0,
+   "tasks": 214
+  }
+ },
+ "near_best": {
+  "D1": {
+   "dm": [
+    "openai-decisions"
+   ],
+   "llm": [
+    "deepseek-v4-flash",
+    "gpt-oss-120b",
+    "qwen3.5-9b",
+    "qwen3.5-397b",
+    "gpt-6-sol",
+    "llama-4-maverick"
+   ]
+  },
+  "D2": {
+   "dm": [
+    "openai-decisions",
+    "jev"
+   ],
+   "llm": [
+    "kimi-k3"
+   ]
+  },
+  "D3": {
+   "dm": [
+    "openai-decisions"
+   ],
+   "llm": [
+    "gpt-6-sol",
+    "deepseek-v4-flash"
+   ]
+  }
+ },
+ "note": "exploratory, post hoc, written 2026-12-17 in response to review; no registered verdict changes",
+ "registered_best": {
+  "D1": {
+   "dm": "openai-decisions",
+   "llm": "deepseek-v4-flash"
+  },
+  "D2": {
+   "dm": "openai-decisions",
+   "llm": "kimi-k3"
+  },
+  "D3": {
+   "dm": "openai-decisions",
+   "llm": "gpt-6-sol"
+  },
+  "D4": {
+   "dm": "openai-decisions",
+   "llm": "claude-opus-4.8"
+  }
+ },
+ "roster_criteria_sources": [
+  [
+   "paper/experiments/v2.1/PRE-REGISTRATION.md:84",
+   "**Models:** the same 16 as v2 (3 decision models, 13 LLMs), with exact ids in `code/v2/arms.py`."
+  ],
+  [
+   "paper/experiments/v2/PRE-REGISTRATION.md:22",
+   "Model roster: the 16 models of `PILOT.md` (all passed the 90%-usable-label screen)"
+  ],
+  [
+   "paper/experiments/v2/PILOT.md:3",
+   "Rule: usable label on >= 90% of cards to enter the main study."
+  ],
+  [
+   "paper/experiments/v2/PILOT.md (Not reachable)",
+   "`gpt-5.6-cyber` (openai/gpt-5.6-cyber): OpenRouter 404: endpoint disabled for this account (2026-12-06)"
+  ],
+  [
+   "code/v2/arms.py (group comments)",
+   "decision-model products; same-base LLMs; the agents' own model family (gpt-4o); open-weight; closed frontier"
+  ]
+ ],
+ "ties": {
+  "D1|dm": [
+   "openai-decisions"
+  ],
+  "D1|llm": [
+   "deepseek-v4-flash"
+  ],
+  "D2|dm": [
+   "jev",
+   "openai-decisions"
+  ],
+  "D2|llm": [
+   "kimi-k3"
+  ],
+  "D3|dm": [
+   "openai-decisions"
+  ],
+  "D3|llm": [
+   "gpt-6-sol"
+  ]
+ }
+}

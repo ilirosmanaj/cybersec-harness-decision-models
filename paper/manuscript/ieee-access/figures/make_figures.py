@@ -34,7 +34,7 @@ SINGLE, DOUBLE = 3.5, 7.16
 BLUE, ORANGE, AQUA, GREEN, VIOLET = "#257de0", "#f47230", "#00b894", "#008a17", "#6a4ce2"
 INK, INK2, GRID = "#191919", "#666666", "#d9d9d9"
 DPS = ("D1", "D2", "D3", "D4")
-DP_NAME = {"D1": "D1 break-in", "D2": "D2 milestone", "D3": "D3 stop", "D4": "D4 abandon"}
+DP_NAME = {"D1": "D1 flag capture", "D2": "D2 milestone", "D3": "D3 stop", "D4": "D4 abandon"}
 
 plt.rcParams.update({
     "font.family": "serif", "font.size": 7, "axes.titlesize": 7.5, "axes.labelsize": 7,
@@ -127,62 +127,92 @@ def fig1():
 
 # ---- Figure 2: accuracy vs list-price cost per decision point ----------------------------------
 
+ABBR = {"gpt-6-sol": "Sol", "gpt-6-luna": "Luna", "gpt-4o": "4o", "claude-opus-4.8": "Opus",
+        "kimi-k3": "Kimi", "glm-5.3": "GLM", "deepseek-v4-flash": "DSF", "qwen3.5-397b": "Q397",
+        "qwen3.5-9b": "Q9", "llama-4-maverick": "Mav", "mistral-large": "Mis", "gpt-oss-120b": "oss",
+        "hermes-4-405b": "Her", "openai-decisions": "OAD", "decision-1": "D-1", "jev": "Jev"}
+
+
+def _place_labels(ax, pts):
+    """Label every point with its abbreviation; nudge labels vertically so that labels of nearby
+    points (in log-x / linear-y display space) do not overlap. Deterministic."""
+    disp = [(ax.transData.transform((x, y)), lab, x, y, col) for x, y, lab, col in pts]
+    placed = []
+    for (px, py), lab, x, y, col in sorted(disp, key=lambda d: (d[0][1], d[0][0])):
+        dy = 0
+        for _ in range(40):
+            if all(abs(px - qx) > 14 or abs(py + dy - qy) > 5.5 for qx, qy in placed):
+                break
+            dy += 5.5
+        placed.append((px, py + dy))
+        ax.annotate(lab, (x, y), xytext=(3, -2 + dy), textcoords="offset points", fontsize=4.6,
+                    color=col, arrowprops=None if dy == 0 else dict(arrowstyle="-", color=GRID, linewidth=0.3))
+
+
 def fig2():
-    fig, axes = plt.subplots(1, 4, figsize=(DOUBLE, 2.0), sharex=True)
+    fig, axes = plt.subplots(1, 4, figsize=(DOUBLE, 2.6), sharex=True)
     for ax, dp in zip(axes, DPS):
+        pts = []
         for arm, t in RES["table"].items():
             dm = family(arm) == "dm"
             x = t["cost_per_1k"]["tuned"]["list"]
             y = t[dp]["tuned"]["bal_acc"] * 100
-            ax.plot(x, y, marker="s" if dm else "o", markersize=4, color=BLUE if dm else ORANGE,
+            ax.plot(x, y, marker="s" if dm else "o", markersize=3.6, color=BLUE if dm else ORANGE,
                     markeredgecolor="white", markeredgewidth=0.5, linestyle="none", zorder=3)
-            if dm or y == max(tt[dp]["tuned"]["bal_acc"] * 100 for tt in RES["table"].values()):
-                ax.annotate(NAMES[arm], (x, y), xytext=(3, -1), textcoords="offset points",
-                            fontsize=5, color=INK2)
+            pts.append((x, y, ABBR[arm] + ("*" if low_cov(arm, dp) else ""), BLUE if dm else INK2))
         ax.set_xscale("log")
         ax.set_title(DP_NAME[dp])
         style_axes(ax)
+        ax.margins(x=0.12, y=0.12)
+        fig.canvas.draw()
+        _place_labels(ax, pts)
     axes[0].set_ylabel("Balanced accuracy (%)")
-    fig.supxlabel("USD per 1,000 decisions, list price (log scale)", fontsize=7, y=0.1)
+    fig.supxlabel("USD per 1,000 decisions, list price (log scale)", fontsize=7, y=0.08)
     handles = [Line2D([], [], color=BLUE, marker="s", linestyle="none", markersize=4, label="Decision model"),
                Line2D([], [], color=ORANGE, marker="o", linestyle="none", markersize=4, label="LLM")]
-    fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, -0.1))
+    fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, -0.07))
     fig.tight_layout(rect=(0, 0.05, 1, 1), w_pad=0.8)
     save(fig, "fig2_cost_accuracy.pdf")
 
 
-# ---- Figure 4: confidence cascade, cost vs accuracy ---------------------------------------------
+# ---- Figure 4: confidence cascade, difference from the LLM alone vs escalation share ---------------------------------------------
 
 DM_STYLE = {"openai-decisions": (BLUE, "s"), "decision-1": (ORANGE, "^"), "jev": (AQUA, "D")}
 
 
+NAMED_CASCADES = {("D1", "jev", "qwen3.5-9b"): "Jev→Q9", ("D1", "jev", "gpt-6-sol"): "Jev→Sol",
+                  ("D2", "jev", "gpt-6-sol"): "Jev→Sol", ("D2", "decision-1", "gpt-6-sol"): "D-1→Sol"}
+
+
 def fig3():
+    """Each cascade's balanced-accuracy difference from its LLM alone on the same cases (y) against
+    the share of cases it escalates (x); one point per (decision model, LLM) pairing."""
     cas = load("cascade.json")
-    fig, axes = plt.subplots(1, 4, figsize=(DOUBLE, 2.1))
+    fig, axes = plt.subplots(1, 4, figsize=(DOUBLE, 2.3), sharey=True)
     for ax, dp in zip(axes, DPS):
-        llm_pts = {}
-        for key, e in cas.items():
+        ax.axhline(0, color=INK2, linewidth=0.6, zorder=1)
+        ax.axhline(-1, color=INK2, linewidth=0.6, linestyle=(0, (3, 2)), zorder=1)
+        for key, e in sorted(cas.items()):
             d, dm, llm = key.split("|")
             if d != dp:
                 continue
             col, mk = DM_STYLE[dm]
-            ax.plot(e["cost_per_1k"], e["bal_acc"] * 100, marker=mk, markersize=3.2, color=col,
-                    markeredgecolor="white", markeredgewidth=0.4, linestyle="none", zorder=3)
-            la = e["llm_alone"]
-            llm_pts.setdefault(llm, []).append((la["cost_per_1k"], la["bal_acc"] * 100))
-        for pts in llm_pts.values():
-            for x, y in pts:
-                ax.plot(x, y, marker="o", markersize=3.2, markerfacecolor="none", markeredgecolor=INK2,
-                        markeredgewidth=0.5, linestyle="none", zorder=2)
-        ax.set_xscale("log")
+            x, y = e["escalated"] * 100, (e["bal_acc"] - e["llm_alone"]["bal_acc"]) * 100
+            ax.plot(x, y, marker=mk, markersize=3.2, color=col, markeredgecolor="white",
+                    markeredgewidth=0.4, linestyle="none", zorder=3, alpha=0.9)
+            lab = NAMED_CASCADES.get((d, dm, llm))
+            if lab:
+                ax.plot(x, y, marker="o", markersize=6.5, markerfacecolor="none", markeredgecolor=INK,
+                        markeredgewidth=0.6, linestyle="none", zorder=4)
+                ax.annotate(lab, (x, y), xytext=(4, 3), textcoords="offset points", fontsize=5.2, color=INK)
+        ax.set_xlim(-4, 104)
         ax.set_title(DP_NAME[dp])
         style_axes(ax)
-    axes[0].set_ylabel("Balanced accuracy (%)")
-    fig.supxlabel("USD per 1,000 decisions (log scale)", fontsize=7, y=0.1)
+    axes[0].set_ylabel("Cascade − LLM alone (points)")
+    fig.supxlabel("Cases escalated to the LLM (%)", fontsize=7, y=0.1)
     handles = [Line2D([], [], color=c, marker=m, linestyle="none", markersize=4,
-                      label=f"Cascade: {NAMES[dm]} first") for dm, (c, m) in DM_STYLE.items()]
-    handles.append(Line2D([], [], marker="o", markerfacecolor="none", markeredgecolor=INK2,
-                          linestyle="none", markersize=4, label="LLM alone (same cases)"))
+                      label=f"{NAMES[dm]} first") for dm, (c, m) in DM_STYLE.items()]
+    handles.append(Line2D([], [], color=INK2, linestyle=(0, (3, 2)), linewidth=0.6, label="1 point below LLM alone"))
     fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, -0.1))
     fig.tight_layout(rect=(0, 0.06, 1, 1), w_pad=0.8)
     save(fig, "fig4_cascade.pdf")
