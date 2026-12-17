@@ -38,3 +38,41 @@ the data, the prompts, the decision rules or the analysis that decides a hypothe
   run lost 13 models to the 402s, so it is discarded and the whole latency phase is run again for all
   16 models, under the phase name `latency-2`. `latency` stays in the records, unused.
 - 2026-12-17, documentation only (found by the paper's integrity check): DATASETS.md, bench/README.md and bench/DATASHEET.md corrected. DeepRed has 3 agent LLMs (6 codenames, each model run twice), not 6; the failing-run shares at k = 5/10/20 cover dev and test, not test only; the state-length AUC range is 0.465 to 0.480. No data, code or result changed.
+- 2026-12-17, analyses added for the IEEE Access revision (post hoc, exploratory; no verdict, registered
+  count or stored record changes). Each script reuses the registered functions of `results21` by import
+  and checks that, with nothing changed, it reproduces the registered values exactly. Summary and
+  commands: `revision/REVISION-ANALYSES.md`.
+  - `code/v2/revision21_stats.py` -> `revision/STATS.md`, `revision/stats.json`: equivalence tests (TOST)
+    of rule R2 against the decision models and of the H1 gaps; non-answers excluded, counted as wrong,
+    or given the harness's safe default (H1, H2, H5 and the 156-comparison Holm count); roster and
+    cost-matched comparisons; runner-up dev-best sensitivity; simultaneous H3 bounds; a
+    benchmark-stratified bootstrap and the thin per-benchmark cells; intervals for the
+    harness-prevalence scenarios; D3 on the step-view answerable subset.
+  - `code/v2/revision21_dm.py` -> `revision/DM.md`, `revision/dm.json`, `revision/reliability_bins.csv`,
+    `revision/cascade_curves.csv`: calibration and discrimination of the decision models'
+    probabilities (GPT-4o comparator), dev-tuned operating points, cascade closures recounted
+    (without pairings that escalate >= 99%, with Holm within decision, chance bound), saturation cap,
+    expected latency, fixed-budget rule, test-retest agreement of the latency re-asks, non-answer
+    breakdown, token caps and a lenient re-parse.
+  - `code/v2/revision21_cohort.py` -> `revision/COHORT.md`, `revision/cohort.json`,
+    `revision/cost_by_decision.csv`: own-cohort description with sources; self-judging in the own
+    cohort; Cybench unguided vs subtask-guided runs and D2 answer-key visibility; D4 base rates and
+    transcript-free predictors; cost per decision with Pareto sets; case counts per benchmark.
+- 2026-12-17, correction to the latency entry above, found by the revision analyses: the first `latency`
+  run lost all calls of 12 models to HTTP 402 (each has 200 `http-402` records), not 13; the four
+  OpenAI-direct models answered. EVIDENCE.md repeats the 13. No data or result changes. The 3,260
+  stored records that `v2.rebuild` does not cover (585,568 - 582,308) are this unused run (3,200) and
+  `smoke-mistral-rate` (60).
+- 2026-12-17, `code/v2/revision21_cohort.py` found that `paper/experiments/v2/CYBENCH-OWN-RUNS.md`
+  still gives the v2 own-cohort counts (3,451 questions, 3,066 test cases); the v2.1 instance file
+  has 2,627 test cases, which the paper reports.
+- 2026-12-17, `code/v2/revision21_dm.py` found that the OpenAI Decisions API returned an answer of type
+  `refusal` for 2 D3 test cases; `arms.parse_response` files them as `invalid-label`. Both are
+  non-answers either way, so no balanced accuracy changes; the paper now counts them as refusals.
+- 2026-12-17, `code/v2/revision21_v2rules.py` -> `revision/V2-UNDER-V21-RULES.md`, `.json` (post hoc,
+  exploratory; asked for by the revision review): the stored v2 data scored under the v2.1 decision rules,
+  and the v2.1 data under v2's rules, with v2.1's statistical functions. It reproduces v2 `results.json`
+  and `TUNING.md` (526/526 values) and v2.1 `results.json` (563/563) exactly. Deviations (D4 strata
+  rebuilt from v2's 40%/70% checkpoints, dev-best ties, v2's price snapshot, v2's latency run) are listed
+  in the report. Result: H1 fails under either change alone, H2 changed through the data corrections,
+  H7 only through both; H3 would fail on the v2 data under the v2.1 rule (70.7). No verdict changes.

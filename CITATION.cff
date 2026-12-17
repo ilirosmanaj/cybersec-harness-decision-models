@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this benchmark or code, please cite the article below."
+title: "Decision models versus large language models for the harness decisions of offensive-security agents: study code, stored model calls and benchmark"
+type: software
+license: MIT
+# [AUTHOR INPUT NEEDED]: add ORCID iDs, the Zenodo DOI and the release tag/version before publishing.
+authors:
+  - family-names: Osmanaj
+    given-names: Ilir
+    affiliation: University of Prishtina
+  - family-names: Krasniqi
+    given-names: Shqiperim
+    affiliation: University of Prishtina
+  - family-names: Fetahaj
+    given-names: Kastriot
+    affiliation: Kosova Cyber Team
+  - family-names: Rexha
+    given-names: Blerim
+    affiliation: University of Prishtina
+repository-code: "https://github.com/ilirosmanaj/cybersec-harness-decision-models"
+keywords:
+  - penetration testing
+  - capture the flag
+  - large language models
+  - decision models
+  - pre-registration
+  - benchmark
+preferred-citation:
+  type: article
+  title: "Commercial Decision Models Versus Large Language Models for the Harness Decisions of Offensive-Security Agents: A Pre-Registered Evaluation"
+  authors:
+    - family-names: Osmanaj
+      given-names: Ilir
+    - family-names: Krasniqi
+      given-names: Shqiperim
+    - family-names: Fetahaj
+      given-names: Kastriot
+    - family-names: Rexha
+      given-names: Blerim
+  journal: "IEEE Access"
+  status: submitted

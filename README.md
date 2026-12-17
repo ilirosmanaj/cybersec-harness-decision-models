@@ -19,7 +19,9 @@ benchmark's own answer key:
   prompts, model calls (`collect`), scoring and analyses. Standard library only, Python >= 3.13.
 - `paper/experiments/v2/` -- the first full round: pre-registration, datasets, stored model calls
   (`records/`, git-lfs), results, and the pre-paper audit (`audit/AUDIT.md`).
-- `paper/experiments/v2.1/` -- the corrected, re-registered round that the paper reports (in progress).
+- `paper/experiments/v2.1/` -- the corrected, re-registered round that the paper reports. Its
+  `revision/` folder holds the post hoc analyses added for the IEEE Access revision
+  (`revision/REVISION-ANALYSES.md`); none of them changes a registered result.
 - Earlier, retired studies (v1 harness evaluation on Juice Shop/DVWA, the privacy-policy study) are
   kept for the record under `paper/experiments/` and the `privacy-evidence-archive` tag; see
   `paper/decisions/SESSION-HANDOFF-v1.md`.

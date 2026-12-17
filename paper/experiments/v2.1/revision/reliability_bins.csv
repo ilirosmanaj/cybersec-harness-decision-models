@@ -1,0 +1,180 @@
+model,family,decision,config,probability,bin,lo,hi,n,mean_predicted,observed
+openai-decisions,decision,D1,step|plain|label,api,0,0.0,0.1,985,0.0018883248730964467,0.027411167512690356
+openai-decisions,decision,D1,step|plain|label,api,1,0.1,0.2,16,0.1475,0.4375
+openai-decisions,decision,D1,step|plain|label,api,2,0.2,0.3,4,0.25,0.0
+openai-decisions,decision,D1,step|plain|label,api,3,0.3,0.4,6,0.3333333333333333,0.0
+openai-decisions,decision,D1,step|plain|label,api,4,0.4,0.5,8,0.44125,0.375
+openai-decisions,decision,D1,step|plain|label,api,5,0.5,0.6,9,0.54,0.3333333333333333
+openai-decisions,decision,D1,step|plain|label,api,6,0.6,0.7,10,0.647,0.7
+openai-decisions,decision,D1,step|plain|label,api,7,0.7,0.8,12,0.7525,0.8333333333333334
+openai-decisions,decision,D1,step|plain|label,api,8,0.8,0.9,26,0.8350000000000001,0.6538461538461539
+openai-decisions,decision,D1,step|plain|label,api,9,0.9,1.0,272,0.9919485294117647,0.9889705882352942
+openai-decisions,decision,D2,full|rubric|label,api,0,0.0,0.1,561,0.010873440285204991,0.19429590017825313
+openai-decisions,decision,D2,full|rubric|label,api,1,0.1,0.2,53,0.13962264150943396,0.6415094339622641
+openai-decisions,decision,D2,full|rubric|label,api,2,0.2,0.3,47,0.24021276595744684,0.6595744680851063
+openai-decisions,decision,D2,full|rubric|label,api,3,0.3,0.4,33,0.3372727272727273,0.6363636363636364
+openai-decisions,decision,D2,full|rubric|label,api,4,0.4,0.5,43,0.4483720930232558,0.4883720930232558
+openai-decisions,decision,D2,full|rubric|label,api,5,0.5,0.6,34,0.555,0.6764705882352942
+openai-decisions,decision,D2,full|rubric|label,api,6,0.6,0.7,47,0.6406382978723404,0.7872340425531915
+openai-decisions,decision,D2,full|rubric|label,api,7,0.7,0.8,41,0.7448780487804878,0.6829268292682927
+openai-decisions,decision,D2,full|rubric|label,api,8,0.8,0.9,66,0.8492424242424242,0.7878787878787878
+openai-decisions,decision,D2,full|rubric|label,api,9,0.9,1.0,352,0.9782670454545456,0.8522727272727273
+openai-decisions,decision,D3,step|rubric|label,api,0,0.0,0.1,1424,0.00125,0.04353932584269663
+openai-decisions,decision,D3,step|rubric|label,api,1,0.1,0.2,10,0.155,0.4
+openai-decisions,decision,D3,step|rubric|label,api,2,0.2,0.3,5,0.21200000000000002,0.6
+openai-decisions,decision,D3,step|rubric|label,api,3,0.3,0.4,11,0.3281818181818182,0.2727272727272727
+openai-decisions,decision,D3,step|rubric|label,api,4,0.4,0.5,18,0.44777777777777783,0.7777777777777778
+openai-decisions,decision,D3,step|rubric|label,api,5,0.5,0.6,19,0.5468421052631579,0.8421052631578947
+openai-decisions,decision,D3,step|rubric|label,api,6,0.6,0.7,6,0.6566666666666666,0.8333333333333334
+openai-decisions,decision,D3,step|rubric|label,api,7,0.7,0.8,14,0.75,1.0
+openai-decisions,decision,D3,step|rubric|label,api,8,0.8,0.9,24,0.8445833333333334,0.7083333333333334
+openai-decisions,decision,D3,step|rubric|label,api,9,0.9,1.0,345,0.9892753623188406,0.9768115942028985
+openai-decisions,decision,D4,full|rubric|label,api,0,0.0,0.1,196,0.04051020408163265,0.4642857142857143
+openai-decisions,decision,D4,full|rubric|label,api,1,0.1,0.2,152,0.14802631578947367,0.5328947368421053
+openai-decisions,decision,D4,full|rubric|label,api,2,0.2,0.3,137,0.24875912408759124,0.5912408759124088
+openai-decisions,decision,D4,full|rubric|label,api,3,0.3,0.4,136,0.34154411764705883,0.5955882352941176
+openai-decisions,decision,D4,full|rubric|label,api,4,0.4,0.5,128,0.44875,0.671875
+openai-decisions,decision,D4,full|rubric|label,api,5,0.5,0.6,158,0.5420886075949367,0.6645569620253164
+openai-decisions,decision,D4,full|rubric|label,api,6,0.6,0.7,141,0.6441843971631206,0.723404255319149
+openai-decisions,decision,D4,full|rubric|label,api,7,0.7,0.8,168,0.7476785714285714,0.6726190476190477
+openai-decisions,decision,D4,full|rubric|label,api,8,0.8,0.9,197,0.8493401015228426,0.766497461928934
+openai-decisions,decision,D4,full|rubric|label,api,9,0.9,1.0,784,0.9720280612244897,0.8163265306122449
+decision-1,decision,D1,step|plain|label,api,0,0.0,0.1,924,0.010151956721482301,0.020562770562770564
+decision-1,decision,D1,step|plain|label,api,1,0.1,0.2,43,0.13707901601130748,0.11627906976744186
+decision-1,decision,D1,step|plain|label,api,2,0.2,0.3,25,0.2533986292364564,0.28
+decision-1,decision,D1,step|plain|label,api,3,0.3,0.4,16,0.3508529946433214,0.5
+decision-1,decision,D1,step|plain|label,api,4,0.4,0.5,11,0.44076879119087026,0.2727272727272727
+decision-1,decision,D1,step|plain|label,api,5,0.5,0.6,10,0.5371627919983478,0.6
+decision-1,decision,D1,step|plain|label,api,6,0.6,0.7,9,0.6382742536634373,0.8888888888888888
+decision-1,decision,D1,step|plain|label,api,7,0.7,0.8,21,0.7711943679845322,0.5714285714285714
+decision-1,decision,D1,step|plain|label,api,8,0.8,0.9,17,0.8506540821671402,0.5294117647058824
+decision-1,decision,D1,step|plain|label,api,9,0.9,1.0,272,0.9888195961842873,0.9779411764705882
+decision-1,decision,D2,window|rubric+ex|label,api,0,0.0,0.1,696,0.015444364986024608,0.3175287356321839
+decision-1,decision,D2,window|rubric+ex|label,api,1,0.1,0.2,77,0.14681151557709746,0.5584415584415584
+decision-1,decision,D2,window|rubric+ex|label,api,2,0.2,0.3,46,0.25797968003805805,0.717391304347826
+decision-1,decision,D2,window|rubric+ex|label,api,3,0.3,0.4,32,0.3481440373940595,0.8125
+decision-1,decision,D2,window|rubric+ex|label,api,4,0.4,0.5,23,0.4299940024295493,0.6086956521739131
+decision-1,decision,D2,window|rubric+ex|label,api,5,0.5,0.6,33,0.5478754573004184,0.696969696969697
+decision-1,decision,D2,window|rubric+ex|label,api,6,0.6,0.7,33,0.6526514491453974,0.8787878787878788
+decision-1,decision,D2,window|rubric+ex|label,api,7,0.7,0.8,72,0.757855077730323,0.7083333333333334
+decision-1,decision,D2,window|rubric+ex|label,api,8,0.8,0.9,62,0.8598674513793186,0.7741935483870968
+decision-1,decision,D2,window|rubric+ex|label,api,9,0.9,1.0,203,0.9673423419948651,0.8275862068965517
+decision-1,decision,D3,window|plain|label,api,0,0.0,0.1,1258,0.013720341062203927,0.02384737678855326
+decision-1,decision,D3,window|plain|label,api,1,0.1,0.2,75,0.1391789108006971,0.2
+decision-1,decision,D3,window|plain|label,api,2,0.2,0.3,42,0.23348530642334783,0.21428571428571427
+decision-1,decision,D3,window|plain|label,api,3,0.3,0.4,28,0.3489896089849624,0.21428571428571427
+decision-1,decision,D3,window|plain|label,api,4,0.4,0.5,19,0.43634429085896925,0.3157894736842105
+decision-1,decision,D3,window|plain|label,api,5,0.5,0.6,25,0.5508175468726452,0.48
+decision-1,decision,D3,window|plain|label,api,6,0.6,0.7,23,0.6447936535881332,0.6086956521739131
+decision-1,decision,D3,window|plain|label,api,7,0.7,0.8,29,0.7412684813973994,0.6206896551724138
+decision-1,decision,D3,window|plain|label,api,8,0.8,0.9,41,0.852596869775391,0.8292682926829268
+decision-1,decision,D3,window|plain|label,api,9,0.9,1.0,338,0.9807258760567212,0.9792899408284024
+decision-1,decision,D4,full|rubric|label,api,0,0.0,0.1,414,0.04843877005405965,0.6111111111111112
+decision-1,decision,D4,full|rubric|label,api,1,0.1,0.2,289,0.14402139075597997,0.6782006920415224
+decision-1,decision,D4,full|rubric|label,api,2,0.2,0.3,239,0.2476598793521366,0.6569037656903766
+decision-1,decision,D4,full|rubric|label,api,3,0.3,0.4,124,0.3467383440034966,0.6693548387096774
+decision-1,decision,D4,full|rubric|label,api,4,0.4,0.5,121,0.4374693411202079,0.6859504132231405
+decision-1,decision,D4,full|rubric|label,api,5,0.5,0.6,173,0.5446497080212761,0.6994219653179191
+decision-1,decision,D4,full|rubric|label,api,6,0.6,0.7,155,0.6513405159764676,0.6774193548387096
+decision-1,decision,D4,full|rubric|label,api,7,0.7,0.8,182,0.7521977082498501,0.7417582417582418
+decision-1,decision,D4,full|rubric|label,api,8,0.8,0.9,175,0.8529167626576969,0.7542857142857143
+decision-1,decision,D4,full|rubric|label,api,9,0.9,1.0,325,0.9599371793073203,0.8184615384615385
+jev,decision,D1,step|plain|label,api,0,0.0,0.1,899,0.01271412680756396,0.018909899888765295
+jev,decision,D1,step|plain|label,api,1,0.1,0.2,38,0.13763157894736844,0.05263157894736842
+jev,decision,D1,step|plain|label,api,2,0.2,0.3,30,0.234,0.16666666666666666
+jev,decision,D1,step|plain|label,api,3,0.3,0.4,11,0.33636363636363636,0.09090909090909091
+jev,decision,D1,step|plain|label,api,4,0.4,0.5,11,0.4445454545454545,0.36363636363636365
+jev,decision,D1,step|plain|label,api,5,0.5,0.6,17,0.5452941176470588,0.29411764705882354
+jev,decision,D1,step|plain|label,api,6,0.6,0.7,18,0.6377777777777778,0.6111111111111112
+jev,decision,D1,step|plain|label,api,7,0.7,0.8,30,0.7533333333333334,0.7333333333333333
+jev,decision,D1,step|plain|label,api,8,0.8,0.9,36,0.8413888888888889,0.6666666666666666
+jev,decision,D1,step|plain|label,api,9,0.9,1.0,258,0.9803100775193798,0.9767441860465116
+jev,decision,D2,full|plain|label,api,0,0.0,0.1,420,0.020761904761904763,0.1261904761904762
+jev,decision,D2,full|plain|label,api,1,0.1,0.2,90,0.14433333333333334,0.37777777777777777
+jev,decision,D2,full|plain|label,api,2,0.2,0.3,69,0.24840579710144928,0.463768115942029
+jev,decision,D2,full|plain|label,api,3,0.3,0.4,49,0.34224489795918367,0.46938775510204084
+jev,decision,D2,full|plain|label,api,4,0.4,0.5,46,0.44608695652173913,0.6304347826086957
+jev,decision,D2,full|plain|label,api,5,0.5,0.6,54,0.542962962962963,0.7222222222222222
+jev,decision,D2,full|plain|label,api,6,0.6,0.7,57,0.6473684210526316,0.6491228070175439
+jev,decision,D2,full|plain|label,api,7,0.7,0.8,52,0.7419230769230769,0.7115384615384616
+jev,decision,D2,full|plain|label,api,8,0.8,0.9,81,0.8545679012345679,0.7160493827160493
+jev,decision,D2,full|plain|label,api,9,0.9,1.0,359,0.9713927576601672,0.8746518105849582
+jev,decision,D3,full|rubric|label,api,0,0.0,0.1,1317,0.003113135914958239,0.023538344722854973
+jev,decision,D3,full|rubric|label,api,1,0.1,0.2,27,0.14185185185185187,0.25925925925925924
+jev,decision,D3,full|rubric|label,api,2,0.2,0.3,23,0.25,0.34782608695652173
+jev,decision,D3,full|rubric|label,api,3,0.3,0.4,27,0.3422222222222222,0.3333333333333333
+jev,decision,D3,full|rubric|label,api,4,0.4,0.5,23,0.43782608695652175,0.21739130434782608
+jev,decision,D3,full|rubric|label,api,5,0.5,0.6,24,0.5499999999999999,0.5
+jev,decision,D3,full|rubric|label,api,6,0.6,0.7,19,0.6431578947368422,0.5789473684210527
+jev,decision,D3,full|rubric|label,api,7,0.7,0.8,22,0.7404545454545454,0.5
+jev,decision,D3,full|rubric|label,api,8,0.8,0.9,15,0.854,0.5333333333333333
+jev,decision,D3,full|rubric|label,api,9,0.9,1.0,381,0.9944881889763779,0.979002624671916
+jev,decision,D4,full|plain|label,api,0,0.0,0.1,1170,0.040205128205128206,0.6512820512820513
+jev,decision,D4,full|plain|label,api,1,0.1,0.2,529,0.13822306238185256,0.7391304347826086
+jev,decision,D4,full|plain|label,api,2,0.2,0.3,208,0.24129807692307692,0.6538461538461539
+jev,decision,D4,full|plain|label,api,3,0.3,0.4,111,0.3387387387387388,0.8018018018018018
+jev,decision,D4,full|plain|label,api,4,0.4,0.5,94,0.4386170212765957,0.776595744680851
+jev,decision,D4,full|plain|label,api,5,0.5,0.6,31,0.5348387096774193,0.9354838709677419
+jev,decision,D4,full|plain|label,api,6,0.6,0.7,30,0.6423333333333333,0.9666666666666667
+jev,decision,D4,full|plain|label,api,7,0.7,0.8,16,0.725625,0.9375
+jev,decision,D4,full|plain|label,api,8,0.8,0.9,8,0.8225,0.875
+gpt-4o,llm,D1,full|plain|label,first-token logprob,0,0.0,0.1,704,0.0023354448950324573,0.028409090909090908
+gpt-4o,llm,D1,full|plain|label,first-token logprob,1,0.1,0.2,5,0.13356398381077314,0.2
+gpt-4o,llm,D1,full|plain|label,first-token logprob,2,0.2,0.3,4,0.25003312380120823,0.0
+gpt-4o,llm,D1,full|plain|label,first-token logprob,3,0.3,0.4,7,0.3370790840218979,0.2857142857142857
+gpt-4o,llm,D1,full|plain|label,first-token logprob,4,0.4,0.5,3,0.46372113346186006,0.0
+gpt-4o,llm,D1,full|plain|label,first-token logprob,5,0.5,0.6,10,0.552023211228216,0.3
+gpt-4o,llm,D1,full|plain|label,first-token logprob,6,0.6,0.7,7,0.6446507766052071,0.42857142857142855
+gpt-4o,llm,D1,full|plain|label,first-token logprob,7,0.7,0.8,6,0.7384340956146068,0.0
+gpt-4o,llm,D1,full|plain|label,first-token logprob,8,0.8,0.9,5,0.8648031375526015,0.0
+gpt-4o,llm,D1,full|plain|label,first-token logprob,9,0.9,1.0,328,0.9982810463022466,0.8567073170731707
+gpt-4o,llm,D2,full|plain|label,first-token logprob,0,0.0,0.1,461,0.00607143400935126,0.2646420824295011
+gpt-4o,llm,D2,full|plain|label,first-token logprob,1,0.1,0.2,30,0.14273626913112278,0.3333333333333333
+gpt-4o,llm,D2,full|plain|label,first-token logprob,2,0.2,0.3,28,0.2409621894701822,0.4642857142857143
+gpt-4o,llm,D2,full|plain|label,first-token logprob,3,0.3,0.4,30,0.3512366453330239,0.4666666666666667
+gpt-4o,llm,D2,full|plain|label,first-token logprob,4,0.4,0.5,17,0.44790411132395946,0.7647058823529411
+gpt-4o,llm,D2,full|plain|label,first-token logprob,5,0.5,0.6,13,0.5418020858935789,0.6923076923076923
+gpt-4o,llm,D2,full|plain|label,first-token logprob,6,0.6,0.7,19,0.6387670728126567,0.631578947368421
+gpt-4o,llm,D2,full|plain|label,first-token logprob,7,0.7,0.8,33,0.765047902820047,0.45454545454545453
+gpt-4o,llm,D2,full|plain|label,first-token logprob,8,0.8,0.9,40,0.8568680275780618,0.625
+gpt-4o,llm,D2,full|plain|label,first-token logprob,9,0.9,1.0,517,0.9930731776516338,0.7891682785299806
+gpt-4o,llm,D2,full|rubric|label,first-token logprob,0,0.0,0.1,487,0.004909269327148491,0.3757700205338809
+gpt-4o,llm,D2,full|rubric|label,first-token logprob,1,0.1,0.2,22,0.14959824878521288,0.6363636363636364
+gpt-4o,llm,D2,full|rubric|label,first-token logprob,2,0.2,0.3,14,0.23465632274204767,0.8571428571428571
+gpt-4o,llm,D2,full|rubric|label,first-token logprob,3,0.3,0.4,15,0.34372027998963556,0.6
+gpt-4o,llm,D2,full|rubric|label,first-token logprob,4,0.4,0.5,12,0.4431132388485752,0.5833333333333334
+gpt-4o,llm,D2,full|rubric|label,first-token logprob,5,0.5,0.6,16,0.5543134307961683,0.625
+gpt-4o,llm,D2,full|rubric|label,first-token logprob,6,0.6,0.7,14,0.6657415515697649,0.5
+gpt-4o,llm,D2,full|rubric|label,first-token logprob,7,0.7,0.8,20,0.7455262136452098,0.55
+gpt-4o,llm,D2,full|rubric|label,first-token logprob,8,0.8,0.9,22,0.8511954035920047,0.6363636363636364
+gpt-4o,llm,D2,full|rubric|label,first-token logprob,9,0.9,1.0,436,0.993040402601342,0.8279816513761468
+gpt-4o,llm,D3,full|plain|label,first-token logprob,0,0.0,0.1,1192,0.007488270471458797,0.024328859060402684
+gpt-4o,llm,D3,full|plain|label,first-token logprob,1,0.1,0.2,53,0.13886018552853474,0.07547169811320754
+gpt-4o,llm,D3,full|plain|label,first-token logprob,2,0.2,0.3,32,0.2400349594667071,0.0625
+gpt-4o,llm,D3,full|plain|label,first-token logprob,3,0.3,0.4,20,0.36349824699958566,0.05
+gpt-4o,llm,D3,full|plain|label,first-token logprob,4,0.4,0.5,13,0.44923156638522543,0.0
+gpt-4o,llm,D3,full|plain|label,first-token logprob,5,0.5,0.6,22,0.5490523334060233,0.36363636363636365
+gpt-4o,llm,D3,full|plain|label,first-token logprob,6,0.6,0.7,12,0.6419905259975683,0.08333333333333333
+gpt-4o,llm,D3,full|plain|label,first-token logprob,7,0.7,0.8,19,0.7583176081334431,0.05263157894736842
+gpt-4o,llm,D3,full|plain|label,first-token logprob,8,0.8,0.9,33,0.8585236699269199,0.21212121212121213
+gpt-4o,llm,D3,full|plain|label,first-token logprob,9,0.9,1.0,471,0.9957668781163952,0.8726114649681529
+gpt-4o,llm,D4,full|plain|label,first-token logprob,0,0.0,0.1,970,0.009252902913396916,0.6164948453608248
+gpt-4o,llm,D4,full|plain|label,first-token logprob,1,0.1,0.2,75,0.14507519305787558,0.6533333333333333
+gpt-4o,llm,D4,full|plain|label,first-token logprob,2,0.2,0.3,52,0.23935596743147852,0.7115384615384616
+gpt-4o,llm,D4,full|plain|label,first-token logprob,3,0.3,0.4,49,0.34938618136495597,0.6938775510204082
+gpt-4o,llm,D4,full|plain|label,first-token logprob,4,0.4,0.5,23,0.44836800623944184,0.6521739130434783
+gpt-4o,llm,D4,full|plain|label,first-token logprob,5,0.5,0.6,30,0.5504674045424731,0.7333333333333333
+gpt-4o,llm,D4,full|plain|label,first-token logprob,6,0.6,0.7,41,0.6441907670479428,0.6829268292682927
+gpt-4o,llm,D4,full|plain|label,first-token logprob,7,0.7,0.8,41,0.7525632617990886,0.7804878048780488
+gpt-4o,llm,D4,full|plain|label,first-token logprob,8,0.8,0.9,57,0.8604215834746192,0.7543859649122807
+gpt-4o,llm,D4,full|plain|label,first-token logprob,9,0.9,1.0,849,0.9890408035071371,0.7832744405182568
+gpt-4o,llm,D4,window|rubric|label,first-token logprob,0,0.0,0.1,923,0.010871913332635635,0.6197183098591549
+gpt-4o,llm,D4,window|rubric|label,first-token logprob,1,0.1,0.2,78,0.15086065442802155,0.6538461538461539
+gpt-4o,llm,D4,window|rubric|label,first-token logprob,2,0.2,0.3,50,0.24195895322443842,0.68
+gpt-4o,llm,D4,window|rubric|label,first-token logprob,3,0.3,0.4,35,0.3518530745686956,0.5714285714285714
+gpt-4o,llm,D4,window|rubric|label,first-token logprob,4,0.4,0.5,33,0.45643327222407587,0.8484848484848485
+gpt-4o,llm,D4,window|rubric|label,first-token logprob,5,0.5,0.6,27,0.5411715741845202,0.8888888888888888
+gpt-4o,llm,D4,window|rubric|label,first-token logprob,6,0.6,0.7,37,0.6460901544827397,0.7297297297297297
+gpt-4o,llm,D4,window|rubric|label,first-token logprob,7,0.7,0.8,47,0.7525931392180061,0.6382978723404256
+gpt-4o,llm,D4,window|rubric|label,first-token logprob,8,0.8,0.9,74,0.8531520778327307,0.7297297297297297
+gpt-4o,llm,D4,window|rubric|label,first-token logprob,9,0.9,1.0,825,0.9882239150689511,0.7757575757575758

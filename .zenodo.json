@@ -1,0 +1,15 @@
+{
+  "title": "Decision models versus large language models for the harness decisions of offensive-security agents: study code, stored model calls and benchmark",
+  "upload_type": "software",
+  "description": "Code, pre-registration (tags v2.1-freeze and v2.1-locked), frozen inputs, the 585,568 stored model calls (NYU CTF Bench text replaced by hashes), analysis outputs and the released benchmark (7,936 cases with labels, splits and a standalone scorer) of a pre-registered evaluation of three commercial decision models and 13 large language models on four harness decisions of offensive-security agents. Code under MIT; our part of the benchmark data under CC BY 4.0; third-party text under its original license (see THIRD-PARTY-NOTICES.md).",
+  "creators": [
+    {"name": "Osmanaj, Ilir", "affiliation": "University of Prishtina"},
+    {"name": "Krasniqi, Shqiperim", "affiliation": "University of Prishtina"},
+    {"name": "Fetahaj, Kastriot", "affiliation": "Kosova Cyber Team"},
+    {"name": "Rexha, Blerim", "affiliation": "University of Prishtina"}
+  ],
+  "license": "MIT",
+  "keywords": ["penetration testing", "capture the flag", "large language models", "decision models", "pre-registration", "benchmark", "AI agents"],
+  "related_identifiers": [],
+  "notes": "Add ORCID iDs to the creators and the article DOI to related_identifiers when available."
+}

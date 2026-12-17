@@ -1,0 +1,65 @@
+decision,arm,display_name,family,cost_per_1k_usd,bal_acc,ci_lo,ci_hi,pareto
+D1,decision-1,Decision-1,decision,0.025798,92.48,87.65,96.54,true
+D1,jev,Jev,decision,0.036647,93.53,88.97,96.97,true
+D1,glm-5.3,GLM 5.3,llm,0.049732,94.65,90.31,98.17,true
+D1,openai-decisions,OpenAI Decisions,decision,0.057928,93.32,88.68,97.21,false
+D1,gpt-6-luna,GPT-6 Luna,llm,0.061514,92.70,87.84,96.89,false
+D1,gpt-oss-120b,gpt-oss-120b,llm,0.071965,93.08,88.17,97.22,false
+D1,deepseek-v4-flash,DeepSeek V4 Flash,llm,0.091307,95.47,91.22,98.51,true
+D1,qwen3.5-9b,Qwen 3.5 9B,llm,0.165781,94.98,90.04,98.92,false
+D1,mistral-large,Mistral Large,llm,0.276751,94.16,89.71,97.48,false
+D1,kimi-k3,Kimi K3,llm,0.512327,95.58,91.52,98.73,true
+D1,llama-4-maverick,Llama 4 Maverick,llm,0.796009,95.71,93.69,97.51,true
+D1,hermes-4-405b,Hermes 4 405B,llm,1.114909,92.62,87.94,96.60,false
+D1,gpt-6-sol,GPT-6 Sol,llm,1.230544,96.85,93.93,98.95,true
+D1,gpt-4o,GPT-4o,llm,2.167732,94.58,90.24,98.10,false
+D1,qwen3.5-397b,Qwen 3.5 397B,llm,2.571072,95.01,90.31,98.85,false
+D1,claude-opus-4.8,Claude Opus 4.8,llm,3.970192,93.93,89.73,97.69,false
+D2,jev,Jev,decision,0.099730,77.47,72.99,81.41,true
+D2,decision-1,Decision-1,decision,0.106094,67.55,63.83,70.76,false
+D2,openai-decisions,OpenAI Decisions,decision,0.122577,75.49,71.15,79.44,false
+D2,qwen3.5-9b,Qwen 3.5 9B,llm,0.175503,76.36,71.52,80.70,false
+D2,gpt-6-luna,GPT-6 Luna,llm,0.181183,77.48,73.81,80.92,true
+D2,gpt-oss-120b,gpt-oss-120b,llm,0.190741,74.13,69.91,77.89,false
+D2,glm-5.3,GLM 5.3,llm,0.255158,80.01,76.24,83.29,true
+D2,deepseek-v4-flash,DeepSeek V4 Flash,llm,0.283608,77.88,73.71,81.55,false
+D2,kimi-k3,Kimi K3,llm,0.626502,79.54,74.74,83.70,false
+D2,llama-4-maverick,Llama 4 Maverick,llm,0.675144,75.33,70.01,79.51,false
+D2,mistral-large,Mistral Large,llm,1.099431,77.16,72.25,81.12,false
+D2,hermes-4-405b,Hermes 4 405B,llm,1.664688,74.73,68.85,79.80,false
+D2,gpt-6-sol,GPT-6 Sol,llm,3.580627,81.68,78.09,85.11,true
+D2,gpt-4o,GPT-4o,llm,4.646948,73.86,69.48,77.63,false
+D2,qwen3.5-397b,Qwen 3.5 397B,llm,8.176606,81.31,76.83,85.15,false
+D2,claude-opus-4.8,Claude Opus 4.8,llm,19.123857,77.53,73.69,80.82,false
+D3,decision-1,Decision-1,decision,0.054228,91.31,86.53,95.27,true
+D3,openai-decisions,OpenAI Decisions,decision,0.057078,90.27,85.12,94.82,false
+D3,gpt-oss-120b,gpt-oss-120b,llm,0.075893,90.37,85.40,94.77,false
+D3,gpt-6-luna,GPT-6 Luna,llm,0.078682,90.15,85.75,93.98,false
+D3,deepseek-v4-flash,DeepSeek V4 Flash,llm,0.079746,93.17,88.82,96.56,true
+D3,jev,Jev,decision,0.091656,92.04,88.34,95.60,false
+D3,glm-5.3,GLM 5.3,llm,0.092476,91.46,86.94,95.51,false
+D3,qwen3.5-9b,Qwen 3.5 9B,llm,0.158167,92.02,86.53,96.55,false
+D3,qwen3.5-397b,Qwen 3.5 397B,llm,0.361986,94.04,91.14,96.64,true
+D3,mistral-large,Mistral Large,llm,0.611501,92.86,88.75,96.59,false
+D3,llama-4-maverick,Llama 4 Maverick,llm,0.692368,95.96,94.54,97.33,true
+D3,hermes-4-405b,Hermes 4 405B,llm,1.053457,90.19,85.41,94.40,false
+D3,kimi-k3,Kimi K3,llm,1.355791,96.48,94.34,98.45,true
+D3,gpt-6-sol,GPT-6 Sol,llm,2.270968,98.26,97.26,99.09,true
+D3,claude-opus-4.8,Claude Opus 4.8,llm,5.213556,93.17,89.97,95.93,false
+D3,gpt-4o,GPT-4o,llm,5.739090,94.91,92.20,97.37,false
+D4,decision-1,Decision-1,decision,0.083949,54.50,50.17,59.31,true
+D4,jev,Jev,decision,0.089214,52.74,51.11,54.49,false
+D4,openai-decisions,OpenAI Decisions,decision,0.106925,58.19,53.99,63.76,true
+D4,gpt-oss-120b,gpt-oss-120b,llm,0.178609,56.80,51.56,61.55,false
+D4,gpt-6-luna,GPT-6 Luna,llm,0.248653,59.21,55.46,63.91,true
+D4,glm-5.3,GLM 5.3,llm,0.318947,53.69,49.54,58.78,false
+D4,qwen3.5-9b,Qwen 3.5 9B,llm,0.337307,53.58,47.78,57.10,false
+D4,deepseek-v4-flash,DeepSeek V4 Flash,llm,0.342901,55.39,50.25,59.94,false
+D4,kimi-k3,Kimi K3,llm,0.456909,52.13,48.48,55.53,false
+D4,llama-4-maverick,Llama 4 Maverick,llm,0.555276,53.72,48.12,58.30,false
+D4,mistral-large,Mistral Large,llm,0.835088,53.25,50.09,55.85,false
+D4,hermes-4-405b,Hermes 4 405B,llm,2.304244,54.73,50.61,59.07,false
+D4,gpt-6-sol,GPT-6 Sol,llm,2.672798,62.59,56.78,66.91,true
+D4,gpt-4o,GPT-4o,llm,3.294635,56.68,51.90,61.74,false
+D4,qwen3.5-397b,Qwen 3.5 397B,llm,4.091555,56.26,51.87,61.92,false
+D4,claude-opus-4.8,Claude Opus 4.8,llm,11.982484,58.94,53.86,65.06,false
