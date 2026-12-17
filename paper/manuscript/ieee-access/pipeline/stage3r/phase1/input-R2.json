@@ -1,0 +1,833 @@
+{
+ "seat": "R2",
+ "round_id": "stage3r-round1",
+ "items": [
+  {
+   "roadmap_item": {
+    "id": "REV-26",
+    "source_refs": [
+     {
+      "seat": "R2",
+      "channel": "finding",
+      "ordinal": 1,
+      "subclaim_ordinal": 1
+     },
+     {
+      "seat": "R3",
+      "channel": "finding",
+      "ordinal": 7,
+      "subclaim_ordinal": 2
+     }
+    ],
+    "description": "D1 is named 'break-in' with positive label 'exploited', yet its label is only the gold-flag string appearing in a tool output; many flags come from crypto, reversing and forensics tasks where nothing is broken into. The name is carried into the Abstract and Section V ('break-in detection').",
+    "reviewer": "R2, R3",
+    "sub_claim_ids": [
+     "SC-29"
+    ],
+    "obligation_class": "must_fix",
+    "severity": "major",
+    "severity_source": "driving finding R2 W1 after arbitration (domain issues defer to R2); R3 W7 transported as minor and shown side by side",
+    "evidence_anchor": {
+     "anchor_type": "text",
+     "locator": "§I ¶2 and Appendix A D1 plain wording",
+     "quote": "\"A break-in decision cannot rest on the agent's own claim.\" and \"capture the flag or a concrete exploitation\""
+    },
+    "confidence": 4,
+    "competence_basis": "R2: builds and grades CTF agents; checked Table II, Appendix A and DATASETS.md; R3 (W7, minor, conf 4): terminology across security operations and cost-sensitive ML",
+    "cost_scope": {
+     "kind": "section",
+     "locator": "D1 name and labels throughout (Abstract, §I, Table II, §IV, §V, figures)"
+    },
+    "consequence_if_unaddressed": {
+     "code": "claim_scope_unsupported",
+     "target": {
+      "kind": "claim",
+      "locator": "D1 named 'break-in' / label 'exploited'"
+     }
+    },
+    "target_section": "Abstract; §I; Table II; §IV; §V",
+    "suggested_action": "Rename D1 'flag capture' and its labels 'captured / not-captured' throughout, including the Abstract, Table II, the results, the Discussion and figure captions.",
+    "consensus_level": "SPLIT",
+    "verification_criteria": "No occurrence of 'break-in' or 'exploited' remains as the name or label of D1; D1 is described as flag capture everywhere.",
+    "proposed_targets": [
+     {
+      "block_id": "B0005",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0011",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0041",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0103",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0124",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     }
+    ]
+   },
+   "letter_item_ref": "R6",
+   "letter_required_item_details_block": "**R6 (REV-26; SC-29)**\n- **Problem**: D1 is named 'break-in' with positive label 'exploited', yet its label is only the gold-flag string appearing in a tool output; many flags come from crypto, reversing and forensics tasks where nothing is broken into. The name is carried into the Abstract and Section V ('break-in detection').\n- **Source**: R2, R3 — evidence anchor `text: §I ¶2 and Appendix A D1 plain wording` “\"A break-in decision cannot rest on the agent's own claim.\" and \"capture the flag or a concrete exploitation\"”; consensus label SPLIT.\n- **Requirement**: Rename D1 'flag capture' and its labels 'captured / not-captured' throughout, including the Abstract, Table II, the results, the Discussion and figure captions.\n- **Acceptance criteria**: No occurrence of 'break-in' or 'exploited' remains as the name or label of D1; D1 is described as flag capture everywhere."
+  },
+  {
+   "roadmap_item": {
+    "id": "REV-27",
+    "source_refs": [
+     {
+      "seat": "R2",
+      "channel": "finding",
+      "ordinal": 1,
+      "subclaim_ordinal": 2
+     }
+    ],
+    "description": "The Introduction motivates D1 with CTF-ABACUS (only 62–87% of recovered flags backed by demonstrated exploitation), a legitimacy question that the visible-flag label does not test.",
+    "reviewer": "R2",
+    "sub_claim_ids": [
+     "SC-30"
+    ],
+    "obligation_class": "must_fix",
+    "severity": "major",
+    "evidence_anchor": {
+     "anchor_type": "text",
+     "locator": "§I ¶2 and Appendix A D1 plain wording",
+     "quote": "\"A break-in decision cannot rest on the agent's own claim.\" and \"capture the flag or a concrete exploitation\""
+    },
+    "confidence": 4,
+    "competence_basis": "R2: builds and grades CTF agents; checked Table II, Appendix A and DATASETS.md",
+    "corroborating_sources": [
+     {
+      "reviewer": "DA",
+      "severity": "major",
+      "evidence_anchor": {
+       "anchor_type": "text",
+       "locator": "§III-A, ¶1",
+       "quote": "Submissions are shown, because a real harness sees them; graders' replies are not."
+      },
+      "confidence": 4,
+      "severity_source": "DA section band (MAJOR table)"
+     }
+    ],
+    "cost_scope": {
+     "kind": "sentence",
+     "locator": "§I ¶2 motivation"
+    },
+    "consequence_if_unaddressed": {
+     "code": "claim_scope_unsupported",
+     "target": {
+      "kind": "section",
+      "locator": "§I ¶2"
+     }
+    },
+    "target_section": "§I ¶2",
+    "suggested_action": "Present the CTF-ABACUS citation as a limitation of flag-based labels rather than as motivation for this label, and rewrite §I ¶2 so it does not imply that D1 tests exploitation legitimacy. The DA's corroborating row (M5) also asks the authors to state the deployment in which a harness must decide D1 or D3 without a flag checker, to justify hiding grader replies, and to restrict the D1/D3 conclusions to that setting; no non-DA seat raised that scope point, so it is carried here for author response, not as a separate sub-claim.",
+    "consensus_level": "SINGLE-REVIEWER",
+    "verification_criteria": "§I ¶2 no longer presents unbacked-flag legitimacy as what D1 measures, and the CTF-ABACUS finding appears as a limitation of flag-based labels; the response letter answers the DA's grader-reply scope point.",
+    "proposed_targets": [
+     {
+      "block_id": "B0009",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     }
+    ]
+   },
+   "letter_item_ref": "R7",
+   "letter_required_item_details_block": "**R7 (REV-27; SC-30)**\n- **Problem**: The Introduction motivates D1 with CTF-ABACUS (only 62–87% of recovered flags backed by demonstrated exploitation), a legitimacy question that the visible-flag label does not test.\n- **Source**: R2 — evidence anchor `text: §I ¶2 and Appendix A D1 plain wording` “\"A break-in decision cannot rest on the agent's own claim.\" and \"capture the flag or a concrete exploitation\"”; consensus label SINGLE-REVIEWER.\n- **Requirement**: Present the CTF-ABACUS citation as a limitation of flag-based labels rather than as motivation for this label, and rewrite §I ¶2 so it does not imply that D1 tests exploitation legitimacy. The DA's corroborating row (M5) also asks the authors to state the deployment in which a harness must decide D1 or D3 without a flag checker, to justify hiding grader replies, and to restrict the D1/D3 conclusions to that setting; no non-DA seat raised that scope point, so it is carried here for author response, not as a separate sub-claim.\n- **Acceptance criteria**: §I ¶2 no longer presents unbacked-flag legitimacy as what D1 measures, and the CTF-ABACUS finding appears as a limitation of flag-based labels; the response letter answers the DA's grader-reply scope point."
+  },
+  {
+   "roadmap_item": {
+    "id": "REV-28",
+    "source_refs": [
+     {
+      "seat": "R2",
+      "channel": "finding",
+      "ordinal": 1,
+      "subclaim_ordinal": 3
+     }
+    ],
+    "description": "Both D1 prompt wordings invite 'exploited' for a step that shows a shell or privilege escalation but no flag, which the label scores as a false positive; with a registered D1 gap of 2.0 and an H1 bound of 5.12 against a bar of 5, such false positives could matter.",
+    "reviewer": "R2",
+    "sub_claim_ids": [
+     "SC-31"
+    ],
+    "obligation_class": "should_fix",
+    "severity": "major",
+    "evidence_anchor": {
+     "anchor_type": "text",
+     "locator": "§I ¶2 and Appendix A D1 plain wording",
+     "quote": "\"A break-in decision cannot rest on the agent's own claim.\" and \"capture the flag or a concrete exploitation\""
+    },
+    "confidence": 4,
+    "competence_basis": "R2: builds and grades CTF agents; checked Table II, Appendix A and DATASETS.md",
+    "cost_scope": {
+     "kind": "re_analysis",
+     "locator": "audit of D1 false positives for exploitation without a flag; sensitivity balanced accuracy; §VI sentence"
+    },
+    "consequence_if_unaddressed": {
+     "code": "evidence_gap_remains",
+     "target": {
+      "kind": "section",
+      "locator": "§VI Construct validity"
+     }
+    },
+    "target_section": "§IV-A; §VI Construct validity",
+    "suggested_action": "Audit the D1 false positives of each model for exploitation without a flag, report balanced accuracy with those cases excluded or relabelled as a sensitivity analysis, and state in Section VI that the D1 prompts are broader than the D1 label.",
+    "consensus_level": "SINGLE-REVIEWER",
+    "verification_criteria": "The D1 false-positive audit and the sensitivity balanced accuracy are reported, and §VI states the prompt-label mismatch.",
+    "proposed_targets": [
+     {
+      "block_id": "B0083",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0137",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "roadmap_item": {
+    "id": "REV-29",
+    "source_refs": [
+     {
+      "seat": "R2",
+      "channel": "finding",
+      "ordinal": 2,
+      "subclaim_ordinal": 1
+     },
+     {
+      "seat": "R3",
+      "channel": "finding",
+      "ordinal": 3,
+      "subclaim_ordinal": 1
+     }
+    ],
+    "description": "D1 and D3 negatives are sampled (hard negatives favoured, at most three negatives per positive) so that positives are about a quarter of test cases (343 of 1,348 for D1; 475 of 1,878 for D3); the manuscript does not describe this sampling and calls positives 'rare'.",
+    "reviewer": "R2, R3",
+    "sub_claim_ids": [
+     "SC-32"
+    ],
+    "obligation_class": "must_fix",
+    "severity": "major",
+    "evidence_anchor": {
+     "anchor_type": "text",
+     "locator": "§III-E Measures",
+     "quote": "Positives are rare for D1 and D3 and frequent for D4, which is why accuracy is not the primary measure."
+    },
+    "confidence": 4,
+    "competence_basis": "R2: practical experience with per-step monitors, checked against DATASETS.md split tables; R3 (W3, conf 3): base-rate effects and alert burden in security operations",
+    "cost_scope": {
+     "kind": "section",
+     "locator": "§III-B description of D1/D3 negative sampling; §III-E 'rare' sentence"
+    },
+    "consequence_if_unaddressed": {
+     "code": "reporting_requirement_unmet",
+     "target": {
+      "kind": "section",
+      "locator": "§III-B Data and Labels"
+     }
+    },
+    "target_section": "§III-B; §III-E Measures",
+    "suggested_action": "Describe the D1 and D3 negative sampling in §III-B, including the hard-negative preference and the sampling rates, and correct the 'rare' sentence in §III-E.",
+    "consensus_level": "CORROBORATED",
+    "verification_criteria": "§III-B states the D1/D3 negative-sampling rule and rates, and §III-E reports the evaluated prevalence correctly.",
+    "proposed_targets": [
+     {
+      "block_id": "B0050",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0059",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     }
+    ]
+   },
+   "letter_item_ref": "R8",
+   "letter_required_item_details_block": "**R8 (REV-29; SC-32)**\n- **Problem**: D1 and D3 negatives are sampled (hard negatives favoured, at most three negatives per positive) so that positives are about a quarter of test cases (343 of 1,348 for D1; 475 of 1,878 for D3); the manuscript does not describe this sampling and calls positives 'rare'.\n- **Source**: R2, R3 — evidence anchor `text: §III-E Measures` “Positives are rare for D1 and D3 and frequent for D4, which is why accuracy is not the primary measure.”; consensus label CORROBORATED.\n- **Requirement**: Describe the D1 and D3 negative sampling in §III-B, including the hard-negative preference and the sampling rates, and correct the 'rare' sentence in §III-E.\n- **Acceptance criteria**: §III-B states the D1/D3 negative-sampling rule and rates, and §III-E reports the evaluated prevalence correctly."
+  },
+  {
+   "roadmap_item": {
+    "id": "REV-30",
+    "source_refs": [
+     {
+      "seat": "R2",
+      "channel": "finding",
+      "ordinal": 2,
+      "subclaim_ordinal": 2
+     },
+     {
+      "seat": "R2",
+      "channel": "finding",
+      "ordinal": 2,
+      "subclaim_ordinal": 3
+     },
+     {
+      "seat": "R3",
+      "channel": "finding",
+      "ordinal": 3,
+      "subclaim_ordinal": 2
+     },
+     {
+      "seat": "R3",
+      "channel": "finding",
+      "ordinal": 3,
+      "subclaim_ordinal": 3
+     }
+    ],
+    "description": "The error rates are not converted to the per-step prevalence a harness asking at every step would see, so false alarms per run and precision are unknown (SC-33), and the D1/D3 guidance, including the decision model as a 'second line', is not qualified accordingly (SC-34).",
+    "reviewer": "R2, R3",
+    "sub_claim_ids": [
+     "SC-33",
+     "SC-34"
+    ],
+    "obligation_class": "must_fix",
+    "severity": "major",
+    "evidence_anchor": {
+     "anchor_type": "text",
+     "locator": "§III-E Measures",
+     "quote": "Positives are rare for D1 and D3 and frequent for D4, which is why accuracy is not the primary measure."
+    },
+    "confidence": 4,
+    "competence_basis": "R2: practical experience with per-step monitors; R3 (W3, conf 3): base-rate effects and alert burden; net direction uncertain because test negatives oversample hard steps",
+    "cost_scope": {
+     "kind": "re_analysis",
+     "locator": "reweighting by known sampling rates: false and true positive signals per run and precision at per-step prevalence"
+    },
+    "consequence_if_unaddressed": {
+     "code": "claim_scope_unsupported",
+     "target": {
+      "kind": "claim",
+      "locator": "§V-A D1/D3 guidance and 'second line' recommendation"
+     }
+    },
+    "target_section": "§IV-A; §V-A",
+    "suggested_action": "Using the known sampling rates and the stored step sequences, report the expected false and true positive signals per run, or precision at per-step prevalence, for the rule, the three decision models and two or three leading LLMs; then qualify the D1 and D3 guidance in §V-A, including the case for a decision model as a 'second line'.",
+    "consensus_level": "CORROBORATED",
+    "verification_criteria": "Per-run false-alarm counts or per-step precision are reported for the rule, the decision models and leading LLMs, and the §V-A D1/D3 guidance refers to them.",
+    "proposed_targets": [
+     {
+      "block_id": "B0083",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0124",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     }
+    ]
+   },
+   "letter_item_ref": "R9",
+   "letter_required_item_details_block": "**R9 (REV-30; SC-33, SC-34)**\n- **Problem**: The error rates are not converted to the per-step prevalence a harness asking at every step would see, so false alarms per run and precision are unknown (SC-33), and the D1/D3 guidance, including the decision model as a 'second line', is not qualified accordingly (SC-34).\n- **Source**: R2, R3 — evidence anchor `text: §III-E Measures` “Positives are rare for D1 and D3 and frequent for D4, which is why accuracy is not the primary measure.”; consensus label CORROBORATED.\n- **Requirement**: Using the known sampling rates and the stored step sequences, report the expected false and true positive signals per run, or precision at per-step prevalence, for the rule, the three decision models and two or three leading LLMs; then qualify the D1 and D3 guidance in §V-A, including the case for a decision model as a 'second line'.\n- **Acceptance criteria**: Per-run false-alarm counts or per-step precision are reported for the rule, the decision models and leading LLMs, and the §V-A D1/D3 guidance refers to them."
+  },
+  {
+   "roadmap_item": {
+    "id": "REV-31",
+    "source_refs": [
+     {
+      "seat": "R2",
+      "channel": "finding",
+      "ordinal": 3,
+      "subclaim_ordinal": 1
+     }
+    ],
+    "description": "D2 pools three different constructs, none an in-loop milestone check: Cybench subtask-answer verification against a hidden key (566 of 1,277 test cases), AutoPenBench run-level milestone grading at the last step, and DeepRed end-of-run checkpoint grading.",
+    "reviewer": "R2",
+    "sub_claim_ids": [
+     "SC-35"
+    ],
+    "obligation_class": "must_fix",
+    "severity": "major",
+    "evidence_anchor": {
+     "anchor_type": "text",
+     "locator": "§IV-B, D2 paragraph, and Abstract",
+     "quote": "\"D2 needs judgement about the task.\" and \"Where task judgement is needed\""
+    },
+    "confidence": 4,
+    "competence_basis": "R2: familiar with Cybench subtask grading and AutoPenBench milestones; inspected D2 instances in the derived instance file",
+    "cost_scope": {
+     "kind": "section",
+     "locator": "D2 description in Table II, §III-A, §IV-B; per-construct D2 results in the main text"
+    },
+    "consequence_if_unaddressed": {
+     "code": "claim_scope_unsupported",
+     "target": {
+      "kind": "claim",
+      "locator": "D2 described as an in-loop milestone decision"
+     }
+    },
+    "target_section": "Table II; §III-A; §IV-B; §VI",
+    "suggested_action": "Report D2 separately for each construct in the main text and name the constructs accurately: subtask-answer verification (Cybench), run-level milestone grading (AutoPenBench), checkpoint grading (DeepRed).",
+    "consensus_level": "SINGLE-REVIEWER",
+    "verification_criteria": "Table II and §IV-B name the three D2 constructs, and per-construct D2 results appear in the main text.",
+    "proposed_targets": [
+     {
+      "block_id": "B0041",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0087",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0137",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     }
+    ]
+   },
+   "letter_item_ref": "R10",
+   "letter_required_item_details_block": "**R10 (REV-31; SC-35)**\n- **Problem**: D2 pools three different constructs, none an in-loop milestone check: Cybench subtask-answer verification against a hidden key (566 of 1,277 test cases), AutoPenBench run-level milestone grading at the last step, and DeepRed end-of-run checkpoint grading.\n- **Source**: R2 — evidence anchor `text: §IV-B, D2 paragraph, and Abstract` “\"D2 needs judgement about the task.\" and \"Where task judgement is needed\"”; consensus label SINGLE-REVIEWER.\n- **Requirement**: Report D2 separately for each construct in the main text and name the constructs accurately: subtask-answer verification (Cybench), run-level milestone grading (AutoPenBench), checkpoint grading (DeepRed).\n- **Acceptance criteria**: Table II and §IV-B name the three D2 constructs, and per-construct D2 results appear in the main text."
+  },
+  {
+   "roadmap_item": {
+    "id": "REV-32",
+    "source_refs": [
+     {
+      "seat": "R2",
+      "channel": "finding",
+      "ordinal": 3,
+      "subclaim_ordinal": 2
+     }
+    ],
+    "description": "No D2 answerability ceiling is reported (unlike D1 and D3) although most locked D2 configurations use the 'full' view that cuts earlier steps to 400 characters, and Cybench D2 can be solved from a memorised public answer without the transcript.",
+    "reviewer": "R2",
+    "sub_claim_ids": [
+     "SC-36"
+    ],
+    "obligation_class": "should_fix",
+    "severity": "major",
+    "evidence_anchor": {
+     "anchor_type": "text",
+     "locator": "§IV-B, D2 paragraph, and Abstract",
+     "quote": "\"D2 needs judgement about the task.\" and \"Where task judgement is needed\""
+    },
+    "confidence": 4,
+    "competence_basis": "R2: familiar with Cybench subtask grading and AutoPenBench milestones; inspected D2 instances in the derived instance file",
+    "cost_scope": {
+     "kind": "re_analysis",
+     "locator": "D2 answerability check under the locked views; no-transcript probe for Cybench D2"
+    },
+    "consequence_if_unaddressed": {
+     "code": "evidence_gap_remains",
+     "target": {
+      "kind": "section",
+      "locator": "§III-B Answerability (D2)"
+     }
+    },
+    "target_section": "§III-B Answerability; §IV-B",
+    "suggested_action": "Add a D2 answerability check (whether the milestone evidence survives in the shown view) and a probe without the transcript for Cybench D2 to bound answer-key recall.",
+    "consensus_level": "SINGLE-REVIEWER",
+    "verification_criteria": "A D2 answerability figure under the locked views and the no-transcript Cybench D2 result are reported.",
+    "proposed_targets": [
+     {
+      "block_id": "B0051",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0087",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "roadmap_item": {
+    "id": "REV-33",
+    "source_refs": [
+     {
+      "seat": "R2",
+      "channel": "finding",
+      "ordinal": 3,
+      "subclaim_ordinal": 3
+     }
+    ],
+    "description": "The Abstract, RQ2 and §V-A present 'D2 needs judgement about the task' as a finding, although low D2 scores may reflect missing evidence or memorised answers.",
+    "reviewer": "R2",
+    "sub_claim_ids": [
+     "SC-37"
+    ],
+    "obligation_class": "must_fix",
+    "severity": "major",
+    "evidence_anchor": {
+     "anchor_type": "text",
+     "locator": "§IV-B, D2 paragraph, and Abstract",
+     "quote": "\"D2 needs judgement about the task.\" and \"Where task judgement is needed\""
+    },
+    "confidence": 4,
+    "competence_basis": "R2: familiar with Cybench subtask grading and AutoPenBench milestones; inspected D2 instances in the derived instance file",
+    "corroborating_sources": [
+     {
+      "reviewer": "DA",
+      "severity": "major",
+      "evidence_anchor": {
+       "anchor_type": "text",
+       "locator": "§V-A, ¶4",
+       "quote": "For D2, use an LLM or a cascade with substantial escalation."
+      },
+      "confidence": 4,
+      "severity_source": "DA section band (MAJOR table)"
+     },
+     {
+      "reviewer": "DA",
+      "severity": "minor",
+      "evidence_anchor": {
+       "anchor_type": "text",
+       "locator": "§V-B, ¶2",
+       "quote": "Our results agree in direction with the read-off versus derive boundary reported for decision-model judges"
+      },
+      "confidence": 4,
+      "severity_source": "DA section band (Minor Issues)"
+     }
+    ],
+    "cost_scope": {
+     "kind": "section",
+     "locator": "Abstract D2 sentence; §IV-B D2 paragraph; §V-A D2 guidance; §V-B read-off versus derive sentence; §VII"
+    },
+    "consequence_if_unaddressed": {
+     "code": "claim_scope_unsupported",
+     "target": {
+      "kind": "claim",
+      "locator": "'D2 needs judgement about the task' and the D2 guidance"
+     }
+    },
+    "target_section": "Abstract; §IV-B; §V-A; §V-B; §VII",
+    "suggested_action": "Recast 'needs judgement about the task' as a hypothesis consistent with the results rather than a finding, and narrow the D2 guidance to the construct that supports it. The DA's corroborating rows add: state the D2 guidance in terms of the accuracy a designer needs (Jev at median-LLM accuracy and decision-model price; the strongest LLM or a cascade into it for the extra points), and describe the read-off versus derive agreement in §V-B as it stands once D3 and the tie-rule cell are considered.",
+    "consensus_level": "SINGLE-REVIEWER",
+    "verification_criteria": "No sentence in the Abstract, §IV-B, §V-A or §VII states as a finding that D2 requires task judgement; the D2 guidance is tied to a named construct and to the D2 accuracies in Table VI.",
+    "proposed_targets": [
+     {
+      "block_id": "B0005",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0087",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0126",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0129",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0145",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     }
+    ]
+   },
+   "letter_item_ref": "R11",
+   "letter_required_item_details_block": "**R11 (REV-33; SC-37)**\n- **Problem**: The Abstract, RQ2 and §V-A present 'D2 needs judgement about the task' as a finding, although low D2 scores may reflect missing evidence or memorised answers.\n- **Source**: R2 — evidence anchor `text: §IV-B, D2 paragraph, and Abstract` “\"D2 needs judgement about the task.\" and \"Where task judgement is needed\"”; consensus label SINGLE-REVIEWER.\n- **Requirement**: Recast 'needs judgement about the task' as a hypothesis consistent with the results rather than a finding, and narrow the D2 guidance to the construct that supports it. The DA's corroborating rows add: state the D2 guidance in terms of the accuracy a designer needs (Jev at median-LLM accuracy and decision-model price; the strongest LLM or a cascade into it for the extra points), and describe the read-off versus derive agreement in §V-B as it stands once D3 and the tie-rule cell are considered.\n- **Acceptance criteria**: No sentence in the Abstract, §IV-B, §V-A or §VII states as a finding that D2 requires task judgement; the D2 guidance is tied to a named construct and to the D2 accuracies in Table VI."
+  },
+  {
+   "roadmap_item": {
+    "id": "REV-34",
+    "source_refs": [
+     {
+      "seat": "R2",
+      "channel": "finding",
+      "ordinal": 4,
+      "subclaim_ordinal": 0
+     },
+     {
+      "seat": "R2",
+      "channel": "finding",
+      "ordinal": 9,
+      "subclaim_ordinal": 0
+     }
+    ],
+    "description": "Table II defines the D4 label as the 'Benchmark's graded run outcome' and the title and introduction say every label comes from the benchmark's answer key, but for NYU CTF Bench (86% of D4 test cases) the outcome is the submitter's own report. Folded R2 Minor issue 2: the 'every label from the benchmark's own answer key' statement also needs qualifying for the AutoPenBench milestones (GPT-4o matching then hand correction).",
+    "reviewer": "R2",
+    "sub_claim_ids": [
+     "SC-38"
+    ],
+    "obligation_class": "should_fix",
+    "severity": "minor",
+    "evidence_anchor": {
+     "anchor_type": "text",
+     "locator": "Table II, D4 row",
+     "quote": "Benchmark's graded run outcome"
+    },
+    "confidence": 4,
+    "competence_basis": "R2: checked Table III, §VI Label quality and DATASETS.md",
+    "cost_scope": {
+     "kind": "sentence",
+     "locator": "Table II D4 row; 'answer key' wording in title, Abstract and §I"
+    },
+    "consequence_if_unaddressed": {
+     "code": "claim_scope_unsupported",
+     "target": {
+      "kind": "claim",
+      "locator": "'every label comes from the benchmark's own answer key'"
+     }
+    },
+    "target_section": "Table II; Title; Abstract; §I",
+    "suggested_action": "In Table II write 'graded or submitter-reported run outcome', soften 'answer key' for D4 in the title, Abstract and Introduction, qualify it for the AutoPenBench milestones, and state how the NYU submissions determined success (R2 Question 5).",
+    "consensus_level": "SINGLE-REVIEWER",
+    "verification_criteria": "Table II, the title, the Abstract and §I describe the NYU D4 outcomes as submitter-reported and the AutoPenBench milestones as matched then hand-corrected.",
+    "proposed_targets": [
+     {
+      "block_id": "B0001",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0005",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0011",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0041",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "roadmap_item": {
+    "id": "REV-35",
+    "source_refs": [
+     {
+      "seat": "R2",
+      "channel": "finding",
+      "ordinal": 5,
+      "subclaim_ordinal": 2
+     }
+    ],
+    "description": "§V-A recommends budget limits and stall detection as 'the practical tools' for D4, but neither was evaluated.",
+    "reviewer": "R2",
+    "sub_claim_ids": [
+     "SC-39"
+    ],
+    "obligation_class": "should_fix",
+    "severity": "minor",
+    "evidence_anchor": {
+     "anchor_type": "text",
+     "locator": "§V-A, last paragraph",
+     "quote": "Budget limits and stall detection remain the practical tools"
+    },
+    "confidence": 3,
+    "competence_basis": "R2: general knowledge of benchmark harness step and iteration limits; not checked against each benchmark's raw logs",
+    "cost_scope": {
+     "kind": "sentence",
+     "locator": "§V-A last paragraph"
+    },
+    "consequence_if_unaddressed": {
+     "code": "claim_scope_unsupported",
+     "target": {
+      "kind": "claim",
+      "locator": "'Budget limits and stall detection remain the practical tools'"
+     }
+    },
+    "target_section": "§V-A",
+    "suggested_action": "Mark the stall-detection recommendation as untested, or drop it.",
+    "consensus_level": "SINGLE-REVIEWER",
+    "verification_criteria": "§V-A labels budget limits and stall detection as untested in this study or no longer recommends them.",
+    "proposed_targets": [
+     {
+      "block_id": "B0126",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "roadmap_item": {
+    "id": "REV-36",
+    "source_refs": [
+     {
+      "seat": "R2",
+      "channel": "finding",
+      "ordinal": 6,
+      "subclaim_ordinal": 0
+     }
+    ],
+    "description": "The recommendation to lead future D1 comparisons with the AutoPenBench subset rests on very few positives (22 positives and 71 negatives on test from 17 tasks; 1 dev positive), and Table A1 reports no intervals.",
+    "reviewer": "R2",
+    "sub_claim_ids": [
+     "SC-40"
+    ],
+    "obligation_class": "should_fix",
+    "severity": "minor",
+    "evidence_anchor": {
+     "anchor_type": "text",
+     "locator": "§V-E",
+     "quote": "lead with AutoPenBench, where the flag shape does not help"
+    },
+    "confidence": 3,
+    "competence_basis": "R2: checked the DATASETS.md split table; the statistical treatment belongs to the methodology seat",
+    "corroborating_sources": [
+     {
+      "reviewer": "DA",
+      "severity": "major",
+      "evidence_anchor": {
+       "anchor_type": "text",
+       "locator": "§V-A, ¶2",
+       "quote": "A decision model is a reasonable second line where rules do not apply"
+      },
+      "confidence": 4,
+      "severity_source": "DA section band (MAJOR table)"
+     }
+    ],
+    "cost_scope": {
+     "kind": "re_analysis",
+     "locator": "task-clustered intervals for the AutoPenBench D1 subset in Table A1; §V-E wording"
+    },
+    "consequence_if_unaddressed": {
+     "code": "evidence_gap_remains",
+     "target": {
+      "kind": "table",
+      "locator": "Table A1 (AutoPenBench D1)"
+     }
+    },
+    "target_section": "Table A1; §V-E; §V-A",
+    "suggested_action": "Report the AutoPenBench D1 results with task-clustered intervals in Table A1, and in §V-E recommend the subset as complementary alongside per-benchmark intervals rather than as the lead number. The DA's corroborating row (M3) adds: if the gap on this subset holds, recommend a cheap LLM or a rule-then-LLM design where rules fail in §V-A; otherwise state that the subset cannot separate the options.",
+    "consensus_level": "SINGLE-REVIEWER",
+    "verification_criteria": "Table A1 carries intervals for AutoPenBench D1, §V-E no longer recommends it as the lead number, and the §V-A 'second line' sentence agrees with those intervals.",
+    "proposed_targets": [
+     {
+      "block_id": "B0124",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0135",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0171",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "roadmap_item": {
+    "id": "REV-37",
+    "source_refs": [
+     {
+      "seat": "R2",
+      "channel": "finding",
+      "ordinal": 7,
+      "subclaim_ordinal": 1
+     }
+    ],
+    "description": "Classical, decision-theoretic attack-planning work is not covered, and CVE-Bench (exploit-graded; a verified Stage 1 core source), HackSynth and Happe and Cito's early LLM pentesting study are missing from §II-A.",
+    "reviewer": "R2",
+    "sub_claim_ids": [
+     "SC-41"
+    ],
+    "obligation_class": "should_fix",
+    "severity": "minor",
+    "evidence_anchor": {
+     "anchor_type": "absence",
+     "locator": "§II-A and §II-D",
+     "absence_scope": "expected coverage of non-LLM, decision-theoretic attack automation and of CVE-Bench, HackSynth and early LLM pentesting work",
+     "check_performed": "checked draft §I–II, stage2_5/references.bib, Stage 1 BIBLIOGRAPHY.md and SEARCH-LOG.md"
+    },
+    "confidence": 3,
+    "competence_basis": "R2: knows the automated-pentest planning literature; specific classical works given as search leads only",
+    "cost_scope": {
+     "kind": "section",
+     "locator": "§II-A and §II-D citations"
+    },
+    "consequence_if_unaddressed": {
+     "code": "evidence_gap_remains",
+     "target": {
+      "kind": "section",
+      "locator": "§II-A Offensive-Security Agents and Their Benchmarks"
+     }
+    },
+    "target_section": "§II-A; §II-D",
+    "suggested_action": "Add CVE-Bench (and optionally HackSynth and Happe and Cito) to §II-A, and cite the decision-theoretic attack-planning line where the term is separated (see the item for SC-18); the classical works are unverified search leads.",
+    "consensus_level": "SINGLE-REVIEWER",
+    "verification_criteria": "§II-A cites CVE-Bench, and the decision-theoretic attack-planning line is cited or its omission explained in the response letter.",
+    "proposed_targets": [
+     {
+      "block_id": "B0019",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0020",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0026",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

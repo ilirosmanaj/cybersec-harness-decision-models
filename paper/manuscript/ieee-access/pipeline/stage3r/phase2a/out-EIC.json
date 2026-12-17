@@ -1,0 +1,306 @@
+{
+ "seat": "EIC",
+ "items": [
+  {
+   "item_id": "REV-1",
+   "verdict": "PARTIALLY_ADDRESSED",
+   "evidence_anchor": [
+    "text: §VII ¶1 (B0145) “Under the registered test, OpenAI Decisions was equivalent to its base model and Decision-1 was not; exploratory analyses point to one tuning choice, and on the own cohort neither pair was equivalent, so that wrappers lose little accuracy remains a hypothesis (RQ4).”",
+    "text: §V-B ¶2 (B0129) “That a wrapper loses little accuracy against its base model once the tuning choice is controlled, as Section IV-D suggests and as \\cite{tang2026audit, gondara2026dataselection} would predict, remains a hypothesis for registered work: the registered test found only OpenAI Decisions equivalent, and on the own cohort neither pair.”",
+    "text: §IV-D ¶2 (B0098) “Two post hoc analyses point to that choice.”",
+    "text: §V-D (B0133) “post hoc analyses suggest, but cannot establish, that this explains the H5 failure and about half of the 12-point D2 gap to Kimi K3”",
+    "text: §VI Internal validity (B0138) “The rank-order tie rule produced the Decision-1 D2 configuration behind the H5 failure and most of the 12-point H2 gap (Section IV-D).”",
+    "text: §V-B ¶2 (B0129) “On D2 the largest registered gap shrinks from 12.0 to 5.5 points when one tie-rule cell is swapped”"
+   ],
+   "change_summary": "§VII now leads its RQ4 sentence with the registered H5 verdict, adds the own-cohort failure and recasts 'lose little accuracy' as a hypothesis; §IV-D and §V-D label the tie-rule attribution post hoc; §V-B now states the claim as a hypothesis with the registered and own-cohort results, but its sentence still opens with the wrapper claim and cites the Section IV-D analyses without an exploratory label, and the unchanged §VI Internal validity sentence still states the tie-rule attribution as established.",
+   "applied_criterion": "precommitted",
+   "residual_gap": {
+    "text": "§V-B's RQ4 sentence opens with the 'loses little accuracy' hypothesis and cites 'as Section IV-D suggests' and the 12.0→5.5 swap without an explicit exploratory/post hoc label, rather than leading with the registered verdict. §VI Internal validity (B0138, unchanged) still attributes the H5 failure and 'most of the 12-point H2 gap' to the tie rule as an established cause. That contradicts §V-D's 'suggest, but cannot establish' and 'about half'.",
+    "residual_obligation_class": "should_fix"
+   }
+  },
+  {
+   "item_id": "REV-2",
+   "verdict": "FULLY_ADDRESSED",
+   "evidence_anchor": [
+    "text: Abstract (B0005) “Results are offline, on 2024–2025 transcripts, at low reasoning effort and in a December 2026 snapshot, and replicated weakly on newer agents.”",
+    "text: Abstract (B0005) “Milestone checks separated the models most: the best language model led by 2 to 12 points, the largest partly from one tuning choice.”",
+    "text: §IV-F Own cohort (B0108) “so the new transcripts guard against memorised transcripts but not against a memorised task answer or writeup”"
+   ],
+   "change_summary": "The Abstract now adds a scope sentence that names the offline setting, the transcript years, the low reasoning effort, the December 2026 snapshot and the weak own-cohort replication (249 words in total). It qualifies the 2-to-12-point range with the tuning choice, and §IV-F now separates memorised transcripts from memorised task answers.",
+   "applied_criterion": "precommitted"
+  },
+  {
+   "item_id": "REV-3",
+   "verdict": "FULLY_ADDRESSED",
+   "evidence_anchor": [
+    "text: Abstract (B0005) “We ask whether commercial decision models, interfaces that return a probability per fixed answer, can replace general language models.”",
+    "text: Abstract (B0005) “and 13 language models answered 6,709 test cases”"
+   ],
+   "change_summary": "The Abstract replaces 'APIs' with 'interfaces' and 'LLMs' with 'language models' throughout. The only capitalised short forms left are inside the proper benchmark name 'NYU CTF Bench', and the Abstract counts 249 words.",
+   "applied_criterion": "precommitted"
+  },
+  {
+   "item_id": "REV-4",
+   "verdict": "FULLY_ADDRESSED",
+   "evidence_anchor": [
+    "text: §VI External validity (B0139) “We expect the parts that name no product to transfer: the taxonomy, the benchmark and scorer, the pattern-matching character of D1 and D3, and the near-chance D4 result. Named products, prices, latencies and model rankings are specific to the snapshot, so the guidance in Section V-A should be re-validated (Section V-E) rather than reused.”",
+    "text: §V-A ¶2 (B0124) “Named products below are examples from a dated snapshot.”"
+   ],
+   "change_summary": "An explicit statement separating what transfers from what is snapshot-specific was added, in §VI External validity rather than §V; equivalent locations are allowed. §V-A now frames its named products as dated-snapshot examples, and §V-E gives a re-validation procedure.",
+   "applied_criterion": "precommitted"
+  },
+  {
+   "item_id": "REV-5",
+   "verdict": "FULLY_ADDRESSED",
+   "evidence_anchor": [
+    "text: §I contributions (B0014) “1. **A released, label-backed benchmark of in-loop decisions from a pre-registered, reproducible design.**”",
+    "text: §I contributions (B0014) “2. **A taxonomy of four harness decisions with reference points.**”",
+    "text: §I contributions (B0014) “4. **The three commercial decision APIs evaluated together against 13 LLMs.** A dated snapshot of balanced accuracy”"
+   ],
+   "change_summary": "The contribution list was reordered so that the benchmark (1) and the decision taxonomy (2) lead. The vendor comparison moved to fourth place and is labelled a dated snapshot.",
+   "applied_criterion": "not_precommitted"
+  },
+  {
+   "item_id": "REV-6",
+   "verdict": "PARTIALLY_ADDRESSED",
+   "evidence_anchor": [
+    "text: §III-H (B0069) “All changes after the freeze are logged with date and reason in the released deviations log”",
+    "text: §III-H (B0069) “The budget cap was raised from $1,000 to $1,500 before any test call; the total spend was $741.51.”",
+    "text: §III-B Corrections and exclusions (B0049) “General rules from a pre-registration audit, none of which uses model answers, exclude tasks whose objective contains the gold flag (39 runs), one NYU task whose deployed flag differs from its answer key (18 runs) and, from D4 only, 9 runs that submitted the gold flag but were graded unsolved; byte-identical cases within a decision point are collapsed (149 copies).”",
+    "absence: whole revised manuscript (grep 'stage report', '21 runs', 'report step') — the exclusion of the 21 AutoPenBench assisted runs whose flag first appears in a written stage report, which leave D1 and D3, is no longer stated anywhere"
+   ],
+   "change_summary": "§III-H was merged into one paragraph that points to the released deviations log, and the script-fix and outage itemisation was dropped. The §III-B Corrections paragraph was condensed, but it lost the AutoPenBench stage-report rule that removes 21 runs from D1 and D3, and §III-H still carries the budget-cap change.",
+   "applied_criterion": "precommitted",
+   "residual_gap": {
+    "text": "Restore the AutoPenBench stage-report exclusion (21 runs leave D1 and D3) in §III-B, because the D1/D3 case counts depend on it. The budget-cap run note in §III-H could go to the log.",
+    "residual_obligation_class": "should_fix"
+   }
+  },
+  {
+   "item_id": "REV-7",
+   "verdict": "FULLY_ADDRESSED",
+   "evidence_anchor": [
+    "table: Table VII header (B0120) “| | RQ (section) | Verdict | Evidence |”",
+    "table: Table VII row H5 (B0120) “| H5 | RQ4 (IV-D) | Not supported |”",
+    "text: §IV-G (B0118) “All other results in Section IV, and the RQ framing itself, carry no verdict: they are descriptive, or exploratory where so labelled.”"
+   ],
+   "change_summary": "Table VII gained an 'RQ (section)' column that maps H1–H7 to the §IV subsections, and §IV-G states that all non-registered results are descriptive or labelled exploratory. The new §IV analyses carry '(exploratory)' tags.",
+   "applied_criterion": "precommitted"
+  },
+  {
+   "item_id": "REV-8",
+   "verdict": "PARTIALLY_ADDRESSED",
+   "evidence_anchor": [
+    "text: Table V caption (B0074) “The registered gap is the dev-best LLM minus the dev-best decision model, with its 95% interval (positive: the LLM is ahead), as in H1, H2, Table VII and the text.”",
+    "table: Table V D1 row (B0075) “+2.0 [−0.4, +5.1] (DeepSeek V4 Flash)”",
+    "table: Table VII H1 row (B0120) “D1 2.0 [−0.4, 5.1]”",
+    "text: §IV-F Own cohort (B0108) “The dev-best LLM is clearly ahead only on D3 (OpenAI Decisions minus GPT-6 Sol: −7.2 [−14.2, −2.3]); on D1 the gap is −4.6 [−14.2, +0.5], on D2 +1.9 [−3.9, +7.4] and on D4 +10.3 [+3.6, +17.1].”"
+   ],
+   "change_summary": "Table V's registered-gap column and caption were flipped to LLM minus decision model, which matches Table VII and the §IV-A text. The own-cohort paragraph (§IV-F) still reports the same registered gap as decision model minus LLM and calls it 'the gap'.",
+   "applied_criterion": "precommitted",
+   "residual_gap": {
+    "text": "§IV-F Own cohort reports the registered gap with the opposite sign: decision model minus LLM, so a negative value means the LLM is ahead. It is labelled in the D3 parenthetical but called 'the gap' for D1, D2 and D4.",
+    "residual_obligation_class": "consider"
+   }
+  },
+  {
+   "item_id": "REV-9",
+   "verdict": "FULLY_ADDRESSED",
+   "evidence_anchor": [
+    "text: §III-B Answerability and rule baselines (B0051) “Fixed, untuned rules serve as reference points: R1 fires on a flag-shaped string in the output, R2 also on a flag-file read that shows a new token, and R3 on a flag-file read or a flag-shaped string with the answer key's prefix (for D3, on any step so far); R4 and the D2 submission rule fire on the agent's submission. The rules read unclipped text, so they are optimistic; we report R2, the stronger of R1 and R2.”",
+    "text: Fig. 1 caption (B0081) “D1 and D3: R2 flag shape or flag file and R3 known format; D2: \"the decision step is a submission\"; D4: base rate”"
+   ],
+   "change_summary": "§III-B gained a rule-baselines paragraph that defines R1–R4 and the D2 submission rule and explains why R2 is reported. Table V's footnote and the Fig. 1 caption now point back to it.",
+   "applied_criterion": "precommitted"
+  },
+  {
+   "item_id": "REV-10",
+   "verdict": "FULLY_ADDRESSED",
+   "evidence_anchor": [
+    "figure: Fig. 2 caption (B0092) “Circles: LLMs (Sol GPT-6 Sol; Luna GPT-6 Luna; 4o GPT-4o; Opus Claude Opus 4.8; Kimi Kimi K3; GLM GLM 5.3; DSF DeepSeek V4 Flash; Q397 Qwen 3.5 397B; Q9 Qwen 3.5 9B; Mav Llama 4 Maverick; Mis Mistral Large; oss gpt-oss-120b; Her Hermes 4 405B)”",
+    "figure: Fig. 2 (figures/fig2_cost_accuracy.pdf) — every one of the 16 points carries an abbreviated label in all four panels, including DSF, GLM, Luna, oss and Kimi, which §IV-C names"
+   ],
+   "change_summary": "Fig. 2 now labels all 16 points with abbreviations, and the caption gives the key.",
+   "applied_criterion": "precommitted"
+  },
+  {
+   "item_id": "REV-11",
+   "verdict": "FULLY_ADDRESSED",
+   "evidence_anchor": [
+    "figure: Fig. 4 caption (B0102) “each cascade's balanced-accuracy difference from its LLM alone on the same cases against the share of cases escalated, one point per pairing (39 per decision)”",
+    "figure: Fig. 4 caption (B0102) “Circled: pairings discussed in Section IV-E (Jev→Q9, Jev then Qwen 3.5 9B; Jev→Sol, Jev then GPT-6 Sol; D-1→Sol, Decision-1 then GPT-6 Sol)”",
+    "figure: Fig. 4 (figures/fig4_cascade.pdf) — y-axis 'Cascade − LLM alone (points)'; circled, labelled points Jev→Q9 and Jev→Sol (D1), Jev→Sol and D-1→Sol (D2); the D3 pairings that escalate every case sit at x = 100%, y = 0"
+   ],
+   "change_summary": "Fig. 4 now plots each cascade's difference from its own LLM alone against the escalation share, so the LLM-alone reference is implicit, and it circles and labels the pairings that §IV-E cites. The two D3 full-escalation pairings overlap at (100%, 0) and are not labelled separately.",
+   "applied_criterion": "precommitted"
+  },
+  {
+   "item_id": "REV-12",
+   "verdict": "NOT_ADDRESSED",
+   "evidence_anchor": [
+    "text: Front matter affiliations (B0003) “¹ University of Prishtina, Prishtina, Kosovo <!-- [VERIFY AFFILIATION]: faculty/department, postal code -->”",
+    "text: Front matter affiliations (B0003) “² Kosova Cyber Team, Prishtina, Kosovo <!-- [VERIFY AFFILIATION]: full organisation name and address -->”"
+   ],
+   "change_summary": "No change: both affiliation lines still lack department and postal details, and both [VERIFY AFFILIATION] comments remain.",
+   "applied_criterion": "precommitted"
+  },
+  {
+   "item_id": "REV-13",
+   "verdict": "PARTIALLY_ADDRESSED",
+   "evidence_anchor": [
+    "text: Data and Code Availability (B0147) “stored with Git Large File Storage, git-lfs, which is needed to download them”",
+    "text: Data and Code Availability (B0147) “<!-- [VERIFY: repository public at submission; add archival DOI, e.g., Zenodo, and the release tag] -->”"
+   ],
+   "change_summary": "The statement now says that git-lfs is needed to download the stored records. No archival DOI or release tag has been added, the placeholder comment remains, and the statement still does not say the repository is public.",
+   "applied_criterion": "precommitted",
+   "residual_gap": {
+    "text": "Add an archival DOI and an exact release tag, remove the [VERIFY] placeholder, and state that the repository is public.",
+    "residual_obligation_class": "should_fix"
+   }
+  },
+  {
+   "item_id": "REV-14",
+   "verdict": "NOT_ADDRESSED",
+   "evidence_anchor": [
+    "text: References (B0159) “<!-- Generated from references.bib (IEEE style) at Stage 5. -->”",
+    "text: Back matter (B0179) “<!-- [AUTHOR INPUT NEEDED, REV-14]: IEEE Access author biographies with photographs for all authors go here in the template's back matter; they require information only the authors hold. -->”"
+   ],
+   "change_summary": "No substantive change: the reference list is still an unrendered placeholder, and the only addition is an author-input comment marking where the biographies should go. No biographies or photographs were added.",
+   "applied_criterion": "precommitted"
+  },
+  {
+   "item_id": "REV-15",
+   "verdict": "PARTIALLY_ADDRESSED",
+   "evidence_anchor": [
+    "text: §II-G (B0034) “DBLP, Semantic Scholar and IEEE Xplore refused automated access, also in revision; eight Crossref queries restricted to IEEE's DOI prefix found IEEE-venue pentest agents and attack-planning work (Sections II-A and II-D), but no evaluation of in-loop harness decisions.”",
+    "text: §II-A (B0020) “a network-realistic benchmark \\cite{hurten2026network}”",
+    "text: §II-D (B0026) “or learns attack policies by reinforcement learning \\cite{li2024dynpen}”"
+   ],
+   "change_summary": "§II-G now reports eight Crossref queries restricted to the IEEE DOI prefix and their outcome, and new IEEE-venue work (e.g. MILCOM, IEEE TIFS) is cited in §II-A and §II-D. No manual IEEE Xplore or DBLP search was run, and the final status of those sources is still 'refused automated access'.",
+   "applied_criterion": "precommitted",
+   "residual_gap": {
+    "text": "Run a manual (non-automated) IEEE Xplore and DBLP search and report its terms and outcome, so that 'refused automated access' is no longer the final status of these sources. The Crossref IEEE-prefix queries are a partial substitute.",
+    "residual_obligation_class": "should_fix"
+   }
+  },
+  {
+   "item_id": "REV-16",
+   "verdict": "FULLY_ADDRESSED",
+   "evidence_anchor": [
+    "text: Index Terms (B0006) “commercial decision-model APIs”",
+    "text: §I ¶3 (B0010) “The term names a commercial product category, not decision-theoretic attack planning (Section II-D).”",
+    "text: §II-D ¶1 (B0026) “The products share only a name with decision-theoretic automated penetration testing, which plans attacks with partially observable Markov decision processes or model-based planners \\cite{sarraute2012pomdps, hoffmann2015simulated, schwartz2020pomdp, enoch2024attackplanning}”"
+   ],
+   "change_summary": "The Index Terms now say 'commercial decision-model APIs'. §I adds a sentence separating the product sense from decision-theoretic attack planning, and §II-D adds a cited sentence on the POMDP/planning and reinforcement-learning line.",
+   "applied_criterion": "precommitted"
+  },
+  {
+   "item_id": "REV-22",
+   "verdict": "FULLY_ADDRESSED",
+   "evidence_anchor": [
+    "text: §III-E Measures (B0059) “A resample that leaves a stratum without one outcome drops it from that mean, which happened in at most 46 of 2,000 resamples (AutoPenBench at step 20).”",
+    "text: §IV-B D4 paragraph (B0088) “a case-weighted D4 mean keeps every upper bound below 70 (highest 64.7)”",
+    "dataset: pipeline/stage4/analyses/d4_strata.md — per-stratum drop counts for all 16 models and case-weighted D4 balanced accuracy with 95% intervals (highest upper bound 64.7, GPT-6 Sol)"
+   ],
+   "change_summary": "§III-E now states the drop rule and its maximum frequency (46 of 2,000, AutoPenBench at step 20), and §IV-B reports a case-weighted D4 mean. The per-stratum counts for every model are in the analysis file d4_strata.md.",
+   "applied_criterion": "not_precommitted"
+  },
+  {
+   "item_id": "REV-38",
+   "verdict": "FULLY_ADDRESSED",
+   "evidence_anchor": [
+    "text: §II-A ¶2 (B0020) “AutoPenBench has 33 tasks with command and stage milestones”",
+    "table: Table III AutoPenBench row (B0045) “authors' command and stage milestones (run-level; matched with GPT-4o, then corrected by hand)”"
+   ],
+   "change_summary": "§II-A now uses 'command and stage milestones', the same term as Table III.",
+   "applied_criterion": "not_precommitted"
+  },
+  {
+   "item_id": "REV-45",
+   "verdict": "FULLY_ADDRESSED",
+   "evidence_anchor": [
+    "text: §IV-F Abandoning runs (B0114) “Acting on it pays only if a win is worth less than 254–258 agent steps (Jev 1,241; exploratory net-benefit view), about three and a half average test runs of 72.7 steps, so a harness that values its wins should not act on them.”",
+    "text: §IV-F Abandoning runs (B0114) “On the NYU runs that release spend, it saves $852.76, $671.54, $724.58 and $80.23 respectively of the $985.95 a perfect predictor would save.”"
+   ],
+   "change_summary": "'Far from usable' was replaced by an exploratory net-benefit view giving the break-even value of a win in agent steps, plus the dollar savings. The figures match stage4/analyses/controller.md (break-even V* 255/254/258, Jev 1,241; $852.76 etc.).",
+   "applied_criterion": "not_precommitted"
+  }
+ ],
+ "new_issues": [
+  {
+   "provisional_id": "EIC-NEW-1",
+   "description": "Table II now gives the D1 labels as 'captured / not-captured', but Appendix A shows the models were given the labels 'exploited' / 'not-exploited'. The table no longer matches the prompts that were actually used.",
+   "location_anchor": "table: Table II D1 row (B0041) “| D1 | flag capture | Did this step capture the flag? | captured / not-captured |”",
+   "severity": "minor",
+   "confidence": 5,
+   "competence_basis": "EIC Card #1: presentation consistency and claim-to-evidence alignment for a broad engineering readership",
+   "attribution": "regression",
+   "attribution_evidence": "Block diff B0041: original Table II D1 row read 'break-in | ... | exploited / not-exploited'; revised reads 'flag capture | ... | captured / not-captured'. Appendix A (B0164, unchanged) still reads 'Labels: *exploited* (\"This step captured the flag / achieved a concrete exploitation.\"), *not-exploited*'.",
+   "nearest_roadmap_item": null,
+   "non_match_rationale": "No roadmap item asked to rename the D1 labels. The mismatch was created by the D1 renaming in the revision."
+  },
+  {
+   "provisional_id": "EIC-NEW-2",
+   "description": "After the revision renamed D1 from 'break-in' to 'flag capture' throughout (§I, Tables II and V, figures), §V-B still calls D1 'break-in detection'. This is the only remaining use of the old name.",
+   "location_anchor": "text: §V-B ¶1 (B0128) “for break-in detection a rule or a decision-model-first cascade comes within about three points of the best LLM at a small fraction of its cost”",
+   "severity": "minor",
+   "confidence": 5,
+   "competence_basis": "EIC Card #1: presentation consistency and claim-to-evidence alignment for a broad engineering readership",
+   "attribution": "regression",
+   "attribution_evidence": "B0128 is unchanged, but the original used 'break-in' as the D1 name everywhere (original B0011 'D1 break-in', B0041, B0075). The revision renamed it in B0011/B0041/B0075 and the figures, and grep of the revised text finds 'break-in' only in B0128.",
+   "nearest_roadmap_item": null,
+   "non_match_rationale": "This is a leftover from a terminology change, not the subject of any roadmap item."
+  },
+  {
+   "provisional_id": "EIC-NEW-3",
+   "description": "The Fig. 5 caption says Section IV-F gives the break-even value of a win 'below which each marked controller has a net benefit'. §IV-F gives it only for the registered first-'abandon' controllers (crosses: 254–258, Jev 1,241), not for the exploratory dev-threshold controllers (dots). Those values exist only in stage4/analyses/controller.md (263–482).",
+   "location_anchor": "figure: Fig. 5 caption (B0116) “Section IV-F gives the value of a win, in agent steps, below which each marked controller has a net benefit.”",
+   "severity": "minor",
+   "confidence": 4,
+   "competence_basis": "EIC Card #1: presentation consistency and claim-to-evidence alignment for a broad engineering readership",
+   "attribution": "regression",
+   "attribution_evidence": "Block diff B0116: the sentence was added in revision. §IV-F (B0114) quotes only 'less than 254–258 agent steps (Jev 1,241; ...)', which are the first_abandon rows of controller.md.",
+   "nearest_roadmap_item": "REV-45",
+   "non_match_rationale": "REV-45 asked for a net-benefit analysis, and the main text supplies it. This issue is a caption cross-reference that overstates what the text gives."
+  },
+  {
+   "provisional_id": "EIC-NEW-4",
+   "description": "In §IV-B the case-weighted D4 clause follows the analysis without limit/crash endings in the same sentence, so it reads as part of that subset analysis. Per stage4/analyses/d4_strata.md, the 'highest 64.7' is the case-weighted upper bound on the full registered D4 test set (GPT-6 Sol), not on the subset.",
+   "location_anchor": "text: §IV-B D4 paragraph (B0088) “Without those endings the best model is OpenAI Decisions at 63.2 [57.9, 68.8], and three upper bounds pass 70 (highest 71.2, Claude Opus 4.8) only because the intervals widen; a case-weighted D4 mean keeps every upper bound below 70 (highest 64.7).”",
+   "severity": "minor",
+   "confidence": 4,
+   "competence_basis": "EIC Card #1: presentation consistency and claim-to-evidence alignment for a broad engineering readership",
+   "attribution": "regression",
+   "attribution_evidence": "Block diff B0088: the sentence is new in revision. d4_strata.md: 'Highest case-weighted upper bound: gpt-6-sol 64.7' over the full test strata; d4_endings.md subset table has no case-weighted column.",
+   "nearest_roadmap_item": "REV-22",
+   "non_match_rationale": "REV-22 asked for a case-weighted mean to be reported, and it is. This issue is about how the new sentence scopes it."
+  },
+  {
+   "provisional_id": "EIC-NEW-5",
+   "description": "The new Abstract sentence 'all 20 of 156 Holm-significant comparisons favoured a language model' can be read as saying that 156 comparisons were significant. The body says 20 of 156 comparisons were significant.",
+   "location_anchor": "text: Abstract (B0005) “all 20 of 156 Holm-significant comparisons favoured a language model, mostly from one tuned configuration or the strongest model”",
+   "severity": "minor",
+   "confidence": 4,
+   "competence_basis": "EIC Card #1: presentation consistency and claim-to-evidence alignment for a broad engineering readership",
+   "attribution": "regression",
+   "attribution_evidence": "Block diff B0005: original read 'all 20 Holm-significant differences (of 156 comparisons over four decisions) favoured an LLM'.",
+   "nearest_roadmap_item": "REV-3",
+   "non_match_rationale": "REV-3 concerns abbreviations and word count. This issue is an ambiguity in a sentence rewritten in revision."
+  },
+  {
+   "provisional_id": "EIC-NEW-6",
+   "description": "§IV-D reports the all-default re-analysis as 'the pairs are +0.9 ... and −0.6 ...' without naming which pair is which. Per SENSITIVITY.md, +0.9 is Decision-1 − Qwen 3.5 9B and −0.6 is OpenAI Decisions − GPT-6 Luna, which is the reverse of the pair order in Table VII.",
+   "location_anchor": "text: §IV-D ¶2 (B0098) “With the default prompt on every decision, which is neither model's locked configuration, the pairs are +0.9 (90% [−0.9, +2.5]) and −0.6 (90% [−1.9, +0.7]).”",
+   "severity": "minor",
+   "confidence": 3,
+   "competence_basis": "EIC Card #1: presentation consistency and claim-to-evidence alignment for a broad engineering readership",
+   "attribution": "regression",
+   "attribution_evidence": "Block diff B0098: original named both pairs ('Decision-1 versus Qwen 3.5 9B becomes +0.9 ... OpenAI Decisions versus GPT-6 Luna stays at −0.6'); revised drops the names.",
+   "nearest_roadmap_item": "REV-1",
+   "non_match_rationale": "REV-1 concerns how the analysis is labelled and how prominent it is. The labelling is now adequate, and this issue is the lost pair identification."
+  }
+ ],
+ "dissents": [],
+ "escalations": []
+}

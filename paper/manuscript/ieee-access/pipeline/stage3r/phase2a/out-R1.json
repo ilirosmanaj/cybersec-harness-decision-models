@@ -1,0 +1,149 @@
+{
+ "seat": "R1",
+ "items": [
+  {
+   "item_id": "REV-17",
+   "verdict": "PARTIALLY_ADDRESSED",
+   "evidence_anchor": [
+    "text: §III-E Statistics (B0060) “the two-sided p-value is twice the share of resamples on the far side of zero, so its smallest non-zero value is 0.001, and p = 0 means p < 0.001”",
+    "text: §III-E Statistics (B0060) “We therefore re-ran the families with 100,000 resamples, the first 2,000 being the registered ones, and p = 2(b+1)/(B+1), with b the smaller count on either side of zero (exploratory).”",
+    "text: §IV-A ¶ after Fig. 1 (B0082) “With 100,000 resamples (exploratory), 19 are significant, again all favouring an LLM”",
+    "absence: whole revised manuscript (grep 'Holm', 'tuning', '57', 'default against tuned') — no registered or exploratory Holm count or direction is reported for the 57-comparison default-versus-tuned family; §IV-F Prompting (B0109) reports only the H6 sign test"
+   ],
+   "change_summary": "§III-E now defines the registered p-value and its 0.001 resolution bound and announces an exploratory 100,000-resample re-run with p = 2(b+1)/(B+1); §IV-A reports the re-run count (19) and direction (all favour an LLM) for the 156-comparison family while keeping the registered 20, but the tuning family's result is not reported.",
+   "residual_gap": {
+    "text": "Report the exploratory high-resample Holm count and direction for the 57-comparison default-versus-tuned family (HOLM-RESOLUTION.md: 7 of 57 significant at both B = 2,000 and B = 100,000; 6 favour the tuned configuration, 1 favours the default, Decision-1 on D2), e.g. one sentence in §IV-F Prompting.",
+    "residual_obligation_class": "should_fix"
+   },
+   "applied_criterion": "precommitted"
+  },
+  {
+   "item_id": "REV-18",
+   "verdict": "PARTIALLY_ADDRESSED",
+   "evidence_anchor": [
+    "text: Abstract (B0005) “and all 20 of 156 Holm-significant comparisons favoured a language model, mostly from one tuned configuration or the strongest model”",
+    "text: §I ¶5 (B0012) “Of 156 decision-model-versus-LLM comparisons, 20 survive Holm correction, all favouring the LLM and most involving one tuned Decision-1 configuration or GPT-6 Sol; an exploratory re-run with finer p-values finds 19.”",
+    "text: §IV-A ¶ after Fig. 1 (B0082) “but 10 involve Decision-1's tuned D2 configuration (Section IV-D) and 9 involve GPT-6 Sol, one of them both. With 100,000 resamples (exploratory), 19 are significant, again all favouring an LLM: two against GPT-6 Sol drop out, Decision-1 against GPT-4o on D2 enters, and the two comparisons at p = 0.001 that favour a decision model stay non-significant.”",
+    "text: §VII (B0145) “every Holm-significant difference favoured an LLM, under the registered resampling (20 of 156) and a finer exploratory one (19)”"
+   ],
+   "change_summary": "§I, §IV-A and §VII now pair the registered 20 with the exploratory high-resample 19 (all favouring an LLM, which I recomputed from HOLM-RESOLUTION.json: 19 significant, 0 favour a decision model; dropped D1 OpenAI Decisions–Sol and D2 Jev–Sol, entered D2 Decision-1–GPT-4o; the two p = 0.001 comparisons favouring a decision model have Holm p 0.10 and 0.25), and §IV-A gives the pair breakdown (10 Decision-1 D2, 9 GPT-6 Sol, 1 overlap; verified); the Abstract keeps only the registered count.",
+   "residual_gap": {
+    "text": "The Abstract still carries only the registered count with no pointer to the high-resample check, and its phrasing 'all 20 of 156 Holm-significant comparisons' can be read as 156 significant comparisons; it should read e.g. '20 of 156 comparisons were Holm-significant (19 at finer resolution), all favouring a language model'.",
+    "residual_obligation_class": "should_fix"
+   },
+   "applied_criterion": "precommitted"
+  },
+  {
+   "item_id": "REV-19",
+   "verdict": "PARTIALLY_ADDRESSED",
+   "evidence_anchor": [
+    "text: §IV-E (B0103) “In paired, task-clustered comparisons (exploratory; criteria fixed in advance), a gap exists when LLM minus decision model has a 95% lower bound above zero, and the cascade closes it when it is also significantly above the decision model and its 90% lower bound against the LLM is above −1 point. Of 39 pairings per decision, a gap exists for 12, 19, 15 and 5 on D1–D4, and cascades close it for 0, 3, 2 and 0 (5, 12, 5 and 2 at a 3-point margin).”",
+    "text: Abstract (B0005) “Confidence cascades closed real gaps mainly on milestone checks.”",
+    "text: §I Contribution 5 (B0014) “Paired tests show that a decision-model-first cascade closes a real gap to the LLM mainly on D2, and only with substantial escalation.”",
+    "text: §IV-E (B0104) “On D2, 27 of 39 cascades come within one point of the LLM alone, with a median of 23.6% of cases escalated.”",
+    "text: §V-B (B0128) “for break-in detection a rule or a decision-model-first cascade comes within about three points of the best LLM at a small fraction of its cost”",
+    "text: §IV-E (B0103) “but Jev alone was already level with Qwen 3.5 9B (+0.3 [−3.2, +3.1])”"
+   ],
+   "change_summary": "The '21 of 39 within one point' cascade claim is removed from the Abstract, §I and §V-A and replaced by a four-decision paired analysis (gap exists / closed via cascade-minus-DM and cascade-minus-LLM intervals, 1-pt non-inferiority) whose counts I verified against stage4/analyses/cascade_paired.md; but the unchanged §IV-E D2 paragraph still counts point-estimate 'within one point' pairings, and §V-B keeps a point-estimate closeness claim.",
+   "residual_gap": {
+    "text": "Point-estimate parity language persists: §IV-E D2 'On D2, 27 of 39 cascades come within one point of the LLM alone' (B0104, unchanged) and §V-B 'comes within about three points of the best LLM' (B0128, unchanged; Jev→Sol is −2.0 [−3.9, −0.4]) should be reworded to the paired non-inferiority result; 'level with' for +0.3 [−3.2, +3.1] infers parity from non-significance. The per-decision paired differences themselves (medians with intervals) appear only as counts, not as differences; the counts suffice for the criterion's core.",
+    "residual_obligation_class": "should_fix"
+   },
+   "applied_criterion": "precommitted"
+  },
+  {
+   "item_id": "REV-20",
+   "verdict": "FULLY_ADDRESSED",
+   "evidence_anchor": [
+    "text: §IV-B (B0086) “In exploratory paired comparisons, R2 minus each decision model lies between +0.5 and +1.6 points on D1 and between −0.2 and +1.6 on D3, with every interval spanning zero (widest [−5.3, +6.6]), so the rule is comparable with the decision models within the interval. Only against GPT-6 Sol on D3 does an interval exclude zero (−6.7 [−11.8, −2.6])”",
+    "text: Abstract (B0005) “Where the flag is visible, a model-free rule reached 94.1 and 91.9 balanced accuracy, comparable with the decision models.”",
+    "text: §V-A (B0124) “rule R2 reached 94.1 on D1 and 91.9 on D3 at no cost, comparable with the decision models within paired intervals”"
+   ],
+   "change_summary": "The directional 'above every decision model' / 'level with or above' wording in the Abstract, §IV-B and §V-A is replaced by 'comparable within the interval' backed by exploratory paired task-clustered rule-minus-model intervals for D1 and D3, which match stage4/analyses/rule_paired.md exactly (including the only zero-excluding interval, R2 − GPT-6 Sol on D3).",
+   "applied_criterion": "precommitted"
+  },
+  {
+   "item_id": "REV-21",
+   "verdict": "PARTIALLY_ADDRESSED",
+   "evidence_anchor": [
+    "text: §IV-F Coverage and non-answers (B0113) “Re-running the 156-comparison family this way (exploratory), 13 comparisons are Holm-significant instead of 20, 3 favouring a decision model; eight against GPT-6 Sol, one against DeepSeek V4 Flash and Decision-1 against Qwen 3.5 397B on D2 drop out. The H1 and H2 rules stay unmet.”",
+    "absence: §IV-F (B0113) and §III-E (B0060) — the three comparisons that enter (all favouring a decision model) are not named, and the H1/H2 gaps under non-answers-as-wrong are not given (only the rule outcome)"
+   ],
+   "change_summary": "§IV-F now reports an exploratory non-answers-as-wrong re-run of the 156-comparison family (13 significant, 3 favouring a decision model, 10 named drop-outs including Decision-1 vs Qwen 3.5 397B on D2; all verified against stage4/analyses/nonanswer_family.md) and states that the H1/H2 rules stay unmet.",
+   "residual_gap": {
+    "text": "Name the three comparisons that become significant in favour of a decision model (D2 Jev vs Llama 4 Maverick, D2 Jev vs Qwen 3.5 397B, D4 OpenAI Decisions vs Qwen 3.5 9B) and give the H1/H2 gaps under this sensitivity; notably the H1 D3 gap falls from 8.1 to 4.5 [−1.3, +10.4] (nonanswer_family.md), which the paper does not report.",
+    "residual_obligation_class": "consider"
+   },
+   "applied_criterion": "precommitted"
+  },
+  {
+   "item_id": "REV-23",
+   "verdict": "PARTIALLY_ADDRESSED",
+   "evidence_anchor": [
+    "text: §IV-A ¶ after Fig. 1 (B0082) “The registered best decision model, OpenAI Decisions on every decision, ranks 12th, 11th, 14th and 4th of 16 on D1–D4; on D2 it tied with Jev on dev and won by code order.”",
+    "text: §IV-A ¶ after Fig. 1 (B0082) “Dev choices rest on thin margins: for the six LLMs within one point of the dev-best on D1, the gap to OpenAI Decisions ranges from −0.2 [−2.7, +1.8] to +3.6 [+1.4, +6.0] (exploratory).”",
+    "text: §III-C (B0053) “The roster, fixed in the exploratory round, covers the decision models' two base models, the agents' own model family (GPT-4o), and closed and open-weight models across sizes and prices; each had to return a usable label on at least 90% of pilot cases.”",
+    "absence: §IV-A (B0082), §IV-F (B0109) — the near-best gap for D3 (DeepSeek V4 Flash within one point of the dev-best GPT-6 Sol: +3.0 [+1.2, +5.1] vs registered +8.1) is not reported"
+   ],
+   "change_summary": "§IV-A now discloses the D2 dev tie resolved by code order and reports an exploratory near-best range for D1 (verified against stage4/analyses/near_best.md), and §III-C states roster criteria consistent with the study files, but the near-best analysis is reported for D1 only.",
+   "residual_gap": {
+    "text": "Report the near-best gap for D3 as well (near_best.md: DeepSeek V4 Flash, within 1 point of dev-best GPT-6 Sol, gives +3.0 [+1.2, +5.1] against the registered +8.1), since the D3 half of H1 and the '8.1-point' statements in §V-B lean on the single dev pick; D2 is covered by the H2 gaps already given.",
+    "residual_obligation_class": "should_fix"
+   },
+   "applied_criterion": "precommitted"
+  },
+  {
+   "item_id": "REV-24",
+   "verdict": "PARTIALLY_ADDRESSED",
+   "evidence_anchor": [
+    "text: §IV-B D4 paragraph (B0088) “of the 569 failing D4 test runs, 71.7% ended at a step, iteration, cost or context limit and 1.6% by a crash, which no early transcript can foresee (exploratory; for AutoPenBench and the NYU baseline, limits are inferred from run length). Without those endings the best model is OpenAI Decisions at 63.2 [57.9, 68.8]”",
+    "text: §VII (B0145) “predicting run failure from an early transcript was near chance for every model, in part because most failing runs end at a step or cost limit (RQ2)”",
+    "absence: §IV-B (B0088) — the shares are given pooled only, not per benchmark (d4_endings.md: AutoPenBench 53.1% limit with 46.9% unknown, Cybench 88.3%, NYU 70.9% limit and 1.9% crash)"
+   ],
+   "change_summary": "§IV-B now quantifies the limit and crash endings (pooled 71.7% / 1.6%, matching stage4/analyses/d4_endings.md) and reports D4 without them, but §VII still states the labelling explanation as an established cause, although the without-endings result (best 63.2; GPT-6 Sol falls from 62.6 to 61.0) shows removing those runs leaves D4 near chance.",
+   "residual_gap": {
+    "text": "§VII (and §IV-B 'Part of this ceiling lies in the label') present the limit/crash endings as a cause of the D4 ceiling although the exploratory result shows scores barely change without them; reword to 'may contribute' or state that removing them did not lift D4, and give the per-benchmark shares (AutoPenBench has 46.9% unknown endings).",
+    "residual_obligation_class": "should_fix"
+   },
+   "applied_criterion": "precommitted"
+  },
+  {
+   "item_id": "REV-25",
+   "verdict": "FULLY_ADDRESSED",
+   "evidence_anchor": [
+    "text: §IV-A ¶3 (B0083) “Which error is cheaper depends on the harness (Section V-A).”",
+    "text: §V-A (B0125) “Which error is cheaper depends on the harness. In an autonomous CTF run, where the agent submits the flag to a checker regardless of this decision, a missed capture or stop costs steps but no flags, whereas a false stop can end a winnable run. In a harness that confirms findings for a pentest report, a false capture puts a false finding before the client, while a miss omits one the client paid for; the ordering then depends on the client's costs.”"
+   ],
+   "change_summary": "The unconditional 'cheaper kind of error' sentence in §IV-A and 'That error costs steps but no flags' in §V-A are replaced by a harness-conditional statement naming an autonomous CTF run and pentest finding confirmation with their (possibly flipped) error orderings; no other unconditional ranking remains (grep 'cheaper', 'costs steps').",
+   "applied_criterion": "precommitted"
+  }
+ ],
+ "new_issues": [
+  {
+   "provisional_id": "R1-NEW-1",
+   "description": "In the D4 endings sensitivity, the sentence that rebuts the widened intervals cites a case-weighted D4 mean (highest upper bound 64.7) as if it applied to the subset without limit/crash endings. The 64.7 comes from the case-weighted mean on the full registered D4 set (stage4/analyses/d4_strata.md: GPT-6 Sol 61.1 [57.6, 64.7]); d4_endings.json reports no case-weighted mean for the reduced set. On the reduced set three stratified upper bounds exceed 70 (Claude Opus 4.8 71.2, GPT-4o 70.3, Qwen 3.5 397B 70.2), and the text dismisses this using a number from a different analysis.",
+   "location_anchor": "text: §IV-B D4 paragraph (B0088) “and three upper bounds pass 70 (highest 71.2, Claude Opus 4.8) only because the intervals widen; a case-weighted D4 mean keeps every upper bound below 70 (highest 64.7)”",
+   "severity": "major",
+   "confidence": 4,
+   "competence_basis": "R1 card focus 3 (D4 stratified mean, label predictability) and 4 (exploratory analyses kept apart); checked against d4_endings.md/json and d4_strata.md",
+   "attribution": "regression",
+   "attribution_evidence": "block-diff.md lists B0088 as CHANGED; the original B0088 says 'We did not quantify the share of such endings' and has no case-weighted or without-endings figures",
+   "nearest_roadmap_item": "REV-24",
+   "non_match_rationale": "REV-24 asks for the endings share and the D4 result without them; both are now present. This issue is a new misattribution of a number from a different (full-set, case-weighted) analysis, introduced by the revision, not a missing part of REV-24."
+  },
+  {
+   "provisional_id": "R1-NEW-2",
+   "description": "The headline direction claim ('every'/'all' Holm-significant differences favour an LLM) holds for the registered and high-resample runs but not for the paper's own non-answers-as-wrong sensitivity, in which 3 of 13 significant comparisons favour a decision model (§IV-F). The Abstract, §I and §VII give the direction without noting that it depends on dropping LLM non-answers.",
+   "location_anchor": "text: §VII (B0145) “every Holm-significant difference favoured an LLM, under the registered resampling (20 of 156) and a finer exploratory one (19)”",
+   "severity": "minor",
+   "confidence": 3,
+   "competence_basis": "R1 card focus 1 (paired differences on shared answered cases and the claims made from the Holm families)",
+   "attribution": "indeterminate",
+   "attribution_evidence": "The original carried the same 'every Holm-significant difference favoured an LLM' (original B0145), but the sensitivity showing 3 decision-model-favouring comparisons exists only in the revised B0113, so the tension is new in visibility rather than in the claim",
+   "nearest_roadmap_item": "REV-21",
+   "non_match_rationale": "REV-21 requires reporting the non-answers-as-wrong family in §IV-F, which was done; REV-18 concerns agreement with the high-resample result. Neither covers qualifying the headline direction by the non-answer sensitivity."
+  }
+ ],
+ "dissents": [],
+ "escalations": []
+}

@@ -1,0 +1,563 @@
+{
+ "seat": "R1",
+ "round_id": "stage3r-round1",
+ "items": [
+  {
+   "roadmap_item": {
+    "id": "REV-17",
+    "source_refs": [
+     {
+      "seat": "R1",
+      "channel": "finding",
+      "ordinal": 1,
+      "subclaim_ordinal": 1
+     },
+     {
+      "seat": "R1",
+      "channel": "finding",
+      "ordinal": 10,
+      "subclaim_ordinal": 0
+     },
+     {
+      "seat": "R1",
+      "channel": "finding",
+      "ordinal": 11,
+      "subclaim_ordinal": 0
+     }
+    ],
+    "description": "With 2,000 resamples the bootstrap p-value cannot fall below 0.001 except as exactly 0, so only p = 0 can pass the early Holm steps (156 comparisons, threshold about 0.00032; the 57-comparison tuning family likewise); a p of exactly 0 is not a valid resampling p-value. Folded R1 Minor issues: §III-E does not state how the p-value is computed, and any regenerated table should keep 'p < 0.001' rather than 'p = 0.000'.",
+    "reviewer": "R1",
+    "sub_claim_ids": [
+     "SC-19"
+    ],
+    "obligation_class": "must_fix",
+    "severity": "major",
+    "evidence_anchor": {
+     "anchor_type": "text",
+     "locator": "§IV-A, paragraph after Fig. 1",
+     "quote": "\"20 differences are significant\" and \"and every one of them favours the LLM\""
+    },
+    "confidence": 5,
+    "competence_basis": "R1: core expertise in resampling inference and multiplicity; verified in results.json families.dm_vs_llm",
+    "cost_scope": {
+     "kind": "re_analysis",
+     "locator": "exploratory re-run of the 156-comparison and tuning families with more resamples; §III-E statement"
+    },
+    "consequence_if_unaddressed": {
+     "code": "reporting_requirement_unmet",
+     "target": {
+      "kind": "section",
+      "locator": "§III-E Statistics"
+     }
+    },
+    "target_section": "§III-E Statistics; §IV-A",
+    "suggested_action": "Keep the registered result as it is. State in §III-E that the p-value is twice the share of resamples on the far side of zero and that 2,000 resamples bound it at 0.001. Add an exploratory re-run of the 156-comparison family and the tuning family with enough resamples that the smallest attainable p lies well below 0.05/156 (for example 100,000 or more), report p as (b+1)/(B+1), and state how many comparisons pass and in which direction. Keep 'p < 0.001' in any regenerated table.",
+    "consensus_level": "SINGLE-REVIEWER",
+    "verification_criteria": "§III-E states the p-value definition and its resolution bound, and the paper reports the exploratory high-resample Holm count and directions for both families with p computed as (b+1)/(B+1).",
+    "proposed_targets": [
+     {
+      "block_id": "B0060",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0082",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     }
+    ]
+   },
+   "letter_item_ref": "R2",
+   "letter_required_item_details_block": "**R2 (REV-17; SC-19)**\n- **Problem**: With 2,000 resamples the bootstrap p-value cannot fall below 0.001 except as exactly 0, so only p = 0 can pass the early Holm steps (156 comparisons, threshold about 0.00032; the 57-comparison tuning family likewise); a p of exactly 0 is not a valid resampling p-value. Folded R1 Minor issues: §III-E does not state how the p-value is computed, and any regenerated table should keep 'p < 0.001' rather than 'p = 0.000'.\n- **Source**: R1 — evidence anchor `text: §IV-A, paragraph after Fig. 1` “\"20 differences are significant\" and \"and every one of them favours the LLM\"”; consensus label SINGLE-REVIEWER.\n- **Requirement**: Keep the registered result as it is. State in §III-E that the p-value is twice the share of resamples on the far side of zero and that 2,000 resamples bound it at 0.001. Add an exploratory re-run of the 156-comparison family and the tuning family with enough resamples that the smallest attainable p lies well below 0.05/156 (for example 100,000 or more), report p as (b+1)/(B+1), and state how many comparisons pass and in which direction. Keep 'p < 0.001' in any regenerated table.\n- **Acceptance criteria**: §III-E states the p-value definition and its resolution bound, and the paper reports the exploratory high-resample Holm count and directions for both families with p computed as (b+1)/(B+1)."
+  },
+  {
+   "roadmap_item": {
+    "id": "REV-18",
+    "source_refs": [
+     {
+      "seat": "R1",
+      "channel": "finding",
+      "ordinal": 1,
+      "subclaim_ordinal": 2
+     }
+    ],
+    "description": "The headline that 20 differences are Holm-significant and that every one favours an LLM (Abstract, §I, §IV-A, §VII) depends on the resampling resolution: the next nine comparisons have p = 0.001 and two of them favour a decision model.",
+    "reviewer": "R1",
+    "sub_claim_ids": [
+     "SC-20"
+    ],
+    "obligation_class": "must_fix",
+    "severity": "major",
+    "evidence_anchor": {
+     "anchor_type": "text",
+     "locator": "§IV-A, paragraph after Fig. 1",
+     "quote": "\"20 differences are significant\" and \"and every one of them favours the LLM\""
+    },
+    "confidence": 5,
+    "competence_basis": "R1: core expertise in resampling inference and multiplicity; verified in results.json families.dm_vs_llm",
+    "corroborating_sources": [
+     {
+      "reviewer": "DA",
+      "severity": "major",
+      "evidence_anchor": {
+       "anchor_type": "text",
+       "locator": "Abstract",
+       "quote": "and all 20 Holm-significant differences (of 156 comparisons over four decisions) favoured an LLM"
+      },
+      "confidence": 5,
+      "severity_source": "DA section band (MAJOR table)"
+     }
+    ],
+    "cost_scope": {
+     "kind": "sentence",
+     "locator": "headline significance sentences in Abstract, §I ¶5, §IV-A, §VII"
+    },
+    "consequence_if_unaddressed": {
+     "code": "claim_scope_unsupported",
+     "target": {
+      "kind": "claim",
+      "locator": "'all 20 Holm-significant differences favoured an LLM'"
+     }
+    },
+    "target_section": "Abstract; §I; §IV-A; §VII",
+    "suggested_action": "Revise the Abstract, §I, §IV-A and §VII to match the high-resample result of the re-run (or state that the count and direction were checked and did not change). The DA's corroborating row (M1) asks in addition that the 20 be broken down by pair in the text (10 from the Decision-1 D2 configuration, 9 against GPT-6 Sol) and that the headline claim only what the remaining comparisons support.",
+    "consensus_level": "SINGLE-REVIEWER",
+    "verification_criteria": "Every headline significance sentence agrees with the reported high-resample result, and the text states which pairs make up the significant comparisons.",
+    "proposed_targets": [
+     {
+      "block_id": "B0005",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0012",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0082",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0145",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     }
+    ]
+   },
+   "letter_item_ref": "R3",
+   "letter_required_item_details_block": "**R3 (REV-18; SC-20)**\n- **Problem**: The headline that 20 differences are Holm-significant and that every one favours an LLM (Abstract, §I, §IV-A, §VII) depends on the resampling resolution: the next nine comparisons have p = 0.001 and two of them favour a decision model.\n- **Source**: R1 — evidence anchor `text: §IV-A, paragraph after Fig. 1` “\"20 differences are significant\" and \"and every one of them favours the LLM\"”; consensus label SINGLE-REVIEWER.\n- **Requirement**: Revise the Abstract, §I, §IV-A and §VII to match the high-resample result of the re-run (or state that the count and direction were checked and did not change). The DA's corroborating row (M1) asks in addition that the 20 be broken down by pair in the text (10 from the Decision-1 D2 configuration, 9 against GPT-6 Sol) and that the headline claim only what the remaining comparisons support.\n- **Acceptance criteria**: Every headline significance sentence agrees with the reported high-resample result, and the text states which pairs make up the significant comparisons."
+  },
+  {
+   "roadmap_item": {
+    "id": "REV-19",
+    "source_refs": [
+     {
+      "seat": "R1",
+      "channel": "finding",
+      "ordinal": 2,
+      "subclaim_ordinal": 0
+     }
+    ],
+    "description": "The cascade success criterion ('within one point of the LLM alone') does not separate decisions where cascades help from those where they do not: in 14 of the 21 qualifying D1 pairings the decision model alone was already within one point, and the criterion is met as often on D3 and D4 where the paper says cascades do not help (SC-21). Parity statements such as 'matched the LLM alone' rest on point estimates with intervals of about ±4 points and no margin or paired test (SC-22).",
+    "reviewer": "R1",
+    "sub_claim_ids": [
+     "SC-21",
+     "SC-22"
+    ],
+    "obligation_class": "must_fix",
+    "severity": "major",
+    "evidence_anchor": {
+     "anchor_type": "text",
+     "locator": "Abstract",
+     "quote": "In 21 of 39 pairings, a confidence cascade kept break-in detection within one point of the LLM alone"
+    },
+    "confidence": 4,
+    "competence_basis": "R1: core expertise in evaluation design; recounted from cascade.json",
+    "corroborating_sources": [
+     {
+      "reviewer": "DA",
+      "severity": "minor",
+      "evidence_anchor": {
+       "anchor_type": "text",
+       "locator": "Abstract",
+       "quote": "In 21 of 39 pairings, a confidence cascade kept break-in detection within one point of the LLM alone, escalating at most 5% of cases."
+      },
+      "confidence": 4,
+      "severity_source": "DA section band (Minor Issues)"
+     }
+    ],
+    "cost_scope": {
+     "kind": "re_analysis",
+     "locator": "paired cascade differences with task-clustered intervals for D1–D4; Abstract and Contribution 4 wording"
+    },
+    "consequence_if_unaddressed": {
+     "code": "claim_scope_unsupported",
+     "target": {
+      "kind": "claim",
+      "locator": "Abstract cascade sentence and Contribution 4"
+     }
+    },
+    "target_section": "Abstract; §I Contribution 4; §IV-E; §V-A",
+    "suggested_action": "Report, per decision, the paired difference between cascade and decision model alone and between cascade and LLM alone, each with a task-clustered interval; count a cascade as successful only where a gap between the decision model and the LLM exists and is closed; show the statistic for all four decisions side by side; and rewrite the Abstract sentence and Contribution 4 to match. If parity is claimed, pre-specify a margin and use TOST, labelled exploratory. The DA's corroborating row (Minor issue 6) concerns SC-21.",
+    "consensus_level": "SINGLE-REVIEWER",
+    "verification_criteria": "The Abstract and Contribution 4 describe cascade benefit through paired differences with intervals for all four decisions, and no parity claim rests on point estimates alone.",
+    "proposed_targets": [
+     {
+      "block_id": "B0005",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0014",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0103",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0124",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     }
+    ]
+   },
+   "letter_item_ref": "R4",
+   "letter_required_item_details_block": "**R4 (REV-19; SC-21, SC-22)**\n- **Problem**: The cascade success criterion ('within one point of the LLM alone') does not separate decisions where cascades help from those where they do not: in 14 of the 21 qualifying D1 pairings the decision model alone was already within one point, and the criterion is met as often on D3 and D4 where the paper says cascades do not help (SC-21). Parity statements such as 'matched the LLM alone' rest on point estimates with intervals of about ±4 points and no margin or paired test (SC-22).\n- **Source**: R1 — evidence anchor `text: Abstract` “In 21 of 39 pairings, a confidence cascade kept break-in detection within one point of the LLM alone”; consensus label SINGLE-REVIEWER.\n- **Requirement**: Report, per decision, the paired difference between cascade and decision model alone and between cascade and LLM alone, each with a task-clustered interval; count a cascade as successful only where a gap between the decision model and the LLM exists and is closed; show the statistic for all four decisions side by side; and rewrite the Abstract sentence and Contribution 4 to match. If parity is claimed, pre-specify a margin and use TOST, labelled exploratory. The DA's corroborating row (Minor issue 6) concerns SC-21.\n- **Acceptance criteria**: The Abstract and Contribution 4 describe cascade benefit through paired differences with intervals for all four decisions, and no parity claim rests on point estimates alone."
+  },
+  {
+   "roadmap_item": {
+    "id": "REV-20",
+    "source_refs": [
+     {
+      "seat": "R1",
+      "channel": "finding",
+      "ordinal": 4,
+      "subclaim_ordinal": 0
+     }
+    ],
+    "description": "Rule-versus-model claims ('above every decision model', 'level with or above') rest on 0.6–1.6-point differences with no paired uncertainty, although model intervals span about ±4 points.",
+    "reviewer": "R1",
+    "sub_claim_ids": [
+     "SC-23"
+    ],
+    "obligation_class": "should_fix",
+    "severity": "minor",
+    "evidence_anchor": {
+     "anchor_type": "text",
+     "locator": "§IV-B",
+     "quote": "On D1 it is above every decision model (92.5–93.5)."
+    },
+    "confidence": 4,
+    "competence_basis": "R1: core expertise in paired comparison design",
+    "cost_scope": {
+     "kind": "re_analysis",
+     "locator": "paired task-clustered rule-minus-model differences on D1 and D3"
+    },
+    "consequence_if_unaddressed": {
+     "code": "claim_scope_unsupported",
+     "target": {
+      "kind": "claim",
+      "locator": "rule-versus-model statements in Abstract, §IV-B, §V-A"
+     }
+    },
+    "target_section": "Abstract; §IV-B; §V-A",
+    "suggested_action": "Add paired, task-clustered bootstrap differences (rule minus each decision model, rule minus the dev-best LLM) on D1 and D3, labelled exploratory, and phrase the comparison as 'comparable within the interval' unless an interval excludes zero.",
+    "consensus_level": "SINGLE-REVIEWER",
+    "verification_criteria": "Each rule-versus-model statement is backed by a paired interval or reworded to 'comparable within the interval'.",
+    "proposed_targets": [
+     {
+      "block_id": "B0005",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0086",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0124",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "roadmap_item": {
+    "id": "REV-21",
+    "source_refs": [
+     {
+      "seat": "R1",
+      "channel": "finding",
+      "ordinal": 5,
+      "subclaim_ordinal": 0
+     }
+    ],
+    "description": "Paired differences on shared answered cases drop LLM non-answers, which are unlikely to be missing at random in offensive-security content; one Holm-significant comparison (Decision-1 versus Qwen 3.5 397B on D2) depends on it, and the non-answers-as-wrong sensitivity is reported for point estimates only.",
+    "reviewer": "R1",
+    "sub_claim_ids": [
+     "SC-24"
+    ],
+    "obligation_class": "should_fix",
+    "severity": "minor",
+    "evidence_anchor": {
+     "anchor_type": "text",
+     "locator": "§III-E Statistics",
+     "quote": "Paired differences are computed on shared answered cases"
+    },
+    "confidence": 4,
+    "competence_basis": "R1: core expertise in missing-data handling in evaluation; verified in results.json",
+    "cost_scope": {
+     "kind": "re_analysis",
+     "locator": "156-comparison family and H1/H2 gaps with non-answers counted as wrong"
+    },
+    "consequence_if_unaddressed": {
+     "code": "evidence_gap_remains",
+     "target": {
+      "kind": "section",
+      "locator": "§IV-F Coverage"
+     }
+    },
+    "target_section": "§III-E; §IV-F",
+    "suggested_action": "Re-run the 156-comparison family and the H1/H2 gaps with non-answers counted as wrong, as a sensitivity companion, and report whether any significant comparison or verdict changes.",
+    "consensus_level": "SINGLE-REVIEWER",
+    "verification_criteria": "The paper reports the non-answers-as-wrong version of the family and of the H1/H2 gaps and states whether any significance or verdict changes.",
+    "proposed_targets": [
+     {
+      "block_id": "B0060",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0113",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "roadmap_item": {
+    "id": "REV-23",
+    "source_refs": [
+     {
+      "seat": "R1",
+      "channel": "finding",
+      "ordinal": 7,
+      "subclaim_ordinal": 0
+     },
+     {
+      "seat": "DA",
+      "channel": "finding",
+      "ordinal": 12,
+      "subclaim_ordinal": 0
+     }
+    ],
+    "description": "Dev-selected 'best' models rest on thin dev evidence (D1 best LLM chosen by 0.12 points; few dev positives), and on D2 OpenAI Decisions was not chosen on dev but won a tie with Jev by code order, which the quoted sentence overstates. Folded DA-only Minor row (not a sub-claim, not counted): DA Minor issue 7 (no stated rationale for the 13-LLM roster whose median anchors the headline comparison and the H4 cost bar).",
+    "reviewer": "R1",
+    "sub_claim_ids": [
+     "SC-26"
+    ],
+    "obligation_class": "should_fix",
+    "severity": "minor",
+    "evidence_anchor": {
+     "anchor_type": "text",
+     "locator": "§IV-A",
+     "quote": "The registered best decision model, OpenAI Decisions on every decision (chosen on dev)"
+    },
+    "confidence": 4,
+    "competence_basis": "R1: core expertise in selection optimism",
+    "cost_scope": {
+     "kind": "sentence",
+     "locator": "§IV-A selection sentence; §III-C roster rationale; exploratory near-best gap table"
+    },
+    "consequence_if_unaddressed": {
+     "code": "claim_scope_unsupported",
+     "target": {
+      "kind": "claim",
+      "locator": "'chosen on dev' for the D2 best decision model"
+     }
+    },
+    "target_section": "§IV-A; §III-C",
+    "suggested_action": "Reword the sentence to note the D2 tie, and as an exploratory complement report the H1/H2 gaps for every decision-model and LLM pair whose dev balanced accuracy lies within one point of the dev best. For the folded DA row, state the criteria used to choose the 13 LLMs in §III-C or report the comparison against named reference LLMs as well as the median.",
+    "consensus_level": "SINGLE-REVIEWER",
+    "verification_criteria": "§IV-A discloses the D2 tie, the near-best gap analysis is reported, and §III-C states the LLM roster criteria or the response letter explains their absence.",
+    "proposed_targets": [
+     {
+      "block_id": "B0053",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0082",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "roadmap_item": {
+    "id": "REV-24",
+    "source_refs": [
+     {
+      "seat": "R1",
+      "channel": "finding",
+      "ordinal": 8,
+      "subclaim_ordinal": 0
+     },
+     {
+      "seat": "R2",
+      "channel": "finding",
+      "ordinal": 5,
+      "subclaim_ordinal": 1
+     }
+    ],
+    "description": "The Conclusion attributes part of the D4 ceiling to how failure is labelled (budget, timeout or crash endings) although the Results say this share was not quantified, and the released logs would allow estimating it.",
+    "reviewer": "R1, R2",
+    "sub_claim_ids": [
+     "SC-27"
+    ],
+    "obligation_class": "should_fix",
+    "severity": "minor",
+    "evidence_anchor": {
+     "anchor_type": "text",
+     "locator": "§VII",
+     "quote": "partly because of how failure is labelled"
+    },
+    "confidence": 3,
+    "competence_basis": "R1: methodological reading; R2 (W5, conf 3): general knowledge of benchmark harness step and iteration limits",
+    "corroborating_sources": [
+     {
+      "reviewer": "DA",
+      "severity": "minor",
+      "evidence_anchor": {
+       "anchor_type": "text",
+       "locator": "§VII",
+       "quote": "predicting run failure from an early transcript was near chance for every model, partly because of how failure is labelled"
+      },
+      "confidence": 4,
+      "severity_source": "DA section band (Minor Issues)"
+     }
+    ],
+    "cost_scope": {
+     "kind": "re_analysis",
+     "locator": "share of failing runs ending at a limit or by crash, per benchmark; §VII wording"
+    },
+    "consequence_if_unaddressed": {
+     "code": "claim_scope_unsupported",
+     "target": {
+      "kind": "claim",
+      "locator": "§VII D4 attribution to labelling"
+     }
+    },
+    "target_section": "§VII; §IV-B D4",
+    "suggested_action": "Estimate, per benchmark, the share of failing runs that end at the step or iteration limit, by timeout or by crash (from run length against the configured limit and from error trailers) and report D4 without them as an exploratory analysis; otherwise reword the Conclusion to say the label may contribute.",
+    "consensus_level": "CORROBORATED",
+    "verification_criteria": "Either the share of budget, timeout and crash endings and the D4 result without them are reported, or §VII states the labelling explanation as possible rather than established.",
+    "proposed_targets": [
+     {
+      "block_id": "B0088",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0145",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "roadmap_item": {
+    "id": "REV-25",
+    "source_refs": [
+     {
+      "seat": "R1",
+      "channel": "finding",
+      "ordinal": 9,
+      "subclaim_ordinal": 0
+     },
+     {
+      "seat": "R3",
+      "channel": "finding",
+      "ordinal": 1,
+      "subclaim_ordinal": 1
+     }
+    ],
+    "description": "The guidance asserts, without evidence and from the operator's side only, that a missed capture or missed stop is the cheaper kind of error; for a harness that confirms findings for a pentest report the error ordering can flip.",
+    "reviewer": "R1, R3",
+    "sub_claim_ids": [
+     "SC-28"
+    ],
+    "obligation_class": "must_fix",
+    "severity": "major",
+    "severity_source": "driving finding R3 W1 after arbitration (expertise first); R1 W9 transported as minor and shown side by side",
+    "evidence_anchor": {
+     "anchor_type": "text",
+     "locator": "§IV-A, ¶3",
+     "quote": "For a harness this is the cheaper kind of error, since a missed stop wastes steps but does not end a run"
+    },
+    "confidence": 4,
+    "competence_basis": "R3: cost-sensitive decision analysis (core competence); R1 (W9, minor, conf 3): premise check only, deployment economics outside remit",
+    "cost_scope": {
+     "kind": "sentence",
+     "locator": "§IV-A ¶3 and §V-A error-direction paragraph"
+    },
+    "consequence_if_unaddressed": {
+     "code": "claim_scope_unsupported",
+     "target": {
+      "kind": "claim",
+      "locator": "'the cheaper kind of error' in §IV-A and §V-A"
+     }
+    },
+    "target_section": "§IV-A; §V-A",
+    "suggested_action": "Make the error-cost statements conditional on the harness use: name at least an autonomous CTF run and pentest finding confirmation for a report, with their error orderings, and qualify 'That error costs steps but no flags' (for example 'in a harness where the agent submits the flag independently of this decision') or tie it to the external-validity limitation.",
+    "consensus_level": "SPLIT",
+    "verification_criteria": "No sentence in §IV-A or §V-A ranks the error types without stating the harness use it assumes, and at least two harness uses with their error orderings are named.",
+    "proposed_targets": [
+     {
+      "block_id": "B0083",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0125",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     }
+    ]
+   },
+   "letter_item_ref": "R5",
+   "letter_required_item_details_block": "**R5 (REV-25; SC-28)**\n- **Problem**: The guidance asserts, without evidence and from the operator's side only, that a missed capture or missed stop is the cheaper kind of error; for a harness that confirms findings for a pentest report the error ordering can flip.\n- **Source**: R1, R3 — evidence anchor `text: §IV-A, ¶3` “For a harness this is the cheaper kind of error, since a missed stop wastes steps but does not end a run”; consensus label SPLIT.\n- **Requirement**: Make the error-cost statements conditional on the harness use: name at least an autonomous CTF run and pentest finding confirmation for a report, with their error orderings, and qualify 'That error costs steps but no flags' (for example 'in a harness where the agent submits the flag independently of this decision') or tie it to the external-validity limitation.\n- **Acceptance criteria**: No sentence in §IV-A or §V-A ranks the error types without stating the harness use it assumes, and at least two harness uses with their error orderings are named."
+  }
+ ]
+}

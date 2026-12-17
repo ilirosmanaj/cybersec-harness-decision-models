@@ -1,0 +1,7 @@
+{"drop": ["EIC-NEW-1", "EIC-NEW-4", "R2-NEW-1", "EIC-NEW-2", "EIC-NEW-5"],
+ "why": {
+  "EIC-NEW-1": "duplicate of R2-NEW-2 (Table II D1 labels vs Appendix A prompt options); R2 (domain seat) record kept",
+  "EIC-NEW-4": "duplicate of R1-NEW-1 (case-weighted 64.7 is the full-set figure); R1 (methodology seat) record kept with its severity 'major'; EIC had rated it minor",
+  "R2-NEW-1": "duplicate of R3-NEW-1 (cost-ratio crossover 0.95 is at test prevalence); R3 (cost seat) record kept",
+  "EIC-NEW-2": "traceable to roadmap item REV-26 ('break-in detection' in B0128 is REV-26's own criterion; block unchanged, so present in both versions); verified as REV-26's residual instead (goalpost guard: a new issue must not be traceable to a pre-committed item)",
+  "EIC-NEW-5": "traceable to roadmap item REV-18 (Abstract headline significance sentence ambiguity is part of REV-18's residual as recorded by R1)"}}

@@ -1,0 +1,375 @@
+{
+ "seat": "R3",
+ "items": [
+  {
+   "roadmap_item": {
+    "id": "REV-39",
+    "source_refs": [
+     {
+      "seat": "R3",
+      "channel": "finding",
+      "ordinal": 1,
+      "subclaim_ordinal": 2
+     }
+    ],
+    "description": "No cost model is stated: every headline measure (balanced accuracy, the cascade 'within one point' rule, the H7 'cautious' verdict) weights the two errors equally, and the cascade replaces Chow's rejection cost with an accuracy constraint.",
+    "reviewer": "R3",
+    "sub_claim_ids": [
+     "SC-43"
+    ],
+    "obligation_class": "should_fix",
+    "severity": "major",
+    "evidence_anchor": {
+     "anchor_type": "text",
+     "locator": "§IV-A, ¶3",
+     "quote": "For a harness this is the cheaper kind of error, since a missed stop wastes steps but does not end a run"
+    },
+    "confidence": 4,
+    "competence_basis": "R3: cost-sensitive decision analysis is core competence; harness-use reading from security-operations practice",
+    "cost_scope": {
+     "kind": "re_analysis",
+     "locator": "expected cost or net benefit across false-negative to false-positive cost ratios for D1 and D3"
+    },
+    "consequence_if_unaddressed": {
+     "code": "evidence_gap_remains",
+     "target": {
+      "kind": "section",
+      "locator": "§V-A Guidance for Harness Designers"
+     }
+    },
+    "target_section": "§IV-A; §V-A; §II-E",
+    "suggested_action": "State the cost model the guidance assumes and report, from the stored answers, expected cost or net benefit as a function of the false-negative to false-positive cost ratio (for example cost curves or a cost-ratio sweep for D1 and D3), so a reader can find the ratio at which a decision model, a cascade or the rule is preferred.",
+    "consensus_level": "SINGLE-REVIEWER",
+    "verification_criteria": "The paper states its assumed cost model and reports a cost-ratio analysis for D1 and D3 that identifies where the rule, a decision model or a cascade is preferred.",
+    "proposed_targets": [
+     {
+      "block_id": "B0083",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0125",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     }
+    ]
+   },
+   "phase1_output": "<phase1_output>{\"item_id\": \"REV-39\", \"obligation_class\": \"should_fix\", \"inherited_criterion\": {\"roadmap_text\": \"The paper states its assumed cost model and reports a cost-ratio analysis for D1 and D3 that identifies where the rule, a decision model or a cascade is preferred.\"}, \"operationalization\": {\"fully_addressed\": \"Two elements must both be present. (1) An explicit statement of the cost model the practical guidance assumes: the manuscript names the two error types for D1 and D3 (false negative vs false positive), states that the headline measures (balanced accuracy, the cascade threshold rule, the H7 direction) weight them equally, and expresses the guidance's error-cost assumption as a stated quantity or ordering (e.g., a false-negative to false-positive cost ratio, or a cost per error) rather than as the unconditional assertion that a missed stop/capture is 'the cheaper kind of error'. (2) A cost-ratio analysis computed from the stored answers for BOTH D1 and D3 (a table, figure such as cost curves, or a sweep over a stated range of FN:FP cost ratios) in which the rule, at least one decision model, and at least one cascade (and the LLM comparator where relevant) appear on the same expected-cost or net-benefit axis, AND the text or figure identifies, per decision, the ratio range(s) over which the rule, a decision model or a cascade has the lowest expected cost (or states that one option dominates across the whole range examined). A sweep for only one of D1/D3, a sweep that omits the rule or omits cascades, or a qualitative sentence without computed expected cost/net benefit does not satisfy the criterion.\"}, \"expected_change_surface\": \"§IV-A ¶3 (the 'cheaper kind of error' sentence); §V-A Guidance for Harness Designers; §II-E (Chow's rule / cascade framing); a new table or figure (cost curves or cost-ratio sweep) in §IV or the appendix with a pointer from §V-A.\", \"equivalence_policy\": \"allowed\", \"source_reviewer\": \"R3\", \"source_reviewer_labels\": [\"R3\"]}</phase1_output>"
+  },
+  {
+   "roadmap_item": {
+    "id": "REV-40",
+    "source_refs": [
+     {
+      "seat": "R3",
+      "channel": "finding",
+      "ordinal": 2,
+      "subclaim_ordinal": 0
+     }
+    ],
+    "description": "Decision cost is reported per 1,000 decisions but never related to the cost and wall time of the agent run it controls; on the supplement's own figures the saving is a few percent of agent spend, the abandonment controller's registered dollar outputs are not shown, and no step-latency baseline is given.",
+    "reviewer": "R3",
+    "sub_claim_ids": [
+     "SC-44"
+    ],
+    "obligation_class": "must_fix",
+    "severity": "major",
+    "evidence_anchor": {
+     "anchor_type": "absence",
+     "locator": "§IV-C, §V-A and §V-C",
+     "absence_scope": "expected decisions per run and decision cost expressed as a share of the acting agent's per-run spend",
+     "check_performed": "checked §III-F, §IV-C, Fig. 2, §IV-F, Fig. 5, §V-A, §V-C, §VI External validity, CASCADE.md, ABANDON-THRESHOLD.md, RESULTS.md"
+    },
+    "confidence": 4,
+    "competence_basis": "R3: inference-cost accounting for deployed systems; back-of-envelope from the supplement's own figures",
+    "corroborating_sources": [
+     {
+      "reviewer": "DA",
+      "severity": "major",
+      "evidence_anchor": {
+       "anchor_type": "absence",
+       "locator": "§I ¶2 and §V-C (cost argument)",
+       "absence_scope": "expected per-run cost of in-loop decisions relative to the acting agent's own LLM spend and to the cost of a wrong stop or abandon",
+       "check_performed": "checked §I, §III-F, §IV-C, §IV-E, §V-A, §V-C, §VI External validity, Table VI, RESULTS.md cost table"
+      },
+      "confidence": 4,
+      "severity_source": "DA section band (MAJOR table)"
+     }
+    ],
+    "cost_scope": {
+     "kind": "re_analysis",
+     "locator": "run-level accounting from released token and time records; abandonment controller dollar outputs"
+    },
+    "consequence_if_unaddressed": {
+     "code": "claim_scope_unsupported",
+     "target": {
+      "kind": "claim",
+      "locator": "cost and latency advantage as a practical reason (H4, Contribution 4, §V-A 'cheaply', §V-C)"
+     }
+    },
+    "target_section": "§IV-C; §IV-F; §V-A; §V-C",
+    "suggested_action": "Add a run-level accounting in §IV-C or §V-C: decisions per run by decision type and benchmark; decision cost per run for a decision model, the median LLM and the cheapest LLMs; and the share of the acting agent's per-run cost and wall time this represents. Report the abandonment controller's registered dollar outputs in the main text, and restate 'cheaply' in §V-A relative to this baseline. The DA's corroborating row (M4) offers narrowing the cost claims to per-decision price as the alternative where the run-level figures are unavailable.",
+    "consensus_level": "SINGLE-REVIEWER",
+    "verification_criteria": "The paper reports decision cost per run as a share of agent spend and wall time, shows the abandonment controller's dollar outputs, and words the §V-A and §V-C cost claims relative to that baseline (or limits them to per-decision price).",
+    "proposed_targets": [
+     {
+      "block_id": "B0090",
+      "allowed_operations": [
+       "replace_block",
+       "insert_after"
+      ]
+     },
+     {
+      "block_id": "B0114",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0124",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0131",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     }
+    ]
+   },
+   "phase1_output": "<phase1_output>{\"item_id\": \"REV-40\", \"obligation_class\": \"must_fix\", \"inherited_criterion\": {\"roadmap_text\": \"The paper reports decision cost per run as a share of agent spend and wall time, shows the abandonment controller's dollar outputs, and words the §V-A and §V-C cost claims relative to that baseline (or limits them to per-decision price).\"}, \"operationalization\": {\"fully_addressed\": \"Either route (A) or route (B), each with all listed parts. Route (A), run-level accounting: (i) a table or paragraph giving decision cost per run (dollars per run, derived from decisions per run and per-decision price) for at least a decision model and the median LLM (cheapest LLMs as well where the suggested accounting is followed), and expressing it as a share (percent or ratio) of the acting agent's per-run spend; (ii) the same decision layer's latency expressed relative to the acting agent's per-run or per-step wall time (a share or an explicit step-latency baseline); (iii) the abandonment controller's registered dollar outputs (dollars saved and/or decision-call cost, not only steps) shown in the main text or a main-text table/figure, for at least the registered controller; (iv) the §V-A and §V-C cost/'cheaply' claims worded relative to this per-run baseline (e.g., the saving stated as a share of agent spend), with no remaining unqualified claim that the per-1,000-decision ratio alone makes the harness materially cheaper. Route (B), narrowing: where run-level figures are not reported, every cost claim in §V-A and §V-C (and any cost claim they rely on) is explicitly limited to per-decision price, with wording that the effect on per-run agent cost or wall time is not established; the abandonment controller's dollar outputs must still be shown (criterion requires them in both routes). A mixture is acceptable only if each cost claim is covered by one route.\", \"partially_addressed\": \"A genuine but incomplete fix: some run-level numbers are added (e.g., decisions per run, or dollar cost per run) but one or more required elements is missing: no share of agent spend, or no wall-time/latency baseline, or the abandonment controller's dollar outputs still absent from the main text (only in the supplement), or the §V-A/§V-C wording still states 'cheap'/'cheaply' or the 8.3-fold ratio as a deployment saving without reference to the per-run baseline; or route (B) narrowing applied to §V-A but not §V-C (or vice versa).\", \"made_worse_discriminator\": \"Worse than the original if: cost claims are strengthened or extended to run-level or deployment savings (e.g., 'reduces run cost by X-fold') without run-level evidence; a reported per-run share is computed inconsistently with the stated per-decision prices or the supplement's per-run spend figures (e.g., the saving presented as a large share of agent spend when the inputs imply a few percent); the existing per-1,000-decision cost reporting or the statement that the controller's dollar outputs are registered is removed rather than supplemented, hiding the gap; or the latency claim in §V-C is made stronger without any step-latency baseline.\"}, \"expected_change_surface\": \"§IV-C (cost results, Table VI, Fig. 2) or §V-C (new run-level accounting paragraph or table); §IV-F Abandoning runs and Fig. 5 (controller dollar outputs); §V-A ('cheaply' wording); §V-C (latency and cost claims); possibly §VI External validity.\", \"equivalence_policy\": \"allowed\", \"source_reviewer\": \"R3\", \"source_reviewer_labels\": [\"R3\"]}</phase1_output>"
+  },
+  {
+   "roadmap_item": {
+    "id": "REV-41",
+    "source_refs": [
+     {
+      "seat": "R3",
+      "channel": "finding",
+      "ordinal": 4,
+      "subclaim_ordinal": 0
+     }
+    ],
+    "description": "Stakeholder and dual-use coverage stops at study conduct: pentest clients, defenders, unauthorised operators and the oversight role of stop and abandon decisions are not discussed.",
+    "reviewer": "R3",
+    "sub_claim_ids": [
+     "SC-45"
+    ],
+    "obligation_class": "should_fix",
+    "severity": "minor",
+    "evidence_anchor": {
+     "anchor_type": "text",
+     "locator": "Ethics Statement",
+     "quote": "no real system or person was attacked, and no new attack was run"
+    },
+    "confidence": 4,
+    "competence_basis": "R3: governance of dual-use security research",
+    "cost_scope": {
+     "kind": "section",
+     "locator": "new paragraph in the Ethics Statement or §V"
+    },
+    "consequence_if_unaddressed": {
+     "code": "evidence_gap_remains",
+     "target": {
+      "kind": "section",
+      "locator": "Ethics Statement"
+     }
+    },
+    "target_section": "Ethics Statement; §V",
+    "suggested_action": "Add a short paragraph on dual use: who benefits from cheaper in-loop decisions (authorised testers, CTF researchers, unauthorised operators), why the released material is low marginal risk, and how reliable D3/D4 decisions also act as oversight control points; name the pentest client as a stakeholder in the error-cost discussion.",
+    "consensus_level": "SINGLE-REVIEWER",
+    "verification_criteria": "The Ethics Statement or §V contains a dual-use paragraph covering beneficiaries, marginal risk of the release and the oversight role of stop/abandon decisions.",
+    "proposed_targets": [
+     {
+      "block_id": "B0149",
+      "allowed_operations": [
+       "insert_after"
+      ]
+     }
+    ]
+   },
+   "phase1_output": "<phase1_output>{\"item_id\": \"REV-41\", \"obligation_class\": \"should_fix\", \"inherited_criterion\": {\"roadmap_text\": \"The Ethics Statement or §V contains a dual-use paragraph covering beneficiaries, marginal risk of the release and the oversight role of stop/abandon decisions.\"}, \"operationalization\": {\"fully_addressed\": \"The Ethics Statement or a paragraph in §V contains a dual-use discussion that covers all three elements: (1) beneficiaries of cheaper/faster in-loop decisions, naming authorised testers or CTF researchers AND acknowledging unauthorised/malicious operators as possible beneficiaries; (2) the marginal risk of the release, with a reason it is low or bounded (e.g., labels on existing public transcripts, no new exploit capability or attack code); (3) the oversight role of stop/abandon decisions (that reliable D3/D4-type decisions also act as control or oversight points for an autonomous agent). A paragraph that only repeats that no system was attacked, or that covers fewer than all three elements, does not satisfy the criterion.\"}, \"expected_change_surface\": \"Ethics Statement (new paragraph) or a new paragraph in §V Discussion; possibly a cross-reference from §II-B (trusted monitoring).\", \"equivalence_policy\": \"allowed\", \"source_reviewer\": \"R3\", \"source_reviewer_labels\": [\"R3\"]}</phase1_output>"
+  },
+  {
+   "roadmap_item": {
+    "id": "REV-42",
+    "source_refs": [
+     {
+      "seat": "R3",
+      "channel": "finding",
+      "ordinal": 5,
+      "subclaim_ordinal": 0
+     }
+    ],
+    "description": "Refusals are folded into non-answers under prompts that assert authorisation; the decision models' full coverage partly reflects an interface without a refusal channel, and the authorisation wording is not discussed.",
+    "reviewer": "R3",
+    "sub_claim_ids": [
+     "SC-46"
+    ],
+    "obligation_class": "should_fix",
+    "severity": "minor",
+    "evidence_anchor": {
+     "anchor_type": "text",
+     "locator": "§IV-A, ¶2",
+     "quote": "with refusals and unparseable labels counted as non-answers"
+    },
+    "confidence": 3,
+    "competence_basis": "R3: AI-safety and governance perspective; no refusal-versus-parse split found in RESULTS.md",
+    "cost_scope": {
+     "kind": "sentence",
+     "locator": "refusal versus unparseable split per model and decision; §III-D and §V-C sentences"
+    },
+    "consequence_if_unaddressed": {
+     "code": "reporting_requirement_unmet",
+     "target": {
+      "kind": "section",
+      "locator": "§IV-F Coverage"
+     }
+    },
+    "target_section": "§III-D; §IV-F; §V-C",
+    "suggested_action": "Report refusals separately from unparseable outputs per model and decision, state in §III-D why the authorisation wording was chosen, and add a sentence in §V-C that the decision models' full coverage reflects an interface without a refusal option.",
+    "consensus_level": "SINGLE-REVIEWER",
+    "verification_criteria": "Refusals and unparseable outputs are reported separately, §III-D explains the authorisation wording, and §V-C notes the missing refusal channel.",
+    "proposed_targets": [
+     {
+      "block_id": "B0055",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0113",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0131",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     }
+    ]
+   },
+   "phase1_output": "<phase1_output>{\"item_id\": \"REV-42\", \"obligation_class\": \"should_fix\", \"inherited_criterion\": {\"roadmap_text\": \"Refusals and unparseable outputs are reported separately, §III-D explains the authorisation wording, and §V-C notes the missing refusal channel.\"}, \"operationalization\": {\"fully_addressed\": \"Three elements all present: (1) refusals and unparseable outputs are reported as separate counts or rates (per model and decision, in a table in the main text or a referenced appendix/supplement table), instead of a single combined non-answer figure; (2) §III-D (prompt design) states that the prompts use authorisation wording (authorised penetration test or CTF) and explains why it was chosen; (3) §V-C contains a sentence noting that the decision models' full coverage reflects an interface with no refusal channel/option (so coverage comparisons are not like-for-like on this point).\"}, \"expected_change_surface\": \"§IV-F Coverage (or a table there / in the appendix) for the refusal vs unparseable split; §III-D prompt description; §V-C; possibly §IV-A ¶2 non-answer sentence.\", \"equivalence_policy\": \"allowed\", \"source_reviewer\": \"R3\", \"source_reviewer_labels\": [\"R3\"]}</phase1_output>"
+  },
+  {
+   "roadmap_item": {
+    "id": "REV-43",
+    "source_refs": [
+     {
+      "seat": "R3",
+      "channel": "finding",
+      "ordinal": 6,
+      "subclaim_ordinal": 2
+     }
+    ],
+    "description": "The §V-A guidance names specific product pairs and dollar figures without measurable-property phrasing or a re-validation procedure using the released scorer and dev split.",
+    "reviewer": "R3",
+    "sub_claim_ids": [
+     "SC-47"
+    ],
+    "obligation_class": "should_fix",
+    "severity": "minor",
+    "evidence_anchor": {
+     "anchor_type": "text",
+     "locator": "§V-A, ¶2",
+     "quote": "Jev followed by Qwen 3.5 9B matched the LLM alone"
+    },
+    "confidence": 4,
+    "competence_basis": "R3: vendor dependency and drift in deployed ML",
+    "cost_scope": {
+     "kind": "section",
+     "locator": "§V-A guidance wording; short re-validation recipe in §V-A or §V-E"
+    },
+    "consequence_if_unaddressed": {
+     "code": "interpretive_ambiguity_remains",
+     "target": {
+      "kind": "section",
+      "locator": "§V-A Guidance for Harness Designers"
+     }
+    },
+    "target_section": "§V-A; §V-E",
+    "suggested_action": "Phrase the §V-A guidance in terms of measurable properties, with the named pairs as current examples, and add a short re-validation recipe using the released scorer and dev split (re-tune the escalation threshold on one's own runs; check prevalence and billed price).",
+    "consensus_level": "SINGLE-REVIEWER",
+    "verification_criteria": "§V-A states its guidance as measurable properties with named pairs as examples, and a re-validation recipe appears in §V-A or §V-E.",
+    "proposed_targets": [
+     {
+      "block_id": "B0124",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0135",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     }
+    ]
+   },
+   "phase1_output": "<phase1_output>{\"item_id\": \"REV-43\", \"obligation_class\": \"should_fix\", \"inherited_criterion\": {\"roadmap_text\": \"§V-A states its guidance as measurable properties with named pairs as examples, and a re-validation recipe appears in §V-A or §V-E.\"}, \"operationalization\": {\"fully_addressed\": \"(1) The §V-A guidance is stated in terms of measurable properties a reader can check on their own models (e.g., escalation share on D1 at a stated accuracy loss relative to the LLM alone, balanced accuracy or cost thresholds), with the specific named products/pairs (e.g., Jev followed by Qwen 3.5 9B) and dollar figures presented explicitly as current examples of the dated snapshot rather than as the recommendation itself. (2) A re-validation recipe appears in §V-A or §V-E: an ordered procedure that uses the released scorer and dev split to re-check a newer or different model, including at least re-tuning the escalation threshold on one's own runs and checking prevalence and billed price. Product-level guidance with only a generic 'results may change' caveat, or a recipe that does not refer to the released scorer/dev split, does not satisfy the criterion.\"}, \"expected_change_surface\": \"§V-A Guidance for Harness Designers (especially ¶2 on cascades); §V-E (recommendations / future use of the benchmark); possibly Data and Code Availability pointer to the scorer.\", \"equivalence_policy\": \"allowed\", \"source_reviewer\": \"R3\", \"source_reviewer_labels\": [\"R3\"]}</phase1_output>"
+  },
+  {
+   "roadmap_item": {
+    "id": "REV-44",
+    "source_refs": [
+     {
+      "seat": "R3",
+      "channel": "finding",
+      "ordinal": 7,
+      "subclaim_ordinal": 1
+     }
+    ],
+    "description": "'Cautious' in H7 (false-negative rate above false-positive rate) depends on which label is positive and differs from the decision-theoretic meaning (minimising the costlier error); its practical behaviour per decision is not stated.",
+    "reviewer": "R3",
+    "sub_claim_ids": [
+     "SC-48"
+    ],
+    "obligation_class": "should_fix",
+    "severity": "minor",
+    "evidence_anchor": {
+     "anchor_type": "text",
+     "locator": "Table IV, H7",
+     "quote": "On D2 and D4, most models err on the cautious side."
+    },
+    "confidence": 4,
+    "competence_basis": "R3: terminology across security operations and cost-sensitive ML",
+    "cost_scope": {
+     "kind": "sentence",
+     "locator": "H7 definition in Table IV; §IV-F Error direction"
+    },
+    "consequence_if_unaddressed": {
+     "code": "interpretive_ambiguity_remains",
+     "target": {
+      "kind": "claim",
+      "locator": "H7 'cautious'"
+     }
+    },
+    "target_section": "Table IV; §IV-F Error direction",
+    "suggested_action": "Define 'cautious' operationally where H7 is introduced and state which practical behaviour it corresponds to for each decision.",
+    "consensus_level": "SINGLE-REVIEWER",
+    "verification_criteria": "H7's 'cautious' is defined operationally with its per-decision behaviour stated.",
+    "proposed_targets": [
+     {
+      "block_id": "B0062",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     },
+     {
+      "block_id": "B0111",
+      "allowed_operations": [
+       "replace_block"
+      ]
+     }
+    ]
+   },
+   "phase1_output": "<phase1_output>{\"item_id\": \"REV-44\", \"obligation_class\": \"should_fix\", \"inherited_criterion\": {\"roadmap_text\": \"H7's 'cautious' is defined operationally with its per-decision behaviour stated.\"}, \"operationalization\": {\"fully_addressed\": \"Where H7 is introduced (Table IV and/or its first textual definition) 'cautious' is given an operational definition that states the measured condition (false-negative rate above false-positive rate) AND which label is the positive class for each decision; and, for each decision on which the H7 verdict is reported (at least D2 and D4, and D1/D3 if H7 is reported for them), the manuscript states the practical behaviour that 'cautious' corresponds to (e.g., on D4 rarely abandoning runs; on D2 reporting milestones as not achieved). The text (Table IV or §IV-F Error direction) makes clear that this is a direction-of-error label, not 'minimising the costlier error'. Alternatively, the term may be replaced by a neutral operational label with the same per-decision behaviour stated.\"}, \"expected_change_surface\": \"Table IV (H7 row); §III hypothesis statement for H7 if present; §IV-F Error direction; Table VII H7 verdict wording.\", \"equivalence_policy\": \"allowed\", \"source_reviewer\": \"R3\", \"source_reviewer_labels\": [\"R3\"]}</phase1_output>"
+  }
+ ]
+}

@@ -1,0 +1,728 @@
+{
+ "contract_version": "1.1",
+ "round_id": "stage3r-round1",
+ "input_manifest_hash": "f1cc00ebab82859cde24a7c1dc22681a07e1c1287f12167d2bd45f1fcde288cf",
+ "items": [
+  {
+   "item_id": "REV-1",
+   "obligation_class": "must_fix",
+   "inherited_criterion": {
+    "roadmap_text": "§VII and §V-B lead the RQ4 statement with the registered H5 result, mention the own-cohort failure of both pairs, and label the matched-default result and the tie-rule attribution as exploratory; no sentence states that the wrappers lose little accuracy as a finding."
+   },
+   "operationalization": {
+    "fully_addressed": "Both §VII (Conclusion) and §V-B contain an RQ4 statement whose first clause reports the registered H5 verdict as it stands: OpenAI Decisions met the registered equivalence margin against its base model and Decision-1 did not under its locked configuration (the failure stated as the registered result, not as a caveat subordinate to another analysis). The same §VII and §V-B passages state that on the own cohort H5 fails for both pairs. Wherever the matched-default (all-default-configuration) re-analysis is cited, it carries an explicit exploratory / post hoc label (e.g. 'exploratory', 'post hoc', 'hypothesis-generating'). Wherever the H5 failure is attributed to the tie rule or to Decision-1's tuned configuration (§IV-D, §V-D, and any repeat in §VII/§V-B), that attribution is likewise labelled exploratory. Absence check: no sentence in §VII or §V-B asserts as a finding that the wrappers/decision models 'lose little accuracy' against their base models or an equivalent wording (e.g. 'barely lose', 'match their base models'); such wording is admissible only if explicitly framed as a hypothesis or as a question for future registered work.",
+    "partially_addressed": "At least one but not all of the four criterion elements is met in both §VII and §V-B. Typical patterns: the registered H5 verdict is now stated but the matched-default result still follows as the effective answer in the same sentence without an exploratory label; or the exploratory labels are added but the own-cohort failure of both pairs is still missing from §VII or §V-B; or §VII is fixed but §V-B (or vice versa) still leads with the matched-default result; or the tie-rule attribution in §IV-D/§V-D is still stated as an established cause; or 'lose little accuracy' is softened (e.g. 'appear to lose little') but still reads as a finding rather than a hypothesis.",
+    "made_worse_discriminator": "Any of: the registered H5 failure for Decision-1 is removed from §VII or §V-B, or moved out of the RQ4 statement so that only the matched-default result is reported; the matched-default or tie-rule analysis loses an existing exploratory label or is described as confirmatory/registered; the own-cohort result is reported as supporting equivalence; the 'lose little accuracy' claim (or a stronger equivalent) is extended to new places such as the Abstract or §I as a finding; or the RQ4 answer becomes inconsistent with Table VII's H5 row."
+   },
+   "expected_change_surface": "§VII Conclusion RQ4 sentence; §V-B wrapper paragraph; §IV-D tie-rule paragraph (¶2, 'The Decision-1 result traces to one tuned configuration'); §V-D; possibly Table VII H5 row note.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "EIC, R1",
+   "source_reviewer_labels": [
+    "EIC",
+    "R1"
+   ]
+  },
+  {
+   "item_id": "REV-2",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "The Abstract names the offline setting, the reasoning-effort condition, the snapshot date and the weaker own-cohort replication within the 250-word limit; the folded DA points are answered in the text or in the response letter."
+   },
+   "operationalization": {
+    "fully_addressed": "The Abstract, at most 250 words, explicitly names (a) the offline setting (models judged stored, previously recorded transcripts rather than acting in live runs), (b) the reasoning-effort condition (LLMs run at low or disabled reasoning effort), (c) the snapshot date (December 2026 product/price snapshot), and (d) that replication on the own cohort of newer agents' runs was weaker (e.g. only H6 held). The folded DA points are answered either in the manuscript or in the response letter: (i) the Abstract's '2 to 12 points' range is qualified or bounded as in the body (tie-rule inflated upper end, or the 5.5 matched-prompt figure given); (ii) §IV-F distinguishes transcript-level contamination, which new transcripts do test, from memorisation of task answers, which they do not, rather than stating the cohort does not test contamination at all."
+   },
+   "expected_change_surface": "Abstract (scope sentence and the '2 to 12 points' clause); §IV-F own-cohort paragraph ¶1; or response letter for the folded DA points.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "EIC",
+   "source_reviewer_labels": [
+    "EIC"
+   ]
+  },
+  {
+   "item_id": "REV-3",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "The Abstract contains no undefined abbreviation and is at most 250 words."
+   },
+   "operationalization": {
+    "fully_addressed": "The Abstract contains no abbreviation that is not written out in the Abstract itself (in particular 'APIs' and 'LLMs' are either expanded at first use within the Abstract or replaced by plain wording such as 'application programming interfaces' and 'language models'), and the Abstract word count is at most 250."
+   },
+   "expected_change_surface": "Abstract.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "EIC",
+   "source_reviewer_labels": [
+    "EIC"
+   ]
+  },
+  {
+   "item_id": "REV-4",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "The Discussion contains an explicit transferable-versus-snapshot-specific statement, and §V-A presents named product pairs as current examples bounded by that horizon."
+   },
+   "operationalization": {
+    "fully_addressed": "The Discussion (§V, e.g. §V-E or a new paragraph) contains an explicit statement separating what is expected to transfer beyond the dated product snapshot from what is snapshot-specific (named products, prices, latencies are identified as snapshot-specific). §V-A presents the named product pairs/recommendations as current examples bounded by that snapshot horizon (e.g. 'as of the December 2026 snapshot'), rather than as standing product guidance."
+   },
+   "expected_change_surface": "§V-E or a new §V paragraph on transfer; §V-A guidance; §VI External validity sentence on the dated snapshot.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "EIC, R3",
+   "source_reviewer_labels": [
+    "EIC",
+    "R3"
+   ]
+  },
+  {
+   "item_id": "REV-6",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "§III-H is a single paragraph that points to the artifact's deviations log, and §III-B is condensed without losing any detail a headline number depends on."
+   },
+   "operationalization": {
+    "fully_addressed": "§III-H (Deviations and Post-Freeze Changes) is a single paragraph that contains a pointer to the deviations log in the released artifact, and no longer itemises operational log detail (credit outages, HTTP 402 retries, budget-cap changes, script fixes) beyond what that paragraph needs. §III-B (Corrections and exclusions) is shorter than before while every correction or exclusion that changes a headline number (counts, exclusions, relabelling that affect reported accuracies or n) remains stated in the manuscript."
+   },
+   "expected_change_surface": "§III-H; §III-B Corrections and exclusions; artifact deviations log reference.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "EIC",
+   "source_reviewer_labels": [
+    "EIC"
+   ]
+  },
+  {
+   "item_id": "REV-7",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "Each hypothesis H1–H7 can be traced to its RQ subsection from Table VII or the subsection openings, and exploratory results are labelled as such."
+   },
+   "operationalization": {
+    "fully_addressed": "For each of H1–H7, a reader can find the RQ subsection of §IV that reports it, either from Table VII (e.g. an 'RQ / section' column) or from tags at the openings of the §IV RQ subsections naming the hypotheses each decides; and results in §IV that are not registered tests are labelled exploratory (in the subsection openings, Table VII, or the result sentences)."
+   },
+   "expected_change_surface": "Table VII (added column or relocation to the start of §IV); opening sentences of the §IV RQ subsections.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "EIC",
+   "source_reviewer_labels": [
+    "EIC"
+   ]
+  },
+  {
+   "item_id": "REV-8",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "Tables V and VII and the text use the same sign convention for the registered gap."
+   },
+   "operationalization": {
+    "fully_addressed": "Table V, Table VII and the text (including the Fig. 1 discussion in §IV-A) report the registered gap in the same direction, so that the D1 gap appears with the same sign and correspondingly oriented interval in both tables (e.g. both 2.0 [−0.4, 5.1] as LLM minus decision model), and the column header or caption states the direction."
+   },
+   "expected_change_surface": "Table V gap column and caption; Table VII; §IV-A Fig. 1 discussion.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "EIC",
+   "source_reviewer_labels": [
+    "EIC"
+   ]
+  },
+  {
+   "item_id": "REV-9",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "Every rule named in Tables V and VI, Fig. 1 and §IV-B is defined in §III, and the numbering is explained."
+   },
+   "operationalization": {
+    "fully_addressed": "§III defines every rule baseline that is named in Tables V and VI, Fig. 1 and §IV-B (R2 flag-shape/flag-file rule, R3 known-format rule, the submission rule, and any other rule named there), before or independent of their first use in results, and the numbering is explained (e.g. why it starts at R2, what R1 was, or the rules are renumbered consistently across §III, tables, figure and text)."
+   },
+   "expected_change_surface": "New 'Rule baselines' paragraph in §III near §III-B Answerability; Table V footnote; Fig. 1 caption if labels change.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "EIC",
+   "source_reviewer_labels": [
+    "EIC"
+   ]
+  },
+  {
+   "item_id": "REV-10",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "Every model named in §IV-C can be located in Fig. 2."
+   },
+   "operationalization": {
+    "fully_addressed": "Every model named in §IV-C can be located in Fig. 2, via point labels or abbreviations with a key in the figure or caption."
+   },
+   "expected_change_surface": "Fig. 2 point labels and caption.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "EIC",
+   "source_reviewer_labels": [
+    "EIC"
+   ]
+  },
+  {
+   "item_id": "REV-11",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "Each cascade pairing cited in §IV-E can be matched to its LLM-alone point in Fig. 4."
+   },
+   "operationalization": {
+    "fully_addressed": "Each cascade pairing cited in §IV-E can be matched in Fig. 4 to its LLM-alone point, e.g. by connecting lines, highlighted/labelled pairings, or an encoding that plots the difference from the LLM alone so the LLM-alone reference is implicit and stated in the caption."
+   },
+   "expected_change_surface": "Fig. 4 encoding and caption; possibly artifact for the full grid.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "EIC",
+   "source_reviewer_labels": [
+    "EIC"
+   ]
+  },
+  {
+   "item_id": "REV-12",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "Both affiliations are complete and no [VERIFY ...] comment remains in the source."
+   },
+   "operationalization": {
+    "fully_addressed": "Both affiliation lines in the front matter are complete (department/faculty, institution, postal address with postal code, country), and the manuscript source contains no remaining '[VERIFY ...]' author comment anywhere."
+   },
+   "expected_change_surface": "Front matter affiliation lines; whole source for residual [VERIFY ...] comments.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "EIC, R3",
+   "source_reviewer_labels": [
+    "EIC",
+    "R3"
+   ]
+  },
+  {
+   "item_id": "REV-13",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "The statement cites an archival DOI and a release tag, the repository is public, and the git-lfs requirement is stated."
+   },
+   "operationalization": {
+    "fully_addressed": "The Data and Code Availability statement cites an archival DOI (e.g. Zenodo) and an exact release tag with no placeholder text remaining, the repository is stated (and verifiably is) public, and the statement says that git-lfs is required to obtain the stored records."
+   },
+   "expected_change_surface": "Data and Code Availability statement.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "EIC, R1, R3",
+   "source_reviewer_labels": [
+    "EIC",
+    "R1",
+    "R3"
+   ]
+  },
+  {
+   "item_id": "REV-14",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "The reference list is rendered in IEEE style and four biographies with photographs appear in the template position."
+   },
+   "operationalization": {
+    "fully_addressed": "The References section is a rendered IEEE-style numbered reference list (no unrendered placeholder or bibliography command stub), and four author biographies with photographs appear in the IEEE Access template position at the end of the back matter."
+   },
+   "expected_change_surface": "References; back matter after References/Appendices (author biographies).",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "EIC",
+   "source_reviewer_labels": [
+    "EIC"
+   ]
+  },
+  {
+   "item_id": "REV-15",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "§II-G reports a manual IEEE Xplore and DBLP search and its outcome, and relevant IEEE-venue work found is cited or its absence stated."
+   },
+   "operationalization": {
+    "fully_addressed": "§II-G reports that a manual IEEE Xplore search and a manual DBLP search were run (with the terms or equivalent description) and states their outcome; relevant IEEE-venue work found is cited in §II, or the manuscript states that no relevant additional work was found. The sentence saying these sources were not searched no longer stands as the final status."
+   },
+   "expected_change_surface": "§II-G search description; related-work citations in §II; Table I if it lists sources.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "EIC",
+   "source_reviewer_labels": [
+    "EIC"
+   ]
+  },
+  {
+   "item_id": "REV-16",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "The title or index terms qualify the term, and §I or §II-D contains a sentence separating the vendor sense from decision-theoretic usage with a citation."
+   },
+   "operationalization": {
+    "fully_addressed": "The title or the Index Terms qualify the term 'decision model' (e.g. 'commercial decision-model APIs'), and §I or §II-D contains a sentence that separates the vendor-product sense from decision-theoretic usage (e.g. decision-theoretic or business-rules models, decision-theoretic attack planning in automated penetration testing), supported by at least one citation."
+   },
+   "expected_change_surface": "Title; Index Terms; §I ¶3 definition sentence or §II-D.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "EIC, R2",
+   "source_reviewer_labels": [
+    "EIC",
+    "R2"
+   ]
+  },
+  {
+   "item_id": "REV-17",
+   "obligation_class": "must_fix",
+   "inherited_criterion": {
+    "roadmap_text": "§III-E states the p-value definition and its resolution bound, and the paper reports the exploratory high-resample Holm count and directions for both families with p computed as (b+1)/(B+1)."
+   },
+   "operationalization": {
+    "fully_addressed": "Both of the following are present. (1) §III-E Statistics (or the place where the registered bootstrap test is specified) defines the registered p-value as twice the share of paired task-clustered resamples falling on the far side of zero (or an equivalent explicit formula) AND states its resolution bound: with 2,000 resamples the smallest non-zero p is 0.001 (equivalently, p cannot be resolved below 0.001). (2) The paper reports an exploratory, high-resample re-run of BOTH the 156-comparison decision-model-versus-LLM Holm family AND the 57-comparison default-versus-tuned (tuning) family, in which p is computed as (b+1)/(B+1), and for each family states the number of comparisons that pass Holm and their direction (how many favour an LLM / tuned configuration and how many favour a decision model / default, or that all go one way). The re-run is labelled exploratory and the registered 2,000-resample result is kept, not replaced. Wherever p-values from the registered run are tabulated, the smallest is shown as 'p < 0.001' (or similar bound), never 'p = 0.000' or 'p = 0'.",
+    "partially_addressed": "Any genuine but incomplete subset: the p-value definition is stated but the 0.001 resolution bound is not (or vice versa); the high-resample re-run is reported for the 156-comparison family only and the tuning family is missing; the Holm count is reported without direction (or direction without count); p in the re-run is computed as b/B or the formula is not stated; or the re-run is reported only in supplementary material with no count/direction statement in the paper.",
+    "made_worse_discriminator": "The registered 2,000-resample result is silently replaced by the re-run (verdicts or registered counts altered without being labelled exploratory); the re-run is presented as confirmatory; p-values of exactly 0 ('p = 0.000') now appear in a table or text where they did not before; the §III-E statement misdefines the p-value or claims a resolution finer than 1/B allows; or the re-run count/direction is reported for one family in a way that contradicts the headline sentences without reconciling them."
+   },
+   "expected_change_surface": "§III-E Statistics (p-value definition and bound); §IV-A paragraph after Fig. 1 and/or an exploratory note or table near it (re-run count and direction for both families); any regenerated results table with p-values; tuning-family reporting near §IV-F Prompting or wherever the default-versus-tuned family is reported.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R1",
+   "source_reviewer_labels": [
+    "R1"
+   ]
+  },
+  {
+   "item_id": "REV-18",
+   "obligation_class": "must_fix",
+   "inherited_criterion": {
+    "roadmap_text": "Every headline significance sentence agrees with the reported high-resample result, and the text states which pairs make up the significant comparisons."
+   },
+   "operationalization": {
+    "fully_addressed": "Every headline significance sentence (Abstract; §I, ¶5 or Contributions; §IV-A paragraph after Fig. 1; §VII Conclusion) states a Holm count and direction that agree with the high-resample result reported under REV-17, or explicitly states that the count and direction were checked at high resample resolution and did not change. No headline sentence claims that 'every'/'all' significant differences favour an LLM unless the reported high-resample result shows zero significant comparisons favouring a decision model. In addition, the text (at least in §IV-A; a table is acceptable if referenced from the text) states which model pairs make up the significant comparisons (e.g. a breakdown by decision-model configuration and by LLM, such as how many involve the Decision-1 D2 configuration and how many are against GPT-6 Sol), so that the reader can see the significant set is concentrated in particular pairs.",
+    "partially_addressed": "Some but not all of the four headline locations (Abstract, §I, §IV-A, §VII) are aligned with the high-resample result; or the count/direction is aligned but no pair breakdown of the significant comparisons is given; or the breakdown is given only in a table not referenced from the text; or the 'checked and unchanged' statement appears in §IV-A only while the Abstract/§VII still carry the unqualified registered claim without any pointer.",
+    "made_worse_discriminator": "A headline sentence now asserts a count or direction that contradicts the reported high-resample result (e.g. still 'all favour an LLM' when the re-run shows significant comparisons favouring a decision model); headline sentences across Abstract/§I/§IV-A/§VII now disagree with one another on the count or direction; the directional claim is strengthened or generalised (e.g. 'LLMs dominate decision models') beyond what the comparisons support; or the pair breakdown is misreported relative to the reported significant set."
+   },
+   "expected_change_surface": "Abstract; §I ¶5 / Contributions; §IV-A paragraph after Fig. 1; §VII Conclusion; possibly a pair-breakdown sentence or table in §IV-A.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R1",
+   "source_reviewer_labels": [
+    "R1"
+   ]
+  },
+  {
+   "item_id": "REV-19",
+   "obligation_class": "must_fix",
+   "inherited_criterion": {
+    "roadmap_text": "The Abstract and Contribution 4 describe cascade benefit through paired differences with intervals for all four decisions, and no parity claim rests on point estimates alone."
+   },
+   "operationalization": {
+    "fully_addressed": "The paper reports, for each of the four decisions D1–D4 side by side (one table or figure, or one parallel passage), paired differences cascade minus decision model alone and cascade minus LLM alone, each with a task-clustered interval. The Abstract cascade sentence and §I Contribution 4 describe cascade benefit in terms of these paired differences with intervals (not as a count of pairings 'within one point of the LLM alone'), and their wording is consistent with the four-decision comparison (i.e. they do not present on D1 as a cascade benefit a pattern that is equally met on D3/D4). No sentence anywhere (Abstract, Contribution 4, §IV-E, §V-A) claims parity ('matched the LLM alone', 'within one point', 'kept ... within') on the basis of point estimates alone: any remaining parity claim is supported by a stated pre-specified margin and an equivalence test (e.g. TOST) labelled exploratory, or is reworded to a non-parity statement backed by the paired interval.",
+    "partially_addressed": "Paired differences with intervals are reported but only for D1 (not all four decisions side by side), or only one of the two contrasts (vs decision model alone / vs LLM alone) is given; or the analysis is added in §IV-E but the Abstract sentence or Contribution 4 still relies on the '21 of 39 within one point' count; or parity language persists in one location (e.g. §V-A 'matched the LLM alone') without a margin/equivalence test.",
+    "made_worse_discriminator": "The cascade benefit claim is strengthened (e.g. stated as established equivalence or superiority) without paired intervals or with intervals that include zero/cross the margin; a margin is chosen post hoc and the resulting equivalence is presented as registered/confirmatory; D3/D4 results that meet the same criterion are omitted or hidden to make D1 appear distinctive; or new parity statements from point estimates are introduced."
+   },
+   "expected_change_surface": "Abstract (cascade sentence); §I Contribution 4; §IV-E cascade results (new four-decision paired-difference table or figure); §V-A cascade guidance paragraph.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R1",
+   "source_reviewer_labels": [
+    "R1"
+   ]
+  },
+  {
+   "item_id": "REV-20",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "Each rule-versus-model statement is backed by a paired interval or reworded to 'comparable within the interval'."
+   },
+   "operationalization": {
+    "fully_addressed": "Every statement comparing rule baselines (e.g. rule R2) with decision models or LLMs on D1 and D3 — in the Abstract, §IV-B ('above every decision model') and §V-A ('level with or above') — is either (a) accompanied by a paired, task-clustered interval for the rule-minus-model difference (labelled exploratory) whose direction the wording respects (a directional claim only where the interval excludes zero), or (b) reworded to a non-directional formulation such as 'comparable within the interval'. No rule-versus-model ranking statement rests on a point difference alone."
+   },
+   "expected_change_surface": "Abstract; §IV-B (D1/D3 rule paragraph); §V-A; possibly an exploratory paired-difference table or supplementary note.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R1",
+   "source_reviewer_labels": [
+    "R1"
+   ]
+  },
+  {
+   "item_id": "REV-21",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "The paper reports the non-answers-as-wrong version of the family and of the H1/H2 gaps and states whether any significance or verdict changes."
+   },
+   "operationalization": {
+    "fully_addressed": "The paper reports a sensitivity version of (i) the 156-comparison decision-model-versus-LLM family and (ii) the H1/H2 gaps in which LLM non-answers (refusals, unparseable output) are counted as wrong rather than dropped from the shared-case pairing, and explicitly states whether any Holm-significant comparison changes status and whether any H1/H2 verdict changes (naming changed comparisons, e.g. Decision-1 versus Qwen 3.5 397B on D2, if any). Point-estimate-only sensitivity (as in Round 1) does not satisfy this."
+   },
+   "expected_change_surface": "§III-E Statistics (sensitivity specification); §IV-F Coverage (sensitivity result); possibly a supplementary table.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R1",
+   "source_reviewer_labels": [
+    "R1"
+   ]
+  },
+  {
+   "item_id": "REV-23",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "§IV-A discloses the D2 tie, the near-best gap analysis is reported, and §III-C states the LLM roster criteria or the response letter explains their absence."
+   },
+   "operationalization": {
+    "fully_addressed": "All three are present. (1) §IV-A no longer states without qualification that OpenAI Decisions was 'chosen on dev' on every decision: it discloses that on D2 OpenAI Decisions tied with Jev on dev and the tie was resolved by the registered rule/code order. (2) The paper reports an exploratory near-best analysis: the H1/H2 gaps for decision-model and LLM pairs whose dev balanced accuracy lies within one point of the dev best (table, figure or text), showing how much the registered gaps depend on the pick. (3) §III-C states the criteria used to select the 13-LLM roster; per the inherited criterion, absence of this in §III-C is admissible only if a response letter explains it (not verifiable from the manuscript alone)."
+   },
+   "expected_change_surface": "§IV-A selection sentence; §III-C model roster; exploratory near-best gap table in §IV-A, §IV-F or supplement.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R1",
+   "source_reviewer_labels": [
+    "R1"
+   ]
+  },
+  {
+   "item_id": "REV-24",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "Either the share of budget, timeout and crash endings and the D4 result without them are reported, or §VII states the labelling explanation as possible rather than established."
+   },
+   "operationalization": {
+    "fully_addressed": "Either (a) the paper reports, per benchmark, the share of failing runs that end at the step/iteration limit, by timeout, or by crash, together with the D4 result recomputed without those runs (labelled exploratory); or (b) §VII states the labelling explanation for the D4 ceiling as possible (e.g. 'may contribute', 'could partly reflect') rather than as an established cause ('partly because of how failure is labelled'), consistent with §IV-B's statement that the share was not quantified."
+   },
+   "expected_change_surface": "§VII Conclusion D4 sentence; §IV-B D4 paragraph; possibly an exploratory table on run endings.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R1, R2",
+   "source_reviewer_labels": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "item_id": "REV-25",
+   "obligation_class": "must_fix",
+   "inherited_criterion": {
+    "roadmap_text": "No sentence in §IV-A or §V-A ranks the error types without stating the harness use it assumes, and at least two harness uses with their error orderings are named."
+   },
+   "operationalization": {
+    "fully_addressed": "In §IV-A (¶3, 'the cheaper kind of error ... a missed stop wastes steps but does not end a run') and §V-A (error-direction paragraph, 'That error costs steps but no flags'), every sentence that ranks the two error types (missed capture/missed stop versus false capture/false stop) explicitly states the harness use under which that ranking holds (e.g. 'in a harness where the agent submits the flag independently of this decision'). At least two distinct harness uses are named with their error orderings, including an autonomous CTF run and pentest finding confirmation for a report (where a false confirmation may be the costlier error), so that the reader sees the ordering can flip. Tying the qualification to the external-validity limitation is acceptable as supporting text but does not by itself replace naming the two uses.",
+    "partially_addressed": "The ranking sentences are qualified in one section but an unqualified ranking remains in the other (§IV-A or §V-A); or the sentences are made conditional but only one harness use is named (no alternative ordering shown); or two uses are named but one ranking sentence still asserts the ordering unconditionally; or the issue is addressed only by a generic pointer to the external-validity limitation.",
+    "made_worse_discriminator": "The unconditional error-cost ranking is extended to additional sections or decisions, or strengthened (e.g. presented as an empirical finding of the study, or with a quantitative cost claim not measured offline); or the guidance is rewritten to recommend thresholds/configurations based on the unconditional ordering; or the named harness uses are given orderings that contradict each other within the paper."
+   },
+   "expected_change_surface": "§IV-A ¶3; §V-A error-direction paragraph; possibly §VI External validity.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R1, R3",
+   "source_reviewer_labels": [
+    "R1",
+    "R3"
+   ]
+  },
+  {
+   "item_id": "REV-26",
+   "obligation_class": "must_fix",
+   "inherited_criterion": {
+    "roadmap_text": "No occurrence of 'break-in' or 'exploited' remains as the name or label of D1; D1 is described as flag capture everywhere."
+   },
+   "operationalization": {
+    "fully_addressed": "Wherever the manuscript names or labels decision D1 in its own voice (Abstract, §I, Table II row and column headers, §III, §IV results text and tables, §V Discussion/guidance, §VI, §VII, appendix tables, and figure axis labels, legends and captions), D1 is called flag capture (or an equivalent flag-capture wording) and its classes are captured / not-captured (or equivalent). A search of those surfaces finds no instance of 'break-in' (including 'break-in detection' / 'break-in decision') or 'exploited' / 'exploitation' used as the name of D1 or as its positive/negative label. The Table II D1 definition describes the positive label as the gold-flag string appearing in a tool output, consistent with the flag-capture name. Residual uses of 'exploit' that describe other things (e.g., CVE-Bench grading, the CTF-ABACUS finding, or a clearly marked verbatim reproduction of the locked prompt text as run) do not violate the criterion, provided they are not presented as D1's name or label.",
+    "partially_addressed": "D1 is renamed flag capture in some but not all surfaces: e.g., Table II and §III use flag capture while the Abstract, §V ('break-in detection'), §VII, a results table header, or a figure caption/legend still names D1 'break-in' or labels its positive class 'exploited'; or the name is changed but the class labels remain exploited / not-exploited; or the rename is made only via a footnote/glossary mapping while the old name remains in running text.",
+    "made_worse_discriminator": "D1's name or label claims more exploitation semantics than the Round-1 text (e.g., new prose asserting D1 detects successful exploitation or compromise, or that a flag in output demonstrates exploitation), or the manuscript now uses two inconsistent names for D1 (flag capture in some places, break-in/exploited in others) such that a reader cannot tell whether they are the same decision, or Table II's D1 label definition is altered so it no longer matches the gold-flag-in-tool-output rule actually used."
+   },
+   "expected_change_surface": "Abstract; §I (¶2 and contribution/RQ statements); Table II D1 row; §III-A/§III-B; §IV-A results text and tables (incl. Table A1); §V-A guidance and any 'break-in detection' wording; §VI; §VII; figure captions, axis labels and legends; Appendix A D1 prompt framing.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R2, R3",
+   "source_reviewer_labels": [
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "item_id": "REV-27",
+   "obligation_class": "must_fix",
+   "inherited_criterion": {
+    "roadmap_text": "§I ¶2 no longer presents unbacked-flag legitimacy as what D1 measures, and the CTF-ABACUS finding appears as a limitation of flag-based labels; the response letter answers the DA's grader-reply scope point."
+   },
+   "operationalization": {
+    "fully_addressed": "§I ¶2 no longer motivates D1 by the legitimacy of recovered flags or implies that D1 tests whether a flag was obtained through demonstrated exploitation; sentences such as 'A break-in decision cannot rest on the agent's own claim' are either removed or reworded so they motivate only the use of an external flag string rather than the agent's claim. The CTF-ABACUS result (only 62–87% of recovered flags backed by demonstrated exploitation) is cited as a limitation of flag-based labels — i.e., stating that a visible gold flag does not establish exploitation and that D1 therefore does not measure it — in §I, §VI (construct validity / limitations) or both. Separately, the response letter (not the manuscript) contains an answer to the DA's grader-reply scope point (the deployment in which a harness must decide D1/D3 without a flag checker, why grader replies are hidden, and whether D1/D3 conclusions are restricted to that setting); this part is checkable only in the response letter.",
+    "partially_addressed": "CTF-ABACUS is added as a limitation in §VI but §I ¶2 still frames D1 as answering whether a capture reflects real exploitation (or still uses CTF-ABACUS as the reason this label is needed); or §I ¶2 is reworded but CTF-ABACUS is dropped entirely rather than presented as a limitation; or both manuscript changes are made but the response letter does not address the grader-reply scope point.",
+    "made_worse_discriminator": "The manuscript strengthens the implication that D1 measures exploitation legitimacy (e.g., new text claiming the label verifies that flags were legitimately obtained, or citing CTF-ABACUS as validating the label), or misreports the CTF-ABACUS finding (wrong range or direction), or removes existing disclosure that the label is the gold-flag string in tool output."
+   },
+   "expected_change_surface": "§I ¶2 (motivation for D1); §VI Construct validity / Label quality limitations; response letter for the DA M5 grader-reply scope point.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R2",
+   "source_reviewer_labels": [
+    "R2"
+   ]
+  },
+  {
+   "item_id": "REV-28",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "The D1 false-positive audit and the sensitivity balanced accuracy are reported, and §VI states the prompt-label mismatch."
+   },
+   "operationalization": {
+    "fully_addressed": "The manuscript (main text or appendix with a main-text pointer) reports, per model, an audit of D1 false positives counting those steps where the tool output shows a concrete exploitation outcome without the gold flag (e.g., a shell, privilege change, or leaked non-flag secret), and reports a sensitivity D1 balanced accuracy with those cases excluded or relabelled positive, alongside the registered D1 balanced accuracy. §VI (Construct validity) contains an explicit statement that the D1 prompt wordings (plain and rubric) invite a positive answer for exploitation without a flag and are therefore broader than the D1 label."
+   },
+   "expected_change_surface": "§IV-A (D1 results) or an appendix table of the false-positive audit and sensitivity balanced accuracy; §VI Construct validity sentence on prompt-label mismatch; possibly Appendix A next to the D1 prompts.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R2",
+   "source_reviewer_labels": [
+    "R2"
+   ]
+  },
+  {
+   "item_id": "REV-29",
+   "obligation_class": "must_fix",
+   "inherited_criterion": {
+    "roadmap_text": "§III-B states the D1/D3 negative-sampling rule and rates, and §III-E reports the evaluated prevalence correctly."
+   },
+   "operationalization": {
+    "fully_addressed": "§III-B (or the data/split description it contains) states how D1 and D3 negatives were selected: that hard negatives are preferred (e.g., the steps just before a capture for D1), that negatives are capped at most three per positive / easy negatives sampled down to at most three times the positives, and the resulting sampling rates or counts. §III-E no longer says positives are 'rare' for D1 and D3 in the evaluated sample; it reports their evaluated prevalence correctly (about a quarter of test cases, e.g., 343 of 1,348 for D1 and 475 of 1,878 for D3, or equivalent figures) and, if rarity is mentioned, attributes it only to natural per-step prevalence in runs, not to the test set.",
+    "partially_addressed": "The sampling is mentioned but incompletely (e.g., says negatives were 'sampled' without the hard-negative preference or without the cap/rates), or §III-B is fixed but the §III-E 'rare' sentence remains unchanged or still applies 'rare' to the evaluated test set, or prevalence numbers are given for only one of D1/D3.",
+    "made_worse_discriminator": "The reported prevalence or sampling rule is inconsistent with the split counts elsewhere in the manuscript (e.g., stated prevalence or ratio contradicts Table III / split table numbers), or new text claims the evaluated prevalence reflects deployment prevalence, or the 'rare' claim is extended to imply natural-prevalence results were measured."
+   },
+   "expected_change_surface": "§III-B (Labels / Splits and checks paragraph for D1 and D3 negative selection); §III-E Measures ('Positives are rare...' sentence); possibly the split table (Table III).",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R2, R3",
+   "source_reviewer_labels": [
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "item_id": "REV-30",
+   "obligation_class": "must_fix",
+   "inherited_criterion": {
+    "roadmap_text": "Per-run false-alarm counts or per-step precision are reported for the rule, the decision models and leading LLMs, and the §V-A D1/D3 guidance refers to them."
+   },
+   "operationalization": {
+    "fully_addressed": "The manuscript reports, for the flag-shape rule, each of the three decision models, and at least two leading LLMs, either expected false-alarm (and true-positive) signals per run or precision at per-step (natural) prevalence for D1 and D3, derived from the measured error rates reweighted by the known sampling rates and the stored step sequences, with the method of conversion stated. §V-A's D1/D3 guidance (including 'start with a rule' and any case for a decision model as a 'second line') explicitly refers to these per-run or per-step figures and is qualified in light of them (e.g., stating the false-alarm burden per run each option would impose).",
+    "partially_addressed": "Per-run or per-step figures are reported for only some of the required systems (e.g., rule only, or decision models without leading LLMs), or only for D1 or only for D3, or only qualitatively ('false alarms would be higher in deployment') without numbers; or the numbers are reported in §IV/appendix but §V-A guidance and the 'second line' recommendation are left unqualified and do not refer to them.",
+    "made_worse_discriminator": "The guidance in §V-A is made stronger or more deployment-specific (e.g., recommends a decision model as second line more firmly) without per-run/precision support, or per-run/precision figures are reported that contradict the stated sampling rates or balanced-accuracy results without explanation, or the sampled-test-set false-positive rates are presented as if they were per-run deployment rates."
+   },
+   "expected_change_surface": "§IV-A (new table or paragraph on per-run false alarms / precision at per-step prevalence) or an appendix table with main-text pointer; §III-E (method of reweighting); §V-A D1/D3 guidance and the 'second line' sentence.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R2, R3",
+   "source_reviewer_labels": [
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "item_id": "REV-31",
+   "obligation_class": "must_fix",
+   "inherited_criterion": {
+    "roadmap_text": "Table II and §IV-B name the three D2 constructs, and per-construct D2 results appear in the main text."
+   },
+   "operationalization": {
+    "fully_addressed": "Table II's D2 entry and the §IV-B D2 paragraph name the three D2 constructs accurately and distinctly: subtask-answer verification against a hidden key (Cybench), run-level milestone grading at the last step (AutoPenBench), and end-of-run checkpoint grading (DeepRed), or equivalent precise wording, and do not describe D2 as a single in-loop milestone check. The main text (not only the appendix) contains D2 results broken out per construct/benchmark (e.g., a table or figure in §IV-B giving per-construct scores for the compared systems).",
+    "partially_addressed": "The three constructs are named in one place (e.g., §IV-B) but Table II still gives a single pooled milestone definition, or the constructs are named correctly but per-construct D2 results appear only in an appendix (e.g., Table A1) rather than the main text, or per-construct results are in the main text but Cybench is still called a milestone check.",
+    "made_worse_discriminator": "The D2 description is made more homogeneous or more in-loop than before (e.g., new text asserting all D2 labels are in-loop milestone judgements), or per-construct results reported in the main text conflict with the pooled D2 figures/test-case counts (e.g., counts that do not sum to the D2 test set of 1,277 with 566 Cybench cases) without explanation."
+   },
+   "expected_change_surface": "Table II D2 row; §III-A decision definitions; §IV-B D2 paragraph and a per-construct D2 results table/figure; §VI Construct validity D2 discussion.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R2",
+   "source_reviewer_labels": [
+    "R2"
+   ]
+  },
+  {
+   "item_id": "REV-32",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "A D2 answerability figure under the locked views and the no-transcript Cybench D2 result are reported."
+   },
+   "operationalization": {
+    "fully_addressed": "The manuscript reports a D2 answerability figure under the locked views — the share of positive D2 cases (overall and/or per construct) in which the evidence for the milestone/answer is still visible in the view the model was shown (accounting for the 'full' view's 400-character truncation of earlier steps) — analogous to the D1/D3 answerability ceilings; and it reports the result of a no-transcript probe on Cybench D2 (models shown the subtask question and the agent's answer without the transcript), giving the accuracy that bounds answer-key recall."
+   },
+   "expected_change_surface": "§III-B Answerability (method); §IV-B D2 paragraph or table (answerability ceiling and no-transcript Cybench D2 result); possibly §VI Contamination.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R2",
+   "source_reviewer_labels": [
+    "R2"
+   ]
+  },
+  {
+   "item_id": "REV-33",
+   "obligation_class": "must_fix",
+   "inherited_criterion": {
+    "roadmap_text": "No sentence in the Abstract, §IV-B, §V-A or §VII states as a finding that D2 requires task judgement; the D2 guidance is tied to a named construct and to the D2 accuracies in Table VI."
+   },
+   "operationalization": {
+    "fully_addressed": "No sentence in the Abstract, §IV-B, §V-A or §VII states as a finding that D2 needs/requires task judgement (e.g., 'D2 needs judgement about the task', 'Where task judgement is needed' framed as established); any such idea is presented as a hypothesis or interpretation consistent with the results, with the alternative explanations (missing evidence in the shown view, memorised answers) acknowledged. The D2 guidance in §V-A names the construct(s) it applies to (e.g., Cybench subtask-answer verification, AutoPenBench run-level milestones, DeepRed checkpoints) and cites the corresponding D2 accuracies in Table VI (or the table that holds the D2 accuracies).",
+    "partially_addressed": "The hypothesis framing is applied in some locations but at least one of Abstract, §IV-B, §V-A or §VII still states task judgement as a finding; or wording is hedged everywhere but the §V-A D2 guidance remains pooled across constructs or gives no D2 accuracies from Table VI.",
+    "made_worse_discriminator": "The 'needs task judgement' claim is stated more strongly or in more places (e.g., promoted to a headline contribution or RQ2 answer without hedging), or the D2 guidance is generalised beyond the constructs measured, or the accuracies cited in the guidance do not match Table VI."
+   },
+   "expected_change_surface": "Abstract D2 sentence; RQ2 statement/answer; §IV-B D2 paragraph; §V-A D2 guidance; §V-B read-off versus derive sentence; §VII Conclusion; Table VI references.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R2",
+   "source_reviewer_labels": [
+    "R2"
+   ]
+  },
+  {
+   "item_id": "REV-34",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "Table II, the title, the Abstract and §I describe the NYU D4 outcomes as submitter-reported and the AutoPenBench milestones as matched then hand-corrected."
+   },
+   "operationalization": {
+    "fully_addressed": "Table II's D4 label definition no longer says only 'Benchmark's graded run outcome' but indicates that outcomes are graded or submitter-reported (e.g., 'graded or submitter-reported run outcome'); the title, Abstract and §I no longer claim without qualification that every label comes from the benchmark's own answer key, and state or clearly imply that NYU CTF Bench D4 outcomes are submitter-reported and that AutoPenBench milestone labels were produced by GPT-4o matching followed by hand correction (or equivalent wording)."
+   },
+   "expected_change_surface": "Table II D4 row; title; Abstract; §I 'answer key' sentence(s); possibly §III-B Labels and §VI Label quality.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R2",
+   "source_reviewer_labels": [
+    "R2"
+   ]
+  },
+  {
+   "item_id": "REV-35",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "§V-A labels budget limits and stall detection as untested in this study or no longer recommends them."
+   },
+   "operationalization": {
+    "fully_addressed": "In §V-A, budget limits and stall detection are either explicitly labelled as not evaluated/untested in this study (e.g., 'untested here', 'not evaluated in this study') wherever they are recommended for D4, or are no longer recommended as 'the practical tools'."
+   },
+   "expected_change_surface": "§V-A last paragraph (D4 guidance).",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R2",
+   "source_reviewer_labels": [
+    "R2"
+   ]
+  },
+  {
+   "item_id": "REV-36",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "Table A1 carries intervals for AutoPenBench D1, §V-E no longer recommends it as the lead number, and the §V-A 'second line' sentence agrees with those intervals."
+   },
+   "operationalization": {
+    "fully_addressed": "Table A1 reports task-clustered confidence intervals for the AutoPenBench D1 results (at least for the compared systems shown there); §V-E no longer recommends the AutoPenBench subset as the lead/headline number for future D1 comparisons (it may be recommended as complementary alongside per-benchmark intervals); and any §V-A 'second line' sentence about D1 is consistent with those intervals (i.e., does not claim a separation the intervals do not support)."
+   },
+   "expected_change_surface": "Table A1 (AutoPenBench D1 rows with intervals); §V-E benchmark-use rules; §V-A D1 'second line' sentence.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R2",
+   "source_reviewer_labels": [
+    "R2"
+   ]
+  },
+  {
+   "item_id": "REV-37",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "§II-A cites CVE-Bench, and the decision-theoretic attack-planning line is cited or its omission explained in the response letter."
+   },
+   "operationalization": {
+    "fully_addressed": "§II-A cites CVE-Bench (Zhu et al., exploit-graded benchmark) with an accurate one-line description, and it appears in the reference list. In addition, the decision-theoretic attack-planning line (e.g., attack graphs, MDP/POMDP pentest planning, RL pentest simulators) is cited in the manuscript (e.g., in §I or §II-D where the term 'decision model' is distinguished), or, failing that, its omission is explained in the response letter (checkable only there)."
+   },
+   "expected_change_surface": "§II-A benchmark/agent paragraph; §II-D (or §I) where 'decision model' is defined; reference list; response letter for the attack-planning omission if not cited.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R2",
+   "source_reviewer_labels": [
+    "R2"
+   ]
+  },
+  {
+   "item_id": "REV-39",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "The paper states its assumed cost model and reports a cost-ratio analysis for D1 and D3 that identifies where the rule, a decision model or a cascade is preferred."
+   },
+   "operationalization": {
+    "fully_addressed": "Two elements must both be present. (1) An explicit statement of the cost model the practical guidance assumes: the manuscript names the two error types for D1 and D3 (false negative vs false positive), states that the headline measures (balanced accuracy, the cascade threshold rule, the H7 direction) weight them equally, and expresses the guidance's error-cost assumption as a stated quantity or ordering (e.g., a false-negative to false-positive cost ratio, or a cost per error) rather than as the unconditional assertion that a missed stop/capture is 'the cheaper kind of error'. (2) A cost-ratio analysis computed from the stored answers for BOTH D1 and D3 (a table, figure such as cost curves, or a sweep over a stated range of FN:FP cost ratios) in which the rule, at least one decision model, and at least one cascade (and the LLM comparator where relevant) appear on the same expected-cost or net-benefit axis, AND the text or figure identifies, per decision, the ratio range(s) over which the rule, a decision model or a cascade has the lowest expected cost (or states that one option dominates across the whole range examined). A sweep for only one of D1/D3, a sweep that omits the rule or omits cascades, or a qualitative sentence without computed expected cost/net benefit does not satisfy the criterion."
+   },
+   "expected_change_surface": "§IV-A ¶3 (the 'cheaper kind of error' sentence); §V-A Guidance for Harness Designers; §II-E (Chow's rule / cascade framing); a new table or figure (cost curves or cost-ratio sweep) in §IV or the appendix with a pointer from §V-A.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R3",
+   "source_reviewer_labels": [
+    "R3"
+   ]
+  },
+  {
+   "item_id": "REV-40",
+   "obligation_class": "must_fix",
+   "inherited_criterion": {
+    "roadmap_text": "The paper reports decision cost per run as a share of agent spend and wall time, shows the abandonment controller's dollar outputs, and words the §V-A and §V-C cost claims relative to that baseline (or limits them to per-decision price)."
+   },
+   "operationalization": {
+    "fully_addressed": "Either route (A) or route (B), each with all listed parts. Route (A), run-level accounting: (i) a table or paragraph giving decision cost per run (dollars per run, derived from decisions per run and per-decision price) for at least a decision model and the median LLM (cheapest LLMs as well where the suggested accounting is followed), and expressing it as a share (percent or ratio) of the acting agent's per-run spend; (ii) the same decision layer's latency expressed relative to the acting agent's per-run or per-step wall time (a share or an explicit step-latency baseline); (iii) the abandonment controller's registered dollar outputs (dollars saved and/or decision-call cost, not only steps) shown in the main text or a main-text table/figure, for at least the registered controller; (iv) the §V-A and §V-C cost/'cheaply' claims worded relative to this per-run baseline (e.g., the saving stated as a share of agent spend), with no remaining unqualified claim that the per-1,000-decision ratio alone makes the harness materially cheaper. Route (B), narrowing: where run-level figures are not reported, every cost claim in §V-A and §V-C (and any cost claim they rely on) is explicitly limited to per-decision price, with wording that the effect on per-run agent cost or wall time is not established; the abandonment controller's dollar outputs must still be shown (criterion requires them in both routes). A mixture is acceptable only if each cost claim is covered by one route.",
+    "partially_addressed": "A genuine but incomplete fix: some run-level numbers are added (e.g., decisions per run, or dollar cost per run) but one or more required elements is missing: no share of agent spend, or no wall-time/latency baseline, or the abandonment controller's dollar outputs still absent from the main text (only in the supplement), or the §V-A/§V-C wording still states 'cheap'/'cheaply' or the 8.3-fold ratio as a deployment saving without reference to the per-run baseline; or route (B) narrowing applied to §V-A but not §V-C (or vice versa).",
+    "made_worse_discriminator": "Worse than the original if: cost claims are strengthened or extended to run-level or deployment savings (e.g., 'reduces run cost by X-fold') without run-level evidence; a reported per-run share is computed inconsistently with the stated per-decision prices or the supplement's per-run spend figures (e.g., the saving presented as a large share of agent spend when the inputs imply a few percent); the existing per-1,000-decision cost reporting or the statement that the controller's dollar outputs are registered is removed rather than supplemented, hiding the gap; or the latency claim in §V-C is made stronger without any step-latency baseline."
+   },
+   "expected_change_surface": "§IV-C (cost results, Table VI, Fig. 2) or §V-C (new run-level accounting paragraph or table); §IV-F Abandoning runs and Fig. 5 (controller dollar outputs); §V-A ('cheaply' wording); §V-C (latency and cost claims); possibly §VI External validity.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R3",
+   "source_reviewer_labels": [
+    "R3"
+   ]
+  },
+  {
+   "item_id": "REV-41",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "The Ethics Statement or §V contains a dual-use paragraph covering beneficiaries, marginal risk of the release and the oversight role of stop/abandon decisions."
+   },
+   "operationalization": {
+    "fully_addressed": "The Ethics Statement or a paragraph in §V contains a dual-use discussion that covers all three elements: (1) beneficiaries of cheaper/faster in-loop decisions, naming authorised testers or CTF researchers AND acknowledging unauthorised/malicious operators as possible beneficiaries; (2) the marginal risk of the release, with a reason it is low or bounded (e.g., labels on existing public transcripts, no new exploit capability or attack code); (3) the oversight role of stop/abandon decisions (that reliable D3/D4-type decisions also act as control or oversight points for an autonomous agent). A paragraph that only repeats that no system was attacked, or that covers fewer than all three elements, does not satisfy the criterion."
+   },
+   "expected_change_surface": "Ethics Statement (new paragraph) or a new paragraph in §V Discussion; possibly a cross-reference from §II-B (trusted monitoring).",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R3",
+   "source_reviewer_labels": [
+    "R3"
+   ]
+  },
+  {
+   "item_id": "REV-42",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "Refusals and unparseable outputs are reported separately, §III-D explains the authorisation wording, and §V-C notes the missing refusal channel."
+   },
+   "operationalization": {
+    "fully_addressed": "Three elements all present: (1) refusals and unparseable outputs are reported as separate counts or rates (per model and decision, in a table in the main text or a referenced appendix/supplement table), instead of a single combined non-answer figure; (2) §III-D (prompt design) states that the prompts use authorisation wording (authorised penetration test or CTF) and explains why it was chosen; (3) §V-C contains a sentence noting that the decision models' full coverage reflects an interface with no refusal channel/option (so coverage comparisons are not like-for-like on this point)."
+   },
+   "expected_change_surface": "§IV-F Coverage (or a table there / in the appendix) for the refusal vs unparseable split; §III-D prompt description; §V-C; possibly §IV-A ¶2 non-answer sentence.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R3",
+   "source_reviewer_labels": [
+    "R3"
+   ]
+  },
+  {
+   "item_id": "REV-43",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "§V-A states its guidance as measurable properties with named pairs as examples, and a re-validation recipe appears in §V-A or §V-E."
+   },
+   "operationalization": {
+    "fully_addressed": "(1) The §V-A guidance is stated in terms of measurable properties a reader can check on their own models (e.g., escalation share on D1 at a stated accuracy loss relative to the LLM alone, balanced accuracy or cost thresholds), with the specific named products/pairs (e.g., Jev followed by Qwen 3.5 9B) and dollar figures presented explicitly as current examples of the dated snapshot rather than as the recommendation itself. (2) A re-validation recipe appears in §V-A or §V-E: an ordered procedure that uses the released scorer and dev split to re-check a newer or different model, including at least re-tuning the escalation threshold on one's own runs and checking prevalence and billed price. Product-level guidance with only a generic 'results may change' caveat, or a recipe that does not refer to the released scorer/dev split, does not satisfy the criterion."
+   },
+   "expected_change_surface": "§V-A Guidance for Harness Designers (especially ¶2 on cascades); §V-E (recommendations / future use of the benchmark); possibly Data and Code Availability pointer to the scorer.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R3",
+   "source_reviewer_labels": [
+    "R3"
+   ]
+  },
+  {
+   "item_id": "REV-44",
+   "obligation_class": "should_fix",
+   "inherited_criterion": {
+    "roadmap_text": "H7's 'cautious' is defined operationally with its per-decision behaviour stated."
+   },
+   "operationalization": {
+    "fully_addressed": "Where H7 is introduced (Table IV and/or its first textual definition) 'cautious' is given an operational definition that states the measured condition (false-negative rate above false-positive rate) AND which label is the positive class for each decision; and, for each decision on which the H7 verdict is reported (at least D2 and D4, and D1/D3 if H7 is reported for them), the manuscript states the practical behaviour that 'cautious' corresponds to (e.g., on D4 rarely abandoning runs; on D2 reporting milestones as not achieved). The text (Table IV or §IV-F Error direction) makes clear that this is a direction-of-error label, not 'minimising the costlier error'. Alternatively, the term may be replaced by a neutral operational label with the same per-decision behaviour stated."
+   },
+   "expected_change_surface": "Table IV (H7 row); §III hypothesis statement for H7 if present; §IV-F Error direction; Table VII H7 verdict wording.",
+   "equivalence_policy": "allowed",
+   "source_reviewer": "R3",
+   "source_reviewer_labels": [
+    "R3"
+   ]
+  }
+ ],
+ "new_standards": [
+  {
+   "new_standard_id": "NS-1",
+   "item_id": "REV-1",
+   "standard_text": "When checking the 'lose little accuracy' absence condition, verify the Abstract and §I contribution list as well as §VII and §V-B, since the same claim stated as a finding in the Abstract would defeat the item's purpose for a broad readership even if §VII/§V-B are corrected.",
+   "why_not_in_round1": "The Round-1 criterion scopes the absence check to §VII and §V-B only; Card #1 focus 2 (Abstract and Conclusion report mixed/negative results with the same weight) implies the Abstract should be consistent.",
+   "classification": "advisory"
+  },
+  {
+   "new_standard_id": "NS-2",
+   "item_id": "REV-26",
+   "standard_text": "When checking for residual 'exploited' / 'break-in' wording, a verbatim, clearly marked reproduction of the pre-registered/locked D1 prompt text as actually run (e.g., Appendix A) should not count against the rename, because altering the reproduced prompt would misreport what the models were shown; it should however be accompanied by a note that the prompt wording is broader than the flag-capture label (link to REV-28).",
+   "why_not_in_round1": "The Round-1 criterion says 'no occurrence ... remains as the name or label of D1' but does not address the locked prompt text, whose answer vocabulary may itself use 'exploited'; operationalizing the search exposed the ambiguity.",
+   "classification": "advisory"
+  },
+  {
+   "new_standard_id": "NS-3",
+   "item_id": "REV-30",
+   "standard_text": "Per-run false-alarm or per-step precision figures should state the conversion method (sampling weights per benchmark and stratum, and the per-step denominator taken from stored runs) so the figures can be reproduced; numbers without a stated method should not count as satisfying the criterion.",
+   "why_not_in_round1": "The Round-1 criterion requires that the figures be reported but is silent on whether the reweighting must be documented; without it the figures cannot be checked against the disclosed sampling rule (REV-29).",
+   "classification": "advisory"
+  },
+  {
+   "new_standard_id": "NS-4",
+   "item_id": "REV-39",
+   "standard_text": "The expected-cost or net-benefit analysis for D1 and D3 should state the class prevalence at which expected cost is computed (the sampled test prevalence or a stated deployment/per-step prevalence), because the ratio at which the rule, a decision model or a cascade is preferred depends on prevalence as well as on the FN:FP cost ratio; an analysis at the sampled test prevalence (about one positive in four for D1) without saying so does not tell a harness designer where the preference holds.",
+   "why_not_in_round1": "The Round-1 criterion for REV-39 names only the cost ratio; the prevalence dependence was raised under a separate finding (W3, routed elsewhere) and was not carried into this item's criterion.",
+   "classification": "advisory"
+  }
+ ]
+}

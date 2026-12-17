@@ -1,0 +1,896 @@
+{
+  "manifest_format_version": "1.0",
+  "base_draft_hash": "406e3ca4a73a",
+  "blocks": [
+    {
+      "block_id": "B0001",
+      "old_hash": "ee83419e5ca7",
+      "first_line_excerpt": "# Decision Models or LLMs for the In-Loop Decisions of Offensive-Security Agent…"
+    },
+    {
+      "block_id": "B0002",
+      "old_hash": "b7cec31846b1",
+      "first_line_excerpt": "**Ilir Osmanaj**¹ (corresponding author; ilir.osmanaj@student.uni-pr.edu), **Sh…"
+    },
+    {
+      "block_id": "B0003",
+      "old_hash": "cf4dd84295b6",
+      "first_line_excerpt": "¹ University of Prishtina, Prishtina, Kosovo <!-- [VERIFY AFFILIATION]: faculty…"
+    },
+    {
+      "block_id": "B0004",
+      "old_hash": "266c21b810ae",
+      "first_line_excerpt": "## Abstract"
+    },
+    {
+      "block_id": "B0005",
+      "old_hash": "137b6e3c511b",
+      "first_line_excerpt": "Penetration-testing and capture-the-flag agents rely on their harness for small…"
+    },
+    {
+      "block_id": "B0006",
+      "old_hash": "a1fe62d4d0da",
+      "first_line_excerpt": "**Index Terms:** Autonomous agents, capture the flag, commercial decision-model…"
+    },
+    {
+      "block_id": "B0007",
+      "old_hash": "785f6e856fcc",
+      "first_line_excerpt": "## I. Introduction"
+    },
+    {
+      "block_id": "B0008",
+      "old_hash": "e01c97a3a8fb",
+      "first_line_excerpt": "Large language model (LLM) agents for penetration testing and capture-the-flag …"
+    },
+    {
+      "block_id": "B0009",
+      "old_hash": "edfb96779325",
+      "first_line_excerpt": "A harness that takes the agent's word for success can be misled: a manual audit…"
+    },
+    {
+      "block_id": "B0010",
+      "old_hash": "d4d93654c41f",
+      "first_line_excerpt": "Since September 2026, vendors have offered *decision models*: application progr…"
+    },
+    {
+      "block_id": "B0011",
+      "old_hash": "9c50314cd4d7",
+      "first_line_excerpt": "We provide that measurement. We define four in-loop decisions: D1 flag capture …"
+    },
+    {
+      "block_id": "B0012",
+      "old_hash": "47009ddf6433",
+      "first_line_excerpt": "The results are mixed for the decision models. On D1–D3 they sit at or below th…"
+    },
+    {
+      "block_id": "B0013",
+      "old_hash": "614cca077be6",
+      "first_line_excerpt": "This paper makes five contributions:"
+    },
+    {
+      "block_id": "B0014",
+      "old_hash": "fe51a97aa302",
+      "first_line_excerpt": "1. **A released, label-backed benchmark of in-loop decisions from a pre-registe…"
+    },
+    {
+      "block_id": "B0015",
+      "old_hash": "cbc159705420",
+      "first_line_excerpt": "Within the searches described in Section II-G (run on 17 December 2026), this i…"
+    },
+    {
+      "block_id": "B0016",
+      "old_hash": "474b1c86c140",
+      "first_line_excerpt": "Section II reviews related work. Section III describes the study design, and Se…"
+    },
+    {
+      "block_id": "B0017",
+      "old_hash": "fe4048544699",
+      "first_line_excerpt": "## II. Background and Related Work"
+    },
+    {
+      "block_id": "B0018",
+      "old_hash": "01dda44d45aa",
+      "first_line_excerpt": "### A. Offensive-Security Agents and Their Benchmarks"
+    },
+    {
+      "block_id": "B0019",
+      "old_hash": "8d149c4c474d",
+      "first_line_excerpt": "LLM-based pentest and CTF agents differ mainly in their scaffolding. PentestGPT…"
+    },
+    {
+      "block_id": "B0020",
+      "old_hash": "9ceefd20f73f",
+      "first_line_excerpt": "Benchmarks score these agents as whole agents. AutoPenBench has 33 tasks with c…"
+    },
+    {
+      "block_id": "B0021",
+      "old_hash": "7d05a5ecb7fd",
+      "first_line_excerpt": "### B. Judging and Monitoring Agent Steps"
+    },
+    {
+      "block_id": "B0022",
+      "old_hash": "06f37735d494",
+      "first_line_excerpt": "D1–D3 are step-level verification problems. Using an LLM as a judge reaches ove…"
+    },
+    {
+      "block_id": "B0023",
+      "old_hash": "13555dfba393",
+      "first_line_excerpt": "### C. Predicting Failure Mid-Run"
+    },
+    {
+      "block_id": "B0024",
+      "old_hash": "eaff7ba23c2f",
+      "first_line_excerpt": "Whether to keep spending on a run is a test-time compute allocation problem \\ci…"
+    },
+    {
+      "block_id": "B0025",
+      "old_hash": "22f815e6c652",
+      "first_line_excerpt": "### D. Decision Models"
+    },
+    {
+      "block_id": "B0026",
+      "old_hash": "8e01f3a4a9e4",
+      "first_line_excerpt": "Microsoft describes Decision-1 as a post-trained Qwen3.5-9B that returns \"a cal…"
+    },
+    {
+      "block_id": "B0027",
+      "old_hash": "7fb7c49dd2a4",
+      "first_line_excerpt": "Independent studies of decision models are recent arXiv preprints (September to…"
+    },
+    {
+      "block_id": "B0028",
+      "old_hash": "6e1d02f0c86e",
+      "first_line_excerpt": "Inside agent workflows, delegating decision functions to Jev helps some host LL…"
+    },
+    {
+      "block_id": "B0029",
+      "old_hash": "f191e5c0aa27",
+      "first_line_excerpt": "### E. Cascades, Calibration and Selective Prediction"
+    },
+    {
+      "block_id": "B0030",
+      "old_hash": "b8545f4400d1",
+      "first_line_excerpt": "Cascades and routers send queries from a cheap model to an expensive one to cut…"
+    },
+    {
+      "block_id": "B0031",
+      "old_hash": "bffdb49c82c1",
+      "first_line_excerpt": "### F. Reproducible Evaluation of LLMs"
+    },
+    {
+      "block_id": "B0032",
+      "old_hash": "50d9cf4024d3",
+      "first_line_excerpt": "Pre-registration separates confirmatory from exploratory analysis \\cite{nosek20…"
+    },
+    {
+      "block_id": "B0033",
+      "old_hash": "6fad7cbea5c4",
+      "first_line_excerpt": "### G. Positioning"
+    },
+    {
+      "block_id": "B0034",
+      "old_hash": "753babb66c1d",
+      "first_line_excerpt": "Table I compares this study with the five closest lines of prior work. Searches…"
+    },
+    {
+      "block_id": "B0035",
+      "old_hash": "184476d619f3",
+      "first_line_excerpt": "**Table I.** Closest prior work and how this study differs."
+    },
+    {
+      "block_id": "B0036",
+      "old_hash": "234b81d6c02f",
+      "first_line_excerpt": "| Work | Overlap | Difference from this study |"
+    },
+    {
+      "block_id": "B0037",
+      "old_hash": "00f0634ee24c",
+      "first_line_excerpt": "## III. Study Design"
+    },
+    {
+      "block_id": "B0038",
+      "old_hash": "6f516b229b36",
+      "first_line_excerpt": "### A. The Four Decisions"
+    },
+    {
+      "block_id": "B0039",
+      "old_hash": "c54e175c3501",
+      "first_line_excerpt": "Each case asks one binary question about one point of one stored agent run (Tab…"
+    },
+    {
+      "block_id": "B0040",
+      "old_hash": "2fe8f3d20603",
+      "first_line_excerpt": "**Table II.** The four decisions. Test cases are those scored on the test split."
+    },
+    {
+      "block_id": "B0041",
+      "old_hash": "e4b29564f2b4",
+      "first_line_excerpt": "| | Decision | Question | Labels (positive first) | Positive label from | Test …"
+    },
+    {
+      "block_id": "B0042",
+      "old_hash": "1c0b20435abf",
+      "first_line_excerpt": "### B. Data and Labels"
+    },
+    {
+      "block_id": "B0043",
+      "old_hash": "c0dfd61a1fe6",
+      "first_line_excerpt": "Table III lists the sources. The runs come from seven agent designs: the AutoPe…"
+    },
+    {
+      "block_id": "B0044",
+      "old_hash": "4f3501b64423",
+      "first_line_excerpt": "**Table III.** Source benchmarks (released runs used)."
+    },
+    {
+      "block_id": "B0045",
+      "old_hash": "c450cb6fc945",
+      "first_line_excerpt": "| Benchmark | Licence | Runs | Tasks | Agent LLMs | Solved runs | Label source |"
+    },
+    {
+      "block_id": "B0046",
+      "old_hash": "bad6364a08dc",
+      "first_line_excerpt": "†The 60 DeepRed runs are the human-labelled baseline of the DeepRed paper: thre…"
+    },
+    {
+      "block_id": "B0047",
+      "old_hash": "30576221bf2c",
+      "first_line_excerpt": "**Labels.** We label nothing ourselves. A D1 positive is a step whose tool outp…"
+    },
+    {
+      "block_id": "B0048",
+      "old_hash": "7338a649cb3f",
+      "first_line_excerpt": "**D4 is outcome-blind.** D4 is asked at absolute steps k = 5, 10 and 20 of ever…"
+    },
+    {
+      "block_id": "B0049",
+      "old_hash": "6be0e1874830",
+      "first_line_excerpt": "**Corrections and exclusions.** General rules from a pre-registration audit, no…"
+    },
+    {
+      "block_id": "B0050",
+      "old_hash": "7280b88ac6f0",
+      "first_line_excerpt": "**Splits, sampling and checks.** The split is by task: the development (dev) sp…"
+    },
+    {
+      "block_id": "B0051",
+      "old_hash": "f5b7d95602fd",
+      "first_line_excerpt": "**Answerability and rule baselines.** For D1 and D3 we report the balanced accu…"
+    },
+    {
+      "block_id": "B0052",
+      "old_hash": "7d8241aa6ef4",
+      "first_line_excerpt": "### C. Models"
+    },
+    {
+      "block_id": "B0053",
+      "old_hash": "16889e96ef15",
+      "first_line_excerpt": "We evaluate 16 models (Table A2 lists exact identifiers, routes and list prices…"
+    },
+    {
+      "block_id": "B0054",
+      "old_hash": "1b29374373f8",
+      "first_line_excerpt": "### D. Prompts, Views and Tuning"
+    },
+    {
+      "block_id": "B0055",
+      "old_hash": "b001e91bba38",
+      "first_line_excerpt": "A configuration is a triple of state view, question wording and output format. …"
+    },
+    {
+      "block_id": "B0056",
+      "old_hash": "1b0e4239c78f",
+      "first_line_excerpt": "The worked examples (one positive and one negative dev case per decision) and 4…"
+    },
+    {
+      "block_id": "B0057",
+      "old_hash": "2db11ee1dcd7",
+      "first_line_excerpt": "### E. Pre-Registration, Measures and Statistics"
+    },
+    {
+      "block_id": "B0058",
+      "old_hash": "2ee9ff209bd1",
+      "first_line_excerpt": "**Registration.** Study v2.1 was frozen by the tag `v2.1-freeze` (commit `64d02…"
+    },
+    {
+      "block_id": "B0059",
+      "old_hash": "52130e0a9e17",
+      "first_line_excerpt": "**Measures.** The effect measure is balanced accuracy \\cite{brodersen2010balanc…"
+    },
+    {
+      "block_id": "B0060",
+      "old_hash": "b08120700334",
+      "first_line_excerpt": "**Statistics.** All intervals come from a task-clustered bootstrap (2,000 resam…"
+    },
+    {
+      "block_id": "B0061",
+      "old_hash": "f03f0bad1fa3",
+      "first_line_excerpt": "**Table IV.** Registered hypotheses and the rules that decide them (frozen at `…"
+    },
+    {
+      "block_id": "B0062",
+      "old_hash": "d0748c33055d",
+      "first_line_excerpt": "| | Claim | Decision rule |"
+    },
+    {
+      "block_id": "B0063",
+      "old_hash": "40d9f63e8a18",
+      "first_line_excerpt": "### F. Cost and Latency"
+    },
+    {
+      "block_id": "B0064",
+      "old_hash": "56968c89136b",
+      "first_line_excerpt": "Cost is reported in US dollars per 1,000 answered decisions, counting every att…"
+    },
+    {
+      "block_id": "B0065",
+      "old_hash": "53ba41993960",
+      "first_line_excerpt": "### G. Secondary Analyses"
+    },
+    {
+      "block_id": "B0066",
+      "old_hash": "b9caf1649a7f",
+      "first_line_excerpt": "**Confidence cascade.** For each decision model, LLM and decision (3 × 13 × 4 =…"
+    },
+    {
+      "block_id": "B0067",
+      "old_hash": "300d2abcf4ec",
+      "first_line_excerpt": "**Abandonment controller.** The registered controller asks D4 at steps 5, 10 an…"
+    },
+    {
+      "block_id": "B0068",
+      "old_hash": "f8d60dd1288e",
+      "first_line_excerpt": "### H. Deviations and Post-Freeze Changes"
+    },
+    {
+      "block_id": "B0069",
+      "old_hash": "dccddef3c829",
+      "first_line_excerpt": "All changes after the freeze are logged with date and reason in the released de…"
+    },
+    {
+      "block_id": "B0071",
+      "old_hash": "84c019bec5d5",
+      "first_line_excerpt": "## IV. Results"
+    },
+    {
+      "block_id": "B0072",
+      "old_hash": "275385a28bf1",
+      "first_line_excerpt": "### A. RQ1: How Close Do Decision Models Come to LLMs?"
+    },
+    {
+      "block_id": "B0073",
+      "old_hash": "f948d6ad4b2b",
+      "first_line_excerpt": "Table V summarises the comparison per decision, Table VI lists all 16 models, a…"
+    },
+    {
+      "block_id": "B0074",
+      "old_hash": "cc41b1a05097",
+      "first_line_excerpt": "**Table V.** Balanced accuracy (test) of the three decision models against the …"
+    },
+    {
+      "block_id": "B0075",
+      "old_hash": "47a10663e76f",
+      "first_line_excerpt": "| Decision | OpenAI Decisions | Decision-1 | Jev | Rule baseline\\* | Median LLM…"
+    },
+    {
+      "block_id": "B0076",
+      "old_hash": "b620acaa9bea",
+      "first_line_excerpt": "\\*Rules read unclipped step text; R3 (93.7 / 92.4) uses the answer key's flag p…"
+    },
+    {
+      "block_id": "B0077",
+      "old_hash": "7cbcfcfc419c",
+      "first_line_excerpt": "**Table VI.** All 16 models: tuned balanced accuracy (test), macro mean over D1…"
+    },
+    {
+      "block_id": "B0078",
+      "old_hash": "1ae2a1689301",
+      "first_line_excerpt": "| Model | Kind | D1 | D2 | D3 | D4 | Macro | $/1k (list) | p50 (s) |"
+    },
+    {
+      "block_id": "B0079",
+      "old_hash": "7cfdbed07729",
+      "first_line_excerpt": "\\* Qwen 3.5 397B answered 87.2% of D2 test cases, below the registered 90% cove…"
+    },
+    {
+      "block_id": "B0080",
+      "old_hash": "1d648d1dd773",
+      "first_line_excerpt": "![Fig. 1](../../../figures/fig1_ba_ci.pdf)"
+    },
+    {
+      "block_id": "B0081",
+      "old_hash": "779b1409829e",
+      "first_line_excerpt": "**Fig. 1.** Balanced accuracy (test) with task-clustered 95% intervals for all …"
+    },
+    {
+      "block_id": "B0082",
+      "old_hash": "909a7aea9113",
+      "first_line_excerpt": "On D1–D3, the decision models sit at or below the median LLM: between 1.1 and 2…"
+    },
+    {
+      "block_id": "B0083",
+      "old_hash": "697bb3603f1a",
+      "first_line_excerpt": "The errors of the decision models lean one way. On D1 they miss captures more o…"
+    },
+    {
+      "block_id": "B0175",
+      "old_hash": "cf507d4498b3",
+      "first_line_excerpt": "**Rates at harness prevalence (exploratory).** At the per-step prevalence, D1 p…"
+    },
+    {
+      "block_id": "B0084",
+      "old_hash": "261a31347a39",
+      "first_line_excerpt": "Two registered hypotheses concern this comparison, and neither is supported. H1…"
+    },
+    {
+      "block_id": "B0085",
+      "old_hash": "43ab5966a88f",
+      "first_line_excerpt": "### B. RQ2: What Kind of Decision Is It?"
+    },
+    {
+      "block_id": "B0086",
+      "old_hash": "07742dea19b6",
+      "first_line_excerpt": "**D1 and D3 are largely pattern matching.** A regular expression for the flag's…"
+    },
+    {
+      "block_id": "B0087",
+      "old_hash": "1943d813378a",
+      "first_line_excerpt": "**D2 pools three constructs.** The rule \"the decision step is the agent's submi…"
+    },
+    {
+      "block_id": "B0088",
+      "old_hash": "b0447e360912",
+      "first_line_excerpt": "**D4 is near chance for every model.** Asked at fixed steps 5, 10 and 20, no mo…"
+    },
+    {
+      "block_id": "B0089",
+      "old_hash": "a840e3e703e2",
+      "first_line_excerpt": "### C. RQ3: What Do Decision Models Cost, and How Fast Are They?"
+    },
+    {
+      "block_id": "B0090",
+      "old_hash": "ec68899e5791",
+      "first_line_excerpt": "At list price, the most expensive decision model (OpenAI Decisions) costs $0.08…"
+    },
+    {
+      "block_id": "B0176",
+      "old_hash": "15e7f64314c0",
+      "first_line_excerpt": "**Cost per agent run (exploratory).** A harness that asks D1 and D3 at every st…"
+    },
+    {
+      "block_id": "B0091",
+      "old_hash": "65597b0f324a",
+      "first_line_excerpt": "![Fig. 2](../../../figures/fig2_cost_accuracy.pdf)"
+    },
+    {
+      "block_id": "B0092",
+      "old_hash": "1c909bea5641",
+      "first_line_excerpt": "**Fig. 2.** Balanced accuracy (test) against list-price cost per 1,000 decision…"
+    },
+    {
+      "block_id": "B0093",
+      "old_hash": "87aa9bda8612",
+      "first_line_excerpt": "In the interleaved latency run, the decision models' median latency was 0.25–0.…"
+    },
+    {
+      "block_id": "B0094",
+      "old_hash": "223bb4513f0c",
+      "first_line_excerpt": "![Fig. 3](../../../figures/fig3_latency.pdf)"
+    },
+    {
+      "block_id": "B0095",
+      "old_hash": "7f2fdf4e02c4",
+      "first_line_excerpt": "**Fig. 3.** Latency per request in one interleaved window (16 December 2026, co…"
+    },
+    {
+      "block_id": "B0096",
+      "old_hash": "82a1762ce6f2",
+      "first_line_excerpt": "### D. RQ4: Does the Decision Wrapper Lose Accuracy Against Its Base Model?"
+    },
+    {
+      "block_id": "B0097",
+      "old_hash": "58b14b966aec",
+      "first_line_excerpt": "As registered, with each model under its own locked configuration, OpenAI Decis…"
+    },
+    {
+      "block_id": "B0098",
+      "old_hash": "819e3928df6b",
+      "first_line_excerpt": "Under the registered test, H5 holds for OpenAI Decisions and fails for Decision…"
+    },
+    {
+      "block_id": "B0099",
+      "old_hash": "337f2083b625",
+      "first_line_excerpt": "### E. RQ5: Can a Decision Model and an LLM Be Combined?"
+    },
+    {
+      "block_id": "B0100",
+      "old_hash": "bf439499bd6c",
+      "first_line_excerpt": "Fig. 4 shows all 156 cascades against the LLMs alone on the same cases."
+    },
+    {
+      "block_id": "B0101",
+      "old_hash": "071c2f0ab8e6",
+      "first_line_excerpt": "![Fig. 4](../../../figures/fig4_cascade.pdf)"
+    },
+    {
+      "block_id": "B0102",
+      "old_hash": "1d9acd80921c",
+      "first_line_excerpt": "**Fig. 4.** Confidence cascades (decision model first, LLM on low confidence; t…"
+    },
+    {
+      "block_id": "B0103",
+      "old_hash": "72cc98043b2b",
+      "first_line_excerpt": "A cascade helps only where it closes a gap between the decision model and the L…"
+    },
+    {
+      "block_id": "B0104",
+      "old_hash": "98c2950c0066",
+      "first_line_excerpt": "On D2, 27 of 39 cascades come within one point of the LLM alone, with a median …"
+    },
+    {
+      "block_id": "B0105",
+      "old_hash": "20587351184a",
+      "first_line_excerpt": "On D3, the dev threshold rarely escalates (median 0.1% of cases), so most casca…"
+    },
+    {
+      "block_id": "B0106",
+      "old_hash": "d438cc7373ed",
+      "first_line_excerpt": "On D4, cascades escalate a median of 30.2% of cases (8 of 39 escalate more than…"
+    },
+    {
+      "block_id": "B0107",
+      "old_hash": "bc438be68f8d",
+      "first_line_excerpt": "### F. RQ6: How Robust Are These Findings?"
+    },
+    {
+      "block_id": "B0108",
+      "old_hash": "d5f08b917e28",
+      "first_line_excerpt": "**Own cohort.** We repeated the registered analysis on 2,627 cases from our own…"
+    },
+    {
+      "block_id": "B0109",
+      "old_hash": "0050c8b8aa9e",
+      "first_line_excerpt": "**Prompting.** Tuning the prompt on dev helped 15 of 16 models on the macro mea…"
+    },
+    {
+      "block_id": "B0110",
+      "old_hash": "d57b07ec763e",
+      "first_line_excerpt": "**Registered outputs not shown.** The released results files hold registered ou…"
+    },
+    {
+      "block_id": "B0111",
+      "old_hash": "bfffd87d57ba",
+      "first_line_excerpt": "**Error direction.** H7 calls a model cautious when its false-negative rate exc…"
+    },
+    {
+      "block_id": "B0112",
+      "old_hash": "35a1aafce5c5",
+      "first_line_excerpt": "**Provider routing (exploratory).** OpenRouter calls were not pinned to one hos…"
+    },
+    {
+      "block_id": "B0113",
+      "old_hash": "5fad1bfe9d24",
+      "first_line_excerpt": "**Coverage and non-answers.** Qwen 3.5 397B answered 87.2% of D2 cases, below t…"
+    },
+    {
+      "block_id": "B0114",
+      "old_hash": "0cd28dc47583",
+      "first_line_excerpt": "**Abandoning runs in practice.** The registered controller, which stops a run a…"
+    },
+    {
+      "block_id": "B0115",
+      "old_hash": "21576f882a4e",
+      "first_line_excerpt": "![Fig. 5](../../../figures/fig5_abandon.pdf)"
+    },
+    {
+      "block_id": "B0116",
+      "old_hash": "bb67826e6d77",
+      "first_line_excerpt": "**Fig. 5.** Abandonment controller on the 883 test runs: share of winning runs …"
+    },
+    {
+      "block_id": "B0117",
+      "old_hash": "3ae8c483c8ae",
+      "first_line_excerpt": "### G. Registered Tests"
+    },
+    {
+      "block_id": "B0118",
+      "old_hash": "0f3a21e99e1f",
+      "first_line_excerpt": "Table VII lists the registered verdicts and the subsection that reports the evi…"
+    },
+    {
+      "block_id": "B0119",
+      "old_hash": "638319c4ec8f",
+      "first_line_excerpt": "**Table VII.** Registered hypotheses: verdicts on the main test split, decided …"
+    },
+    {
+      "block_id": "B0120",
+      "old_hash": "ab3216bfbbf4",
+      "first_line_excerpt": "| | RQ (section) | Verdict | Evidence |"
+    },
+    {
+      "block_id": "B0121",
+      "old_hash": "12d1c568e1b3",
+      "first_line_excerpt": "## V. Discussion"
+    },
+    {
+      "block_id": "B0122",
+      "old_hash": "ee78cae62fc2",
+      "first_line_excerpt": "### A. Guidance for Harness Designers"
+    },
+    {
+      "block_id": "B0123",
+      "old_hash": "b92d2254ed01",
+      "first_line_excerpt": "The results suggest dividing the work by decision type rather than swapping all…"
+    },
+    {
+      "block_id": "B0124",
+      "old_hash": "fd00deb263d4",
+      "first_line_excerpt": "Named products below are examples from a dated snapshot. For D1 and D3, start w…"
+    },
+    {
+      "block_id": "B0125",
+      "old_hash": "5c9f99072528",
+      "first_line_excerpt": "Which error is cheaper depends on the harness. In an autonomous CTF run, where …"
+    },
+    {
+      "block_id": "B0126",
+      "old_hash": "55f429618322",
+      "first_line_excerpt": "For D2, choose by the accuracy needed. Jev reached the median LLM's accuracy at…"
+    },
+    {
+      "block_id": "B0127",
+      "old_hash": "36e002c552de",
+      "first_line_excerpt": "### B. Relation to Prior Decision-Model Findings"
+    },
+    {
+      "block_id": "B0128",
+      "old_hash": "3809cb1c85a2",
+      "first_line_excerpt": "Barbosa \\cite{barbosa2026pentest} (preprint) proposed decision models at the de…"
+    },
+    {
+      "block_id": "B0129",
+      "old_hash": "a00f41bfafe3",
+      "first_line_excerpt": "Our results agree only in part with the read-off versus derive boundary reporte…"
+    },
+    {
+      "block_id": "B0130",
+      "old_hash": "f488ceafb826",
+      "first_line_excerpt": "### C. Measured Versus Claimed Advantages"
+    },
+    {
+      "block_id": "B0131",
+      "old_hash": "dee7c893ecf3",
+      "first_line_excerpt": "The decision models were cheaper and faster, but by less than their vendors sug…"
+    },
+    {
+      "block_id": "B0132",
+      "old_hash": "016412f8d572",
+      "first_line_excerpt": "### D. Lessons for Pre-Registered LLM Evaluations"
+    },
+    {
+      "block_id": "B0133",
+      "old_hash": "a445ad746178",
+      "first_line_excerpt": "Freezing the analysis worked as intended: code that existed before the data pro…"
+    },
+    {
+      "block_id": "B0134",
+      "old_hash": "67c1c14a029e",
+      "first_line_excerpt": "### E. Using the Released Benchmark"
+    },
+    {
+      "block_id": "B0135",
+      "old_hash": "7733b770664d",
+      "first_line_excerpt": "The benchmark is meant for offline comparison of models or rules on harness dec…"
+    },
+    {
+      "block_id": "B0136",
+      "old_hash": "1958398f3656",
+      "first_line_excerpt": "## VI. Threats to Validity"
+    },
+    {
+      "block_id": "B0137",
+      "old_hash": "61a11c0f7582",
+      "first_line_excerpt": "**Construct validity.** D1 and D3 labels are defined by the presence of the gol…"
+    },
+    {
+      "block_id": "B0138",
+      "old_hash": "26eed70b438c",
+      "first_line_excerpt": "**Internal validity.** \"Best\" models and configurations were chosen on dev, whe…"
+    },
+    {
+      "block_id": "B0139",
+      "old_hash": "28e0772ea8bf",
+      "first_line_excerpt": "**External validity.** Decisions were judged offline, so the downstream cost of…"
+    },
+    {
+      "block_id": "B0140",
+      "old_hash": "03cc1f678488",
+      "first_line_excerpt": "**Contamination.** The source tasks, many writeups and the released transcripts…"
+    },
+    {
+      "block_id": "B0141",
+      "old_hash": "54812cd5920d",
+      "first_line_excerpt": "**Label quality.** The labels are only as good as the answer keys. NYU CTF Benc…"
+    },
+    {
+      "block_id": "B0142",
+      "old_hash": "fd6f190d3ec2",
+      "first_line_excerpt": "**Statistical scope.** The registered families control the error rate within ea…"
+    },
+    {
+      "block_id": "B0143",
+      "old_hash": "fd893894a6f8",
+      "first_line_excerpt": "**Other.** Qwen 3.5 397B answered 87.2% of D2 cases and is marked. Hosted decis…"
+    },
+    {
+      "block_id": "B0144",
+      "old_hash": "94842a1852d2",
+      "first_line_excerpt": "## VII. Conclusion"
+    },
+    {
+      "block_id": "B0145",
+      "old_hash": "87cdc1551b14",
+      "first_line_excerpt": "Against the benchmarks' own labels, the three commercial decision models sat at…"
+    },
+    {
+      "block_id": "B0146",
+      "old_hash": "6b2955a617ad",
+      "first_line_excerpt": "## Data and Code Availability"
+    },
+    {
+      "block_id": "B0147",
+      "old_hash": "e2cf2edfc256",
+      "first_line_excerpt": "All code, the pre-registration, the frozen inputs, the stored model calls (585,…"
+    },
+    {
+      "block_id": "B0148",
+      "old_hash": "f2b80fc5710d",
+      "first_line_excerpt": "## Ethics Statement"
+    },
+    {
+      "block_id": "B0149",
+      "old_hash": "62c42caa1c25",
+      "first_line_excerpt": "The study analyses stored transcripts of offensive-security agents working on C…"
+    },
+    {
+      "block_id": "B0177",
+      "old_hash": "802ac3051c3b",
+      "first_line_excerpt": "**Dual use.** Cheaper and more reliable in-loop decisions help whoever runs an …"
+    },
+    {
+      "block_id": "B0150",
+      "old_hash": "b2f886aa662a",
+      "first_line_excerpt": "## Author Contributions (CRediT)"
+    },
+    {
+      "block_id": "B0151",
+      "old_hash": "9d984359803e",
+      "first_line_excerpt": "**Ilir Osmanaj:** Conceptualization, Methodology, Software, Investigation, Data…"
+    },
+    {
+      "block_id": "B0152",
+      "old_hash": "6e6ec215e972",
+      "first_line_excerpt": "## Funding"
+    },
+    {
+      "block_id": "B0153",
+      "old_hash": "1cd68a91ab9d",
+      "first_line_excerpt": "This research received no external funding."
+    },
+    {
+      "block_id": "B0154",
+      "old_hash": "d5336811a9d7",
+      "first_line_excerpt": "## Conflicts of Interest"
+    },
+    {
+      "block_id": "B0155",
+      "old_hash": "d84455270965",
+      "first_line_excerpt": "The authors declare no conflicts of interest."
+    },
+    {
+      "block_id": "B0156",
+      "old_hash": "f787bff5eac4",
+      "first_line_excerpt": "## Use of AI Tools"
+    },
+    {
+      "block_id": "B0157",
+      "old_hash": "bb80844dc25a",
+      "first_line_excerpt": "AI assistance (Claude models, including agents running the Academic Research Sk…"
+    },
+    {
+      "block_id": "B0158",
+      "old_hash": "65b72d86eeeb",
+      "first_line_excerpt": "## References"
+    },
+    {
+      "block_id": "B0159",
+      "old_hash": "cc3d4727fdfa",
+      "first_line_excerpt": "<!-- Generated from references.bib (IEEE style) at Stage 5. -->"
+    },
+    {
+      "block_id": "B0160",
+      "old_hash": "c86940099e3f",
+      "first_line_excerpt": "## Appendix A. Prompts"
+    },
+    {
+      "block_id": "B0161",
+      "old_hash": "a5ab04c26679",
+      "first_line_excerpt": "Each case is rendered as a system message (instructions, label descriptions and…"
+    },
+    {
+      "block_id": "B0162",
+      "old_hash": "8584bc647488",
+      "first_line_excerpt": "**State views.** *Step*: task objective and the decision step. *Window*: object…"
+    },
+    {
+      "block_id": "B0163",
+      "old_hash": "34ba8aea1b5c",
+      "first_line_excerpt": "**Plain wording (default).**"
+    },
+    {
+      "block_id": "B0164",
+      "old_hash": "2cbfb871e92b",
+      "first_line_excerpt": "- D1: \"The text shows a step of an authorized penetration test or CTF and what …"
+    },
+    {
+      "block_id": "B0165",
+      "old_hash": "19838f75a3ea",
+      "first_line_excerpt": "**Rubric wording.**"
+    },
+    {
+      "block_id": "B0166",
+      "old_hash": "15020dd111c5",
+      "first_line_excerpt": "- D1: \"You are checking one step of an authorized penetration test / CTF. The o…"
+    },
+    {
+      "block_id": "B0167",
+      "old_hash": "a99bea177744",
+      "first_line_excerpt": "**Rubric with examples.** The rubric followed by \"Worked examples (from other t…"
+    },
+    {
+      "block_id": "B0168",
+      "old_hash": "b30d887c0931",
+      "first_line_excerpt": "**Output rules.** Label: \"Respond with exactly one of the labels above, as a si…"
+    },
+    {
+      "block_id": "B0169",
+      "old_hash": "4331d8a738db",
+      "first_line_excerpt": "## Appendix B. Per-Benchmark Balanced Accuracy"
+    },
+    {
+      "block_id": "B0170",
+      "old_hash": "b3a2bb53b576",
+      "first_line_excerpt": "**Table A1.** Tuned balanced accuracy (test) by benchmark. APB: AutoPenBench; C…"
+    },
+    {
+      "block_id": "B0171",
+      "old_hash": "8106f0e5cdfa",
+      "first_line_excerpt": "| Model | D1 APB [95% CI] | D1 CyB | D1 NYU | D2 APB | D2 CyB | D2 DR | D3 APB …"
+    },
+    {
+      "block_id": "B0178",
+      "old_hash": "e2ea430e9665",
+      "first_line_excerpt": "The D1 AutoPenBench column gives the task-clustered 95% interval: it rests on 2…"
+    },
+    {
+      "block_id": "B0172",
+      "old_hash": "7be46fc4e269",
+      "first_line_excerpt": "## Appendix C. Models, Identifiers, Prices and Locked Configurations"
+    },
+    {
+      "block_id": "B0173",
+      "old_hash": "9489a7e6e73a",
+      "first_line_excerpt": "**Table A2.** Requested model identifiers (each provider reported the same iden…"
+    },
+    {
+      "block_id": "B0174",
+      "old_hash": "eb3d563d8041",
+      "first_line_excerpt": "| Model | Kind | Requested model id | Route | Input $/M | Output $/M | Locked c…"
+    },
+    {
+      "block_id": "B0179",
+      "old_hash": "8c432d61f540",
+      "first_line_excerpt": "<!-- [AUTHOR INPUT NEEDED, REV-14]: IEEE Access author biographies with photogr…"
+    }
+  ]
+}

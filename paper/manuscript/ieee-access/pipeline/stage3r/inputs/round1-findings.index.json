@@ -1,0 +1,30 @@
+{
+ "what": "Round-1 Schema 6 review findings (five seat reports) bound by this index for the Stage 3' manifest",
+ "reports": [
+  {
+   "seat": "EIC",
+   "path": "paper/manuscript/ieee-access/pipeline/stage3/reports/01-journal-fit-EIC.md",
+   "sha256": "59b77b6127a16199baf43b777d792b562b7ca93769668b45b810f2b48bebd2ea"
+  },
+  {
+   "seat": "R1",
+   "path": "paper/manuscript/ieee-access/pipeline/stage3/reports/02-methodology-R1.md",
+   "sha256": "7d70aa243dab33ef7e13825293ffccb962e97c000391552af3d231309a403346"
+  },
+  {
+   "seat": "R2",
+   "path": "paper/manuscript/ieee-access/pipeline/stage3/reports/03-domain-R2.md",
+   "sha256": "a2cddff62131741f5e38d80b54f63ca0ed5fb35c313fb3562410680945c63739"
+  },
+  {
+   "seat": "R3",
+   "path": "paper/manuscript/ieee-access/pipeline/stage3/reports/04-perspective-R3.md",
+   "sha256": "55bc5222780ec12f238f0c51c3d2d9ae99a60b9646fcfdfef2bdce5afd40e4c0"
+  },
+  {
+   "seat": "DA",
+   "path": "paper/manuscript/ieee-access/pipeline/stage3/reports/05-devils-advocate-DA.md",
+   "sha256": "14477d097c7ee9030a5b3c05732ce0b7c79f905360098a859b8e940d4ff5df89"
+  }
+ ]
+}

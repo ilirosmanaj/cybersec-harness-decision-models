@@ -1,0 +1,135 @@
+{
+ "seat": "EIC",
+ "items": [
+  {
+   "item_id": "REV-1",
+   "obligation_class": "must_fix",
+   "operationalization": {
+    "fully_addressed": "Both §VII (Conclusion) and §V-B contain an RQ4 statement whose first clause reports the registered H5 verdict as it stands: OpenAI Decisions met the registered equivalence margin against its base model and Decision-1 did not under its locked configuration (the failure stated as the registered result, not as a caveat subordinate to another analysis). The same §VII and §V-B passages state that on the own cohort H5 fails for both pairs. Wherever the matched-default (all-default-configuration) re-analysis is cited, it carries an explicit exploratory / post hoc label (e.g. 'exploratory', 'post hoc', 'hypothesis-generating'). Wherever the H5 failure is attributed to the tie rule or to Decision-1's tuned configuration (§IV-D, §V-D, and any repeat in §VII/§V-B), that attribution is likewise labelled exploratory. Absence check: no sentence in §VII or §V-B asserts as a finding that the wrappers/decision models 'lose little accuracy' against their base models or an equivalent wording (e.g. 'barely lose', 'match their base models'); such wording is admissible only if explicitly framed as a hypothesis or as a question for future registered work.",
+    "partially_addressed": "At least one but not all of the four criterion elements is met in both §VII and §V-B. Typical patterns: the registered H5 verdict is now stated but the matched-default result still follows as the effective answer in the same sentence without an exploratory label; or the exploratory labels are added but the own-cohort failure of both pairs is still missing from §VII or §V-B; or §VII is fixed but §V-B (or vice versa) still leads with the matched-default result; or the tie-rule attribution in §IV-D/§V-D is still stated as an established cause; or 'lose little accuracy' is softened (e.g. 'appear to lose little') but still reads as a finding rather than a hypothesis.",
+    "made_worse_discriminator": "Any of: the registered H5 failure for Decision-1 is removed from §VII or §V-B, or moved out of the RQ4 statement so that only the matched-default result is reported; the matched-default or tie-rule analysis loses an existing exploratory label or is described as confirmatory/registered; the own-cohort result is reported as supporting equivalence; the 'lose little accuracy' claim (or a stronger equivalent) is extended to new places such as the Abstract or §I as a finding; or the RQ4 answer becomes inconsistent with Table VII's H5 row."
+   },
+   "expected_change_surface": "§VII Conclusion RQ4 sentence; §V-B wrapper paragraph; §IV-D tie-rule paragraph (¶2, 'The Decision-1 result traces to one tuned configuration'); §V-D; possibly Table VII H5 row note."
+  },
+  {
+   "item_id": "REV-2",
+   "obligation_class": "should_fix",
+   "operationalization": {
+    "fully_addressed": "The Abstract, at most 250 words, explicitly names (a) the offline setting (models judged stored, previously recorded transcripts rather than acting in live runs), (b) the reasoning-effort condition (LLMs run at low or disabled reasoning effort), (c) the snapshot date (December 2026 product/price snapshot), and (d) that replication on the own cohort of newer agents' runs was weaker (e.g. only H6 held). The folded DA points are answered either in the manuscript or in the response letter: (i) the Abstract's '2 to 12 points' range is qualified or bounded as in the body (tie-rule inflated upper end, or the 5.5 matched-prompt figure given); (ii) §IV-F distinguishes transcript-level contamination, which new transcripts do test, from memorisation of task answers, which they do not, rather than stating the cohort does not test contamination at all."
+   },
+   "expected_change_surface": "Abstract (scope sentence and the '2 to 12 points' clause); §IV-F own-cohort paragraph ¶1; or response letter for the folded DA points."
+  },
+  {
+   "item_id": "REV-3",
+   "obligation_class": "should_fix",
+   "operationalization": {
+    "fully_addressed": "The Abstract contains no abbreviation that is not written out in the Abstract itself (in particular 'APIs' and 'LLMs' are either expanded at first use within the Abstract or replaced by plain wording such as 'application programming interfaces' and 'language models'), and the Abstract word count is at most 250."
+   },
+   "expected_change_surface": "Abstract."
+  },
+  {
+   "item_id": "REV-4",
+   "obligation_class": "should_fix",
+   "operationalization": {
+    "fully_addressed": "The Discussion (§V, e.g. §V-E or a new paragraph) contains an explicit statement separating what is expected to transfer beyond the dated product snapshot from what is snapshot-specific (named products, prices, latencies are identified as snapshot-specific). §V-A presents the named product pairs/recommendations as current examples bounded by that snapshot horizon (e.g. 'as of the December 2026 snapshot'), rather than as standing product guidance."
+   },
+   "expected_change_surface": "§V-E or a new §V paragraph on transfer; §V-A guidance; §VI External validity sentence on the dated snapshot."
+  },
+  {
+   "item_id": "REV-6",
+   "obligation_class": "should_fix",
+   "operationalization": {
+    "fully_addressed": "§III-H (Deviations and Post-Freeze Changes) is a single paragraph that contains a pointer to the deviations log in the released artifact, and no longer itemises operational log detail (credit outages, HTTP 402 retries, budget-cap changes, script fixes) beyond what that paragraph needs. §III-B (Corrections and exclusions) is shorter than before while every correction or exclusion that changes a headline number (counts, exclusions, relabelling that affect reported accuracies or n) remains stated in the manuscript."
+   },
+   "expected_change_surface": "§III-H; §III-B Corrections and exclusions; artifact deviations log reference."
+  },
+  {
+   "item_id": "REV-7",
+   "obligation_class": "should_fix",
+   "operationalization": {
+    "fully_addressed": "For each of H1–H7, a reader can find the RQ subsection of §IV that reports it, either from Table VII (e.g. an 'RQ / section' column) or from tags at the openings of the §IV RQ subsections naming the hypotheses each decides; and results in §IV that are not registered tests are labelled exploratory (in the subsection openings, Table VII, or the result sentences)."
+   },
+   "expected_change_surface": "Table VII (added column or relocation to the start of §IV); opening sentences of the §IV RQ subsections."
+  },
+  {
+   "item_id": "REV-8",
+   "obligation_class": "should_fix",
+   "operationalization": {
+    "fully_addressed": "Table V, Table VII and the text (including the Fig. 1 discussion in §IV-A) report the registered gap in the same direction, so that the D1 gap appears with the same sign and correspondingly oriented interval in both tables (e.g. both 2.0 [−0.4, 5.1] as LLM minus decision model), and the column header or caption states the direction."
+   },
+   "expected_change_surface": "Table V gap column and caption; Table VII; §IV-A Fig. 1 discussion."
+  },
+  {
+   "item_id": "REV-9",
+   "obligation_class": "should_fix",
+   "operationalization": {
+    "fully_addressed": "§III defines every rule baseline that is named in Tables V and VI, Fig. 1 and §IV-B (R2 flag-shape/flag-file rule, R3 known-format rule, the submission rule, and any other rule named there), before or independent of their first use in results, and the numbering is explained (e.g. why it starts at R2, what R1 was, or the rules are renumbered consistently across §III, tables, figure and text)."
+   },
+   "expected_change_surface": "New 'Rule baselines' paragraph in §III near §III-B Answerability; Table V footnote; Fig. 1 caption if labels change."
+  },
+  {
+   "item_id": "REV-10",
+   "obligation_class": "should_fix",
+   "operationalization": {
+    "fully_addressed": "Every model named in §IV-C can be located in Fig. 2, via point labels or abbreviations with a key in the figure or caption."
+   },
+   "expected_change_surface": "Fig. 2 point labels and caption."
+  },
+  {
+   "item_id": "REV-11",
+   "obligation_class": "should_fix",
+   "operationalization": {
+    "fully_addressed": "Each cascade pairing cited in §IV-E can be matched in Fig. 4 to its LLM-alone point, e.g. by connecting lines, highlighted/labelled pairings, or an encoding that plots the difference from the LLM alone so the LLM-alone reference is implicit and stated in the caption."
+   },
+   "expected_change_surface": "Fig. 4 encoding and caption; possibly artifact for the full grid."
+  },
+  {
+   "item_id": "REV-12",
+   "obligation_class": "should_fix",
+   "operationalization": {
+    "fully_addressed": "Both affiliation lines in the front matter are complete (department/faculty, institution, postal address with postal code, country), and the manuscript source contains no remaining '[VERIFY ...]' author comment anywhere."
+   },
+   "expected_change_surface": "Front matter affiliation lines; whole source for residual [VERIFY ...] comments."
+  },
+  {
+   "item_id": "REV-13",
+   "obligation_class": "should_fix",
+   "operationalization": {
+    "fully_addressed": "The Data and Code Availability statement cites an archival DOI (e.g. Zenodo) and an exact release tag with no placeholder text remaining, the repository is stated (and verifiably is) public, and the statement says that git-lfs is required to obtain the stored records."
+   },
+   "expected_change_surface": "Data and Code Availability statement."
+  },
+  {
+   "item_id": "REV-14",
+   "obligation_class": "should_fix",
+   "operationalization": {
+    "fully_addressed": "The References section is a rendered IEEE-style numbered reference list (no unrendered placeholder or bibliography command stub), and four author biographies with photographs appear in the IEEE Access template position at the end of the back matter."
+   },
+   "expected_change_surface": "References; back matter after References/Appendices (author biographies)."
+  },
+  {
+   "item_id": "REV-15",
+   "obligation_class": "should_fix",
+   "operationalization": {
+    "fully_addressed": "§II-G reports that a manual IEEE Xplore search and a manual DBLP search were run (with the terms or equivalent description) and states their outcome; relevant IEEE-venue work found is cited in §II, or the manuscript states that no relevant additional work was found. The sentence saying these sources were not searched no longer stands as the final status."
+   },
+   "expected_change_surface": "§II-G search description; related-work citations in §II; Table I if it lists sources."
+  },
+  {
+   "item_id": "REV-16",
+   "obligation_class": "should_fix",
+   "operationalization": {
+    "fully_addressed": "The title or the Index Terms qualify the term 'decision model' (e.g. 'commercial decision-model APIs'), and §I or §II-D contains a sentence that separates the vendor-product sense from decision-theoretic usage (e.g. decision-theoretic or business-rules models, decision-theoretic attack planning in automated penetration testing), supported by at least one citation."
+   },
+   "expected_change_surface": "Title; Index Terms; §I ¶3 definition sentence or §II-D."
+  }
+ ],
+ "new_standards": [
+  {
+   "item_id": "REV-1",
+   "standard_text": "When checking the 'lose little accuracy' absence condition, verify the Abstract and §I contribution list as well as §VII and §V-B, since the same claim stated as a finding in the Abstract would defeat the item's purpose for a broad readership even if §VII/§V-B are corrected.",
+   "why_not_in_round1": "The Round-1 criterion scopes the absence check to §VII and §V-B only; Card #1 focus 2 (Abstract and Conclusion report mixed/negative results with the same weight) implies the Abstract should be consistent.",
+   "classification": "advisory"
+  }
+ ]
+}

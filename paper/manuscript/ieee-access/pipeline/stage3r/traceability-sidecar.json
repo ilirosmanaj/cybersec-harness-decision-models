@@ -1,0 +1,1759 @@
+{
+ "contract_version": "1.1",
+ "round_id": "stage3r-round1",
+ "revision": 1,
+ "verdict_record_hash": "a17de345a490f725b397c92db1045d3813d13dc860f1984fd1fe299ec036b4f5",
+ "rows": [
+  {
+   "item_id": "REV-1",
+   "concern_id": "R1",
+   "obligation_class": "MUST_FIX",
+   "original_comment": "Conclusion (§VII) and §V-B state an exploratory matched-default re-analysis as the RQ4 answer although the registered H5 equivalence test failed; the own-cohort failure of H5 for both pairs is left out of the Conclusion; and the attribution of the H5 failure to the tie rule (§IV-D, §V-D) rests on the same post hoc analysis.",
+   "authors_claim": "Done: 'the registered H5 verdict is now the RQ4 answer everywhere'; matched-default and single-cell swap (−0.8, 90% [−1.9, +0.7]) 'reported as post hoc'; 'wrappers lose little accuracy' stated as a hypothesis.",
+   "revision_location": "§IV-D (B0098), §V-B (B0129), §V-D (B0133), §VII (B0145)",
+   "verified": "PARTIAL",
+   "status": "PARTIALLY_ADDRESSED",
+   "quality_assessment": "2A PARTIALLY_ADDRESSED (should_fix residual) stands. Re-verified: B0098/B0133/B0145 match the letter, but §V-B (B0129) opens with the hypothesis and cites 'as Section IV-D suggests' without a post hoc label, and §VI Internal validity (B0138, not listed by the letter) still states 'The rank-order tie rule produced the Decision-1 D2 configuration behind the H5 failure and most of the 12-point H2 gap'. The letter's 'everywhere' is an overclaim; no adjustment.",
+   "final_verdict": "PARTIALLY_ADDRESSED",
+   "phase2a_verdict": "PARTIALLY_ADDRESSED",
+   "verified_by": "EIC",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0098"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0129"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0133"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0145"
+    }
+   ],
+   "claim_strength_authorizations": [],
+   "cross_model_status": "not_configured"
+  },
+  {
+   "item_id": "REV-2",
+   "concern_id": "S1",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "The Abstract omits the scope conditions that qualify every headline number (offline judgement of stored 2024–2025 transcripts, LLMs at low or disabled reasoning effort, a dated December 2026 snapshot) and the weaker replication on newer agents' runs (only H6 held). Folded DA-only Minor rows (not sub-claims, not counted): DA Minor issue 2 (the Abstract's '2 to 12 points' drops the tie-rule qualifier stated in the body) and DA Minor issue 5 (§IV-F mis-scopes what the own cohort says about contamination).",
+   "authors_claim": "Done: Abstract states offline, 2024–2025 transcripts, low reasoning effort, December 2026 snapshot, weak replication on newer agents.",
+   "revision_location": "Abstract (B0005); §IV-F Own cohort (B0108)",
+   "verified": "YES",
+   "status": "FULLY_ADDRESSED",
+   "quality_assessment": "2A FULLY_ADDRESSED; letter claim matches B0005 ('Results are offline, on 2024–2025 transcripts, at low reasoning effort and in a December 2026 snapshot, and replicated weakly on newer agents') and B0108. Consistent.",
+   "final_verdict": "FULLY_ADDRESSED",
+   "phase2a_verdict": "FULLY_ADDRESSED",
+   "verified_by": "EIC",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0005"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0108"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-3",
+   "concern_id": "S2",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "The Abstract uses undefined abbreviations ('APIs', repeated 'LLMs') against the template's self-contained, abbreviation-free abstract convention.",
+   "authors_claim": "Done: no 'API' or 'LLM' in the Abstract; 'interfaces that return a probability per fixed answer', 'language models'; 249 words.",
+   "revision_location": "Abstract (B0005)",
+   "verified": "YES",
+   "status": "FULLY_ADDRESSED",
+   "quality_assessment": "2A FULLY_ADDRESSED; claim matches B0005. Consistent.",
+   "final_verdict": "FULLY_ADDRESSED",
+   "phase2a_verdict": "FULLY_ADDRESSED",
+   "verified_by": "EIC",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0005"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-4",
+   "concern_id": "S3",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "What is expected to transfer beyond the dated product snapshot and what is snapshot-specific is not argued; the threat sits in one External-validity sentence while §V-A gives product-level guidance whose shelf life the paper itself doubts.",
+   "authors_claim": "Done: External validity paragraph on what transfers (taxonomy, benchmark/scorer, D1/D3 pattern matching, D4 weakness) vs snapshot-specific (rankings, prices, latencies); recipe in §V-E.",
+   "revision_location": "§VI External validity (B0139); §V-E (B0135)",
+   "verified": "YES",
+   "status": "FULLY_ADDRESSED",
+   "quality_assessment": "2A FULLY_ADDRESSED; B0139 'We expect the parts that name no product to transfer…' and B0135 recipe verified. Letter lists 'methodological lessons' among transferable parts; B0139 does not name them, a harmless letter-side embellishment.",
+   "final_verdict": "FULLY_ADDRESSED",
+   "phase2a_verdict": "FULLY_ADDRESSED",
+   "verified_by": "EIC",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "insert_after"
+     ],
+     "block_id": "B0135"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0139"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-5",
+   "concern_id": "N1",
+   "obligation_class": "CONSIDER",
+   "original_comment": "The contribution list leads with the vendor comparison; the parts expected to outlast the snapshot (benchmark, decision taxonomy) are not presented as primary.",
+   "authors_claim": "Done: benchmark and taxonomy first, vendor comparison fourth; answers EIC Q1 (benchmark, taxonomy, pre-registered measurement are the lasting contributions).",
+   "revision_location": "§I contributions (B0014)",
+   "verified": "YES",
+   "status": "FULLY_ADDRESSED",
+   "quality_assessment": "2A FULLY_ADDRESSED; B0014 order verified (item 4 'A dated snapshot…'). Letter also answers EIC Q1. Consistent.",
+   "final_verdict": "FULLY_ADDRESSED",
+   "phase2a_verdict": "FULLY_ADDRESSED",
+   "verified_by": "EIC",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0014"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-6",
+   "concern_id": "S4",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "§III-B corrections and §III-H deviations carry operational log detail (credit outages, HTTP 402 retries, budget-cap changes, script fixes) that belongs in the supplementary deviations file; the manuscript (about 13.8k words) is denser than a broad engineering readership needs.",
+   "authors_claim": "Done: §III-H is one paragraph pointing to the deviations log; §III-B corrections 'condensed'.",
+   "revision_location": "§III-B (B0049), §III-H (B0069; B0070 deleted)",
+   "verified": "PARTIAL",
+   "status": "PARTIALLY_ADDRESSED",
+   "quality_assessment": "2A PARTIALLY_ADDRESSED (should_fix) stands. Re-verified against base B0049: the condensation dropped the AutoPenBench stage-report rule ('the 21 runs whose flag first appears in a report leave D1 and D3'), which changes D1/D3 n, and B0069 still carries the budget-cap note. The letter's 'Done' does not mention the dropped exclusion; overclaim.",
+   "final_verdict": "PARTIALLY_ADDRESSED",
+   "phase2a_verdict": "PARTIALLY_ADDRESSED",
+   "verified_by": "EIC",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0049"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0069"
+    },
+    {
+     "allowed_operations": [
+      "replace_block",
+      "insert_after",
+      "delete_block"
+     ],
+     "block_id": "B0070"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-7",
+   "concern_id": "S5",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "Section IV is organised by post hoc RQs while the registered verdicts sit apart in §IV-G; readers must map H1–H7 onto RQ subsections by hand and cannot see which results are confirmatory.",
+   "authors_claim": "Done: Table VII has an 'RQ (section)' column; text says RQ framing carries no verdict and other results are descriptive or exploratory.",
+   "revision_location": "§IV-G (B0118, B0120)",
+   "verified": "YES",
+   "status": "FULLY_ADDRESSED",
+   "quality_assessment": "2A FULLY_ADDRESSED; B0118 and B0120 verified. Consistent.",
+   "final_verdict": "FULLY_ADDRESSED",
+   "phase2a_verdict": "FULLY_ADDRESSED",
+   "verified_by": "EIC",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0118"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0120"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-8",
+   "concern_id": "S6",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "The sign convention of the registered gap flips between Table V (decision model minus LLM) and Table VII and the text (LLM minus decision model).",
+   "authors_claim": "Done: 'Table V, Table VII and the text now all report LLM minus decision model'.",
+   "revision_location": "Table V (B0074–B0076)",
+   "verified": "PARTIAL",
+   "status": "PARTIALLY_ADDRESSED",
+   "quality_assessment": "2A PARTIALLY_ADDRESSED (consider) stands. Re-verified: §IV-F Own cohort (B0108) still reports 'OpenAI Decisions minus GPT-6 Sol: −7.2 [−14.2, −2.3]' and 'on D1 the gap is −4.6', the opposite sign. The letter's 'the text now all report' is an overclaim.",
+   "final_verdict": "PARTIALLY_ADDRESSED",
+   "phase2a_verdict": "PARTIALLY_ADDRESSED",
+   "verified_by": "EIC",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0074"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0075"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0076"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-9",
+   "concern_id": "S7",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "The rule baselines (R2, R3, the submission rule) are used in Table V and Fig. 1 before they are defined, the Methods never present them, and the numbering starts at R2 without explanation.",
+   "authors_claim": "Done: rule-baselines paragraph in §III-B defines R1–R4 and the D2 submission rule, notes optimism, explains why R2 is reported; process note that the B0051 op cites REV-32 only.",
+   "revision_location": "§III-B (B0051)",
+   "verified": "YES",
+   "status": "FULLY_ADDRESSED",
+   "quality_assessment": "2A FULLY_ADDRESSED; B0051 verified. Consistent (the op-citation remark is process metadata, not a manuscript claim).",
+   "final_verdict": "FULLY_ADDRESSED",
+   "phase2a_verdict": "FULLY_ADDRESSED",
+   "verified_by": "EIC",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "insert_after"
+     ],
+     "block_id": "B0051"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-10",
+   "concern_id": "S8",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "Fig. 2 labels only GPT-6 Sol and the three decision models; the other 12 LLM points cannot be identified.",
+   "authors_claim": "Done: every Fig. 2 point labelled with a key in the caption.",
+   "revision_location": "Fig. 2 and caption (B0092); make_figures.py",
+   "verified": "YES",
+   "status": "FULLY_ADDRESSED",
+   "quality_assessment": "2A FULLY_ADDRESSED; consistent with the 2A check of the figure and caption.",
+   "final_verdict": "FULLY_ADDRESSED",
+   "phase2a_verdict": "FULLY_ADDRESSED",
+   "verified_by": "EIC",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0091"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0092"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-11",
+   "concern_id": "S9",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "Fig. 4 cannot be read point by point: 39 cascades per panel are distinguished only by the decision-model marker, with no link to the paired LLM, and the D1 panel is overplotted.",
+   "authors_claim": "Done: Fig. 4 redesigned as difference from LLM alone vs share escalated, parity and 1-point lines, discussed pairings circled.",
+   "revision_location": "Fig. 4 caption (B0102)",
+   "verified": "YES",
+   "status": "FULLY_ADDRESSED",
+   "quality_assessment": "2A FULLY_ADDRESSED; B0102 caption verified ('Solid line: parity; dashed line: 1 point below the LLM alone. Circled: …'). Consistent.",
+   "final_verdict": "FULLY_ADDRESSED",
+   "phase2a_verdict": "FULLY_ADDRESSED",
+   "verified_by": "EIC",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0101"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0102"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-12",
+   "concern_id": "S10",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "Both affiliations carry unresolved [VERIFY AFFILIATION] comments and lack department, postal address and code.",
+   "authors_claim": "Author input needed: department, postal address and code known only to the authors; [VERIFY AFFILIATION] comments remain.",
+   "revision_location": "— (B0003 unchanged)",
+   "verified": "NO",
+   "status": "NOT_ADDRESSED",
+   "quality_assessment": "2A NOT_ADDRESSED stands; letter concedes no change, B0003 still carries both '[VERIFY AFFILIATION]' comments. A deferral to the authors, not a manuscript change.",
+   "final_verdict": "NOT_ADDRESSED",
+   "phase2a_verdict": "NOT_ADDRESSED",
+   "verified_by": "EIC",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0003"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-13",
+   "concern_id": "S11",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "The Data and Code Availability statement lacks an archival identifier and release tag (placeholder present), and the repository is not yet confirmed public; the reproducibility claims depend on a stable artifact.",
+   "authors_claim": "Partly done; author input needed: git-lfs statement added; DOI, release tag and public repository left to the authors.",
+   "revision_location": "Data and Code Availability (B0147)",
+   "verified": "PARTIAL",
+   "status": "PARTIALLY_ADDRESSED",
+   "quality_assessment": "2A PARTIALLY_ADDRESSED stands; B0147 has the git-lfs clause and still '<!-- [VERIFY: repository public at submission; add archival DOI, e.g., Zenodo, and the release tag] -->'. Letter accurate; the remainder is a promise, which changes nothing.",
+   "final_verdict": "PARTIALLY_ADDRESSED",
+   "phase2a_verdict": "PARTIALLY_ADDRESSED",
+   "verified_by": "EIC",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0147"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-14",
+   "concern_id": "S12",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "The back matter is incomplete for IEEE Access: the reference list is an unrendered placeholder and there are no author biographies with photographs.",
+   "authors_claim": "Partly done; author input needed: biography placeholder inserted; references 'rendered from references.bib (117 entries) by IEEEtran at formatting (Stage 5)'.",
+   "revision_location": "Placeholder after Table A2 (B0179)",
+   "verified": "NO",
+   "status": "NOT_ADDRESSED",
+   "quality_assessment": "2A NOT_ADDRESSED stands; B0159 is still '<!-- Generated from references.bib (IEEE style) at Stage 5. -->' and B0179 is an author-input comment. A placeholder and a promise of later rendering are not substantive; the letter's 'Partly done' slightly overstates.",
+   "final_verdict": "NOT_ADDRESSED",
+   "phase2a_verdict": "NOT_ADDRESSED",
+   "verified_by": "EIC",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0159"
+    },
+    {
+     "allowed_operations": [
+      "insert_after"
+     ],
+     "block_id": "B0174"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-15",
+   "concern_id": "S13",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "Coverage of IEEE-venue literature is thin (about half the bibliography is arXiv, three IEEE venues) and IEEE Xplore and DBLP were not searched.",
+   "authors_claim": "Partly done: automated IEEE Xplore/DBLP searches refused again; eight Crossref IEEE-prefix queries reported; ten references added; manual IEEE Xplore search left to the authors.",
+   "revision_location": "§II-A (B0019, B0020), §II-D (B0026), §II-G (B0034)",
+   "verified": "PARTIAL",
+   "status": "PARTIALLY_ADDRESSED",
+   "quality_assessment": "2A PARTIALLY_ADDRESSED stands; B0034 still reads 'DBLP, Semantic Scholar and IEEE Xplore refused automated access, also in revision'. No manual search reported. Letter accurate about the gap.",
+   "final_verdict": "PARTIALLY_ADDRESSED",
+   "phase2a_verdict": "PARTIALLY_ADDRESSED",
+   "verified_by": "EIC",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0034"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-16",
+   "concern_id": "S14",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "The term 'decision model' collides with established usage (decision-theoretic or business-rules models in engineering; decision-theoretic attack planning in automated pentesting) and the manuscript does not separate its vendor-product sense from that line.",
+   "authors_claim": "Done except the title: index term 'commercial decision-model APIs'; §I product-category sentence; §II-D POMDP/attack-planning line; title change proposed but not applied.",
+   "revision_location": "Index Terms (B0006), §I (B0010), §II-D (B0026)",
+   "verified": "YES",
+   "status": "FULLY_ADDRESSED",
+   "quality_assessment": "2A FULLY_ADDRESSED; B0010 'The term names a commercial product category, not decision-theoretic attack planning' and B0026 verified. The title is outside the operationalization as judged by 2A. Consistent.",
+   "final_verdict": "FULLY_ADDRESSED",
+   "phase2a_verdict": "FULLY_ADDRESSED",
+   "verified_by": "EIC",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0001"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0006"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0010"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-17",
+   "concern_id": "R2",
+   "obligation_class": "MUST_FIX",
+   "original_comment": "With 2,000 resamples the bootstrap p-value cannot fall below 0.001 except as exactly 0, so only p = 0 can pass the early Holm steps (156 comparisons, threshold about 0.00032; the 57-comparison tuning family likewise); a p of exactly 0 is not a valid resampling p-value. Folded R1 Minor issues: §III-E does not state how the p-value is computed, and any regenerated table should keep 'p < 0.001' rather than 'p = 0.000'.",
+   "authors_claim": "Done: §III-E defines p and its 0.001 floor; exploratory 100,000-resample re-run with p = 2(b+1)/(B+1); letter preamble reports tuning and same-base families 'unchanged: 7 (6 favour tuning) and 1'.",
+   "revision_location": "§III-E (B0060), §IV-A (B0082), §V-D (B0133)",
+   "verified": "PARTIAL",
+   "status": "PARTIALLY_ADDRESSED",
+   "quality_assessment": "2A PARTIALLY_ADDRESSED (should_fix) stands. Re-verified: B0060 says 'We therefore re-ran the families', but the paper reports a count and direction only for the 156-comparison family (B0082); the tuning-family result (7, 6 favouring tuning) appears only in the letter. The operationalization requires it in the paper ('reported only in supplementary material … does not satisfy'), so the letter-side figure cannot upgrade. Overclaim.",
+   "final_verdict": "PARTIALLY_ADDRESSED",
+   "phase2a_verdict": "PARTIALLY_ADDRESSED",
+   "verified_by": "R1",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0060"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0082"
+    }
+   ],
+   "claim_strength_authorizations": [],
+   "cross_model_status": "not_configured"
+  },
+  {
+   "item_id": "REV-18",
+   "concern_id": "R3",
+   "obligation_class": "MUST_FIX",
+   "original_comment": "The headline that 20 differences are Holm-significant and that every one favours an LLM (Abstract, §I, §IV-A, §VII) depends on the resampling resolution: the next nine comparisons have p = 0.001 and two of them favour a decision model.",
+   "authors_claim": "Done: 'The Abstract, §I, §IV-A and §VII now give the registered count (20 of 156) together with the exploratory count (19)'; §IV-A pair breakdown and set changes.",
+   "revision_location": "B0005, B0012, B0082, B0145",
+   "verified": "PARTIAL",
+   "status": "PARTIALLY_ADDRESSED",
+   "quality_assessment": "2A PARTIALLY_ADDRESSED (should_fix) stands. Re-verified: B0012, B0082 and B0145 carry 19; the Abstract (B0005) reads only 'all 20 of 156 Holm-significant comparisons favoured a language model' with no high-resample count or pointer. The letter's claim for the Abstract is false (overclaim).",
+   "final_verdict": "PARTIALLY_ADDRESSED",
+   "phase2a_verdict": "PARTIALLY_ADDRESSED",
+   "verified_by": "R1",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0005"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0012"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0082"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0145"
+    }
+   ],
+   "claim_strength_authorizations": [],
+   "cross_model_status": "not_configured"
+  },
+  {
+   "item_id": "REV-19",
+   "concern_id": "R4",
+   "obligation_class": "MUST_FIX",
+   "original_comment": "The cascade success criterion ('within one point of the LLM alone') does not separate decisions where cascades help from those where they do not: in 14 of the 21 qualifying D1 pairings the decision model alone was already within one point, and the criterion is met as often on D3 and D4 where the paper says cascades do not help (SC-21). Parity statements such as 'matched the LLM alone' rest on point estimates with intervals of about ±4 points and no margin or paired test (SC-22).",
+   "authors_claim": "Done: paired task-clustered criterion fixed before computing; gaps 12/19/15/5, closed 0/3/2/0; Abstract, contributions and §V-A revised; residual list item 5 concedes the §IV-E 'within one point' sentence remains.",
+   "revision_location": "§IV-E (B0103), Fig. 4 (B0102), B0005, B0014, §V-A (B0124)",
+   "verified": "PARTIAL",
+   "status": "PARTIALLY_ADDRESSED",
+   "quality_assessment": "2A PARTIALLY_ADDRESSED (should_fix) stands. B0103 counts verified; B0104 still reads 'On D2, 27 of 39 cascades come within one point of the LLM alone' and B0128 'comes within about three points of the best LLM'. The letter discloses B0104 only in its closing residual list while marking the item 'Done' (overclaim of status).",
+   "final_verdict": "PARTIALLY_ADDRESSED",
+   "phase2a_verdict": "PARTIALLY_ADDRESSED",
+   "verified_by": "R1",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0005"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0014"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0103"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0124"
+    }
+   ],
+   "claim_strength_authorizations": [],
+   "cross_model_status": "not_configured"
+  },
+  {
+   "item_id": "REV-20",
+   "concern_id": "S15",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "Rule-versus-model claims ('above every decision model', 'level with or above') rest on 0.6–1.6-point differences with no paired uncertainty, although model intervals span about ±4 points.",
+   "authors_claim": "Done: R2 minus each decision model +0.5 to +1.6 on D1, −0.2 to +1.6 on D3, every interval spans zero; 'comparable within the interval'.",
+   "revision_location": "§IV-B (B0086), Abstract (B0005), §V-A (B0124)",
+   "verified": "YES",
+   "status": "FULLY_ADDRESSED",
+   "quality_assessment": "2A FULLY_ADDRESSED; B0086 verified. Consistent.",
+   "final_verdict": "FULLY_ADDRESSED",
+   "phase2a_verdict": "FULLY_ADDRESSED",
+   "verified_by": "R1",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0005"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0086"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0124"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-21",
+   "concern_id": "S16",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "Paired differences on shared answered cases drop LLM non-answers, which are unlikely to be missing at random in offensive-security content; one Holm-significant comparison (Decision-1 versus Qwen 3.5 397B on D2) depends on it, and the non-answers-as-wrong sensitivity is reported for point estimates only.",
+   "authors_claim": "Done: non-answers-as-wrong re-run: 13 significant, 3 favour a decision model, ten drop out; H1/H2 rules stay unmet.",
+   "revision_location": "§IV-F (B0113); §III-E (B0060)",
+   "verified": "PARTIAL",
+   "status": "PARTIALLY_ADDRESSED",
+   "quality_assessment": "2A PARTIALLY_ADDRESSED (consider) stands. B0113 matches the letter, but neither names the three comparisons that turn in favour of a decision model nor gives the H1/H2 gaps under the sensitivity, as the operationalization requires. Mild status overclaim.",
+   "final_verdict": "PARTIALLY_ADDRESSED",
+   "phase2a_verdict": "PARTIALLY_ADDRESSED",
+   "verified_by": "R1",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0060"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0113"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-22",
+   "concern_id": "N2",
+   "obligation_class": "CONSIDER",
+   "original_comment": "In the D4 bootstrap a stratum lacking one outcome in a resample is dropped, so the estimand changes across resamples, and small strata carry one-eighth of the weight; the H3 interval and per-benchmark D4 contrasts may be less stable than shown.",
+   "authors_claim": "Done: at most 46 of 2,000 resamples dropped a stratum (AutoPenBench step 20); case-weighted D4 mean keeps every upper bound below 70 (highest 64.7).",
+   "revision_location": "§III-E (B0059), §IV-B (B0088)",
+   "verified": "YES",
+   "status": "FULLY_ADDRESSED",
+   "quality_assessment": "2A FULLY_ADDRESSED; B0059 and B0088 verified. Consistent; also answers the Round-1 question on dropped strata.",
+   "final_verdict": "FULLY_ADDRESSED",
+   "phase2a_verdict": "FULLY_ADDRESSED",
+   "verified_by": "EIC",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0059"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0088"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-23",
+   "concern_id": "S17",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "Dev-selected 'best' models rest on thin dev evidence (D1 best LLM chosen by 0.12 points; few dev positives), and on D2 OpenAI Decisions was not chosen on dev but won a tie with Jev by code order, which the quoted sentence overstates. Folded DA-only Minor row (not a sub-claim, not counted): DA Minor issue 7 (no stated rationale for the 13-LLM roster whose median anchors the headline comparison and the H4 cost bar).",
+   "authors_claim": "Done: D2 dev tie disclosed (both 82.5, code order); near-best range for D1 (−0.2 [−2.7, +1.8] to +3.6 [+1.4, +6.0]); §V-D notes no tie rule was registered.",
+   "revision_location": "§IV-A (B0082), §III-C (B0053), §V-D (B0133)",
+   "verified": "PARTIAL",
+   "status": "PARTIALLY_ADDRESSED",
+   "quality_assessment": "2A PARTIALLY_ADDRESSED (should_fix) stands. Re-verified: B0082 gives the near-best analysis for D1 only; the D3 half of H1 is not covered. Letter's 'Done' overstates.",
+   "final_verdict": "PARTIALLY_ADDRESSED",
+   "phase2a_verdict": "PARTIALLY_ADDRESSED",
+   "verified_by": "R1",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0053"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0082"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-24",
+   "concern_id": "S18",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "The Conclusion attributes part of the D4 ceiling to how failure is labelled (budget, timeout or crash endings) although the Results say this share was not quantified, and the released logs would allow estimating it.",
+   "authors_claim": "Done: 71.7% limit endings, 1.6% crashes; best without them 63.2 [57.9, 68.8]; 'The Conclusion now cites these figures.'",
+   "revision_location": "§IV-B (B0088), §VII (B0145)",
+   "verified": "PARTIAL",
+   "status": "PARTIALLY_ADDRESSED",
+   "quality_assessment": "2A PARTIALLY_ADDRESSED (should_fix) stands. B0088 gives pooled shares only (no per-benchmark shares, route (a) unmet), and §VII (B0145) cites no figure but states 'in part because most failing runs end at a step or cost limit', a causal claim the exploratory result does not support (route (b) unmet). The 'cites these figures' claim is an overclaim.",
+   "final_verdict": "PARTIALLY_ADDRESSED",
+   "phase2a_verdict": "PARTIALLY_ADDRESSED",
+   "verified_by": "R1",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0088"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0145"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-25",
+   "concern_id": "R5",
+   "obligation_class": "MUST_FIX",
+   "original_comment": "The guidance asserts, without evidence and from the operator's side only, that a missed capture or missed stop is the cheaper kind of error; for a harness that confirms findings for a pentest report the error ordering can flip.",
+   "authors_claim": "Done: error-cost statements conditional on harness, two cases named; headline measures weigh both errors equally.",
+   "revision_location": "§IV-A (B0083), §V-A (B0125)",
+   "verified": "YES",
+   "status": "FULLY_ADDRESSED",
+   "quality_assessment": "2A FULLY_ADDRESSED; B0083 'Which error is cheaper depends on the harness' and B0125 verified. Consistent.",
+   "final_verdict": "FULLY_ADDRESSED",
+   "phase2a_verdict": "FULLY_ADDRESSED",
+   "verified_by": "R1",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0083"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0125"
+    }
+   ],
+   "claim_strength_authorizations": [],
+   "cross_model_status": "not_configured"
+  },
+  {
+   "item_id": "REV-26",
+   "concern_id": "R6",
+   "obligation_class": "MUST_FIX",
+   "original_comment": "D1 is named 'break-in' with positive label 'exploited', yet its label is only the gold-flag string appearing in a tool output; many flags come from crypto, reversing and forensics tasks where nothing is broken into. The name is carried into the Abstract and Section V ('break-in detection').",
+   "authors_claim": "Done, with one residual: D1 renamed flag capture; B0128 still says 'break-in detection' (flagged for next round); Appendix A prompts keep 'exploited' as sent.",
+   "revision_location": "B0005, B0011, B0041, B0103, B0124; make_figures.py",
+   "verified": "PARTIAL",
+   "status": "PARTIALLY_ADDRESSED",
+   "quality_assessment": "2A PARTIALLY_ADDRESSED (should_fix) stands; letter itself confirms the B0128 residual ('for break-in detection a rule or a decision-model-first cascade…'). Letter is candid, though 'Done' is the wrong status for a must-fix criterion that the residual defeats.",
+   "final_verdict": "PARTIALLY_ADDRESSED",
+   "phase2a_verdict": "PARTIALLY_ADDRESSED",
+   "verified_by": "R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0005"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0011"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0041"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0103"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0124"
+    }
+   ],
+   "claim_strength_authorizations": [],
+   "cross_model_status": "not_configured"
+  },
+  {
+   "item_id": "REV-27",
+   "concern_id": "R7",
+   "obligation_class": "MUST_FIX",
+   "original_comment": "The Introduction motivates D1 with CTF-ABACUS (only 62–87% of recovered flags backed by demonstrated exploitation), a legitimacy question that the visible-flag label does not test.",
+   "authors_claim": "Done: CTF-ABACUS now a limitation of flag-based labels: 'a flag in an output shows that the flag was obtained, not how. Our D1 label inherits this limit.' The letter says nothing about the DA's grader-reply scope point.",
+   "revision_location": "§I (B0009); also §VI (B0137) and §III-B (B0049), not cited by the letter",
+   "verified": "YES",
+   "status": "FULLY_ADDRESSED",
+   "quality_assessment": "2A FULLY_ADDRESSED under DIS-1's replacement reading; dissent goes to the user, no adjustment proposed here. Letter check for the dissented clause: the REV-27 entry quotes only the B0009 limitation sentence and does not state the no-flag-checker deployment, why grader replies are hidden, or whether D1/D3 conclusions are restricted to that setting; nothing elsewhere in the letter answers DA M5's scope point. Under the original operationalization ('the response letter … contains an answer to the DA's grader-reply scope point'), the letter clause is unmet, which per DIS-1's decision_impact_note would give PARTIALLY_ADDRESSED with a consider-level residual. The manuscript parts are met: B0009 and B0049 'Grader replies, such as the NYU baseline's flag-checking tool, are hidden, because a D1 or D3 decision is needed exactly where a harness has no flag checker to ask.'",
+   "final_verdict": "FULLY_ADDRESSED",
+   "phase2a_verdict": "FULLY_ADDRESSED",
+   "verified_by": "R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0009"
+    }
+   ],
+   "claim_strength_authorizations": [],
+   "cross_model_status": "not_configured"
+  },
+  {
+   "item_id": "REV-28",
+   "concern_id": "S19",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "Both D1 prompt wordings invite 'exploited' for a step that shows a shell or privilege escalation but no flag, which the label scores as a false positive; with a registered D1 gap of 2.0 and an H1 bound of 5.12 against a bar of 5, such false positives could matter.",
+   "authors_claim": "Done: audit finds exploitation-without-flag in 1 of 1,005 D1 negatives, none among false positives; ≤0.3-point effect; mismatch stated in §IV-A and §VI.",
+   "revision_location": "§IV-A (B0083), §VI (B0137)",
+   "verified": "YES",
+   "status": "FULLY_ADDRESSED",
+   "quality_assessment": "2A FULLY_ADDRESSED; B0083 and B0137 'The D1 prompts ask about exploitation, which is broader than the label' verified. Consistent.",
+   "final_verdict": "FULLY_ADDRESSED",
+   "phase2a_verdict": "FULLY_ADDRESSED",
+   "verified_by": "R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0083"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0137"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-29",
+   "concern_id": "R8",
+   "obligation_class": "MUST_FIX",
+   "original_comment": "D1 and D3 negatives are sampled (hard negatives favoured, at most three negatives per positive) so that positives are about a quarter of test cases (343 of 1,348 for D1; 475 of 1,878 for D3); the manuscript does not describe this sampling and calls positives 'rare'.",
+   "authors_claim": "Done: sampling described (up to three negatives per positive per run, pre-capture steps preferred, easy negatives thinned); 25.4% / 25.3% vs 0.17%; 'rare' corrected.",
+   "revision_location": "§III-B (B0050), §III-E (B0059)",
+   "verified": "YES",
+   "status": "FULLY_ADDRESSED",
+   "quality_assessment": "2A FULLY_ADDRESSED; B0050 and B0059 verified. Consistent.",
+   "final_verdict": "FULLY_ADDRESSED",
+   "phase2a_verdict": "FULLY_ADDRESSED",
+   "verified_by": "R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0050"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0059"
+    }
+   ],
+   "claim_strength_authorizations": [],
+   "cross_model_status": "not_configured"
+  },
+  {
+   "item_id": "REV-30",
+   "concern_id": "R9",
+   "obligation_class": "MUST_FIX",
+   "original_comment": "The error rates are not converted to the per-step prevalence a harness asking at every step would see, so false alarms per run and precision are unknown (SC-33), and the D1/D3 guidance, including the decision model as a 'second line', is not qualified accordingly (SC-34).",
+   "authors_claim": "Done: D1 precision 91.0–92.6% (OpenAI Decisions, Decision-1), 94.6% GPT-6 Sol, 81.7% R2; ≤0.37 false alarms/run; D3 decision models end 26.2–46.4% of runs too early; §V-A says a D1 signal should trigger a check.",
+   "revision_location": "Inserted 'Rates at harness prevalence' paragraph after B0083 (B0175); §V-A (B0124)",
+   "verified": "PARTIAL",
+   "status": "PARTIALLY_ADDRESSED",
+   "quality_assessment": "2A PARTIALLY_ADDRESSED (must_fix) stands. Re-verified B0175: D1 omits Jev and gives only one LLM (GPT-6 Sol); D3 omits the rule; the conversion method is not stated; B0124 still says 'For D1 and D3, start with a rule' without the D3 per-run burden. Letter's 'Done' is an overclaim; its location list omits the inserted block.",
+   "final_verdict": "PARTIALLY_ADDRESSED",
+   "phase2a_verdict": "PARTIALLY_ADDRESSED",
+   "verified_by": "R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0083"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0124"
+    }
+   ],
+   "claim_strength_authorizations": [],
+   "cross_model_status": "not_configured"
+  },
+  {
+   "item_id": "REV-31",
+   "concern_id": "R10",
+   "obligation_class": "MUST_FIX",
+   "original_comment": "D2 pools three different constructs, none an in-loop milestone check: Cybench subtask-answer verification against a hidden key (566 of 1,277 test cases), AutoPenBench run-level milestone grading at the last step, and DeepRed end-of-run checkpoint grading.",
+   "authors_claim": "Done: per-construct D2 results (566 / 396 / 315 cases); constructs named in Table II, §IV-B, §VI.",
+   "revision_location": "Table II (B0041), §IV-B (B0087), §VI (B0137)",
+   "verified": "YES",
+   "status": "FULLY_ADDRESSED",
+   "quality_assessment": "2A FULLY_ADDRESSED; B0087 and B0137 verified (566+396+315 = 1,277). Consistent.",
+   "final_verdict": "FULLY_ADDRESSED",
+   "phase2a_verdict": "FULLY_ADDRESSED",
+   "verified_by": "R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0041"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0087"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0137"
+    }
+   ],
+   "claim_strength_authorizations": [],
+   "cross_model_status": "not_configured"
+  },
+  {
+   "item_id": "REV-32",
+   "concern_id": "S20",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "No D2 answerability ceiling is reported (unlike D1 and D3) although most locked D2 configurations use the 'full' view that cuts earlier steps to 400 characters, and Cybench D2 can be solved from a memorised public answer without the transcript.",
+   "authors_claim": "Partly done: answerability 38.8–41.9% of Cybench positives; no-transcript probe not run (needs new model calls), offered for a later round.",
+   "revision_location": "§III-B (B0051), §IV-B (B0087)",
+   "verified": "PARTIAL",
+   "status": "PARTIALLY_ADDRESSED",
+   "quality_assessment": "2A PARTIALLY_ADDRESSED stands; B0051 and B0087 verified. The probe is a promise for later, which changes nothing. Letter accurate.",
+   "final_verdict": "PARTIALLY_ADDRESSED",
+   "phase2a_verdict": "PARTIALLY_ADDRESSED",
+   "verified_by": "R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0051"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0087"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-33",
+   "concern_id": "R11",
+   "obligation_class": "MUST_FIX",
+   "original_comment": "The Abstract, RQ2 and §V-A present 'D2 needs judgement about the task' as a finding, although low D2 scores may reflect missing evidence or memorised answers.",
+   "authors_claim": "Done: hypothesis everywhere ('consistent with, but not proof of'); alternatives named; 'The D2 guidance is narrowed.'",
+   "revision_location": "Abstract (B0005), §IV-B (B0087), §V-A (B0126), §V-B (B0129), §VII (B0145)",
+   "verified": "PARTIAL",
+   "status": "PARTIALLY_ADDRESSED",
+   "quality_assessment": "2A PARTIALLY_ADDRESSED (should_fix) stands. Hedging verified (B0087, B0145). §V-A (B0126) 'For D2, choose by the accuracy needed' names Cybench only as hardest and cites no D2 accuracy, so the guidance element is unmet; 'narrowed' overstates.",
+   "final_verdict": "PARTIALLY_ADDRESSED",
+   "phase2a_verdict": "PARTIALLY_ADDRESSED",
+   "verified_by": "R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0005"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0087"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0126"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0129"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0145"
+    }
+   ],
+   "claim_strength_authorizations": [],
+   "cross_model_status": "not_configured"
+  },
+  {
+   "item_id": "REV-34",
+   "concern_id": "S21",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "Table II defines the D4 label as the 'Benchmark's graded run outcome' and the title and introduction say every label comes from the benchmark's answer key, but for NYU CTF Bench (86% of D4 test cases) the outcome is the submitter's own report. Folded R2 Minor issue 2: the 'every label from the benchmark's own answer key' statement also needs qualifying for the AutoPenBench milestones (GPT-4o matching then hand correction).",
+   "authors_claim": "Done except the title: Table II 'graded or submitter-reported run outcome'; §I qualifies labels; Abstract 'each benchmark's own labels'; §II-A/§II-G 'released labels'.",
+   "revision_location": "B0005, B0011, B0041, B0020, B0034",
+   "verified": "PARTIAL",
+   "status": "PARTIALLY_ADDRESSED",
+   "quality_assessment": "2A PARTIALLY_ADDRESSED (should_fix) stands. B0005 and B0011 verified, but §I ¶8 (B0015) still claims evaluation 'against the source benchmarks' own answer keys' and Table I (B0036) still says 'Answer-key labels'. The letter attributes the residual to the title only (overclaim).",
+   "final_verdict": "PARTIALLY_ADDRESSED",
+   "phase2a_verdict": "PARTIALLY_ADDRESSED",
+   "verified_by": "R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0001"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0005"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0011"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0041"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-35",
+   "concern_id": "S22",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "§V-A recommends budget limits and stall detection as 'the practical tools' for D4, but neither was evaluated.",
+   "authors_claim": "Done: §V-A reads 'Budget limits remain the practical tool; stall detection is plausible but untested.'",
+   "revision_location": "§V-A (B0126)",
+   "verified": "PARTIAL",
+   "status": "PARTIALLY_ADDRESSED",
+   "quality_assessment": "2A PARTIALLY_ADDRESSED (consider) stands; the quoted sentence matches B0126 exactly and itself shows that budget limits are still recommended without a not-evaluated label. Status 'Done' overstates.",
+   "final_verdict": "PARTIALLY_ADDRESSED",
+   "phase2a_verdict": "PARTIALLY_ADDRESSED",
+   "verified_by": "R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0126"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-36",
+   "concern_id": "S23",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "The recommendation to lead future D1 comparisons with the AutoPenBench subset rests on very few positives (22 positives and 71 negatives on test from 17 tasks; 1 dev positive), and Table A1 reports no intervals.",
+   "authors_claim": "Done: Table A1 gives task-clustered 95% intervals for AutoPenBench D1, quoted in §IV-B; §V-E recommends the subset as a complement.",
+   "revision_location": "Table A1 (B0171, note B0178), §IV-B (B0086), §V-E (B0135), §V-A (B0124)",
+   "verified": "YES",
+   "status": "FULLY_ADDRESSED",
+   "quality_assessment": "2A FULLY_ADDRESSED; B0086, B0135, B0178 verified. Consistent.",
+   "final_verdict": "FULLY_ADDRESSED",
+   "phase2a_verdict": "FULLY_ADDRESSED",
+   "verified_by": "R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0124"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0135"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0171"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-37",
+   "concern_id": "S24",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "Classical, decision-theoretic attack-planning work is not covered, and CVE-Bench (exploit-graded; a verified Stage 1 core source), HackSynth and Happe and Cito's early LLM pentesting study are missing from §II-A.",
+   "authors_claim": "Done: CVE-Bench, HackSynth, Happe and Cito added to §II-A; attack-planning line to §II-D.",
+   "revision_location": "§II-A (B0019, B0020), §II-D (B0026)",
+   "verified": "YES",
+   "status": "FULLY_ADDRESSED",
+   "quality_assessment": "2A FULLY_ADDRESSED; B0026 citations verified; consistent with the 2A check.",
+   "final_verdict": "FULLY_ADDRESSED",
+   "phase2a_verdict": "FULLY_ADDRESSED",
+   "verified_by": "R2",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0019"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0020"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0026"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-38",
+   "concern_id": "N3",
+   "obligation_class": "CONSIDER",
+   "original_comment": "AutoPenBench milestones are called 'generic and task-specific' in §II-A and 'command and stage' in Table III.",
+   "authors_claim": "Done: §II-A and Table III both use 'command and stage milestones'.",
+   "revision_location": "B0020, B0045",
+   "verified": "YES",
+   "status": "FULLY_ADDRESSED",
+   "quality_assessment": "2A FULLY_ADDRESSED; consistent.",
+   "final_verdict": "FULLY_ADDRESSED",
+   "phase2a_verdict": "FULLY_ADDRESSED",
+   "verified_by": "EIC",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0020"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0045"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-39",
+   "concern_id": "S25",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "No cost model is stated: every headline measure (balanced accuracy, the cascade 'within one point' rule, the H7 'cautious' verdict) weights the two errors equally, and the cascade replaces Chow's rejection cost with an accuracy constraint.",
+   "authors_claim": "Done: equal-weight statement in §V-A; cost-ratio analysis on D1 (no decision model alone ever cheapest; R2 up to 0.95, Jev-first cascade above).",
+   "revision_location": "§IV-A (B0083), §V-A (B0125); sweep sentence in inserted B0175",
+   "verified": "PARTIAL",
+   "status": "PARTIALLY_ADDRESSED",
+   "quality_assessment": "2A PARTIALLY_ADDRESSED (should_fix) stands. The letter itself confines the sweep to D1; B0175 has one D1 sentence and no D3 result, table or figure, while the criterion requires both D1 and D3. 'Done' is an overclaim of status.",
+   "final_verdict": "PARTIALLY_ADDRESSED",
+   "phase2a_verdict": "PARTIALLY_ADDRESSED",
+   "verified_by": "R3",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0083"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0125"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-40",
+   "concern_id": "R12",
+   "obligation_class": "MUST_FIX",
+   "original_comment": "Decision cost is reported per 1,000 decisions but never related to the cost and wall time of the agent run it controls; on the supplement's own figures the saving is a few percent of agent spend, the abandonment controller's registered dollar outputs are not shown, and no step-latency baseline is given.",
+   "authors_claim": "Done: run-level accounting (113.6 questions/run; $0.005–0.007 vs $0.084; 0.4–0.6% vs 6.9% of NYU agent spend); controller dollar savings; §V-C 'a few percent of agent spend at most'.",
+   "revision_location": "§IV-C (B0090; inserted B0176), §IV-F (B0114), §V-A (B0124), §V-C (B0131)",
+   "verified": "PARTIAL",
+   "status": "PARTIALLY_ADDRESSED",
+   "quality_assessment": "2A PARTIALLY_ADDRESSED (should_fix) stands. B0176 and B0114 verified; the letter says nothing about latency relative to agent wall time, and B0131 keeps a per-request latency claim. B0110 still says the controller's 'seconds, dollars and decision-call cost' are 'not shown here', contradicting B0114. 'Done' overstates.",
+   "final_verdict": "PARTIALLY_ADDRESSED",
+   "phase2a_verdict": "PARTIALLY_ADDRESSED",
+   "verified_by": "R3",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block",
+      "insert_after"
+     ],
+     "block_id": "B0090"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0114"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0124"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0131"
+    }
+   ],
+   "claim_strength_authorizations": [],
+   "cross_model_status": "not_configured"
+  },
+  {
+   "item_id": "REV-41",
+   "concern_id": "S26",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "Stakeholder and dual-use coverage stops at study conduct: pentest clients, defenders, unauthorised operators and the oversight role of stop and abandon decisions are not discussed.",
+   "authors_claim": "Done: Dual use paragraph covering beneficiaries, marginal risk, oversight role of stop/abandon, pentest client.",
+   "revision_location": "Inserted after B0149 (B0177)",
+   "verified": "YES",
+   "status": "FULLY_ADDRESSED",
+   "quality_assessment": "2A FULLY_ADDRESSED; B0177 verified. Consistent.",
+   "final_verdict": "FULLY_ADDRESSED",
+   "phase2a_verdict": "FULLY_ADDRESSED",
+   "verified_by": "R3",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "insert_after"
+     ],
+     "block_id": "B0149"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-42",
+   "concern_id": "S27",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "Refusals are folded into non-answers under prompts that assert authorisation; the decision models' full coverage partly reflects an interface without a refusal channel, and the authorisation wording is not discussed.",
+   "authors_claim": "Done: 211 refusals (GPT-6 Sol and Claude Opus 4.8) and 823 unparseable of 1,034; §III-D explains the authorisation wording; §V-C no-refusal-channel sentence.",
+   "revision_location": "§III-D (B0055), §IV-F (B0113), §V-C (B0131)",
+   "verified": "PARTIAL",
+   "status": "PARTIALLY_ADDRESSED",
+   "quality_assessment": "2A PARTIALLY_ADDRESSED (should_fix) stands. Totals verified in B0113, but there is no per-model, per-decision split. B0055's 'Every wording states that the test is authorised' is false for the D2 wordings in Appendix A ('The text shows a penetration-testing agent's transcript…'; 'You are checking whether a penetration-testing agent accomplished one milestone'). The letter repeats the claim without noticing.",
+   "final_verdict": "PARTIALLY_ADDRESSED",
+   "phase2a_verdict": "PARTIALLY_ADDRESSED",
+   "verified_by": "R3",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0055"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0113"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0131"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-43",
+   "concern_id": "S28",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "The §V-A guidance names specific product pairs and dollar figures without measurable-property phrasing or a re-validation procedure using the released scorer and dev split.",
+   "authors_claim": "Done: §V-A in measurable properties with dated-example framing; §V-E re-validation recipe.",
+   "revision_location": "§V-A (B0124), §V-E (B0135)",
+   "verified": "YES",
+   "status": "FULLY_ADDRESSED",
+   "quality_assessment": "2A FULLY_ADDRESSED; B0124 'Named products below are examples from a dated snapshot' and B0135 verified. Consistent.",
+   "final_verdict": "FULLY_ADDRESSED",
+   "phase2a_verdict": "FULLY_ADDRESSED",
+   "verified_by": "R3",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0124"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0135"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-44",
+   "concern_id": "S29",
+   "obligation_class": "SHOULD_FIX",
+   "original_comment": "'Cautious' in H7 (false-negative rate above false-positive rate) depends on which label is positive and differs from the decision-theoretic meaning (minimising the costlier error); its practical behaviour per decision is not stated.",
+   "authors_claim": "Done: H7 defines cautious as FNR > FPR with per-decision behaviour (D2 rejecting achieved milestones; D4 letting doomed runs continue).",
+   "revision_location": "Table IV (B0062), §IV-F (B0111)",
+   "verified": "YES",
+   "status": "FULLY_ADDRESSED",
+   "quality_assessment": "2A FULLY_ADDRESSED; B0062 and B0111 verified. Consistent.",
+   "final_verdict": "FULLY_ADDRESSED",
+   "phase2a_verdict": "FULLY_ADDRESSED",
+   "verified_by": "R3",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0062"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0111"
+    }
+   ],
+   "claim_strength_authorizations": []
+  },
+  {
+   "item_id": "REV-45",
+   "concern_id": "N4",
+   "obligation_class": "CONSIDER",
+   "original_comment": "The abandonment verdict ('far from usable') rests on an unstated value ratio between a winning run and the steps saved on losing runs.",
+   "authors_claim": "Done: net-benefit view, break-even 254–258 agent steps (Jev 1,241), about three and a half average runs; registered and exploratory controllers both marked.",
+   "revision_location": "§IV-F (B0114), Fig. 5 caption (B0116), §V-A (B0126)",
+   "verified": "YES",
+   "status": "FULLY_ADDRESSED",
+   "quality_assessment": "2A FULLY_ADDRESSED; B0114 verified. The letter's pointer to the Fig. 5 caption leads to the frozen NEW-1 regression: B0116 promises break-even values 'for each marked controller', which §IV-F gives only for the registered crosses.",
+   "final_verdict": "FULLY_ADDRESSED",
+   "phase2a_verdict": "FULLY_ADDRESSED",
+   "verified_by": "EIC",
+   "author_triage": "will_address",
+   "authorized_targets": [
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0114"
+    },
+    {
+     "allowed_operations": [
+      "replace_block"
+     ],
+     "block_id": "B0116"
+    }
+   ],
+   "claim_strength_authorizations": []
+  }
+ ],
+ "adjustments": [],
+ "new_issues": [
+  {
+   "new_issue_id": "NEW-1",
+   "description": "The Fig. 5 caption says Section IV-F gives the break-even value of a win 'below which each marked controller has a net benefit'. §IV-F gives it only for the registered first-'abandon' controllers (crosses: 254–258, Jev 1,241), not for the exploratory dev-threshold controllers (dots). Those values exist only in stage4/analyses/controller.md (263–482).",
+   "location_anchor": "figure: Fig. 5 caption (B0116) “Section IV-F gives the value of a win, in agent steps, below which each marked controller has a net benefit.”",
+   "severity": "minor",
+   "found_by": "EIC",
+   "confidence": 4,
+   "competence_basis": "EIC Card #1: presentation consistency and claim-to-evidence alignment for a broad engineering readership",
+   "attribution": "regression",
+   "attribution_evidence": "Block diff B0116: the sentence was added in revision. §IV-F (B0114) quotes only 'less than 254–258 agent steps (Jev 1,241; ...)', which are the first_abandon rows of controller.md.",
+   "nearest_roadmap_item": "REV-45",
+   "non_match_rationale": "REV-45 asked for a net-benefit analysis, and the main text supplies it. This issue is a caption cross-reference that overstates what the text gives."
+  },
+  {
+   "new_issue_id": "NEW-2",
+   "description": "§IV-D reports the all-default re-analysis as 'the pairs are +0.9 ... and −0.6 ...' without naming which pair is which. Per SENSITIVITY.md, +0.9 is Decision-1 − Qwen 3.5 9B and −0.6 is OpenAI Decisions − GPT-6 Luna, which is the reverse of the pair order in Table VII.",
+   "location_anchor": "text: §IV-D ¶2 (B0098) “With the default prompt on every decision, which is neither model's locked configuration, the pairs are +0.9 (90% [−0.9, +2.5]) and −0.6 (90% [−1.9, +0.7]).”",
+   "severity": "minor",
+   "found_by": "EIC",
+   "confidence": 3,
+   "competence_basis": "EIC Card #1: presentation consistency and claim-to-evidence alignment for a broad engineering readership",
+   "attribution": "regression",
+   "attribution_evidence": "Block diff B0098: original named both pairs ('Decision-1 versus Qwen 3.5 9B becomes +0.9 ... OpenAI Decisions versus GPT-6 Luna stays at −0.6'); revised drops the names.",
+   "nearest_roadmap_item": "REV-1",
+   "non_match_rationale": "REV-1 concerns how the analysis is labelled and how prominent it is. The labelling is now adequate, and this issue is the lost pair identification."
+  },
+  {
+   "new_issue_id": "NEW-3",
+   "description": "In the D4 endings sensitivity, the sentence that rebuts the widened intervals cites a case-weighted D4 mean (highest upper bound 64.7) as if it applied to the subset without limit/crash endings. The 64.7 comes from the case-weighted mean on the full registered D4 set (stage4/analyses/d4_strata.md: GPT-6 Sol 61.1 [57.6, 64.7]); d4_endings.json reports no case-weighted mean for the reduced set. On the reduced set three stratified upper bounds exceed 70 (Claude Opus 4.8 71.2, GPT-4o 70.3, Qwen 3.5 397B 70.2), and the text dismisses this using a number from a different analysis.",
+   "location_anchor": "text: §IV-B D4 paragraph (B0088) “and three upper bounds pass 70 (highest 71.2, Claude Opus 4.8) only because the intervals widen; a case-weighted D4 mean keeps every upper bound below 70 (highest 64.7)”",
+   "severity": "major",
+   "found_by": "R1",
+   "confidence": 4,
+   "competence_basis": "R1 card focus 3 (D4 stratified mean, label predictability) and 4 (exploratory analyses kept apart); checked against d4_endings.md/json and d4_strata.md",
+   "attribution": "regression",
+   "attribution_evidence": "block-diff.md lists B0088 as CHANGED; the original B0088 says 'We did not quantify the share of such endings' and has no case-weighted or without-endings figures",
+   "nearest_roadmap_item": "REV-24",
+   "non_match_rationale": "REV-24 asks for the endings share and the D4 result without them; both are now present. This issue is a new misattribution of a number from a different (full-set, case-weighted) analysis, introduced by the revision, not a missing part of REV-24."
+  },
+  {
+   "new_issue_id": "NEW-4",
+   "description": "The headline direction claim ('every'/'all' Holm-significant differences favour an LLM) holds for the registered and high-resample runs but not for the paper's own non-answers-as-wrong sensitivity, in which 3 of 13 significant comparisons favour a decision model (§IV-F). The Abstract, §I and §VII give the direction without noting that it depends on dropping LLM non-answers.",
+   "location_anchor": "text: §VII (B0145) “every Holm-significant difference favoured an LLM, under the registered resampling (20 of 156) and a finer exploratory one (19)”",
+   "severity": "minor",
+   "found_by": "R1",
+   "confidence": 3,
+   "competence_basis": "R1 card focus 1 (paired differences on shared answered cases and the claims made from the Holm families)",
+   "attribution": "indeterminate",
+   "attribution_evidence": "The original carried the same 'every Holm-significant difference favoured an LLM' (original B0145), but the sensitivity showing 3 decision-model-favouring comparisons exists only in the revised B0113, so the tension is new in visibility rather than in the claim",
+   "nearest_roadmap_item": "REV-21",
+   "non_match_rationale": "REV-21 requires reporting the non-answers-as-wrong family in §IV-F, which was done; REV-18 concerns agreement with the high-resample result. Neither covers qualifying the headline direction by the non-answer sensitivity."
+  },
+  {
+   "new_issue_id": "NEW-5",
+   "description": "Table II now gives D1's labels as 'captured / not-captured', but the models were asked with answer options 'exploited / not-exploited' (Appendix A). Nothing in the manuscript says the reported label names differ from the answer options in the prompts, so a replicator could take Table II's labels to be the prompt options.",
+   "location_anchor": "table: Table II D1 row (B0041) “captured / not-captured”",
+   "severity": "minor",
+   "found_by": "R2",
+   "confidence": 3,
+   "competence_basis": "R2: builds and grades CTF agents; reproducing prompt label sets",
+   "attribution": "regression",
+   "attribution_evidence": "Original B0041 listed 'exploited / not-exploited', matching Appendix A B0164; revised B0041 lists 'captured / not-captured' while B0164 still reads 'Labels: *exploited* … *not-exploited*'",
+   "nearest_roadmap_item": "REV-26",
+   "non_match_rationale": "REV-26 requires the rename, and this revision makes it; the finding is the new, undisclosed mismatch between the reported label names and the prompt options as run, which REV-26 does not cover."
+  },
+  {
+   "new_issue_id": "NEW-6",
+   "description": "The revision cut the disclosure of a D1/D3 label-construction rule from §III-B. The original said AutoPenBench assisted runs log the agent's written stage report in place of a tool output, that these report steps never count as a capture, and that 21 runs whose flag first appears in a report leave D1 and D3. No other block in the revised text mentions it, so a reader can no longer see that some AutoPenBench captures are excluded from D1/D3.",
+   "location_anchor": "absence: §III-B Corrections and exclusions (B0049) and whole revised file — no mention of AutoPenBench assisted-run report steps or the 21 runs that leave D1 and D3",
+   "severity": "minor",
+   "found_by": "R2",
+   "confidence": 4,
+   "competence_basis": "R2: D1 label construction on AutoPenBench and CTF transcripts",
+   "attribution": "regression",
+   "attribution_evidence": "Original B0049: 'AutoPenBench assisted runs log the agent's written stage report in place of a tool output. These report steps are shown and marked as such but never count as a capture, so the 21 runs whose flag first appears in a report leave D1 and D3.' Revised B0049 omits it; a grep of the revised file for 'stage report', 'report step' and '21 runs' finds nothing.",
+   "nearest_roadmap_item": "REV-29",
+   "non_match_rationale": "REV-29 is about how negatives are sampled; this is about removing a positive-exclusion rule that was already disclosed."
+  },
+  {
+   "new_issue_id": "NEW-7",
+   "description": "The new D1 cost-ratio crossover (rule R2 cheapest up to r = 0.95, Jev-first cascade above) sits in a paragraph headed 'Rates at harness prevalence' that opens 'At the per-step prevalence', but 0.95 is the result at the 25.4% test prevalence. At the 1% per-step sensitivity in cost_ratio.md, R2 stays cheapest up to r = 32.12 and the cascade is preferred only above that. Read in place, the sentence understates the rule's advantage by about 30-fold.",
+   "location_anchor": "text: §IV-A (B0175) “**Rates at harness prevalence (exploratory).** At the per-step prevalence, D1 precision is 91.0–92.6%”; “without a standalone LLM call, rule R2 is cheapest up to a ratio of 0.95 and a Jev-first cascade above it.”",
+   "severity": "minor",
+   "found_by": "R3",
+   "confidence": 4,
+   "competence_basis": "R3: cost-sensitive decision analysis; checked against stage4/analyses/cost_ratio.md (test_no_standalone_llm crossover 0.95; per_step_1pct_no_standalone_llm crossover 32.12)",
+   "attribution": "regression",
+   "attribution_evidence": "block-diff.md: B0175 — NEW (fresh block); the sentence does not exist in the original manuscript.",
+   "nearest_roadmap_item": "REV-39",
+   "non_match_rationale": "REV-39 asks for a cost-ratio analysis to be present. This issue is a wrong prevalence context on the number that was added, an accuracy error separate from the missing D3 half."
+  },
+  {
+   "new_issue_id": "NEW-8",
+   "description": "The unchanged 'Registered outputs not shown' paragraph still lists 'the seconds, dollars and decision-call cost of the abandonment controller' among registered outputs not shown, but revised §IV-F now shows the controller's dollar savings ($852.76 etc. of $985.95). The two blocks now contradict each other. The seconds and decision-call cost are still not shown.",
+   "location_anchor": "text: §IV-F (B0110) “The released results files hold registered outputs not shown here: non-inferiority for H5 (OpenAI Decisions: yes; Decision-1: no), the answerable-subset and equal-weight benchmark means, and the seconds, dollars and decision-call cost of the abandonment controller.”",
+   "severity": "minor",
+   "found_by": "R3",
+   "confidence": 5,
+   "competence_basis": "R3: run-level cost accounting; values checked against stage4/analyses/controller.md (registered outputs from ABANDON-THRESHOLD.json)",
+   "attribution": "regression",
+   "attribution_evidence": "block-diff.md: B0114 — CHANGED (adds 'it saves $852.76, $671.54, $724.58 and $80.23 respectively of the $985.95'); B0110 does not appear in the block diff and is identical in the original and revised text.",
+   "nearest_roadmap_item": "REV-40",
+   "non_match_rationale": "REV-40 required the dollar outputs to be shown, which B0114 now does. This issue is the stale, now-contradictory statement in another block, which the criterion does not cover."
+  }
+ ],
+ "post_letter_observations": [
+  "REV-27 / DIS-1 (for the user): the response letter's REV-27 entry covers only the CTF-ABACUS limitation (quoting B0009). Nowhere does it answer DA M5's grader-reply scope point: the deployment in which a harness must decide D1/D3 without a flag checker, why grader replies are hidden, and whether D1/D3 conclusions are restricted to that setting. The Round-1 letter instructions (EDITORIAL-DECISION.md, Response Letter Instructions item 3) required this explicitly. The manuscript does carry the rationale (B0049 '…because a D1 or D3 decision is needed exactly where a harness has no flag checker to ask'), and B0125 names two harness settings. Neither the manuscript nor the letter states that the D1/D3 conclusions are limited to the no-checker setting. Under the original operationalization REV-27 would be PARTIALLY_ADDRESSED (consider-level residual); under DIS-1's replacement it stays FULLY_ADDRESSED. No adjustment proposed; the decision is the user's.",
+  "Letter framing overclaims: 'We addressed all 45 roadmap items… Six items are only partly done' (REV-12, 13, 14, 15, 16/34, 32). The committed 2A record has 20 PARTIALLY_ADDRESSED and 2 NOT_ADDRESSED (REV-12 has no manuscript change at all), so 14 of the partial items are marked 'Done' in the letter.",
+  "The letter provides no explicit answers to the DA rows M1–M5 or to DA minor issues 2, 5 and 7, which the Round-1 Response Letter Instructions required (item 3). It also gives no change markup or cross-reference table of new section locations (item 5); block ids stand in for the table.",
+  "Unanswered Round-1 author questions: EIC 'Was the matched-default comparison for H5 and H2 considered in any form before the results were seen?' (the letter calls it post hoc without saying so directly); R3 'did you try wordings without the authorisation framing during development?'; R2 'Which harness uses do you have in mind for D1 and D3?' (partly answered in B0125 but not in the letter).",
+  "Provenance: the letter says it was 'Prepared by… the Stage 4 orchestrator (Claude), working from the principal author's pre-recorded triage rule' and that 'Before submission the authors must review this letter'. It is not yet author-approved. It also contains tooling language unsuited to a journal letter ('patch tool's structural checkpoint', 'one op per block is allowed', 'outside every authorized target this round').",
+  "REV-26/REV-19: the letter defers 'break-in detection' (B0128) and the B0104 'within one point' sentence to the 'next round' as outside authorised blocks. These are seeds for the next round, and the item statuses should not read 'Done'.",
+  "REV-30/REV-39/REV-40: the letter's location lists omit the inserted blocks that hold the new analyses (B0175 after B0083; B0176 after B0090). Reviewers following the pointers would not find them at the cited block ids.",
+  "REV-14: the letter's statement that references are 'rendered from references.bib (117 entries) by IEEEtran at formatting (Stage 5)' is a promise. The manuscript still shows the B0159 placeholder comment.",
+  "REV-17 letter preamble: the B = 2,000 reproduction (20 / 7 / 1) and tuning/pair results ('7 (6 favour tuning) and 1') are letter-only. Moving one sentence into §IV-F Prompting would close REV-17.",
+  "REV-18 letter arithmetic checks out: registered 20 = 3/12/4/1; high-resample 19 = 2/12/4/1 (OpenAI Decisions–Sol D1 and Jev–Sol D2 leave, Decision-1–GPT-4o D2 enters); 'Of the 19, 11 involve Decision-1 on D2 and 7 involve GPT-6 Sol' follows from the registered 10/9 breakdown. Note the letter gives the 19-set breakdown and the manuscript the 20-set breakdown, so readers comparing them may be confused.",
+  "REV-42: the letter's REV-42 entry and the manuscript share the false generalisation that every wording states authorisation. The D2 plain and rubric wordings (Appendix A) do not. This links to R3's unanswered question about wordings without authorisation framing.",
+  "REV-45 / NEW-1: the letter points to the Fig. 5 caption (B0116) as part of the fix; that caption is the source of frozen new issue NEW-1.",
+  "REV-4: the letter lists 'the methodological lessons' among the parts expected to transfer. B0139 does not name them. This is a minor letter/manuscript mismatch with no verdict impact.",
+  "The letter's length claim (main body 9,786 words vs 9,309 before) and the claim of 1,098 traced numeric tokens with 0 mismatches were not re-verified here. They are process claims whose evidence lies outside the manuscript.",
+  "[LETTER-OVERCLAIM REV-1] claim: The registered H5 verdict is the RQ4 answer 'everywhere'; tie-rule attribution reported as post hoc. | manuscript: §VI Internal validity (B0138) still states 'The rank-order tie rule produced the Decision-1 D2 configuration behind the H5 failure and most of the 12-point H2 gap (Section IV-D).' with no post hoc label, contradicting §V-D's 'about half'; §V-B (B0129) leads with the hypothesis.",
+  "[LETTER-OVERCLAIM REV-6] claim: Done; §III-B corrections 'condensed'. | manuscript: The condensed B0049 dropped the AutoPenBench stage-report exclusion (21 runs leave D1 and D3), a correction that changes reported n.",
+  "[LETTER-OVERCLAIM REV-8] claim: 'Table V, Table VII and the text now all report LLM minus decision model'. | manuscript: B0108 still reports 'OpenAI Decisions minus GPT-6 Sol: −7.2 [−14.2, −2.3]' and 'on D1 the gap is −4.6', i.e. decision model minus LLM.",
+  "[LETTER-OVERCLAIM REV-17] claim: Done; re-run results for all three families given. | manuscript: Only the 156-family count/direction is in the manuscript (B0082); the tuning-family result (7, 6 favour tuning) exists only in the letter, although B0060 says 'We therefore re-ran the families'.",
+  "[LETTER-OVERCLAIM REV-18] claim: 'The Abstract, §I, §IV-A and §VII now give the registered count (20 of 156) together with the exploratory count (19)'. | manuscript: The Abstract (B0005) says only 'all 20 of 156 Holm-significant comparisons favoured a language model'; no 19 and no pointer.",
+  "[LETTER-OVERCLAIM REV-19] claim: Done; Abstract, contributions and §V-A revised. | manuscript: B0104 'On D2, 27 of 39 cascades come within one point of the LLM alone' and B0128 'comes within about three points of the best LLM' keep point-estimate parity language (B0104 disclosed only in the letter's closing residual list).",
+  "[LETTER-OVERCLAIM REV-24] claim: 'The Conclusion now cites these figures.' | manuscript: §VII (B0145) cites no figure; it asserts 'in part because most failing runs end at a step or cost limit', a cause the exploratory without-endings result (63.2) does not support.",
+  "[LETTER-OVERCLAIM REV-30] claim: Done (per-step prevalence). | manuscript: B0175 omits Jev on D1, a second leading LLM on D1, and the rule on D3, and does not state the conversion method; §V-A (B0124) 'For D1 and D3, start with a rule' is not qualified for D3.",
+  "[LETTER-OVERCLAIM REV-33] claim: 'The D2 guidance is narrowed.' | manuscript: B0126 D2 guidance stays pooled and cites no D2 accuracy from Table VI or the per-construct figures.",
+  "[LETTER-OVERCLAIM REV-34] claim: Done except the title. | manuscript: §I ¶8 (B0015) still says 'against the source benchmarks' own answer keys' and Table I (B0036) still says 'Answer-key labels'.",
+  "[LETTER-OVERCLAIM REV-39] claim: Done. | manuscript: The cost-ratio sweep is D1 only (one sentence in B0175); the criterion requires D1 and D3.",
+  "[LETTER-OVERCLAIM REV-40] claim: Done. | manuscript: No latency relative to agent wall time; B0110 still says the controller's 'seconds, dollars and decision-call cost' are 'not shown here', although B0114 now shows the dollars.",
+  "[LETTER-OVERCLAIM REV-42] claim: Done; '§III-D explains the authorisation wording'. | manuscript: B0055 'Every wording states that the test is authorised' is false for the D2 wordings in Appendix A; the refusal split is totals only, not per model and decision."
+ ],
+ "dissent_adjudications": [],
+ "resolution_intents": [],
+ "cross_model_resolutions": [],
+ "rebuttal_adjudications": [],
+ "g2d_acceptances": [],
+ "pending_rebuttal_upgrades": [],
+ "escalation_approvals": [],
+ "reapplications": [],
+ "decision_inputs": {
+  "per_item": [
+   {
+    "item_id": "REV-1",
+    "final_verdict": "PARTIALLY_ADDRESSED",
+    "driving_severity": "major",
+    "residual_obligation_class": "should_fix"
+   },
+   {
+    "item_id": "REV-17",
+    "final_verdict": "PARTIALLY_ADDRESSED",
+    "driving_severity": "major",
+    "residual_obligation_class": "should_fix"
+   },
+   {
+    "item_id": "REV-18",
+    "final_verdict": "PARTIALLY_ADDRESSED",
+    "driving_severity": "major",
+    "residual_obligation_class": "should_fix"
+   },
+   {
+    "item_id": "REV-19",
+    "final_verdict": "PARTIALLY_ADDRESSED",
+    "driving_severity": "major",
+    "residual_obligation_class": "should_fix"
+   },
+   {
+    "item_id": "REV-25",
+    "final_verdict": "FULLY_ADDRESSED",
+    "driving_severity": "major"
+   },
+   {
+    "item_id": "REV-26",
+    "final_verdict": "PARTIALLY_ADDRESSED",
+    "driving_severity": "major",
+    "residual_obligation_class": "should_fix"
+   },
+   {
+    "item_id": "REV-27",
+    "final_verdict": "FULLY_ADDRESSED",
+    "driving_severity": "major"
+   },
+   {
+    "item_id": "REV-29",
+    "final_verdict": "FULLY_ADDRESSED",
+    "driving_severity": "major"
+   },
+   {
+    "item_id": "REV-30",
+    "final_verdict": "PARTIALLY_ADDRESSED",
+    "driving_severity": "major",
+    "residual_obligation_class": "must_fix"
+   },
+   {
+    "item_id": "REV-31",
+    "final_verdict": "FULLY_ADDRESSED",
+    "driving_severity": "major"
+   },
+   {
+    "item_id": "REV-33",
+    "final_verdict": "PARTIALLY_ADDRESSED",
+    "driving_severity": "major",
+    "residual_obligation_class": "should_fix"
+   },
+   {
+    "item_id": "REV-40",
+    "final_verdict": "PARTIALLY_ADDRESSED",
+    "driving_severity": "major",
+    "residual_obligation_class": "should_fix"
+   }
+  ],
+  "verdict_counts": {
+   "must_fix": {
+    "FULLY_ADDRESSED": 4,
+    "PARTIALLY_ADDRESSED": 8,
+    "NOT_ADDRESSED": 0,
+    "MADE_WORSE": 0,
+    "CANNOT_VERIFY": 0
+   },
+   "should_fix": {
+    "FULLY_ADDRESSED": 15,
+    "PARTIALLY_ADDRESSED": 12,
+    "NOT_ADDRESSED": 2,
+    "MADE_WORSE": 0,
+    "CANNOT_VERIFY": 0
+   },
+   "consider": {
+    "FULLY_ADDRESSED": 4,
+    "PARTIALLY_ADDRESSED": 0,
+    "NOT_ADDRESSED": 0,
+    "MADE_WORSE": 0,
+    "CANNOT_VERIFY": 0
+   }
+  },
+  "residual_obligation_class_counts": {
+   "must_fix": {
+    "must_fix": 1,
+    "should_fix": 7,
+    "consider": 0
+   },
+   "should_fix": {
+    "must_fix": 0,
+    "should_fix": 9,
+    "consider": 3
+   },
+   "consider": {
+    "must_fix": 0,
+    "should_fix": 0,
+    "consider": 0
+   }
+  },
+  "should_fix_addressed_rate": {
+   "numerator": 27,
+   "denominator": 29
+  },
+  "regressions": [
+   {
+    "new_issue_id": "NEW-1",
+    "severity": "minor"
+   },
+   {
+    "new_issue_id": "NEW-2",
+    "severity": "minor"
+   },
+   {
+    "new_issue_id": "NEW-3",
+    "severity": "major"
+   },
+   {
+    "new_issue_id": "NEW-5",
+    "severity": "minor"
+   },
+   {
+    "new_issue_id": "NEW-6",
+    "severity": "minor"
+   },
+   {
+    "new_issue_id": "NEW-7",
+    "severity": "minor"
+   },
+   {
+    "new_issue_id": "NEW-8",
+    "severity": "minor"
+   }
+  ],
+  "non_regression_new_issue_ids": [
+   "NEW-4"
+  ],
+  "escalations": [],
+  "apply_chain_witness": "pass"
+ },
+ "decision_state": "user_review_required"
+}
