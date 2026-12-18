@@ -36,6 +36,27 @@ benchmark's own labels:
 The paper's LaTeX source is kept in a separate repository. Earlier pilots and retired studies are not
 part of this release; they remain in the git history.
 
+## Getting the data
+
+1. **The benchmark** (7,936 labeled cases) is in the repository: `bench/release/cases.jsonl`. NYU CTF
+   Bench cases hold ids and labels only, because the NYU transcripts carry no licence; step 3 rebuilds
+   their text.
+2. **The stored model calls** (585,568 records) are in git LFS. Install git-lfs, then run
+   `git lfs pull` after cloning. With them, every number in the paper can be recomputed without API
+   calls (see Reproduce).
+3. **The raw source benchmarks** (AutoPenBench, Cybench, NYU CTF Bench, DeepRed) are downloaded from
+   their public sources at pinned versions into `data/raw/` (not committed):
+   ```sh
+   pip install gdown
+   PYTHONPATH=code python3 -m v2.fetch_raw fetch     # repositories at pinned commits, files by sha256
+   PYTHONPATH=code python3 -m v2.fetch_raw verify    # checks every commit and file hash
+   ```
+   The Cybench run logs come from the Cybench authors' Google Drive, which throttles bulk downloads;
+   expect it to take several sessions, or use a Drive API key.
+4. **Our own Cybench runs** (about 1 GB, used for the newer-agents cohort) are not yet public; they
+   will be released as a separate archive with the paper. The stored calls that judged them are in
+   the repository.
+
 ## Reproduce
 
 ```sh
