@@ -548,7 +548,7 @@ _SPLIT = re.compile(r"(?:^|\n)\[\d+\] ")
 
 
 def tool_outputs(text):
-    """The tool outputs in a rendered state (as paper/manuscript/ieee-access/pipeline/stage4/analyses/
+    """The tool outputs in a rendered state (as the paper repository's pipeline/stage4/analyses/
     d2_constructs.py: the agent's actions and submitted answers are left out)."""
     m = re.search(r"\n(Most recent step|Last \d+ step\(s\) \(of \d+ so far\)|All \d+ step\(s\) so far):\n", text)
     body = text[m.end():] if m else text
