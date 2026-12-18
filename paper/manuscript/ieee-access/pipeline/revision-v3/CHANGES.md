@@ -48,6 +48,15 @@ Asked by Ilir: "cut to around 50, not more". Kept every source the study design,
 kong2025vulnbot, shen2025pentestagent, singer2026incalmo, peng2026hackers, yu2026assistant, deusser2026evaluating, liu2026security, yang2024sweagent, muzsai2024hacksynth, happe2023pwnd, bakker2025autonomous, fang2024llm, xu2024autoattacker, yang2023intercode, yang2026pentesteval, tekeoglu2026ics, zhang2025bountybench, wang2025cybergym, solca2026leniency, li2026robustjudge, lightman2024verify, zhuge2025agent, ma2024agentboard, greenblatt2024control, cemri2025mas, shao2026ctfjudge, benkraouda2026reveree, naagarajan2026structural, snell2025scaling, kapoor2026hal, ruan2026doomed, srinivasan2026continue, li2026laststep, shao2026beyond, sarraute2012pomdps, schwartz2020pomdp, gondara2026dataselection, ong2025routellm, varshney2022cascading, gupta2024cascades, chow1970optimum, kadavath2022know, tian2023just, kamath2020selective, hofman2023preregistration, biderman2024lessons, balloccu2024leak, xu2024bdcsurvey, chen2024chatgpt, gebru2021datasheets.
 Sentences that carried only removed citations were deleted or reworded so that no claim is left without a source. No result, number from the study, hypothesis or verdict changed. Build: 0 errors, 18 pages; trace_numbers: 1,118 checked, 0 untraced. Unused entries stay in references.bib (BibTeX prints only cited ones).
 
+## Revision 3d (2026-12-18): author biographies from the authors' resumes
+
+Ilir supplied the four resumes (Downloads, 18 Dec 2026). The bios now follow them:
+- Osmanaj: M.Sc. TU Wien year corrected to 2023 (resume: 2018-2023); current position Chief AI Officer, Assail (replaces Head of AI Engineering, Jupus, from an older CV).
+- Krasniqi: degrees (B.Sc. 2009, M.Sc. 2017, University of Prishtina), 3CIS, Nettxio, Assail; skeleton replaced.
+- Fetahaj: B.Sc. corrected to computer engineering (2012); M.Sc. year corrected to 2024; Ptera Technologies, The Daily Wire.
+- Rexha: Siemens 2000-2007, Head of the Computer Engineering Department 2012-2020, Deputy Minister 2008-2011, KAA 2015-2017.
+Printed [CONFIRM] markers in the bios removed. Still open: Fetahaj's address block (Kosova Cyber Team street address, e-mail domain), which the resumes do not settle.
+
 ## Study repository
 - `dedae20`: test-retest scores of both passes (no model calls).
 - `c1d978b`, `298c558`: probe design, then code, records and results ($14.44 of a $40 cap; study total $755.95).
