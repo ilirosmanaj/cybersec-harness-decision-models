@@ -396,11 +396,4 @@ D.~Card, P.~Henderson, U.~Khandelwal, R.~Jia, K.~Mahowald, and D.~Jurafsky,
   Available: \url{https://www.anthropic.com/claude}
 \BIBentrySTDinterwordspacing
 
-\bibitem{wu2026ars}
-\BIBentryALTinterwordspacing
-C.-I. Wu, ``Academic research skills for {Claude Code}, version 3.24.6,''
-  Software, 2026, {Accessed}: Dec. 17, 2026. [Online]. Available:
-  \url{https://github.com/Imbad0202/academic-research-skills}
-\BIBentrySTDinterwordspacing
-
 \end{thebibliography}
