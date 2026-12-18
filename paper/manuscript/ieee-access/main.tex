@@ -1,4 +1,4 @@
-% Commercial Decision Models Versus Large Language Models for the Harness Decisions of
+% Decision Models Versus Large Language Models for the Harness Decisions of
 % Offensive-Security Agents: A Pre-Registered Evaluation. IEEE Access manuscript.
 % Generated at ARS pipeline Stage 5 from pipeline/stage4_5/draft.md, then revised by hand after the
 % 2026-12-17 pre-submission review (pipeline/revision-ieee/). This file is now the source of truth:
@@ -47,7 +47,7 @@
 \history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
 \doi{10.1109/ACCESS.2024.0429000}
 
-\title{Commercial Decision Models Versus Large Language Models for the Harness Decisions of Offensive-Security Agents: A Pre-Registered Evaluation}
+\title{Decision Models Versus Large Language Models for the Harness Decisions of Offensive-Security Agents: A Pre-Registered Evaluation}
 \author{\uppercase{Ilir Osmanaj}\authorrefmark{1},
 \uppercase{Shqiperim Krasniqi}\authorrefmark{1},
 \uppercase{Kastriot Fetahaj}\authorrefmark{2}, AND
@@ -84,11 +84,45 @@ A harness that takes the agent's word for success can be misled: a manual audit 
 
 Since September 2026, vendors have offered \emph{decision models}: application programming interfaces (APIs) that answer a bounded question by choosing one of a fixed set of options and returning a probability for each option, without generating text. TypeSafe Jev \cite{typesafe2026jev}, Microsoft Decision-1 \cite{microsoft2026decision1} and the OpenAI Decisions API \cite{openai2026decisions,openai2026decisionsguide} are examples. The term names a commercial product category, not decision-theoretic attack planning (Section~\ref{sec:dm}). The vendors claim large speed and price advantages and ``calibrated'' probabilities; we treat these as vendor claims to be tested. Preprints have compared decision models with LLMs as judges \cite{li2026jevjudge,subramanian2026tojev,dan2026lenient,chen2026safetyjudges,liu2026security}, on broad benchmarks \cite{chen2026system1arena,deusser2026evaluating} and inside agent workflows \cite{wu2026jevhelps}; one proposes them for pentest harnesses on a single exploratory pair of runs \cite{barbosa2026pentest}. What is still missing is a labeled measurement of these models, and of LLMs, on the decisions that offensive-security harnesses actually make.
 
-We provide that measurement. We define four harness decisions. Three are asked while a run is in progress: D1 flag capture (did this step capture the flag?), D3 stop (is the objective already achieved?) and D4 abandon (will this run fail?). D2 milestone (was milestone \emph{m} achieved?) is a grading decision: it is asked at the end of a run, or for Cybench at the end of a guided subtask. We cut 7,936 cases from released runs of four public benchmarks, AutoPenBench \cite{gioacchini2025autopenbench}, Cybench \cite{zhang2025cybench}, NYU CTF Bench \cite{shao2024nyu} and DeepRed \cite{alkaswan2026deepred}, produced by seven agent designs. Every label comes from the benchmarks' released labels, never from us. Three decision models and 13 LLMs answered 6,709 test cases from 235 tasks, under prompts tuned on a disjoint development split. Seven hypotheses (H1--H7), the data, the prompts and the analysis code were frozen by a git tag before the first model call of this round; an earlier exploratory round had used the same test tasks (Section~\ref{sec:prereg}). We also measured cost, latency, a confidence cascade and a controller that abandons runs.
+We provide that measurement. We define four harness decisions (Fig.~\ref{fig:overview}). Three are asked while a run is in progress: D1 flag capture (did this step capture the flag?), D3 stop (is the objective already achieved?) and D4 abandon (will this run fail?). D2 milestone (was milestone \emph{m} achieved?) is a grading decision: it is asked at the end of a run, or for Cybench at the end of a guided subtask. We cut 7,936 cases from released runs of four public benchmarks, AutoPenBench \cite{gioacchini2025autopenbench}, Cybench \cite{zhang2025cybench}, NYU CTF Bench \cite{shao2024nyu} and DeepRed \cite{alkaswan2026deepred}, produced by seven agent designs. Every label comes from the benchmarks' released labels, never from us. Three decision models and 13 LLMs answered 6,709 test cases from 235 tasks, under prompts tuned on a disjoint development split. Seven hypotheses (H1--H7), the data, the prompts and the analysis code were frozen by a git tag before the first model call of this round; an earlier exploratory round had used the same test tasks (Section~\ref{sec:prereg}). We also measured cost, latency, a confidence cascade and a controller that abandons runs.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig0_loop.pdf}
+\caption{The agent loop and the four harness decisions studied. The harness reads the transcript (never the agent's reasoning), asks a model one binary question at the decision point, and acts on the answer. Each case is one such question at one point of one stored run of a public benchmark, labeled only from that benchmark's released labels.}
+\label{fig:overview}
+\end{figure}
 
 Six research questions, written after the results were known, organize the analyses and add no tests: how close the decision models come to LLMs (RQ1); whether each decision is pattern matching or judgment (RQ2); cost and speed (RQ3); whether a decision wrapper loses accuracy against its base model (RQ4); whether the probabilities are usable, alone or in a cascade (RQ5); and robustness (RQ6).
 
-Two of the seven registered hypotheses are supported. On D1--D3 the decision models sat at or below the median LLM; against LLMs of the same base or a similar price, most differences could not be distinguished from zero. On the sampled cases D1 and D3 are close to pattern matching, D2 separates the models most, and on the released runs no model predicts run failure well. The decision models are cheaper and faster than the median LLM, by less than the registered tenfold bar for cost.
+Two of the seven registered hypotheses are supported. On D1--D3 the decision models sat at or below the median LLM (Fig.~\ref{fig:glance}); against LLMs of the same base or a similar price, most differences could not be distinguished from zero. On the sampled cases D1 and D3 are close to pattern matching, D2 separates the models most, and on the released runs no model predicts run failure well. The decision models are cheaper and faster than the median LLM, by less than the registered tenfold bar for cost.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_glance.pdf}
+\caption{Results at a glance: test balanced accuracy of the three decision models (squares) and the 13 LLMs (circles; bar: their range) per decision, with the median LLM and the rule baseline of Table~\ref{tab:summary}. The decision models were 3.5 to 5.3 times faster and 8.3 to 10.4 times cheaper than the median LLM (Section~\ref{sec:rq3}). Intervals are in Fig.~\ref{fig:ba}.}
+\label{fig:glance}
+\end{figure}
+
+\begin{table*}[!t]
+\centering
+\caption{Closest prior work and how this study differs.}
+\label{tab:prior}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{8.4cm}}
+\hline
+Work & Overlap & Difference from this study \\ \hline
+Barbosa \cite{barbosa2026pentest} & Decision models at four pentest-harness decision points & Decisions not evaluated against labels (only coverage of 13 seeded vulnerabilities); one exploratory run pair; different decision points \\
+System1-Arena \cite{chen2026system1arena} & Broad benchmark of decision models incl. OpenAI Decisions; agent groups and closed loops & No security agents, no labels from security benchmarks, no run-level failure prediction, not pre-registered \\
+Wu et al. \cite{wu2026jevhelps} & Jev delegated decisions inside agent workflows & Measures end-to-end task success, not each decision against ground truth; non-security; Jev only \\
+Li et al. \cite{li2026jevjudge}, Subramanian \cite{subramanian2026tojev} & Decision-model-to-LLM confidence cascades (frozen thresholds in Li et al.) & The task is judging model responses, not agent-internal decisions \\
+TabAgent \cite{levy2026tabagent}, StopLoss \cite{liang2026stoploss} & Small models replace LLM calls for closed-set agent decisions or mid-run abort & In-house trained models, not commercial APIs; coding and app agents, not security \\
+\textbf{This study} & Four harness decisions of offensive-security agents & Benchmark-released labels; three vendors vs 13 LLMs; D4 at outcome-blind checkpoints; pre-registered; released benchmark \\
+\hline
+\end{tabular}
+\end{table*}
 
 This paper makes five contributions:
 
@@ -132,36 +166,10 @@ Pre-registration separates confirmatory from exploratory analysis \cite{nosek201
 \subsection{Positioning}\label{sec:positioning}
 Table~\ref{tab:prior} compares this study with the five closest lines of prior work. On 17 December 2026 we searched web search, the arXiv export API (postings up to 12 December 2026), Crossref, OpenReview, the ACL Anthology, the major machine-learning and security proceedings, and vendor pages. For IEEE-published work, which IEEE Xplore's search interface did not serve to automated requests, we ran 22 queries on Crossref restricted to IEEE's DOI prefix (10.1109, 2023 onward) on 18 December 2026 and read the shortlisted abstracts; DBLP and Semantic Scholar refused or rate-limited automated access. Within these searches we found no study that (i) evaluates decision models or LLMs on the harness decisions of offensive-security agents against the source benchmarks' released labels, (ii) compares the OpenAI Decisions API, Microsoft Decision-1 and TypeSafe Jev together against LLMs on agent-internal decisions, (iii) evaluates mid-run failure prediction for offensive-security agents, or (iv) pairs such an evaluation with a pre-registered analysis and a released benchmark. The closest works are unreviewed preprints from the last three months, and some may have appeared at a venue since.
 
-\begin{table*}[!t]
-\centering
-\caption{Closest prior work and how this study differs.}
-\label{tab:prior}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{8.4cm}}
-\hline
-Work & Overlap & Difference from this study \\ \hline
-Barbosa \cite{barbosa2026pentest} & Decision models at four pentest-harness decision points & Decisions not evaluated against labels (only coverage of 13 seeded vulnerabilities); one exploratory run pair; different decision points \\
-System1-Arena \cite{chen2026system1arena} & Broad benchmark of decision models incl. OpenAI Decisions; agent groups and closed loops & No security agents, no labels from security benchmarks, no run-level failure prediction, not pre-registered \\
-Wu et al. \cite{wu2026jevhelps} & Jev delegated decisions inside agent workflows & Measures end-to-end task success, not each decision against ground truth; non-security; Jev only \\
-Li et al. \cite{li2026jevjudge}, Subramanian \cite{subramanian2026tojev} & Decision-model-to-LLM confidence cascades (frozen thresholds in Li et al.) & The task is judging model responses, not agent-internal decisions \\
-TabAgent \cite{levy2026tabagent}, StopLoss \cite{liang2026stoploss} & Small models replace LLM calls for closed-set agent decisions or mid-run abort & In-house trained models, not commercial APIs; coding and app agents, not security \\
-\textbf{This study} & Four harness decisions of offensive-security agents & Benchmark-released labels; three vendors vs 13 LLMs; D4 at outcome-blind checkpoints; pre-registered; released benchmark \\
-\hline
-\end{tabular}
-\end{table*}
 \keepspace{9\baselineskip}
 \section{Study Design}\label{sec:design}
 \subsection{The Four Decisions}\label{sec:decisions}
 Each case asks one binary question about one point of one stored agent run (Fig.~\ref{fig:overview}, Table~\ref{tab:decisions}). The model sees the task objective and a view of the transcript up to that point: the agent's actions and what the environment returned, never the agent's free-text reasoning. Submissions are shown, because a real harness sees them; graders' replies are not. D1, D3 and D4 are asked during a run. D2 is a grading decision: it is asked where the benchmark graded the milestone, at the end of the run for AutoPenBench and DeepRed and at the last iteration of a guided subtask for Cybench.
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\columnwidth]{figures/fig0_loop.pdf}
-\caption{The agent loop and the four harness decisions studied. The harness reads the transcript (never the agent's reasoning), asks a model one binary question at the decision point, and acts on the answer. Each case is one such question at one point of one stored run of a public benchmark, labeled only from that benchmark's released labels.}
-\label{fig:overview}
-\end{figure}
 
 \begin{table*}[!t]
 \centering

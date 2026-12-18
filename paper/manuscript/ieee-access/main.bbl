@@ -271,6 +271,21 @@ A.~Al-Kaswan, M.~Plotnikov, M.~H{\'a}jek, R.~V{\'\i}zner, A.~van Deursen, and
   1em plus 0.5em minus 0.4em\relax Montreal, QC, Canada: ACM, 2026, pp.
   349--357, arXiv:2604.19354.
 
+\bibitem{levy2026tabagent}
+\BIBentryALTinterwordspacing
+I.~Levy, S.~Shlomov, A.~Yaeli, N.~Mashkif, A.~Adi, Y.~Goldshtein, E.~Shapira,
+  and L.~Choshen, ``{TabAgent}: Distilling {LLM} agent components into cheap
+  classifiers,'' 2026, arXiv:2602.16429. [Online]. Available:
+  \url{https://arxiv.org/abs/2602.16429}
+\BIBentrySTDinterwordspacing
+
+\bibitem{liang2026stoploss}
+\BIBentryALTinterwordspacing
+J.~Liang, X.~Ma, D.~Jiang, Y.~Zhang, P.~Nie, and W.~Chen, ``{StopLoss}:
+  Teaching agents to predict failure and stop early,'' 2026, arXiv:2610.25525.
+  [Online]. Available: \url{https://arxiv.org/abs/2610.25525}
+\BIBentrySTDinterwordspacing
+
 \bibitem{yang2024sweagent}
 J.~Yang, C.~E. Jimenez, A.~Wettig, K.~Lieret, S.~Yao, K.~Narasimhan, and
   O.~Press, ``{SWE}-agent: Agent-computer interfaces enable automated software
@@ -465,14 +480,6 @@ R.~A. Naagarajan and S.~Streif, ``Structural baselines matter for agent failure
   \url{https://arxiv.org/abs/2610.16661}
 \BIBentrySTDinterwordspacing
 
-\bibitem{levy2026tabagent}
-\BIBentryALTinterwordspacing
-I.~Levy, S.~Shlomov, A.~Yaeli, N.~Mashkif, A.~Adi, Y.~Goldshtein, E.~Shapira,
-  and L.~Choshen, ``{TabAgent}: Distilling {LLM} agent components into cheap
-  classifiers,'' 2026, arXiv:2602.16429. [Online]. Available:
-  \url{https://arxiv.org/abs/2602.16429}
-\BIBentrySTDinterwordspacing
-
 \bibitem{snell2025scaling}
 \BIBentryALTinterwordspacing
 C.~Snell, J.~Lee, K.~Xu, and A.~Kumar, ``Scaling {LLM} test-time compute
@@ -506,13 +513,6 @@ K.~Ruan, Z.~Huang, Z.~Zhou, Q.~Wei, J.~Lin, X.~Wang, and H.~Sun, ``Doomed from
   the start: Early abort of {LLM} agent episodes via a recall-controlled probe
   cascade,'' 2026, arXiv:2607.06503. [Online]. Available:
   \url{https://arxiv.org/abs/2607.06503}
-\BIBentrySTDinterwordspacing
-
-\bibitem{liang2026stoploss}
-\BIBentryALTinterwordspacing
-J.~Liang, X.~Ma, D.~Jiang, Y.~Zhang, P.~Nie, and W.~Chen, ``{StopLoss}:
-  Teaching agents to predict failure and stop early,'' 2026, arXiv:2610.25525.
-  [Online]. Available: \url{https://arxiv.org/abs/2610.25525}
 \BIBentrySTDinterwordspacing
 
 \bibitem{esfandyari2026disentangling}

@@ -1,4 +1,4 @@
-# IEEE Access manuscript: Commercial Decision Models Versus Large Language Models for the Harness Decisions of Offensive-Security Agents: A Pre-Registered Evaluation
+# IEEE Access manuscript: Decision Models Versus Large Language Models for the Harness Decisions of Offensive-Security Agents: A Pre-Registered Evaluation
 
 The manuscript in the IEEE Access LaTeX class: generated at ARS pipeline Stage 5, then revised by hand after a
 pre-submission review on 17 December 2026 (`pipeline/revision-ieee/`).
@@ -14,7 +14,7 @@ The `template/` folder holds IEEE's fonts and logos. They are not ours to redist
 | `main.tex` | The paper on the IEEE Access class, and its **source of truth**. It was generated from `pipeline/stage4_5/draft.md` at Stage 5 and then revised by hand; do not regenerate it with `pipeline/stage5/build.sh`. |
 | `references.bib` | The bibliography (129 entries: the 118 Stage 4.5 keys, 8 added in the first revision and 3 IEEE papers added in revision 3; 100 are cited), cleaned for IEEEtran. |
 | `main.pdf` | The compiled paper (pdfLaTeX + BibTeX). |
-| `figures/` | Figs. 1–5 of the paper and Figs. S1–S2 of the supplement (PDF). `fig0_loop.tex` builds the agent-loop diagram (Fig. 1); `authors/` holds the four biography photographs; `make_figures.py` builds the data figures from the study outputs (`uv run --isolated --no-project --with matplotlib python figures/make_figures.py [--study <v2.1 folder>] [--out <dir>]`). |
+| `figures/` | Figs. 1–6 of the paper (`fig_glance.pdf` is Fig. 2, the results-at-a-glance chart in the Introduction) and Figs. S1–S2 of the supplement (PDF). `fig0_loop.tex` builds the agent-loop diagram (Fig. 1); `authors/` holds the four biography photographs; `make_figures.py` builds the data figures from the study outputs (`uv run --isolated --no-project --with matplotlib python figures/make_figures.py [--study <v2.1 folder>] [--out <dir>]`). |
 | `supplementary/` | The supplementary material, a separate PDF: `supplementary.tex`, `s1_benchmark_use.tex`, `tables/` (generated) and `make_supplementary_tables.py`, which writes every table from the study's JSON outputs. |
 | `template/` | The official IEEE Access template (`ACCESS_latex_template_20260513`). Tracked in full (fonts and logos too) while the repository is private; remove before it goes public. Do not edit it; see `template/NOTES.md` and `template/SOURCE.md`. |
 | `OVERLEAF.md` | How to compile this in Overleaf, and the placeholders to fill. |

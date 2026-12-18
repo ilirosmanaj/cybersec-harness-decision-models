@@ -19,6 +19,17 @@
 \citation{zhang2025cybench}
 \citation{shao2024nyu}
 \citation{alkaswan2026deepred}
+\citation{barbosa2026pentest}
+\citation{chen2026system1arena}
+\citation{wu2026jevhelps}
+\citation{li2026jevjudge}
+\citation{subramanian2026tojev}
+\citation{levy2026tabagent}
+\citation{liang2026stoploss}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces The agent loop and the four harness decisions studied. The harness reads the transcript (never the agent's reasoning), asks a model one binary question at the decision point, and acts on the answer. Each case is one such question at one point of one stored run of a public benchmark, labeled only from that benchmark's released labels.}}{2}{}\protected@file@percent }
+\newlabel{fig:overview}{{1}{2}{}{figure.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Results at a glance: test balanced accuracy of the three decision models (squares) and the 13 LLMs (circles; bar: their range) per decision, with the median LLM and the rule baseline of Table~\ref {tab:summary}. The decision models were 3.5 to 5.3 times faster and 8.3 to 10.4 times cheaper than the median LLM (Section~\ref {sec:rq3}). Intervals are in Fig.~\ref {fig:ba}.}}{2}{}\protected@file@percent }
+\newlabel{fig:glance}{{2}{2}{}{figure.2}{}}
 \citation{deng2024pentestgpt}
 \citation{abramovich2025enigma,yang2024sweagent}
 \citation{udeshi2025dcipher,kong2025vulnbot}
@@ -38,10 +49,6 @@
 \citation{tekeoglu2026ics}
 \citation{zhang2025bountybench}
 \citation{wang2025cybergym}
-\@writefile{toc}{\contentsline {section}{\numberline {II}Background and Related Work}{2}{}\protected@file@percent }
-\newlabel{sec:related}{{II}{2}{}{section.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Offensive-Security Agents and Their Benchmarks}{2}{}\protected@file@percent }
-\newlabel{sec:rw-agents}{{\mbox  {II-A}}{2}{}{subsection.2.1}{}}
 \citation{zheng2023judging}
 \citation{panickssery2024selfpref}
 \citation{solca2026leniency}
@@ -62,6 +69,16 @@
 \citation{esfandyari2026disentangling,srinivasan2026continue}
 \citation{li2026laststep}
 \citation{shao2026beyond}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Closest prior work and how this study differs.}}{3}{}\protected@file@percent }
+\newlabel{tab:prior}{{I}{3}{}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {II}Background and Related Work}{3}{}\protected@file@percent }
+\newlabel{sec:related}{{II}{3}{}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Offensive-Security Agents and Their Benchmarks}{3}{}\protected@file@percent }
+\newlabel{sec:rw-agents}{{\mbox  {II-A}}{3}{}{subsection.2.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Judging and Monitoring Agent Steps}{3}{}\protected@file@percent }
+\newlabel{sec:rw-judging}{{\mbox  {II-B}}{3}{}{subsection.2.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Predicting Failure Mid-Run}{3}{}\protected@file@percent }
+\newlabel{sec:rw-failure}{{\mbox  {II-C}}{3}{}{subsection.2.3}{}}
 \citation{microsoft2026decision1,openrouter2026decision1}
 \citation{microsoft2026decisionlearn}
 \citation{openai2026decisions,openai2026decisionsguide}
@@ -90,32 +107,12 @@
 \citation{kapoor2023leakage}
 \citation{biderman2024lessons}
 \citation{sainz2023nlp,balloccu2024leak,xu2024bdcsurvey}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Judging and Monitoring Agent Steps}{3}{}\protected@file@percent }
-\newlabel{sec:rw-judging}{{\mbox  {II-B}}{3}{}{subsection.2.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Predicting Failure Mid-Run}{3}{}\protected@file@percent }
-\newlabel{sec:rw-failure}{{\mbox  {II-C}}{3}{}{subsection.2.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-D}}Decision Models}{3}{}\protected@file@percent }
-\newlabel{sec:dm}{{\mbox  {II-D}}{3}{}{subsection.2.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-E}}Cascades, Calibration and Selective Prediction}{3}{}\protected@file@percent }
-\newlabel{sec:rw-cascades}{{\mbox  {II-E}}{3}{}{subsection.2.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-F}}Reproducible Evaluation of LLMs}{3}{}\protected@file@percent }
-\newlabel{sec:rw-repro}{{\mbox  {II-F}}{3}{}{subsection.2.6}{}}
-\citation{barbosa2026pentest}
-\citation{chen2026system1arena}
-\citation{wu2026jevhelps}
-\citation{li2026jevjudge}
-\citation{subramanian2026tojev}
-\citation{levy2026tabagent}
-\citation{liang2026stoploss}
-\citation{gioacchini2025autopenbench}
-\citation{zhang2025cybench}
-\citation{shao2024nyu}
-\citation{alkaswan2026deepred}
-\citation{alkaswan2026deepred}
-\citation{alkaswan2026deepred}
-\citation{gioacchini2025autopenbench}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces The agent loop and the four harness decisions studied. The harness reads the transcript (never the agent's reasoning), asks a model one binary question at the decision point, and acts on the answer. Each case is one such question at one point of one stored run of a public benchmark, labeled only from that benchmark's released labels.}}{4}{}\protected@file@percent }
-\newlabel{fig:overview}{{1}{4}{}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-D}}Decision Models}{4}{}\protected@file@percent }
+\newlabel{sec:dm}{{\mbox  {II-D}}{4}{}{subsection.2.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-E}}Cascades, Calibration and Selective Prediction}{4}{}\protected@file@percent }
+\newlabel{sec:rw-cascades}{{\mbox  {II-E}}{4}{}{subsection.2.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-F}}Reproducible Evaluation of LLMs}{4}{}\protected@file@percent }
+\newlabel{sec:rw-repro}{{\mbox  {II-F}}{4}{}{subsection.2.6}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-G}}Positioning}{4}{}\protected@file@percent }
 \newlabel{sec:positioning}{{\mbox  {II-G}}{4}{}{subsection.2.7}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {III}Study Design}{4}{}\protected@file@percent }
@@ -124,23 +121,28 @@
 \newlabel{sec:decisions}{{\mbox  {III-A}}{4}{}{subsection.3.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Data and Labels}{4}{}\protected@file@percent }
 \newlabel{sec:data}{{\mbox  {III-B}}{4}{}{subsection.3.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Closest prior work and how this study differs.}}{5}{}\protected@file@percent }
-\newlabel{tab:prior}{{I}{5}{}{table.1}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces The four decisions. Test cases are those scored on the test split.}}{5}{}\protected@file@percent }
-\newlabel{tab:decisions}{{II}{5}{}{table.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Source benchmarks (released runs used).}}{5}{}\protected@file@percent }
-\newlabel{tab:sources}{{III}{5}{}{table.3}{}}
+\citation{gioacchini2025autopenbench}
+\citation{zhang2025cybench}
+\citation{shao2024nyu}
+\citation{alkaswan2026deepred}
+\citation{alkaswan2026deepred}
+\citation{alkaswan2026deepred}
+\citation{gioacchini2025autopenbench}
 \citation{openai2026decisionsguide,microsoft2026decision1,openrouter2026decision1}
 \citation{openai2026decisions}
 \citation{microsoft2026decision1}
-\citation{brodersen2010balanced}
-\citation{esfandyari2026disentangling}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Models}{6}{}\protected@file@percent }
-\newlabel{sec:models}{{\mbox  {III-C}}{6}{}{subsection.3.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces The four decisions. Test cases are those scored on the test split.}}{5}{}\protected@file@percent }
+\newlabel{tab:decisions}{{II}{5}{}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Models}{5}{}\protected@file@percent }
+\newlabel{sec:models}{{\mbox  {III-C}}{5}{}{subsection.3.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Source benchmarks (released runs used).}}{6}{}\protected@file@percent }
+\newlabel{tab:sources}{{III}{6}{}{table.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Prompts, Views and Tuning}{6}{}\protected@file@percent }
 \newlabel{sec:prompts}{{\mbox  {III-D}}{6}{}{subsection.3.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-E}}Pre-Registration, Measures and Statistics}{6}{}\protected@file@percent }
 \newlabel{sec:prereg}{{\mbox  {III-E}}{6}{}{subsection.3.5}{}}
+\citation{brodersen2010balanced}
+\citation{esfandyari2026disentangling}
 \citation{efron1979bootstrap,miller2024errorbars}
 \citation{holm1979simple}
 \citation{schuirmann1987tost}
@@ -163,37 +165,29 @@
 \newlabel{tab:verdicts}{{V}{9}{}{table.5}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Balanced accuracy (test) of the three decision models against the LLMs. The gap is the dev-best LLM minus the dev-best decision model, with its 95\% interval (positive: the LLM is ahead). It is registered for D1 and D3 (H1) and is one of the three H2 gaps on D2; on D4 it is descriptive.}}{9}{}\protected@file@percent }
 \newlabel{tab:summary}{{VI}{9}{}{table.6}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Balanced accuracy on the test set, with task-clustered 95\% confidence intervals (CI), for all 16 models under their locked configurations. Models are ordered as in Table~\ref {tab:models}. Squares and bold names: decision models; circles: LLMs. Grey lines: model-free rule baselines, named above each panel (D1 and D3: R2, flag shape or flag file, dashed; R3, known format, dotted; D2: ``the decision step is a submission''; D4: base rate). *Coverage below 90\%.}}{9}{}\protected@file@percent }
-\newlabel{fig:ba}{{2}{9}{}{figure.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Balanced accuracy on the test set, with task-clustered 95\% confidence intervals (CI), for all 16 models under their locked configurations. Models are ordered as in Table~\ref {tab:models}. Squares and bold names: decision models; circles: LLMs. Grey lines: model-free rule baselines, named above each panel (D1 and D3: R2, flag shape or flag file, dashed; R3, known format, dotted; D2: ``the decision step is a submission''; D4: base rate). *Coverage below 90\%.}}{9}{}\protected@file@percent }
+\newlabel{fig:ba}{{3}{9}{}{figure.3}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces All 16 models: tuned balanced accuracy (test), macro mean over D1--D4, list cost per 1,000 decisions over all decisions, and median latency. Decision models (DM) in bold. Sorted by macro.}}{10}{}\protected@file@percent }
 \newlabel{tab:models}{{VII}{10}{}{table.7}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}RQ2: What Kind of Decision Is It?}{10}{}\protected@file@percent }
 \newlabel{sec:rq2}{{\mbox  {IV-C}}{10}{}{subsection.4.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}RQ3: What Do Decision Models Cost, and How Fast Are They?}{10}{}\protected@file@percent }
-\newlabel{sec:rq3}{{\mbox  {IV-D}}{10}{}{subsection.4.4}{}}
 \citation{openai2026decisions}
 \citation{microsoft2026decision1}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}RQ3: What Do Decision Models Cost, and How Fast Are They?}{11}{}\protected@file@percent }
+\newlabel{sec:rq3}{{\mbox  {IV-D}}{11}{}{subsection.4.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-E}}RQ4: Does the Decision Wrapper Lose Accuracy Against Its Base Model?}{11}{}\protected@file@percent }
 \newlabel{sec:rq4}{{\mbox  {IV-E}}{11}{}{subsection.4.5}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-F}}RQ5: Are the Decision Models' Probabilities Usable?}{11}{}\protected@file@percent }
 \newlabel{sec:rq5}{{\mbox  {IV-F}}{11}{}{subsection.4.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-G}}RQ6: How Robust Are These Findings?}{11}{}\protected@file@percent }
-\newlabel{sec:rq6}{{\mbox  {IV-G}}{11}{}{subsection.4.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Balanced accuracy on the test set against list-price cost per 1,000 decisions for each decision separately (log scale), with each model under its locked configuration for that decision. Squares: decision models; circles: LLMs. Black step line: the cost--accuracy Pareto frontier of each decision (no model is both cheaper and more accurate than a point on it); it is a guide between measured points, not an interpolation. Labeled points: Pareto-optimal models, the three decision models (bold) and Qwen 3.5 397B on D2 (*coverage below 90\%); other LLMs are unlabeled.}}{12}{}\protected@file@percent }
+\newlabel{fig:cost}{{4}{12}{}{figure.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-G}}RQ6: How Robust Are These Findings?}{12}{}\protected@file@percent }
+\newlabel{sec:rq6}{{\mbox  {IV-G}}{12}{}{subsection.4.7}{}}
 \citation{panickssery2024selfpref}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Balanced accuracy on the test set against list-price cost per 1,000 decisions for each decision separately (log scale), with each model under its locked configuration for that decision. Squares: decision models; circles: LLMs. Black step line: the cost--accuracy Pareto frontier of each decision (no model is both cheaper and more accurate than a point on it); it is a guide between measured points, not an interpolation. Labeled points: Pareto-optimal models, the three decision models (bold) and Qwen 3.5 397B on D2 (*coverage below 90\%); other LLMs are unlabeled.}}{12}{}\protected@file@percent }
-\newlabel{fig:cost}{{3}{12}{}{figure.3}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {VIII}{\ignorespaces Registered hypotheses on the main test set and on the own cohort (second test set, 23 Cybench tasks).}}{12}{}\protected@file@percent }
-\newlabel{tab:cohortverdicts}{{VIII}{12}{}{table.8}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Latency per request in one interleaved window (16 December 2026, concurrency 1, 183--199 timed test requests per model). Marker: median (p50); bar end: 95th percentile (p95); log scale. Squares and bold names: decision models; circles: LLMs.}}{13}{}\protected@file@percent }
-\newlabel{fig:latency}{{4}{13}{}{figure.4}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {V}Discussion}{13}{}\protected@file@percent }
-\newlabel{sec:discussion}{{V}{13}{}{section.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Guidance for Harness Designers}{13}{}\protected@file@percent }
-\newlabel{sec:guidance}{{\mbox  {V-A}}{13}{}{subsection.5.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Confidence cascades on the test set (registered secondary analysis): the decision model answers first and escalates a case to the LLM when its probability for its own answer is below a threshold $\tau $. Each curve traces balanced accuracy against the share of cases escalated as $\tau $ runs over the returned probabilities, from the decision model alone (0\%, or slightly more where non-answers are escalated) to nearly every case escalated. Large markers: the operating point chosen on dev (smallest $\tau $ within 1 point of the LLM's dev balanced accuracy). Dashed line: the LLM alone on the same cases. Top row: GPT-6.2 Sol as second stage; bottom row: Qwen 3.5 9B. On D3 into GPT-6.2 Sol, the OpenAI Decisions and Jev operating points coincide at 100\%. The curves of the other 132 pairings are released.}}{14}{}\protected@file@percent }
-\newlabel{fig:cascade}{{5}{14}{}{figure.5}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {IX}{\ignorespaces Guidance by decision, from the measurements of Section~\ref {sec:results} (CTF and pentest transcripts, December 2026 snapshot).}}{14}{}\protected@file@percent }
-\newlabel{tab:guidance}{{IX}{14}{}{table.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Latency per request in one interleaved window (16 December 2026, concurrency 1, 183--199 timed test requests per model). Marker: median (p50); bar end: 95th percentile (p95); log scale. Squares and bold names: decision models; circles: LLMs.}}{13}{}\protected@file@percent }
+\newlabel{fig:latency}{{5}{13}{}{figure.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VIII}{\ignorespaces Registered hypotheses on the main test set and on the own cohort (second test set, 23 Cybench tasks).}}{13}{}\protected@file@percent }
+\newlabel{tab:cohortverdicts}{{VIII}{13}{}{table.8}{}}
 \citation{barbosa2026pentest}
 \citation{wu2026jevhelps}
 \citation{li2026jevjudge}
@@ -203,15 +197,23 @@
 \citation{kamath2020selective}
 \citation{esfandyari2026disentangling,srinivasan2026continue,li2026laststep}
 \citation{wang2026failfast,liang2026stoploss,ruan2026doomed}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Confidence cascades on the test set (registered secondary analysis): the decision model answers first and escalates a case to the LLM when its probability for its own answer is below a threshold $\tau $. Each curve traces balanced accuracy against the share of cases escalated as $\tau $ runs over the returned probabilities, from the decision model alone (0\%, or slightly more where non-answers are escalated) to nearly every case escalated. Large markers: the operating point chosen on dev (smallest $\tau $ within 1 point of the LLM's dev balanced accuracy). Dashed line: the LLM alone on the same cases. Top row: GPT-6.2 Sol as second stage; bottom row: Qwen 3.5 9B. On D3 into GPT-6.2 Sol, the OpenAI Decisions and Jev operating points coincide at 100\%. The curves of the other 132 pairings are released.}}{14}{}\protected@file@percent }
+\newlabel{fig:cascade}{{6}{14}{}{figure.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Discussion}{14}{}\protected@file@percent }
+\newlabel{sec:discussion}{{V}{14}{}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Guidance for Harness Designers}{14}{}\protected@file@percent }
+\newlabel{sec:guidance}{{\mbox  {V-A}}{14}{}{subsection.5.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Relation to Prior Decision-Model Findings}{14}{}\protected@file@percent }
 \citation{microsoft2026decisionlearn}
 \citation{microsoft2026decisionlearn}
-\citation{sainz2023nlp,balloccu2024leak,xu2024bdcsurvey}
-\citation{turtayev2024plain}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Relation to Prior Decision-Model Findings}{15}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {IX}{\ignorespaces Guidance by decision, from the measurements of Section~\ref {sec:results} (CTF and pentest transcripts, December 2026 snapshot).}}{15}{}\protected@file@percent }
+\newlabel{tab:guidance}{{IX}{15}{}{table.9}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Measured Versus Claimed Advantages}{15}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}Lessons for Pre-Registered LLM Evaluations}{15}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {VI}Threats to Validity}{15}{}\protected@file@percent }
 \newlabel{sec:threats}{{VI}{15}{}{section.6}{}}
+\citation{sainz2023nlp,balloccu2024leak,xu2024bdcsurvey}
+\citation{turtayev2024plain}
 \citation{yao2026silently}
 \citation{chen2024chatgpt}
 \citation{anthropic2026claude}
@@ -241,6 +243,7 @@
 \bibcite{openai2026decisions}{18}
 \bibcite{openai2026decisionsguide}{19}
 \bibcite{li2026jevjudge}{20}
+\@writefile{toc}{\contentsline {section}{REFERENCES}{17}{}\protected@file@percent }
 \bibcite{subramanian2026tojev}{21}
 \bibcite{dan2026lenient}{22}
 \bibcite{chen2026safetyjudges}{23}
@@ -248,42 +251,41 @@
 \bibcite{chen2026system1arena}{25}
 \bibcite{deusser2026evaluating}{26}
 \bibcite{wu2026jevhelps}{27}
-\@writefile{toc}{\contentsline {section}{REFERENCES}{17}{}\protected@file@percent }
 \bibcite{gioacchini2025autopenbench}{28}
 \bibcite{zhang2025cybench}{29}
 \bibcite{shao2024nyu}{30}
 \bibcite{alkaswan2026deepred}{31}
-\bibcite{yang2024sweagent}{32}
-\bibcite{muzsai2024hacksynth}{33}
-\bibcite{turtayev2024plain}{34}
-\bibcite{happe2023pwnd}{35}
-\bibcite{bakker2025autonomous}{36}
-\bibcite{fang2024llm}{37}
-\bibcite{xu2024autoattacker}{38}
-\bibcite{yang2023intercode}{39}
-\bibcite{zhu2025cvebench}{40}
-\bibcite{yang2026pentesteval}{41}
-\bibcite{tekeoglu2026ics}{42}
-\bibcite{zhang2025bountybench}{43}
-\bibcite{wang2025cybergym}{44}
-\bibcite{zheng2023judging}{45}
-\bibcite{panickssery2024selfpref}{46}
-\bibcite{solca2026leniency}{47}
-\bibcite{li2026robustjudge}{48}
-\bibcite{lightman2024verify}{49}
-\bibcite{zhuge2025agent}{50}
-\bibcite{ma2024agentboard}{51}
-\bibcite{greenblatt2024control}{52}
-\bibcite{cemri2025mas}{53}
-\bibcite{shao2026ctfjudge}{54}
-\bibcite{benkraouda2026reveree}{55}
-\bibcite{naagarajan2026structural}{56}
-\bibcite{levy2026tabagent}{57}
-\bibcite{snell2025scaling}{58}
-\bibcite{kapoor2026hal}{59}
-\bibcite{wang2026failfast}{60}
-\bibcite{ruan2026doomed}{61}
-\bibcite{liang2026stoploss}{62}
+\bibcite{levy2026tabagent}{32}
+\bibcite{liang2026stoploss}{33}
+\bibcite{yang2024sweagent}{34}
+\bibcite{muzsai2024hacksynth}{35}
+\bibcite{turtayev2024plain}{36}
+\bibcite{happe2023pwnd}{37}
+\bibcite{bakker2025autonomous}{38}
+\bibcite{fang2024llm}{39}
+\bibcite{xu2024autoattacker}{40}
+\bibcite{yang2023intercode}{41}
+\bibcite{zhu2025cvebench}{42}
+\bibcite{yang2026pentesteval}{43}
+\bibcite{tekeoglu2026ics}{44}
+\bibcite{zhang2025bountybench}{45}
+\bibcite{wang2025cybergym}{46}
+\bibcite{zheng2023judging}{47}
+\bibcite{panickssery2024selfpref}{48}
+\bibcite{solca2026leniency}{49}
+\bibcite{li2026robustjudge}{50}
+\bibcite{lightman2024verify}{51}
+\bibcite{zhuge2025agent}{52}
+\bibcite{ma2024agentboard}{53}
+\bibcite{greenblatt2024control}{54}
+\bibcite{cemri2025mas}{55}
+\bibcite{shao2026ctfjudge}{56}
+\bibcite{benkraouda2026reveree}{57}
+\bibcite{naagarajan2026structural}{58}
+\bibcite{snell2025scaling}{59}
+\bibcite{kapoor2026hal}{60}
+\bibcite{wang2026failfast}{61}
+\bibcite{ruan2026doomed}{62}
 \bibcite{esfandyari2026disentangling}{63}
 \bibcite{srinivasan2026continue}{64}
 \bibcite{li2026laststep}{65}

@@ -29,6 +29,7 @@ import argparse
 import csv
 import json
 import math
+import statistics
 from pathlib import Path
 
 import matplotlib
@@ -535,6 +536,46 @@ def fig6():
         print(f"  fig6 {dp} {arm}: config {cfg}")
 
 
+# ---- Glance figure (Introduction): per decision, decision models against the 13 LLMs -------------
+
+def fig_glance():
+    fig, ax = plt.subplots(figsize=(SINGLE, 2.25))
+    llms = [a for a in RES["table"] if not is_dm(a)]
+    for y, dp in enumerate(DPS):
+        lv = sorted(RES["table"][a][dp]["tuned"]["bal_acc"] * 100 for a in llms)
+        med = statistics.median(lv)
+        ax.plot([lv[0], lv[-1]], [y + 0.17] * 2, color=LLM_COL, alpha=0.35, linewidth=5, solid_capstyle="round", zorder=1)
+        ax.plot(lv, [y + 0.17] * len(lv), marker="o", linestyle="none", markersize=3.2, color=LLM_COL,
+                markeredgecolor=INK, markeredgewidth=0.3, zorder=2)
+        ax.plot([med, med], [y - 0.36, y + 0.36], color=INK, linewidth=1.3, zorder=3)
+        key = BASELINES[dp][0][0]
+        ax.plot(RES["baselines"][key]["ba"] * 100, y, marker="D", markersize=4.2, markerfacecolor="white",
+                markeredgecolor=INK2, markeredgewidth=0.9, linestyle="none", zorder=3)
+        for a in DMS:
+            ax.plot(RES["table"][a][dp]["tuned"]["bal_acc"] * 100, y - 0.17, marker="s", markersize=4.6,
+                    color=DM_COL, markeredgecolor="white", markeredgewidth=0.5, linestyle="none", zorder=4)
+    ax.set_yticks(range(len(DPS)))
+    ax.set_yticklabels([DP_NAME[d] for d in DPS])
+    ax.set_ylim(len(DPS) - 0.5, -0.6)
+    ax.set_xlim(48, 100)
+    ax.xaxis.set_major_locator(matplotlib.ticker.MultipleLocator(10))
+    ax.set_xlabel("Balanced accuracy (%), test")
+    style_axes(ax, grid="x")
+    ax.tick_params(axis="y", length=0)
+    handles = [Line2D([], [], color=DM_COL, marker="s", linestyle="none", markersize=4.6, markeredgecolor="white",
+                      label="Decision model (3)"),
+               Line2D([], [], color=LLM_COL, marker="o", linestyle="none", markersize=3.2, markeredgecolor=INK,
+                      markeredgewidth=0.3, label="LLM (13)"),
+               Line2D([], [], color=INK, marker="|", linestyle="none", markersize=7, markeredgewidth=1.3,
+                      label="Median LLM"),
+               Line2D([], [], color=INK2, marker="D", linestyle="none", markersize=4.2, markerfacecolor="white",
+                      markeredgewidth=0.9, label="Rule baseline")]
+    fig.legend(handles=handles, loc="upper center", ncol=2, frameon=False, bbox_to_anchor=(0.6, 1.01),
+               columnspacing=0.7, handlelength=1.0, handletextpad=0.3)
+    fig.subplots_adjust(left=0.235, right=0.97, top=0.82, bottom=0.17)
+    save(fig, "fig_glance.pdf")
+
+
 def main():
     global STUDY, OUT, RES, NAMES
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
@@ -548,7 +589,7 @@ def main():
     # Display-name fix (review v2, F2): the arm "gpt-6-sol" called the API model gpt-6.2-sol
     # (study code/v2/arms.py); the study files keep the old display name.
     NAMES = {a: ("GPT-6.2 Sol" if n == "GPT-6 Sol" else n) for a, n in NAMES.items()}
-    for f in (fig1, fig2, fig3, fig4, fig5, fig6):
+    for f in (fig_glance, fig1, fig2, fig3, fig4, fig5, fig6):
         f()
 
 

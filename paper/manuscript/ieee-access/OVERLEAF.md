@@ -16,7 +16,7 @@ pdfLaTeX and BibTeX (`IEEEtran.bst`).
    - **Upload:** upload `main.tex`. Then open **Menu → Main document** and select `main.tex`.
 4. Upload `references.bib` to the project root. The name must stay `references.bib`, because `main.tex` calls
    `\bibliography{references}`.
-5. Upload the folder `figures/` with the five PDFs the paper uses (`fig0_loop.pdf`, `fig1_ba_ci.pdf`, `fig2_cost_accuracy.pdf`,
+5. Upload the folder `figures/` with the six PDFs the paper uses (`fig0_loop.pdf`, `fig_glance.pdf`, `fig1_ba_ci.pdf`, `fig2_cost_accuracy.pdf`,
    `fig3_latency.pdf`, `fig4_cascade.pdf`) and the subfolder `figures/authors/` with the four photographs
    (`osmanaj.png`, `krasniqi.jpg`, `fetahaj.jpg`, `rexha.jpg`). Use **New folder → figures**, then
    **Upload** into it. `make_figures.py` and `fig0_loop.tex` are not needed; `fig5_abandon.pdf` and `fig6_calibration.pdf` belong to the supplement. Do not add `\usepackage{tikz}` to

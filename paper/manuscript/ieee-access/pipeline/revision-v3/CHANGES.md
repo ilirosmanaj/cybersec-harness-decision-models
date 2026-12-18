@@ -36,6 +36,12 @@ From the 26-page second version to the 20-page third version. Item numbers refer
   `pipeline/stage4/analyses/run_cost.md`) and 1994 (a year in a biography).
 - No registered verdict changes. H3 and H6 are supported, as before.
 
+## Revision 3b (2026-12-18, Ilir's read of the v3 PDF)
+- Title: "Commercial" removed ("Decision Models Versus Large Language Models for the Harness Decisions of Offensive-Security Agents: A Pre-Registered Evaluation"); also in the supplement title and README. "commercial" stays in the body, abstract and index terms.
+- Pages 1-3 were text only. Fig. 1 (agent loop) moved from Section III-A into the Introduction (now p.2); Table I (closest prior work) defined in the Introduction so it floats to p.3.
+- New Fig. 2, "Results at a glance" (`figures/fig_glance.pdf`, `fig_glance()` in `make_figures.py`): per decision, test balanced accuracy of the three decision models, the 13 LLMs, the median LLM and the rule baseline. Values read from `results.json`; they match Table V. Later figures renumber by one (all references are `\ref`).
+- Still 20 pages; no text trimmed. trace_numbers: 1,127 numbers, 0 untraced. No verdict changes.
+
 ## Study repository
 - `dedae20`: test-retest scores of both passes (no model calls).
 - `c1d978b`, `298c558`: probe design, then code, records and results ($14.44 of a $40 cap; study total $755.95).
