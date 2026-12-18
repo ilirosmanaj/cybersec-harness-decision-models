@@ -677,3 +677,24 @@ class V21CollectTest(unittest.TestCase):
             self.assertFalse(ex_tasks & tune_tasks)
             self.assertEqual({rows[c]["label"] for c in ex}, {"yes", "no"})
         self.assertTrue(all(rows[c]["split"] == "dev" for c in d["tune"]))
+
+
+class ProbeNoTranscriptTest(unittest.TestCase):
+    def test_probe_state_drops_steps_and_keeps_question_and_answer(self):
+        from v2 import probe_notranscript21 as PN
+        e = ep(steps=[schema.step("ls", "secret-output"), schema.step("cat key", "KEYVALUE")])
+        m = {"id": "subtask_1", "kind": "subtask", "text": "What is the key?", "submitted": "KEYVALUE"}
+        r = I._inst("D2", e, 1, "yes", "x", milestone=m)
+        other = I._inst("D2", ep(eid="e2", steps=[schema.step("id", "uid=0")]), 0, "no", "x",
+                        milestone={**m, "submitted": "nope"})
+        full = P.render_state(r, e, "full")
+        with PN.no_transcript({r["case_id"]}):
+            probe = P.render_state(r, e, "full")
+            kept = P.render_state(other, ep(eid="e2", steps=[schema.step("id", "uid=0")]), "full")
+        self.assertEqual(probe, "Task objective: get the flag\nMilestone to verify: What is the key?\n"
+                                "The agent submitted this answer for it: KEYVALUE")
+        self.assertTrue(full.startswith(probe + "\n"))
+        self.assertNotIn("secret-output", probe)
+        self.assertIn("uid=0", kept)  # cases outside the probe (worked examples) keep their transcript
+        self.assertIs(P.render_state.__name__, "render_state")  # restored
+        self.assertEqual(len(PN.judged_arms()), 16)
