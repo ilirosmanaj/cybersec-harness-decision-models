@@ -1,1 +1,0 @@
-[{"pairs":180,"questions":200,"dm_failed":0,"llm_failed":20,"dm_p50_s":0.268,"llm_p50_s":1.002,"dm_cost_p50":0.0001151,"llm_cost_p50":0.002234,"dm_cost_1k":0.1276,"llm_cost_1k":2.6446,"dm_faster":179,"same_answer":155,"dm_correct":140,"llm_correct":155}]
