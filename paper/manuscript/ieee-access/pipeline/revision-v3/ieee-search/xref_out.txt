@@ -1,0 +1,294 @@
+== Q: large language model agent penetration testing | total 136404
+   PentestLLM: A Cyber Kill Chain-driven Multi-Agent Large Language Model Framework Enabling Automatic Penetration Testing | 2026 IEEE 50th Annual Computers, Software, and Applicat | 2026 | 10.1109/compsac69091.2026.00095
+   Hierarchical Multi-Agent Systems for Automated Vulnerability Assessment: A Comparative Study of Agentic Architecture in  | 2026 4th International Conference on Intelligent Cyber  | 2026 | 10.1109/icoici69824.2026.11723493
+   Test-Agent: A Multimodal App Automation Testing Framework Based on the Large Language Model | 2024 IEEE 4th International Conference on Digital Twins | 2024 | 10.1109/dtpi61353.2024.10778901
+   From Scripts to Prompts: How Large Language Models Are Transforming Penetration Testing | 2026 IEEE International Conference on AI and Data Analy | 2026 | 10.1109/icad69378.2026.11608489
+   Agentic AI for Cybersecurity: Orchestrating Specialised Large Language Model Agents for Autonomous, Safe, and Scalable P | 2025 IEEE International Conference on Innovate for Huma | 2025 | 10.1109/icih67754.2025.11608756
+   Agent-guided Causal Discovery with a Small Language Model | 2025 3rd International Conference on Foundation and Lar | 2025 | 10.1109/fllm67465.2025.11391103
+   Building a Domain-Specialized Large Language Model for Penetration Testing | 2025 IEEE International Conference on Service Operation | 2025 | 10.1109/soli66289.2025.11396255
+   Natural Language to Maritime Insights: A Large Language Model Agent Solution | 2026 6th International Symposium on Computer Technology | 2026 | 10.1109/isctis70043.2026.11572386
+   Pungoe Pentest: Orchestration of Web Penetration Testing Tools with Assistance Based on Large Language Model (LLM) Pente | 2025 IEEE 2nd International Conference on Cryptography, | 2025 | 10.1109/icocics68032.2025.11384036
+   PsychoLLAMA3-R1: A Large-Scale Adaptive Testing Model Based on LLAMA3 Large Language Model with CoT and DPO | 2025 2nd International Conference on Intelligent Comput | 2025 | 10.1109/icicr65456.2025.00039
+   RefPentester: A Knowledge-Informed Self-Reflective Penetration Testing Framework Based on Large Language Models | 2025 22nd Annual International Conference on Privacy, S | 2025 | 10.1109/pst65910.2025.11268838
+   Intent-Driven Mobile GUI Testing with Autonomous Large Language Model Agents | 2024 IEEE Conference on Software Testing, Verification  | 2024 | 10.1109/icst60714.2024.00020
+   METAL: Metamorphic Testing Framework for Analyzing Large-Language Model Qualities | 2024 IEEE Conference on Software Testing, Verification  | 2024 | 10.1109/icst60714.2024.00019
+   Evaluating and Exploiting Security Vulnerabilities in Large Language Models (LLMs) for Offensive Penetration Testing | 2025 8th International Conference on Circuit, Power &am | 2025 | 10.1109/iccpct65132.2025.11176591
+   A Multi Agent Large Language Model Framework for Healthcare Enterprise Automation | 2026 International Conference on Secure and Intelligent | 2026 | 10.1109/side71744.2026.11810799
+   Towards Supporting Penetration Testing Education with Large Language Models: an Evaluation and Comparison | 2024 11th International Conference on Social Networks A | 2024 | 10.1109/snams64316.2024.10883774
+   Verify-Agent: Large Language Model Multi-Agent for Intelligent Verification | 2024 International Conference on Ubiquitous Computing a | 2024 | 10.1109/iucc65928.2024.00072
+   Patrol Agent: An Autonomous UAV Framework for Urban Patrol Using on Board Vision Language Model and on Cloud Large Langu | 2024 6th International Conference on Robotics and Compu | 2024 | 10.1109/icrcv62709.2024.10758606
+   An Ontology for Large Language Model Based Agent Systems | 2026 11th International Conference on Computer Science  | 2026 | 10.1109/ubmk71847.2026.11745217
+   Large Language Model-Driven Immersive Agent | 2024 IEEE World AI IoT Congress (AIIoT) | 2024 | 10.1109/aiiot61789.2024.10578948
+== Q: LLM capture the flag challenges autonomous agent | total 49581
+   Stateful LLM Agents for Autonomous Capture-the-Flag Solving | 2026 4th Cognitive Models and Artificial Intelligence C | 2026 | 10.1109/aicconf69182.2026.11600706
+   Role-based LLM Multi-Agent Systems for Collaborative Capture-the-Flag Challenges Solving | 2026 29th International Conference on Computer Supporte | 2026 | 10.1109/cscwd68734.2026.11582070
+   Autonomous Penetration Testing: Solving Capture-the-Flag Challenges with LLMs | 2025 Cyber Awareness and Research Symposium (CARS) | 2025 | 10.1109/cars67163.2025.11337515
+   Benchmarking Large Language Models on Industrial Control System Capture-the-Flag Challenges with a Multi-Agent Harness | MILCOM 2026 - 2026 IEEE Military Communications Confere | 2026 | 10.1109/milcom67113.2026.11820099
+   LD-CIPHER: an LLM Multi-agent Framework for Lightweight Autonomous Solutions to CTF Challenges | 2025 International Conference on Cyber-Enabled Distribu | 2025 | 10.1109/cyberc66434.2025.00040
+   ASIC-Agent: An Autonomous Multi-Agent System for ASIC Design with Benchmark Evaluation | 2025 IEEE International Conference on LLM-Aided Design  | 2025 | 10.1109/iclad65226.2025.00033
+   Automating Feature Flag Cleanup at Scale with Multi-Agent LLM Systems: An Industrial Experience at DoorDash | 2026 IEEE International Conference on Software Maintena | 2026 | 10.1109/icsme67971.2026.00061
+   Intelligent Meal Planning: A Generative LLM-Based Autonomous Agent Application | 2025 Intermountain Engineering, Technology and Computin | 2025 | 10.1109/ietc64455.2025.11039478
+   Trust-Aware Runtime Verification for Autonomous LLM Agent Systems | 2026 International Conference on Artificial Intelligenc | 2026 | 10.1109/icaiset66439.2026.11541707
+   RepairAgent: An Autonomous, LLM-Based Agent for Program Repair | 2025 IEEE/ACM 47th International Conference on Software | 2025 | 10.1109/icse55347.2025.00157
+   Modular-Agent: A Decoupled Framework for LLM-Agnostic Autonomous Systems | 2026 International Conference on Networks Computers and | 2026 | 10.1109/icnccom69117.2026.11736320
+   AgentPay: A Multi-Agent LLM Framework for Autonomous Payment Orchestration with Formal Compliance Guarantees | 2026 International Conference on Emerging Technologies  | 2026 | 10.1109/etcc69750.2026.11681964
+   An LLM-Based Autonomous Agent Framework for Data-Driven Decision Making in Smart Industrial Systems | 2026 International Conference on Science Technology Eng | 2026 | 10.1109/icstem68144.2026.11735619
+   WildfireKR: An LLM-Agent Decision Support Framework for Autonomous Wildfire Spread Simulation in South Korea | IEEE Access | 2026 | 10.1109/access.2026.3683905
+   LLM-Driven Agent Architecture for Autonomous Network Traffic Generation | 2026 IEEE 51st Conference on Local Computer Networks Co | 2026 | 10.1109/lcn-c71703.2026.11775689
+   LLM - Driven Autonomous Cloud Automation Agent | 2025 9th International Conference on Computational Syst | 2025 | 10.1109/csitss67709.2025.11295499
+   MaLO: Multi-agent LLM Operations for Autonomous Security | 2026 IEEE Conference on Communications and Network Secu | 2026 | 10.1109/cns69863.2026.11720875
+   A Multi-Agent LLM Architecture for Robust Self-Explainability in Autonomous Ferry Navigation | 2026 IEEE International Conference on Autonomic Computi | 2026 | 10.1109/acsos69738.2026.00019
+   Multi-Agent LLM-powered AI for Autonomous Optical Power Commissioning of OMS Links | 2025 European Conference on Optical Communications (ECO | 2025 | 10.1109/ecoc66593.2025.11263012
+   ALMAS: an Autonomous LLM-based Multi-Agent Software Engineering Framework | 2025 40th IEEE/ACM International Conference on Automate | 2025 | 10.1109/asew67777.2025.00059
+== Q: GPT-4 penetration testing automation | total 74658
+   Penetration Testing Framework for TSN Industrial Control Systems | 2023 China Automation Congress (CAC) | 2023 | 10.1109/cac59555.2023.10451769
+   Look Further Ahead: Testing the Limits of GPT-4 in Path Planning | 2024 IEEE 20th International Conference on Automation S | 2024 | 10.1109/case59546.2024.10711396
+   Next-Gen Penetration Testing: AI, Automation &amp; Beyond | 2025 International Conference on Data Science, Agents & | 2025 | 10.1109/icdsaai65575.2025.11011887
+   Reducing Testing Time in Penetration Test Automation by Using EPSS and Parallelization | 2024 Twelfth International Symposium on Computing and N | 2024 | 10.1109/candarw64572.2024.00054
+   Efficient Vulnerability Assessment and Penetration Testing: A Framework for Automation | 2023 International Conference on Computational Intellig | 2023 | 10.1109/cises58720.2023.10183397
+   PENTEST-AI, an LLM-Powered Multi-Agents Framework for Penetration Testing Automation Leveraging Mitre Attack | 2024 IEEE International Conference on Cyber Security an | 2024 | 10.1109/csr61664.2024.10679480
+   SEEMA: An Automation Framework for Vulnerability Assessement and Penetration Testing | 2023 2nd International Conference on Vision Towards Eme | 2023 | 10.1109/vitecon58111.2023.10157032
+   The Usage of Machine Learning on Penetration Testing Automation | 2023 3rd International Conference on Electronic and Ele | 2023 | 10.1109/ice3is59323.2023.10335188
+   Augmented Penetration Testing via ChatGPT: A Study on the Efficacy of ChatGPT Utilization During Penetration Testing | NAECON 2026 - IEEE National Aerospace and Electronics C | 2026 | 10.1109/naecon70028.2026.11674895
+   Automating GUI-based Software Testing with GPT-3 | 2023 IEEE International Conference on Software Testing, | 2023 | 10.1109/icstw58534.2023.00022
+   Intelligent Creation Cloud Platform Based on GPT Technology | 2023 China Automation Congress (CAC) | 2023 | 10.1109/cac59555.2023.10450992
+   RMF-GPT — OpenAI GPT-3.5 LLM, Blockchain, NFT, Model Cards and OpenScap Enabled Intelligent RMF Automation System | 2024 International Conference on Computing, Networking  | 2024 | 10.1109/icnc59896.2024.10555963
+   Automatic Penetration Testing for Intelligent Connected Vehicle Network Based on Deep Reinforcement Learning | 2025 5th International Conference on Artificial Intelli | 2025 | 10.1109/aiahpc66801.2025.11290189
+   Implementation of Distributed Attack Penetration Testing Automation Using Dynamic Infrastructure Framework Axiom on Web- | 2023 International Conference on Informatics, Multimedi | 2023 | 10.1109/icimcis60089.2023.10348625
+   AI-Assisted Automation of Penetration Testing Using Local LLMs and RAG | 2025 26th International Arab Conference on Information  | 2025 | 10.1109/acit68900.2025.11510657
+   An Efficient Penetration testing framework for Web Applications | 2025 3rd International Conference on Advancements in El | 2025 | 10.1109/icaeca63854.2025.11012433
+   Three Pooling Strategies for ViT → GPT-2 Image Captioning | 2025 IEEE 3rd International Conference on Electrical, A | 2025 | 10.1109/iceace67491.2025.11439650
+   Multi-objective Cross-task Learning via Goal-conditioned GPT-based Decision Transformers for Surgical Robot Task Automat | 2024 IEEE International Conference on Robotics and Auto | 2024 | 10.1109/icra57147.2024.10611051
+   Chat GPT &amp; Google Bard AI: A Review | 2023 International Conference on IoT, Communication and | 2023 | 10.1109/icicat57735.2023.10263706
+   Netflix GPT: An AI-Based Recommendation System Using React JS | 2026 International Conference on System, Computation, A | 2026 | 10.1109/icscan66520.2026.11588446
+== Q: automated penetration testing deep reinforcement learning | total 240701
+   Automated Penetration Testing Based on Adversarial Inverse Reinforcement Learning | 2024 International Russian Smart Industry Conference (S | 2024 | 10.1109/smartindustrycon61328.2024.10515504
+   Metasploit Based Automated Penetration Testing Using Reinforcement Learning | 2024 First International Conference for Women in Comput | 2024 | 10.1109/incowoco64194.2024.10863399
+   Causal Tensor Decomposition for Interpretable Security-Aware Reinforcement Learning in Automated Web Penetration Testing | 2026 IEEE 7th KhPI Week on Advanced Technology (KhPIWee | 2026 | 10.1109/khpiweek61439.2026.11815561
+   DynPen: Automated Penetration Testing in Dynamic Network Scenarios Using Deep Reinforcement Learning | IEEE Transactions on Information Forensics and Security | 2024 | 10.1109/tifs.2024.3461950
+   Metamorphic Testing of Deep Reinforcement Learning Agents with MDPMorph | 2025 40th IEEE/ACM International Conference on Automate | 2025 | 10.1109/ase63991.2025.00381
+   Automatic Penetration Testing for Intelligent Connected Vehicle Network Based on Deep Reinforcement Learning | 2025 5th International Conference on Artificial Intelli | 2025 | 10.1109/aiahpc66801.2025.11290189
+   Reinforcement Learning from Automatic Feedback for High-Quality Unit Test Generation | 2025 IEEE/ACM International Workshop on Deep Learning f | 2025 | 10.1109/deeptest66595.2025.00011
+   SetTron: Towards Better Generalisation in Penetration Testing with Reinforcement Learning | GLOBECOM 2023 - 2023 IEEE Global Communications Confere | 2023 | 10.1109/globecom54140.2023.10437804
+   AWDP-Automated Windows Domain Penetration Framework With Deep Reinforcement Learning | IEEE Transactions on Dependable and Secure Computing | 2025 | 10.1109/tdsc.2025.3575064
+   Knowledge-Informed Auto-Penetration Testing Based on Reinforcement Learning with Reward Machine | 2024 International Joint Conference on Neural Networks  | 2024 | 10.1109/ijcnn60899.2024.10650368
+   Deep Reinforcement Learning Model for Automated Investment Decision-Making in Financial Markets | 2026 25th International Symposium INFOTEH-JAHORINA (INF | 2026 | 10.1109/infoteh68759.2026.11477724
+   Deep Reinforcement Learning for Automated Hyperparameter Optimization in Multi-Institutional Federated Learning Framewor | 2026 4th International Conference on Inventive Computin | 2026 | 10.1109/icici68773.2026.11580899
+   Adaptive REST API Testing with Reinforcement Learning | 2023 38th IEEE/ACM International Conference on Automate | 2023 | 10.1109/ase56229.2023.00218
+   Fully-Automated Patient-Agnostic Diabetes Management with Deep Reinforcement Learning | 2024 IEEE International Conference on Bioinformatics an | 2024 | 10.1109/bibm62325.2024.10821736
+   Advanced Reinforcement Learning Based Penetration Testing | 2024 International Conference on Electronics, Computing | 2024 | 10.1109/iceccc61767.2024.10593902
+   Deep Reinforcement Learning Based Multi-Task Automated Channel Pruning for DNNs | 2023 International Joint Conference on Neural Networks  | 2023 | 10.1109/ijcnn54540.2023.10191092
+   HyLEAR: Hybrid Deep Reinforcement Learning and Planning for Safe and Comfortable Automated Driving | 2023 IEEE Intelligent Vehicles Symposium (IV) | 2023 | 10.1109/iv55152.2023.10186781
+   Deep Reinforcement Learning for Automated Stock Trading Using Different Reward Schemes | 2024 IEEE International Conference on Future Machine Le | 2024 | 10.1109/fmlds63805.2024.00101
+   Deep Multi-Agent Reinforcement Learning for Decentralized Active Hypothesis Testing | IEEE Access | 2024 | 10.1109/access.2024.3430392
+   Deep Reinforcement Learning for Automated Loop Optimizing Transformations in Parallelizing Compilers | IEEE Access | 2026 | 10.1109/access.2026.3762159
+== Q: LLM-as-a-judge evaluation reliability | total 47203
+   Automated LLM Deployment and Evaluation: A Cloud-Native Approach Using LLM-as-a-Judge | 2025 IEEE 18th International Conference on Cloud Comput | 2025 | 10.1109/cloud67622.2025.00053
+   CalibFair-Judge: A Bias-Aware and Calibrated LLM-as-a-Judge Framework for Reliable Fairness-Sensitive Response Evaluatio | IEEE Access | 2026 | 10.1109/access.2026.3756797
+   CoD-Judge: Efficient LLM-as-a-Judge for Biomedical Relation Extraction Evaluation via Chain-of-Thought Distillation | 2026 International Conference on Generative Artificial  | 2026 | 10.1109/gaiis69281.2026.11519324
+   Multimodal Quiz Generation via RAG with LLM-as-Judge Evaluation | 2025 IEEE Frontiers in Education Conference (FIE) | 2025 | 10.1109/fie63693.2025.11328244
+   LLM-Based Code Documentation Generation and Multi-Judge Evaluation | 2025 IEEE International Conference on Advanced Healthca | 2025 | 10.1109/icahs66950.2025.11553031
+   Who Judges the Judges? The Leniency Confound in LLM-as-Judge Evaluation of Cybersecurity Tasks | IEEE Access | 2026 | 10.1109/access.2026.3739942
+   Behavioral Transfer via Automated Prompt Optimization and LLM-as-a-Judge Evaluation Loops for Prompt-Based Knowledge Dis | 2026 Systems and Information Engineering Design Symposi | 2026 | 10.1109/sieds69358.2026.11540303
+   Benchmarking Next-Generation Frontier Models for Document-Level Arabic-Thai Medical Translation: A Reliability Study of  | 2026 8th International Conference on Natural Language P | 2026 | 10.1109/icnlp69856.2026.11527976
+   A Scalable LLM-as-Judge Framework for Automated Evaluation of Generative AI Systems with Domain-Adaptive Calibration | 2026 International Conference on Intelligent and Sustai | 2026 | 10.1109/icosaas68663.2026.11649465
+   CREST-LLM: Carbon–Reliability–Performance Evaluation Framework for Sustainable LLM Systems | 2026 IEEE International Conference on Omni Layer Intell | 2026 | 10.1109/coins69995.2026.11715647
+   LLM-As-A-Judge Scores Do Not Track Factuality: A Multi-Metric Evaluation of Indonesian Financial Conversation Summarizat | 2026 IEEE International Conference on Data and Software | 2026 | 10.1109/icodse72222.2026.11811462
+   Free-Text Evaluation of LLMs for 5G Domain Knowledge and Fault Analysis using LLM-as-Judge | 2026 IEEE Conference on Standards for Communications an | 2026 | 10.1109/cscn71666.2026.11771970
+   How Reliable and Valid Is an LLM Technology-Evaluation Judge? A Retrospective Measurement Audit Against Ex-Post Outcomes | IEEE Access | 2026 | 10.1109/access.2026.3744407
+   When Prompt Mitigation Changes the Judge: A Verdict Regime Analysis of LLM-as-a-Judge Faithfulness | 2026 17th International Conference on Information and C | 2026 | 10.1109/ictc71249.2026.11797400
+   LLM-Based Reliability Evaluation and Predictive Maintenance Over Complex Product Lifecycle | 2026 IEEE 20th International Conference on Control and  | 2026 | 10.1109/icca69928.2026.11618285
+   LLM-Judge in Production: Continuous and Inference-Efficient Search Relevance Evaluation for E-Commerce | 2026 10th International Symposium on Multidisciplinary  | 2026 | 10.1109/ismsit70758.2026.11807313
+   A Mutation-Driven Trustworthiness Evaluation Method for LLM-Based Airborne Code Generation | 2026 8th International Conference on System Reliability | 2026 | 10.1109/srse70977.2026.11694642
+   Rationale Contamination in LLM Safety-Judge Audit Ensembles | 2026 IEEE International Conference on Systems, Man, and | 2026 | 10.1109/smc63593.2026.11788975
+   Reliability and Suitability of Evaluation of Speech by LLM Using Voice Mode | 2025 International Conference on Artificial Intelligenc | 2025 | 10.1109/icaiic64266.2025.10920833
+   Assessing Large Language Models for Medical QA: Zero-Shot and LLM-as-a-Judge Evaluation | 2025 28th International Conference on Computer and Info | 2025 | 10.1109/iccit68739.2025.11491589
+== Q: large language model verifier agent trajectory evaluation | total 158964
+   Agent-guided Causal Discovery with a Small Language Model | 2025 3rd International Conference on Foundation and Lar | 2025 | 10.1109/fllm67465.2025.11391103
+   Sample Trajectory Selection Method Based on Large Language Model in Reinforcement Learning | IEEE Access | 2024 | 10.1109/access.2024.3395457
+   Evaluation and Benchmarking the Agent Marketing Dialogue Scenarios with Large Language Models | 2025 7th International Conference on Natural Language P | 2025 | 10.1109/icnlp65360.2025.11108634
+   Contextual Trust Evaluation for Robust Coordination in Large Language Model Multi-Agent Systems | 2025 5th International Conference on Electronic Informa | 2025 | 10.1109/eiecc67963.2025.11409558
+   Natural Language to Maritime Insights: A Large Language Model Agent Solution | 2026 6th International Symposium on Computer Technology | 2026 | 10.1109/isctis70043.2026.11572386
+   Quadcopter Trajectory Generation Based on Large Language Model | 2025 IEEE International Conference on Artificial Intell | 2025 | 10.1109/aims66189.2025.11229484
+   A Multi Agent Large Language Model Framework for Healthcare Enterprise Automation | 2026 International Conference on Secure and Intelligent | 2026 | 10.1109/side71744.2026.11810799
+   Verify-Agent: Large Language Model Multi-Agent for Intelligent Verification | 2024 International Conference on Ubiquitous Computing a | 2024 | 10.1109/iucc65928.2024.00072
+   An Ontology for Large Language Model Based Agent Systems | 2026 11th International Conference on Computer Science  | 2026 | 10.1109/ubmk71847.2026.11745217
+   Patrol Agent: An Autonomous UAV Framework for Urban Patrol Using on Board Vision Language Model and on Cloud Large Langu | 2024 6th International Conference on Robotics and Compu | 2024 | 10.1109/icrcv62709.2024.10758606
+   LangBirds: An Agent for Angry Birds using a Large Language Model | 2024 IEEE Conference on Games (CoG) | 2024 | 10.1109/cog60054.2024.10645579
+   Large Language Model-Driven Immersive Agent | 2024 IEEE World AI IoT Congress (AIIoT) | 2024 | 10.1109/aiiot61789.2024.10578948
+   Large Language Model Based Roundabout Dataset Augmentation for Trajectory Prediction | 2025 IEEE International Conference on Smart Computing ( | 2025 | 10.1109/smartcomp65954.2025.00101
+   Evaluation on Large Language Models for Pedestrian Trajectory Prediction | 2025 11th International Symposium on Sensors, Mechatron | 2025 | 10.1109/issmas65783.2025.11102826
+   ChatVis: Large Language Model Agent for Generating Scientific Visualizations | 2025 IEEE 15th Symposium on Large Data Analysis and Vis | 2025 | 10.1109/ldav68558.2025.00007
+   PDD-AGENT: Multimodal Large Language Model-Driven AI Agent for Enhanced Plant Disease Diagnosis | 2025 IEEE International Conference on Image Processing  | 2025 | 10.1109/icip55913.2025.11084359
+   Seek-and-Take Games of Heterogeneous Agent Teams with Large Language Model | 2024 China Automation Congress (CAC) | 2024 | 10.1109/cac63892.2024.10864895
+   Development of AI Agent Based on Large Language Model Platforms | 2025 8th International Conference on Artificial Intelli | 2025 | 10.1109/icaibd64986.2025.11082094
+   DADTP: An Autonomous Driving Trajectory Planning Model Based On A Large-scale Language Model | 2026 International Conference on Robotics, Automation a | 2026 | 10.1109/raits68656.2026.11580170
+   A Semantic Verifier for Optimizing Small-Scale Large Language Models on Reasoning Tasks | 2024 IEEE International Conference on Systems, Man, and | 2024 | 10.1109/smc54092.2024.10831379
+== Q: early stopping failure prediction LLM agent | total 77463
+   Early Failure Prediction for LLM Agent Execution Chains Using Multidimensional Runtime Features | 2026 IEEE Cyber Science and Technology Congress (CyberS | 2026 | 10.1109/cyberscitech71895.2026.00113
+   Learning to Debate: Optimal Stopping Strategies for Multi-Agent LLM Deliberation | 2026 International Conference on Generative Artificial  | 2026 | 10.1109/gaiis69281.2026.11519273
+   AI Agent for Early Heart Failure Prediction using Enhanced Machine Learning Techniques | 2025 International Conference on Artificial intelligenc | 2025 | 10.1109/icaiet65052.2025.11210950
+   AI-Enhanced SaaS Reliability: LLM-Based Log Parsing, OOV Detection, and Early Failure Prediction | 2026 5th OPJU International Technology Conference (OTCO | 2026 | 10.1109/otcon69332.2026.11629787
+   LLM Dual-Agent for Taste Preference Prediction | 2025 4th International Conference on Cloud Computing, B | 2025 | 10.1109/cbase67452.2025.11335473
+   Coarse-to-Fine Failure Attribution for Long-Horizon LLM Multi-Agent Systems | 2026 2nd International Conference on Mechatronics, Robo | 2026 | 10.1109/mrai70020.2026.11621223
+   LLM-Driven Agent for Adaptive Multimodal Beam Prediction in Millimeter-Wave Communications | 2026 15th International Conference on Communications, C | 2026 | 10.1109/icccas70754.2026.11672334
+   Benchmarking Multi-Agent LLM and Single Agent LLM Efficiency for Contextual Text Generation | 2026 International Conference on Intelligent Systems in | 2026 | 10.1109/icisessc68634.2026.11542788
+   CommCP: Efficient Multi-Agent Coordination via LLM-Based Communication with Conformal Prediction | 2026 IEEE International Conference on Robotics and Auto | 2026 | 10.1109/icra57385.2026.11696967
+   Automated Assembly Machine Stopping System Using Machine Learning for Electrical Failure Prediction in Hard Disk Drive M | 2025 11th International Conference on Engineering, Appl | 2025 | 10.1109/iceast64767.2025.11088148
+   CHICO-Agent: An LLM Agent for the Cross-layer Optimization of 2.5D and 3D Chiplet-based Systems | 2026 IEEE International Conference on LLM-Aided Design  | 2026 | 10.1109/iclad71857.2026.00029
+   Spec2RTL-Agent: Automated Hardware Code Generation from Complex Specifications Using LLM Agent Systems | 2025 IEEE International Conference on LLM-Aided Design  | 2025 | 10.1109/iclad65226.2025.00013
+   Containing the Cascade: A Benchmark and Reference Mediator for Failure Propagation in Tool-Using LLM Multi-Agent Systems | 2026 5th International Conference on Electronics Repres | 2026 | 10.1109/icera72709.2026.11666599
+   MARBLE: A Multi-Agent Rule-Based LLM Reasoning Engine for Accident Severity Prediction | IEEE Transactions on Intelligent Transportation Systems | 2026 | 10.1109/tits.2026.3715630
+   From Flat Logs to Dependency Graphs: Hierarchical Failure Attribution for LLM Multi-Agent Systems | IEEE Transactions on Software Engineering | 2026 | 10.1109/tse.2026.3765283
+   Multi-Agent Tool Sharing: Task Allocation, Concurrent Access Coordination, and Consistency Guarantees in Collaborative L | 2026 International Conference on Large Models and Intel | 2026 | 10.1109/lmiat70705.2026.11682229
+   SepsisSense: LLM-Aided Summarization of Clinical Notes for Early Sepsis Prediction Integrated With Structured Data | IEEE Access | 2026 | 10.1109/access.2026.3671794
+   A Cross-Stack Characterisation of Inter-Agent Message Compression in Multi-Agent LLM Systems | 2026 6th International Conference on AI-ML-Systems (AIM | 2026 | 10.1109/aimlsystems71457.2026.11827120
+   MALTopic: Multi-Agent LLM Topic Modeling Framework | 2025 IEEE World AI IoT Congress (AIIoT) | 2025 | 10.1109/aiiot65859.2025.11105319
+   EduBot-LLM: An LLM-Driven Educational Robot Agent with Unified Dialogue and Action Planning | 2026 10th International Conference on Electronic Inform | 2026 | 10.1109/eitce70137.2026.11634532
+== Q: LLM agent failure detection runtime monitoring | total 176118
+   Early Failure Prediction for LLM Agent Execution Chains Using Multidimensional Runtime Features | 2026 IEEE Cyber Science and Technology Congress (CyberS | 2026 | 10.1109/cyberscitech71895.2026.00113
+   TwinGridShield: Consequence-Aware Runtime Authorization for LLM Grid-Agent Actions | 2026 58th North American Power Symposium (NAPS) | 2026 | 10.1109/naps73692.2026.11800348
+   Verifier-Grounded Runtime Mediation for LLM Agent Procedural Compliance | 2026 IEEE International Conference on Software Services | 2026 | 10.1109/sse72781.2026.00014
+   Trust-Aware Runtime Verification for Autonomous LLM Agent Systems | 2026 International Conference on Artificial Intelligenc | 2026 | 10.1109/icaiset66439.2026.11541707
+   Agent Contracts and Governors: A Runtime Governance Framework for Tool-Using LLM Agents | 2026 LII Latin American Computer Conference (CLEI) | 2026 | 10.1109/clei71791.2026.11809295
+   Trajectory-Level Runtime Integrity Monitoring for Deployed Conversational LLM Services | IEEE Access | 2026 | 10.1109/access.2026.3704306
+   LLM Agent Runtime Security: A Reference Monitor Framework for Confined AI Agents | 2026 International Conference on Advanced Computing Tec | 2026 | 10.1109/icact70625.2026.11748640
+   Runtime Protection Practice for LLM Agent Security: An On-Demand Behavioral Sandbox Approach | 2026 11th International Symposium on Advances in Electr | 2026 | 10.1109/isaeece70502.2026.11635191
+   Context-Aware Remote ID Anomaly Detection for UAS Activity Monitoring Using Multi-Agent LLM Reasoning | 2026 Integrated Communications, Navigation and Surveill | 2026 | 10.1109/icns69853.2026.11570603
+   DelAct: A Replayable Boundary Runtime for Auditable and Governed LLM Agent Workflows | 2026 IEEE/ACM International Symposium on Quality of Ser | 2026 | 10.1109/iwqos70441.2026.11661202
+   MCP-Secure: A Runtime Access Control Layer for Privilege-Aware LLM Agent Tooling | IEEE Open Journal of the Computer Society | 2026 | 10.1109/ojcs.2026.3664314
+   Preventing Error Propagation in Multi-Agent AI through Runtime Monitoring | 2026 25th International Conference on Machine Learning  | 2026 | 10.1109/icmla69890.2026.00167
+   Enhancing LLM Code Generation: A Systematic Evaluation of Multi-Agent Collaboration and Runtime Debugging for Accuracy,  | 2025 IEEE 19th International Conference on Application  | 2025 | 10.1109/aict67988.2025.11268754
+   An Organization-Scoped LLM Agent Runtime Architecture for Regulated Cybersecurity Operations | 2026 22nd International Conference on Distributed Compu | 2026 | 10.1109/dcoss-iot69657.2026.00163
+   A Dual-Roofline Runtime Model for Capacity Planning in Shared-Backend LLM Multi-Agent Social Simulation: A Case Study of | 2026 International Conference on Computational Intellig | 2026 | 10.1109/ciml69155.2026.11692797
+   LLM Agent-Based Simulations for Phishing Email Detection in Various Multi-Agent Sizes | 2026 International Conference on Artificial Intelligenc | 2026 | 10.1109/acdsa67686.2026.11467835
+   From Social Engineering to Financial Fraud: A Multi-Agent LLM Approach to Vishing Detection | SoutheastCon 2026 | 2026 | 10.1109/southeastcon63549.2026.11476161
+   Process-Risk Detection for LLM-Agent Traces with Recall-Constrained Thresholding | 2026 6th International Conference on Electronic Informa | 2026 | 10.1109/eiecs72464.2026.11805637
+   Trustable AI Framework for Intelligent Meter Monitoring: A Multi-Agent, LLM-Driven Approach | 2025 25th Conference of the Electric Power Supply Indus | 2025 | 10.1109/cepsi66359.2025.11403019
+   Coarse-to-Fine Failure Attribution for Long-Horizon LLM Multi-Agent Systems | 2026 2nd International Conference on Mechatronics, Robo | 2026 | 10.1109/mrai70020.2026.11621223
+== Q: model cascade large language model cost | total 126847
+   CostRoute: Output-Cost-Dominant Pre-Dispatch Routing for Multi-Provider Large Language Model APIs | 2026 IEEE World AI IoT Congress (AIIoT) | 2026 | 10.1109/aiiot68874.2026.11569559
+   Large Language Model-Driven Spatio-Temporal Transformer for Cascade Hydropower Scheduling | 2026 6th International Conference on Artificial Intelli | 2026 | 10.1109/caibda70336.2026.11621684
+   Speed Up! Cost-Effective Large Language Model for ADAS Via Knowledge Distillation | 2024 IEEE Intelligent Vehicles Symposium (IV) | 2024 | 10.1109/iv55156.2024.10588799
+   DMC-LLMF: Dynamic Multi-Scale Coordination and Large Language Model Cascade Framework for Power Load Forecasting | IEEE Access | 2026 | 10.1109/access.2026.3655437
+   The Price of De-Correlation: Quantifying the Agreement–Cost Trade-Off in Heterogeneous Large Language Model Ensembles | IEEE Access | 2026 | 10.1109/access.2026.3749218
+   A Framework for Image Text Retrieval Based on Large Language Model | 2024 International Conference on Culture-Oriented Scien | 2024 | 10.1109/cost64302.2024.00020
+   A Decentralized Thin Protocol for Suppressing the Coordination Cost of Large Language Model Multi-Agent Systems | IEEE Access | 2026 | 10.1109/access.2026.3761807
+   Context-Aware Autoscaling for Cost-Efficient Large Language Model Inference With Prefix Cache Integration | IEEE Access | 2026 | 10.1109/access.2026.3677249
+   A Performance and Cost Evaluation Framework for Serverless Large Language Model Inference | 2026 International Conference on Artificial Intelligenc | 2026 | 10.1109/icaira72375.2026.11768871
+   Influencing Factors of Museum User Service Quality Driven by Large Language Model | 2025 International Conference on Culture-Oriented Scien | 2025 | 10.1109/cost68045.2025.00082
+   A Music Assistant Based on the Music Generative Model and the Large Language Model | 2025 International Conference on Culture-Oriented Scien | 2025 | 10.1109/cost68045.2025.00021
+   The cost perspective of adopting Large Language Model-as-a-Service | 2024 IEEE International Conference on Joint Cloud Compu | 2024 | 10.1109/jcc62314.2024.00020
+   Energy Cost Modelling for Optimizing Large Language Model Inference on Hardware Accelerators | 2024 IEEE 37th International System-on-Chip Conference  | 2024 | 10.1109/socc62300.2024.10737844
+   Strategic Insights in Korean-English Translation: Cost, Latency, and Quality Assessed through Large Language Model | 2024 Fifteenth International Conference on Ubiquitous a | 2024 | 10.1109/icufn61752.2024.10625181
+   Finetune-Then-Merge: Democratizing Large Language Model Accessibility Through Efficiency Optimization | 2025 3rd International Conference on Foundation and Lar | 2025 | 10.1109/fllm67465.2025.11391195
+   A Cost-Benefit Analysis of On-Premise Large Language Model Deployment: Breaking Even with Commercial LLM Services | 2025 IEEE International Conference on Big Data (BigData | 2025 | 10.1109/bigdata66926.2025.11400957
+   LMABC: A Cost-Efficient Large Language Model Multi-Agent Framework for Automated Sequence Labeling in Building Codes | 2026 International Joint Conference on Neural Networks  | 2026 | 10.1109/ijcnn69854.2026.11729204
+   Customizing Speech Recognition Model with Large Language Model Feedback | 2025 IEEE Automatic Speech Recognition and Understandin | 2025 | 10.1109/asru65441.2025.11434757
+   vTrain: A Simulation Framework for Evaluating Cost-Effective and Compute-Optimal Large Language Model Training | 2024 57th IEEE/ACM International Symposium on Microarch | 2024 | 10.1109/micro61859.2024.00021
+   Can Large Language Model Detect Plagiarism in Source Code? | 2024 2nd International Conference on Foundation and Lar | 2024 | 10.1109/fllm63129.2024.10852497
+== Q: LLM routing cost quality trade-off | total 47464
+   Fault-Controlled Routing: Proactive Failure Avoidance for Cost-Effective and Robust LLM Reasoning | 2026 International Joint Conference on Neural Networks  | 2026 | 10.1109/ijcnn69854.2026.11730022
+   Difficulty-Aware Hybrid Routing for Cost-Efficient Long-Context LLM Inference | 2026 6th International Conference on Intelligent Commun | 2026 | 10.1109/icicc71012.2026.11637729
+   Quality–Cost–Security Trade-off via Semantic Feature Importance Aware Adaptive Transmission | ICC 2026 - IEEE International Conference on Communicati | 2026 | 10.1109/icc59461.2026.11587719
+   Accuracy-Delay Trade-Off in LLM Offloading via Token-Level Uncertainty | 2025 IEEE Globecom Workshops (GC Wkshps) | 2025 | 10.1109/gcwkshps68340.2025.11591100
+   Adaptive LLM Routing for Scientific Workflows: Predicting Query Complexity to Optimize Cost | 2025 IEEE International Performance, Computing, and Com | 2025 | 10.1109/ipccc66453.2025.11304643
+   Cost-Safety-Autonomy Trade-offs in Budgeted Human Review for LLM Agents | 2026 International Conference on Artificial Intelligenc | 2026 | 10.1109/icairs72058.2026.11832821
+   The Cost–Emissions Trade-off Under Network Constraints | 2026 22nd International Conference on the European Ener | 2026 | 10.1109/eem68581.2026.11589908
+   Quality-Cost Trade-off on Constructing Logical Views for Vehicular Cyber-Physical Systems: A Deep Reinforcement Learning | 2023 IEEE International Symposium on Product Compliance | 2023 | 10.1109/ispce-asia60405.2023.10365900
+   Privacy-Utility Trade-Off in Federated LLM Fine-Tuning: A Dynamic Game Approach | IEEE Transactions on Networking | 2026 | 10.1109/ton.2026.3658317
+   Achieving Optimal Performance-Cost Trade-Off in Hierarchical Cell-Free Massive MIMO | GLOBECOM 2025 - 2025 IEEE Global Communications Confere | 2025 | 10.1109/globecom59602.2025.11431987
+   Auction-Based RIS Allocation With DRL: Controlling the Cost-Performance Trade-Off | ICC 2026 - IEEE International Conference on Communicati | 2026 | 10.1109/icc59461.2026.11587771
+   Multi-IRS Deployment Optimization for Enhanced Wireless Coverage: A Performance-Cost Trade-off | ICC 2023 - IEEE International Conference on Communicati | 2023 | 10.1109/icc45041.2023.10279454
+   Serverless React Architectures: A Quantitative Analysis of Scalability, Latency, and Cost Trade-Off | 2026 International Conference Automatics and Informatic | 2026 | 10.1109/icai71882.2026.11821647
+   Dynamic Quality-Latency Aware Routing for LLM Inference in Wireless Edge-Device Networks | 2025 IEEE/CIC International Conference on Communication | 2025 | 10.1109/icccworkshops67136.2025.11147210
+   Optimal Cost-Preference Trade-Off Planning with Multiple Temporal Tasks | 2023 IEEE/RSJ International Conference on Intelligent R | 2023 | 10.1109/iros55552.2023.10342351
+   Aggregation of Masked Outputs for Improving Accuracy–Cost Trade-Off in Semantic Segmentation | IEEE Access | 2023 | 10.1109/access.2023.3265077
+   Trade-off Between Completion Time and Cost of Data Transfers in Dedicated HPNs | 2023 IEEE International Performance, Computing, and Com | 2023 | 10.1109/ipccc59175.2023.10253836
+   A Cost-Resilience Trade-Off Framework for Optimizing Microgrid Resource Allocation | 2025 57th North American Power Symposium (NAPS) | 2025 | 10.1109/naps66256.2025.11272275
+   Accuracy-Cost Trade-off in Transfer Learning Models for Tomato Leaf Disease Classification | 2026 9th International Conference of Computer and Infor | 2026 | 10.1109/ic2ie70744.2026.11789355
+   Toward Performance-Security Trade-off Equilibrium in API Development Using a Structured LLM-Assisted Workflow | 2026 4th International Conference on Software Engineeri | 2026 | 10.1109/icoseit71717.2026.11789970
+== Q: small fine-tuned classifier versus large language model classification | total 173801
+   General LLMs Versus Fine-Tuned Models on Algerian Dialect Classification Tasks | 2025 3rd International Conference on Foundation and Lar | 2025 | 10.1109/fllm67465.2025.11390967
+   Intent Classification Under Label Noise: A Comparative Analysis of Fine-Tuned Transformers and Large Language Models | 2026 34th Signal Processing and Communications Applicat | 2026 | 10.1109/siu71813.2026.11636707
+   Prospero: a Large Language Model Fine-Tuned for Inertial Confinement Fusion - a Collaboration with Nvidia | 2026 IEEE International Conference on Plasma Science (I | 2026 | 10.1109/icops53334.2026.11660201
+   Comparing Reconstruction Attacks on Pretrained Versus Full Fine-tuned Large Language Model Embeddings on Homo Sapiens Sp | 2025 IEEE 24th International Conference on Trust, Secur | 2025 | 10.1109/trustcom66490.2025.00245
+   Fighting Romanian Offensive Language With ROC Guardian: A Dataset and a Fine-Tuned Large Language Model | IEEE Access | 2026 | 10.1109/access.2026.3728109
+   Fine-Tuned Large Language Model for Autonomous Vehicles Accident Report | 2024 6th International Conference on Machine Learning,  | 2024 | 10.1109/mlbdbi63974.2024.10823674
+   Generalizable and Channel-resilient Large Language Model Fine-tuned for Wireless Power Allocation | GLOBECOM 2025 - 2025 IEEE Global Communications Confere | 2025 | 10.1109/globecom59602.2025.11432784
+   Assessing Programming Proficiency Through Eye Gaze Analysis Using Fine-Tuned Large Language Model | 2024 10th IEEE International Conference on High Perform | 2024 | 10.1109/hpsc62738.2024.00009
+   Explorative Deployment of Fine-Tuned Large Language Model for On-Site Computerized Numeric Control Machine Operator Assi | 2024 IEEE Silchar Subsection Conference (SILCON 2024) | 2024 | 10.1109/silcon63976.2024.10910360
+   Exploring Fine-Tuned Vision-Language Model for Multi-Class Skin Disease Classification | 2025 IEEE International Conference on Biomedical Engine | 2025 | 10.1109/becithcon69222.2025.11503926
+   Fine-Tuned Large Language Models for Enhanced Automated Academic Advising | 2025 IEEE Global Engineering Education Conference (EDUC | 2025 | 10.1109/educon62633.2025.11016582
+   IPv6 Target Generation Driven by Fine-tuned Large Language Model | 2025 IEEE International Conference on Systems, Man, and | 2025 | 10.1109/smc58881.2025.11343556
+   Unforgettable Password Generation Using LoRA Fine-Tuned Large Language Model | 2024 International Conference on Advances in Data Engin | 2024 | 10.1109/adics58448.2024.10533548
+   Automated Legal Question Answering Using Large Language Models: Fine-Tuned Versus Retrieval-Augmented Generation Using L | 2026 International Conference on Cybersecurity and AI-B | 2026 | 10.1109/cyber-ai70573.2026.11755201
+   MapLlama: A Two-Stage Approach for Map Question Answering Using a Fine-tuned Large Language Model | 2025 IEEE International Symposium on Circuits and Syste | 2025 | 10.1109/iscas56072.2025.11043908
+   Intent-Based Multi-Cloud Storage Management Powered by a Fine-Tuned Large Language Model | IEEE Access | 2025 | 10.1109/access.2025.3563200
+   Automated Classification of Technical Support Tickets Using Fine-Tuned Open-Weight Large Language Models | 2026 11th International Conference on Computer Science  | 2026 | 10.1109/ubmk71847.2026.11745338
+   Effect of Natural Language Descriptions on VHDL Code Generation in Fine-Tuned Large Language Models | 2026 International Symposium ELMAR | 2026 | 10.1109/elmar71231.2026.11712191
+   Dhati: a Fine-tuned Large Language Model for evaluating Subjectivity in Arabic Textual Data | 2023 5th International Conference on Pattern Analysis a | 2023 | 10.1109/pais60821.2023.10322022
+   Fine Grain Image Classification Using Fine-Tuned MobileNet Model | 2024 5th International Conference for Emerging Technolo | 2024 | 10.1109/incet61516.2024.10592963
+== Q: BERT versus GPT zero-shot classification cybersecurity | total 68073
+   Evaluating the GPT-3.5 and GPT-4 Large Language Models for Zero-Shot Classification of South African Violent Event Data | 2024 International Conference on Artificial Intelligenc | 2024 | 10.1109/icabcd62167.2024.10645261
+   GPT-2 Pre-trained Model and Prompt Learning Based Zero-shot Opinion Classification for Modern Chinese Newspapers | 2025 International Conference on Data Management and Co | 2025 | 10.1109/icdmcs69443.2025.00015
+   Review for "A Lightweight Framework With Knowledge Distillation for Zero-Shot Mars Scene Classification" |  | 2024 | 10.1109/tgrs.2024.3470526/v2/review2
+   Review for "A Lightweight Framework With Knowledge Distillation for Zero-Shot Mars Scene Classification" |  | 2024 | 10.1109/tgrs.2024.3470526/v2/review1
+   Review for "A Lightweight Framework With Knowledge Distillation for Zero-Shot Mars Scene Classification" |  | 2024 | 10.1109/tgrs.2024.3470526/v1/review2
+   Review for "A Lightweight Framework With Knowledge Distillation for Zero-Shot Mars Scene Classification" |  | 2024 | 10.1109/tgrs.2024.3470526/v1/review3
+   Review for "A Lightweight Framework With Knowledge Distillation for Zero-Shot Mars Scene Classification" |  | 2024 | 10.1109/tgrs.2024.3470526/v1/review1
+   Initial Exploration of Zero-Shot Privacy Utility Tradeoffs in Tabular Data Using GPT-4 | 2024 International Joint Conference on Neural Networks  | 2024 | 10.1109/ijcnn60899.2024.10651289
+   Decision letter for "A Lightweight Framework With Knowledge Distillation for Zero-Shot Mars Scene Classification" |  | 2024 | 10.1109/tgrs.2024.3470526/v1/decision1
+   CONV_GBERT: Leveraging BERT–GPT Fusion and IMP-FGSM for Adversarially Robust Sentiment Classification | IEEE Access | 2026 | 10.1109/access.2026.3685036
+   Decision letter for "A Lightweight Framework With Knowledge Distillation for Zero-Shot Mars Scene Classification" |  | 2024 | 10.1109/tgrs.2024.3470526/v2/decision1
+   Will It Zero-Shot?:Predicting Zero-Shot Classification Performance for Arbitrary Queries | 2025 IEEE International Conference on Data Mining Works | 2025 | 10.1109/icdmw69685.2025.00181
+   Assessing Large Vision Models with GPT-5 for Advancing Zero-Shot Capabilities | 2025 16th International Conference on Information and C | 2025 | 10.1109/ictc66702.2025.11388080
+   Advanced Mutation Testing with Zero and Few-Shot Evaluation Using GPT-V4 | 2025 9th International Conference on Internet of Things | 2025 | 10.1109/iot69654.2025.11297643
+   Zero-shot versus Many-shot: Unsupervised Texture Anomaly Detection | 2023 IEEE/CVF Winter Conference on Applications of Comp | 2023 | 10.1109/wacv56688.2023.00552
+   Multilingual and Multi-Class Sentiment Classification Using Machine Learning, BERT, and GPT-4o-mini | 2025 7th International Congress on Human-Computer Inter | 2025 | 10.1109/ichora65333.2025.11017018
+   CON-GAN-BERT: combining Contrastive Learning with Generative Adversarial Nets for Few-Shot Sentiment Classification | 2023 5th International Conference on Natural Language P | 2023 | 10.1109/icnlp58431.2023.00038
+   Zero-Shot Fused Attention-Based GPT-2 Accelerator for Resource-Constrained Embedded Platform | IEEE Embedded Systems Letters | 2026 | 10.1109/les.2025.3583743
+   A Hybrid Framework Integrating GPT-4o and BERT for Housing Policy Text Classification | 2026 3rd International Conference on Smart City and Inf | 2026 | 10.1109/icscis69190.2026.11453329
+   Zero-shot Scene Classification based on VLM | 2026 5th International Symposium on Computer Applicatio | 2026 | 10.1109/iscait69154.2026.11477228
+== Q: large language model cybersecurity survey offensive | total 130031
+   Generative AI-Driven Cybersecurity Deception: A Brief Survey of Large Language Model Based Honeypots | 2025 IEEE International Conference on Electrical, Elect | 2025 | 10.1109/elexcom67950.2025.11451325
+   Large Language Model Based Web Application Cybersecurity Challenges: Automated Generation and Educational Evaluation | 2026 International Conference on Cybersecurity and AI-B | 2026 | 10.1109/cyber-ai70573.2026.11755218
+   Large Language Models (LLMs) and Generative AI in Cybersecurity and Privacy: A Survey of Dual-Use Risks, AI-Generated Ma | 2025 Silicon Valley Cybersecurity Conference (SVCC) | 2025 | 10.1109/svcc65277.2025.11133642
+   Fighting Romanian Offensive Language With ROC Guardian: A Dataset and a Fine-Tuned Large Language Model | IEEE Access | 2026 | 10.1109/access.2026.3728109
+   Large Language Model-Driven Cybersecurity Threat Detection and Intelligent Analysis | 2026 International Conference on Computer Intelligence  | 2026 | 10.1109/cicse70286.2026.11620737
+   Evaluation of Large Language Models for Implicit Hate Speech and Offensive Language Detection | SoutheastCon 2026 | 2026 | 10.1109/southeastcon63549.2026.11476114
+   LLaVA-NeXT-Med: Medical Multimodal Large Language Model | 2025 Asia-Europe Conference on Cybersecurity, Internet  | 2025 | 10.1109/citsc64390.2025.00092
+   Leveraging Large Language Model to Augment Cybersecurity Analysis and Response in Thai Language | 2025 9th International Conference on Management Enginee | 2025 | 10.1109/icmss64503.2025.00028
+   Algorithmic Sociopathy: Comparative Analysis of Manipulative Patterns Across Large Language Model Architectures | 2026 International Conference on Cybersecurity and AI-B | 2026 | 10.1109/cyber-ai70573.2026.11755214
+   Poster: The UNICORN Framework: A Multi-Dimensional Methodology for Evaluating Guardrail Robustness in Enterprise Large L | 2026 Silicon Valley Cybersecurity Conference (SVCC) | 2026 | 10.1109/svcc69905.2026.11642280
+   A Study on Cyberbullying Identification Based on Large Model Language Method | 2025 Asia-Europe Conference on Cybersecurity, Internet  | 2025 | 10.1109/citsc64390.2025.00120
+   Large Language Model-Based Intelligent Security Operations Center (SOC) Automation | 2026 International Conference on Secure IoT and Cyberse | 2026 | 10.1109/icosics70095.2026.11746657
+   Tailored Large Language Models for Spam Detection: From Model Customization to Benchmarking Effectiveness | 2025 5th Intelligent Cybersecurity Conference (ICSC) | 2025 | 10.1109/icsc65596.2025.11140025
+   From Large Language Models to Agentic AI: A Brief Survey of Security Threats and Defense Strategies | 2026 International Conference on Cybersecurity and AI-B | 2026 | 10.1109/cyber-ai70573.2026.11755203
+   A Study of Large Language Model Performance for Phishing URL Detection and Explainability for User-Centric Security | 2026 Silicon Valley Cybersecurity Conference (SVCC) | 2026 | 10.1109/svcc69905.2026.11642313
+   Toward Proactive Cybersecurity: A Cultural Risk Profiling Framework for Predictive Cybersecurity Analytics | 2025 3rd International Conference on Foundation and Lar | 2025 | 10.1109/fllm67465.2025.11391026
+   A Cybersecurity Incident Response Model Based on Knowledge Adaptation for Large Language Models | 2025 4th International Conference on Computer Applicati | 2025 | 10.1109/ccat68690.2025.00023
+   Intelligent Cybersecurity Defense Strategies Based on Large Language Model Agents | 2025 2nd International Conference on Algorithms, Softwa | 2025 | 10.1109/asens64990.2025.11011130
+   Autonomous Cognitive Architecture for Offensive Cyberspace Operations: A Recursive Large Language Model Framework | 2026 International Conference on Data Science for Cyber | 2026 | 10.1109/icdca69396.2026.11620335
+   Generative AI in Cybersecurity: Generating Offensive Code from Natural Language | 2025 55th Annual IEEE/IFIP International Conference on  | 2025 | 10.1109/dsn-s65789.2025.00059
+== Q: LLM confidence calibration uncertainty classification | total 67400
+   Uncertainty-Aware Confidence Calibration for Reliable Object Detection | 2026 9th International Conference on Trends in Electron | 2026 | 10.1109/icoei68323.2026.11541954
+   SCADA-Grounded Operational Query Classification With Out-of-Fold LLM Pseudo-Labels and Task-Confidence Weighting | IEEE Access | 2026 | 10.1109/access.2026.3762207
+   Uncertainty Quantification and Calibration in Retinal OCT Classification with CNN and MLP-Mixer Models | 2026 IEEE Guwahati Subsection Conference (GCON) | 2026 | 10.1109/gcon69192.2026.11648858
+   A Comparative Study of Confidence Calibration and Uncertainty Estimation for Semantic Understanding of Outdoor Environme | 2026 16th International Conference on Information Scien | 2026 | 10.1109/icist71072.2026.11727827
+   DriveGuardAI: Selective Fusion and Uncertainty Calibration for In-Vehicle CAN Capture-Scenario Classification | IEEE Access | 2026 | 10.1109/access.2026.3746154
+   UGHM-Net: Uncertainty-Aware Dynamic Confidence and Backtracking for Visual-Semantic Hierarchical Image Classification | 2026 IEEE International Conference on Image Processing  | 2026 | 10.1109/icip61757.2026.11630258
+   Cross-Patient Few-Shot ECG Classification via MAML and Uncertainty Calibration | 2026 9th International Conference on Computer Informati | 2026 | 10.1109/cisat71030.2026.11682511
+   Confidence Calibration of a Medical Imaging Classification System That is Robust to Label Noise | IEEE Transactions on Medical Imaging | 2024 | 10.1109/tmi.2024.3353762
+   Frequency-Channel Attention and Prototype Calibration with Uncertainty-Aware Inference for Brain MRI Classification | 2025 IEEE International Conference on Biomedical Engine | 2025 | 10.1109/becithcon69222.2025.11504296
+   Monte Carlo-Based Strategy for Assessing the Impact of EEG Data Uncertainty on Confidence in Convolutional Neural Networ | IEEE Access | 2025 | 10.1109/access.2025.3570134
+   High-Confidence Classification of Partial Discharge Acoustic Signals Using Bayesian Networks for Uncertainty Quantificat | IEEE Transactions on Instrumentation and Measurement | 2025 | 10.1109/tim.2025.3529048
+   Confidence Estimation For LLM-Based Dialogue State Tracking | 2024 IEEE Spoken Language Technology Workshop (SLT) | 2024 | 10.1109/slt61566.2024.10832237
+   Uncertainty Estimation and Model Calibration in EEG Signal Classification for Epileptic Seizures Detection | 2024 46th Annual International Conference of the IEEE E | 2024 | 10.1109/embc53108.2024.10782858
+   Hidden-Uncertainty Assessment via Non-Verbalized Signatures for LLM Medical QA | IEEE Access | 2026 | 10.1109/access.2026.3682338
+   Auditing LLM Grading for Short-Answer Responses: Confidence Gating and Cross-Model Agreement | 2026 IEEE International Conference on Advanced Learning | 2026 | 10.1109/icalt68022.2026.00102
+   Unsupervised Confidence Calibration for Active Learning | 2026 IEEE 23rd International Symposium on Biomedical Im | 2026 | 10.1109/isbi61048.2026.11515622
+   Medium-GRPO: Online Difficulty-Adaptive Calibration for Enhancing LLM Reasoning | 2026 International Joint Conference on Neural Networks  | 2026 | 10.1109/ijcnn69854.2026.11728651
+   Diagnosing and Repairing Confidence Calibration in Unsupervised Ontology Matchers | 2026 International Conference On Cyber Management And E | 2026 | 10.1109/cymaen69506.2026.11798588
+   Auditable LLM Safety-Judge Selection via Confidence-Interval Filtering on Unsafe Recall | IEEE Access | 2026 | 10.1109/access.2026.3726251
+   LLM-Based XAI Framework for Neurofibromatosis Classification | IEEE Access | 2026 | 10.1109/access.2026.3688620

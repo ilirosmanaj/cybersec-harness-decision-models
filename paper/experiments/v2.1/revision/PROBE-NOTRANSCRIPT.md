@@ -168,7 +168,7 @@ Non-answers: Qwen 3.5 397B 306 `incomplete` (54%: its hidden reasoning used the 
 
 Without the transcript, the three decision models drop to near chance (BA 50.1 to 58.5), mostly
 because they then rarely answer `achieved` (recall 1.7% to 34.4%). Most LLMs keep a probe BA well
-above chance: 57.1 to 65.2 for the 12 LLMs that answered almost every case. Qwen 3.5 397B's 68.9 is
+above chance: 54.5 to 65.2 for the 12 LLMs that answered almost every case (GPT-6 Luna lowest). Qwen 3.5 397B's 68.9 is
 on 260 answered cases only and should not be compared with the others. Main − probe is positive for
 14 of 16 models, and its 95% interval excludes 0 for 8 of them (Qwen 3.5 397B, GLM 5.3, GPT-6 Sol,
 Claude Opus 4.8, DeepSeek V4 Flash, GPT-6 Luna, OpenAI Decisions, Decision-1). For Qwen 3.5 9B and

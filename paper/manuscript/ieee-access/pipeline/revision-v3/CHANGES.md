@@ -1,0 +1,41 @@
+# Revision 3: changes (18 December 2026)
+
+From the 26-page second version to the 20-page third version. Item numbers refer to `ROADMAP.md`;
+`RESPONSE-TO-REVIEW-v2.md` answers each one.
+
+## Paper (`main.tex`)
+- Length 26 → 20 pages, including references and four biographies with photos (N1, M3). Moved to the
+  supplement: the H3 simultaneous bounds, roster and similar-price comparisons, the error-direction detail, the
+  prevalence table, the calibration detail and figure, the cascade saturation and gap-closure detail,
+  self-judging, non-answers, resampling and routing, the abandonment figure, the sensitivity table (old Table IX),
+  and Appendices A–C (prompts, case counts, model identifiers). Related work, data and labels, ethics and the
+  discussion were condensed.
+- New Fig. 1: the agent loop with D1–D4 (`figures/fig0_loop.tex`), replacing the study-overview figure (M14).
+- New Table VIII: H1–H7 on the main set and on the own cohort (N2). Contribution 3, the abstract and §IV-G
+  scope the D4 claim to the released runs.
+- "GPT-6 Sol" → "GPT-6.2 Sol" everywhere (F2).
+- The no-transcript probe result in §IV-C, §VI and the Conclusion (M8).
+- Three IEEE papers added from a Crossref search on IEEE's DOI prefix, and a truthful §II-G (M9).
+- Wording: F3/N3 (frozen analysis plan, "reproducible" removed), F7, F8, F9, F11/N4, M7, M11, M12, m4, m10,
+  N7, N8.
+- Addresses and biographies with photos (`figures/authors/`), drafted and marked `\CONFIRM{}` (N5).
+- Abstract at 250 words.
+
+## Figures
+- `make_figures.py`: display-name map for GPT-6.2 Sol; wider label clearance and a larger penalty for labels on
+  the frontier line (Fig. 3(c), N8); headroom above the top points. All figures regenerated.
+
+## Supplement
+- New `s10_moved.tex`: Sections S10–S15, Tables S23–S27, Figs. S1–S2. S15 and Table S27 hold the
+  probe. Figures are now numbered S1, S2. Builds with 0 errors and 0 undefined references, 26 pages.
+- `make_supplementary_tables.py`: GPT-6.2 Sol display name; tables regenerated.
+
+## Checks
+- pdfLaTeX + BibTeX: 0 errors, 0 undefined citations or references, 20 pages.
+- `trace_numbers.py`: 1,122 numbers checked. 2 are not traced: 1,899 (from
+  `pipeline/stage4/analyses/run_cost.md`) and 1994 (a year in a biography).
+- No registered verdict changes. H3 and H6 are supported, as before.
+
+## Study repository
+- `dedae20`: test-retest scores of both passes (no model calls).
+- `c1d978b`, `298c558`: probe design, then code, records and results ($14.44 of a $40 cap; study total $755.95).

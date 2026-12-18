@@ -1,0 +1,348 @@
+{
+ "10.1109/access.2026.3739942": {
+  "doi": "10.1109/access.2026.3739942",
+  "xref_status": "ok",
+  "title": "Who Judges the Judges? The Leniency Confound in LLM-as-Judge Evaluation of Cybersecurity Tasks",
+  "authors": [
+   "Robert Nicolaes \u015eolc\u0103",
+   "Titus Constantin B\u0103lan"
+  ],
+  "container": "IEEE Access",
+  "type": "journal-article",
+  "volume": "14",
+  "issue": null,
+  "page": "165899-165914",
+  "issued": [
+   [
+    2026
+   ]
+  ],
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "xref_abstract": null,
+  "oa_abstract": "Large language models (LLMs) increasingly score other LLMs\u2019 outputs, including in security-sensitive settings. We present an all-open-weight audit on cybersecurity tasks in which eight models from five families, spanning 4B\u2013120B total and 3.6B\u201372B active parameters, act as both solvers and judges in an$N{\\times }N$round-robin. The design produces 76,800 judgments (12,288 pointwise and 64,512 pairwise) over an identical answer pool. Using a rater-severity decomposition adapted from many-facet Rasch measurement, we show that the raw self-preference statistic is confounded by judge leniency: fixed-effects adjustment materially reorders the judges. Under randomization inference, pooled self-preference (own-model affinity) net of family is small but statistically significant ($\\tau =+0.286$,$p=0.015$), corroborated pairwise ($p=0.0078$) and unchanged with answer-level fixed effects ($\\tau =+0.290$), though not under an adversarial bound on one judge\u2019s missing scores. These tests rest on eight judges, not on the number of judgments, and per-judge coefficients are descriptive. Same-family favoritism is suggestive rather than established ($p=0.084$). No differential size bias is detected using either total or active parameters, whereas differential verbosity bias is strong ($p\\lt 0.001$). Size or length preferences shared by all judges are not identified by the between-judge design. Position effects split in direction. We find no evidence that a weak identity-blinding intervention, which removes only explicit identifiers, changes self-preference. The design has 80% power only against changes of about 0.12 points or larger. The results favor family-diverse panels screened on an objective anchor and show that shared answer-property biases require external quality labels."
+ },
+ "10.1109/tifs.2026.3737714": {
+  "doi": "10.1109/tifs.2026.3737714",
+  "xref_status": "ok",
+  "title": "LLMs Cannot Reliably Judge (Yet?): A Comprehensive Assessment on the Robustness of LLM-as-a-Judge",
+  "authors": [
+   "Songze Li",
+   "Chuokun Xu",
+   "Jiaying Wang",
+   "Xueluan Gong",
+   "Chen Chen",
+   "Jirui Zhang",
+   "Jun Wang",
+   "Kwok-Yan Lam",
+   "Shouling Ji"
+  ],
+  "container": "IEEE Transactions on Information Forensics and Security",
+  "type": "journal-article",
+  "volume": "21",
+  "issue": null,
+  "page": "9033-9047",
+  "issued": [
+   [
+    2026
+   ]
+  ],
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "xref_abstract": null,
+  "oa_abstract": "Large Language Models (LLMs) have demonstrated exceptional capabilities across diverse tasks, driving the development and widespread adoption of LLM-as-a-Judge systems for automated evaluation, including red teaming and benchmarking. However, these systems are susceptible to adversarial attacks that can manipulate evaluation outcomes, raising critical concerns about their robustness and trustworthiness. Existing evaluation methods for LLM-based judges are often fragmented and lack a unified framework for comprehensive robustness assessment. Furthermore, the impact of prompt template design and model selection on judge robustness has rarely been explored, and their performance in real-world deployments remains largely unverified. To address these gaps, we introduce RobustJudge (https://github.com/S3IC-Lab/RobustJudge), a fully automated and modularly extensible framework designed to systematically evaluate the robustness of LLM-as-a-Judge across task datasets, judge prompt templates, judge models, attacks, and defenses. Specifically, RobustJudge investigates the effectiveness of 15 attack methods and 8 defense strategies across 13 models (RQ1), examines the impact of prompt template design and model selection (RQ2), and evaluates the security of real-world deployments (RQ3). Our study yields three main findings: 1) LLM-based judges remain susceptible under both pointwise and pairwise protocols. The combined Attack exhibits the strongest and most transferable performance among those evaluated, while the evaluated defenses exhibit no universal dominance across robustness, benign utility, and computational cost. 2) Robustness is highly sensitive to both prompt-template and judge model choices. 3) Optimization-based attack combined with long suffixes can substantially inflate scores returned by both PAI-Judge variants."
+ },
+ "10.1109/cyberscitech71895.2026.00113": {
+  "doi": "10.1109/cyberscitech71895.2026.00113",
+  "xref_status": "ok",
+  "title": "Early Failure Prediction for LLM Agent Execution Chains Using Multidimensional Runtime Features",
+  "authors": [
+   "Wenbo Wu",
+   "Aojie Xu",
+   "Yuan Fang"
+  ],
+  "container": "2026 IEEE Cyber Science and Technology Congress (CyberSciTech)",
+  "type": "proceedings-article",
+  "volume": null,
+  "issue": null,
+  "page": "704-709",
+  "issued": [
+   [
+    2026,
+    11
+   ]
+  ],
+  "publisher": "IEEE",
+  "xref_abstract": null,
+  "oa_abstract": "ERR HTTP Error 404: Not Found"
+ },
+ "10.1109/sp54263.2024.00210": {
+  "doi": "10.1109/sp54263.2024.00210",
+  "xref_status": "ok",
+  "title": "LLMs Cannot Reliably Identify and Reason About Security Vulnerabilities (Yet?): A Comprehensive Evaluation, Framework, and Benchmarks",
+  "authors": [
+   "Saad Ullah",
+   "Mingji Han",
+   "Saurabh Pujar",
+   "Hammond Pearce",
+   "Ayse Coskun",
+   "Gianluca Stringhini"
+  ],
+  "container": "2024 IEEE Symposium on Security and Privacy (SP)",
+  "type": "proceedings-article",
+  "volume": null,
+  "issue": null,
+  "page": "862-880",
+  "issued": [
+   [
+    2024,
+    5,
+    19
+   ]
+  ],
+  "publisher": "IEEE",
+  "xref_abstract": null,
+  "oa_abstract": "Large Language Models (LLMs) have been suggested for use in automated vulnerability repair, but benchmarks showing they can consistently identify security-related bugs are lacking. We thus develop SecLLMHolmes, a fully automated evaluation framework that performs the most detailed investigation to date on whether LLMs can reliably identify and reason about security-related bugs. We construct a set of 228 code scenarios and analyze eight of the most capable LLMs across eight different investigative dimensions using our framework. Our evaluation shows LLMs provide non-deterministic responses, incorrect and unfaithful reasoning, and perform poorly in real-world scenarios. Most importantly, our findings reveal significant non-robustness in even the most advanced models like \u2018PaLM2\u2019 and \u2018GPT-4\u2019: by merely changing function or variable names, or by the addition of library functions in the source code, these models can yield incorrect answers in 26% and 17% of cases, respectively. These findings demonstrate that further LLM advances are needed before LLMs can be used as general purpose security assistants."
+ },
+ "10.1109/tdsc.2025.3575064": {
+  "doi": "10.1109/tdsc.2025.3575064",
+  "xref_status": "ok",
+  "title": "AWDP-Automated Windows Domain Penetration Framework With Deep Reinforcement Learning",
+  "authors": [
+   "Letian Sha",
+   "Xingpeng Huo",
+   "Fu Xiao",
+   "Jiankuo Dong",
+   "Jianwen Liu",
+   "Shang Wu",
+   "Ziyue Su"
+  ],
+  "container": "IEEE Transactions on Dependable and Secure Computing",
+  "type": "journal-article",
+  "volume": "22",
+  "issue": "5",
+  "page": "5744-5759",
+  "issued": [
+   [
+    2025,
+    9
+   ]
+  ],
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "xref_abstract": null,
+  "oa_abstract": "Windows domain is regarded as a primary target for intranet penetration since a large amount of sensitive information is stored in such domain with Windows OS. However, penetration testing is a intricate and time-consuming task, which is usually dedicated to experienced experts. To alleviate and partially solve this problem, we hereby propose an automated Windows domain penetration testing framework (AWDP). Firstly, we establish the test scenario as a Markov Decision Process (MDP) and then design a simulator for the Windows Domain penetration testing with OpenAI's Gymnasium. Secondly, we implement our automated Windows Domain penetration approach with four sequential steps, collecting domain and host information, modeling with acquired data, discovering optimal attack path through Deep Q-Learning Network (DQN), and performing penetration testing actions. Finally, to validate the effects of the proposed method, we conduct tests in real deployed domains. Experimental results demonstrate that, the proposed models and algorithms in the AWDP framework exhibit robust performance. Moreover, the framework adapts to different environments with rational and efficient estimated attack paths, which eventually enables end-to-end automation of Windows Domain penetration testing."
+ },
+ "10.1109/trustcom63139.2024.00213": {
+  "doi": "10.1109/trustcom63139.2024.00213",
+  "xref_status": "ok",
+  "title": "Leveraging Large Language Models for Challenge Solving in Capture-the-Flag",
+  "authors": [
+   "Yuwen Zou",
+   "Yang Hong",
+   "Jingyi Xu",
+   "Lekun Liu",
+   "Wenjun Fan"
+  ],
+  "container": "2024 IEEE 23rd International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom)",
+  "type": "proceedings-article",
+  "volume": null,
+  "issue": null,
+  "page": "1541-1550",
+  "issued": [
+   [
+    2024,
+    12,
+    17
+   ]
+  ],
+  "publisher": "IEEE",
+  "xref_abstract": null,
+  "oa_abstract": "Capture-the-Flag (CTF) competitions are a prominent method in cybersecurity for practical attack and defense exercises. Despite the rapid advancements in Large Language Models (LLMs), their potential for solving CTF challenges remains underexplored. In this paper, we first propose a flexible CTF platform designed to reflect real-world penetration testing scenarios, bridging the gap between theoretical learning and practical cybersecurity challenges. Our platform is highly customizable, freely deployable, and capable of generating scenarios that closely mirror real network vulnerabilities. More importantly, we introduce an automated LLM agent framework that tackles CTF challenges using an integrated toolchain and various plugins to enhance problem-solving efficiency. In addition, we propose a human-validated LLM agent framework to address the potential limitations of the fully automated LLM agent, providing a clearer evaluation of the LLMs\u2019 intrinsic capabilities. We evaluate the agent\u2019s performance using four LLMs: GPT-4o, GPT-4o mini, o1-preview, and o1-mini. Although the LLMs\u2019 performance on dynamic and complex penetration tests reveals certain limitations, which need further exploration, our experimental results demonstrate that LLMs can leverage their extensive knowledge bases to effectively solve CTF challenges."
+ },
+ "10.1109/csr61664.2024.10679480": {
+  "doi": "10.1109/csr61664.2024.10679480",
+  "xref_status": "ok",
+  "title": "PENTEST-AI, an LLM-Powered Multi-Agents Framework for Penetration Testing Automation Leveraging Mitre Attack",
+  "authors": [
+   "Stanislas G. Bianou",
+   "Rodrigue G. Batogna"
+  ],
+  "container": "2024 IEEE International Conference on Cyber Security and Resilience (CSR)",
+  "type": "proceedings-article",
+  "volume": null,
+  "issue": null,
+  "page": "763-770",
+  "issued": [
+   [
+    2024,
+    9,
+    2
+   ]
+  ],
+  "publisher": "IEEE",
+  "xref_abstract": null,
+  "oa_abstract": "In the digital transformation era, the surge of better development technologies and citizen developers disrupted the space of innovation by increasing the number and complexity of applications used in production. This context prompts advanced cybersecurity measures and more frequent and thorough penetration testing to protect an organization's security posture. The scarcity of skilled expertise in cybersecurity today makes it challenging to cope with the evolving challenge and the growing demand. This paper introduces PENTESTAI, a novel framework for penetration testing automation using Large Language Model (LLM)-powered agents leveraging the MITRE ATTACK knowledge base. The paper provides an overview of the current state of research on cybersecurity and LLM-powered agents, followed by a detailed description of PENTESTAI building blocks. A proof-of-concept implementation is discussed to validate the framework's core constructs. The paper concludes with suggestions for future research directions to achieve the highest level of penetration testing automation with average skilled human-agent collaboration and to create citizen penetration testers."
+ },
+ "10.1109/milcom67113.2026.11820099": {
+  "doi": "10.1109/milcom67113.2026.11820099",
+  "xref_status": "ok",
+  "title": "Benchmarking Large Language Models on Industrial Control System Capture-the-Flag Challenges with a Multi-Agent Harness",
+  "authors": [
+   "Ali Tekeoglu",
+   "Unal Tatar",
+   "Brandon Behlendorf"
+  ],
+  "container": "MILCOM 2026 - 2026 IEEE Military Communications Conference (MILCOM)",
+  "type": "proceedings-article",
+  "volume": null,
+  "issue": null,
+  "page": "1-7",
+  "issued": [
+   [
+    2026,
+    10
+   ]
+  ],
+  "publisher": "IEEE",
+  "xref_abstract": null,
+  "oa_abstract": "Large language model (LLM) agents may lower the expertise barrier to attacking operational technology, yet controlled evidence on industrial control system (ICS) tasks remains scarce. We evaluate twelve contemporary reasoning LLMs on 84 novel, non-public ICS Capture-the-Flag (CTF) challenges spanning nine categories, using a modified D-CIPHER planner-executor multi-agent harness in a standardized Kali Linux environment, for all 1,008 model-challenge pairs. Solve rates cluster in a narrow 67-81% band: claude-opus-4.8 (68/84), gpt-5.5 (67/84), and kimi-k2.7-code (66/84) are separated by only two solves, while cost per solve varies by more than an order of magnitude. Open reasoning models therefore dominate on efficiency, reaching near-frontier solve rates at a fraction of frontier cost-kimi-k2.7-code at roughly one-seventh, and minimax-m3 ($0.109/solve) and deepseek-v4-pro ($0.136/solve) at roughly one-tenth for 74-75% solve rates. Cryptography and PLC Programming are solved by every model, whereas Binary Analysis and Reverse Engineering expose a clear capability ceiling. We verify that observed timeouts reflect genuine, model-dependent speed limits rather than infrastructure artifacts, and release per-run data, summary tables, and figures to support reproduction."
+ },
+ "10.1109/eiecs72464.2026.11805637": {
+  "doi": "10.1109/eiecs72464.2026.11805637",
+  "xref_status": "ok",
+  "title": "Process-Risk Detection for LLM-Agent Traces with Recall-Constrained Thresholding",
+  "authors": [
+   "Yuchen Luo"
+  ],
+  "container": "2026 6th International Conference on Electronic Information Engineering and Computer Science (EIECS)",
+  "type": "proceedings-article",
+  "volume": null,
+  "issue": null,
+  "page": "1684-1690",
+  "issued": [
+   [
+    2026,
+    10
+   ]
+  ],
+  "publisher": "IEEE",
+  "xref_abstract": null,
+  "oa_abstract": "Detecting anomalous executions of large language model (LLM) agents from their runtime traces is a practical defense surface, but process risk is invisible to outcome-based labeling, attack-scenario corpora are moderately rather than extremely imbalanced, and traces are variable-length. We argue that here the decisive choices are the labeling rule, the imbalance handling and the threshold, not model capacity, and we measure each. On the 2,596-trace security subset of the NVIDIA Nemotron-AIQ benchmark (34.63% main-risk, 12.63% hidden-risk) we revise the framework\u2019s labeling rule into a node-score-based main-risk criterion with a nested hidden-risk label, and aggregate each trace into 15 structural and dynamic features. Imbalance is handled through cost-sensitive class weighting alone, and the alerting threshold is selected on the precision-recall curve under a recall constraint. Every tunable quantity is fixed on a held-out validation split over five seeds. The constrained threshold raises forest recall from 0.54 to 0.79 while its false-positive rate (FPR) grows from 0.11 to 0.37, and removes gross over-flagging in the weighted linear model (FPR 0.91\u21920.58) \u2014 a regime trade-off, not superiority. Under perturbation mimicking judge measurement error both classes lose comparable F1 (0.06\u20130.07) at similar flip rates; Top-K ranking captures 43% of anomalies within a 20% audit budget; hidden risks reach 0.791 recall vs. 0.184 for the static 0.5 threshold; dropping attack metadata costs the forest 18% of its F1. Results are conditioned on a single attack-only corpus, whose positive rate is an artifact of construction. A label-reliability audit against a deliverable-level instrument (\u03ba = 0.216) locates the residual disagreement in the visibility gap between process-level anomalies and the final deliverable."
+ },
+ "10.1109/ipccc66453.2025.11304643": {
+  "doi": "10.1109/ipccc66453.2025.11304643",
+  "xref_status": "ok",
+  "title": "Adaptive LLM Routing for Scientific Workflows: Predicting Query Complexity to Optimize Cost",
+  "authors": [
+   "Jonas Thierfeldt",
+   "Dominik Scheinert",
+   "Thorsten Wittkopp",
+   "Odej Kao"
+  ],
+  "container": "2025 IEEE International Performance, Computing, and Communications Conference (IPCCC)",
+  "type": "proceedings-article",
+  "volume": null,
+  "issue": null,
+  "page": "1-8",
+  "issued": [
+   [
+    2025,
+    11,
+    15
+   ]
+  ],
+  "publisher": "IEEE",
+  "xref_abstract": null,
+  "oa_abstract": "Scientific workflows increasingly incorporate large-language-model (LLM) services for tasks such as metadata curation, code generation, and interactive analysis. However, inference cost in terms of resource usage varies widely with query complexity, both for service-based or self-hosted setups. Current \u201calways-XL\u201d deployments tend to over-provision: they safeguard response quality but squander compute usage. We introduce a routing framework based on query complexity estimations that trains a lightweight classifier on past multi-model performance data to predict the smallest model likely to satisfy a target quality threshold and then routes queries accordingly. Evaluated on$\\text{4 0, 0 0 4}$Mix-Instruct prompts, our method matches an XL-only baseline ($+0.27 \\%$quality) while reducing floating-point operations by 12.9 %, achieving competitive performance at a fraction of the cost. The method thus enables scalable, complexity-aware routing for LLM services within data- and compute-intensive scientific workflows."
+ },
+ "10.1109/access.2026.3726251": {
+  "doi": "10.1109/access.2026.3726251",
+  "xref_status": "ok",
+  "title": "Auditable LLM Safety-Judge Selection via Confidence-Interval Filtering on Unsafe Recall",
+  "authors": [
+   "Jixiang Yang",
+   "Junfei Yi",
+   "Jinhan Li",
+   "Shengjie Ma"
+  ],
+  "container": "IEEE Access",
+  "type": "journal-article",
+  "volume": "14",
+  "issue": null,
+  "page": "130105-130126",
+  "issued": [
+   [
+    2026
+   ]
+  ],
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "xref_abstract": null,
+  "oa_abstract": "Large language model (LLM) safety judges from different model families can disagree by an order of magnitude on the same responses, with reported attack success rate (ASR) ranging from 0.04 to 0.42 on a single benign-only fine-tuned model. This is not ordinary classifier noise: the gap is driven by judges whose unsafe recall is too low to detect harmful outputs. Existing pipelines select judges by aggregate metrics such as balanced accuracy, which can look acceptable while false negatives silently suppress ASR. We propose a confidence-interval (CI) filtered two-stage judge-screening framework. Stage 1 retains only judges whose Clopper\u2013Pearson 95% lower bound on unsafe recall exceeds a predefined floor; Stage 2 selects the highest balanced-accuracy judge among the survivors. When no judge has sufficient calibration evidence, the framework emits an explicit low-confidence or abort verdict, and downstream ASR can be accompanied by a Rogan\u2013Gladen first-order prevalence correction. We evaluate the framework on seven labeled prompt sources and nine candidate judges spanning five base model families in two judge categories. In small-calibration regimes, it reduces the rate of selecting judges that fail the unsafe-recall screen by an order of magnitude. Across five English sources it produces a pass and reject map that is stable under the unweighted bound, with one of 45 judge-source cells reversing under design weighting; on a Chinese multilingual jailbreak source, every English-trained judge fails Stage 1 and the framework abstains. A controlled supervised fine-tuning (SFT) case study with varying benign-to-safety data ratios shows that on the same benign-only (1:0) responses the reported ASR spans a factor of 12.5 across judges, and that the lowest-recall judge underestimates the human-labeled ASR by a factor of 6.0; CI-filtered screening prevents the corresponding ASR underestimation."
+ },
+ "10.1109/icalt68022.2026.00102": {
+  "doi": "10.1109/icalt68022.2026.00102",
+  "xref_status": "ok",
+  "title": "Auditing LLM Grading for Short-Answer Responses: Confidence Gating and Cross-Model Agreement",
+  "authors": [
+   "Jonas Gwozdz",
+   "Andreas Both"
+  ],
+  "container": "2026 IEEE International Conference on Advanced Learning Technologies (ICALT)",
+  "type": "proceedings-article",
+  "volume": null,
+  "issue": null,
+  "page": "332-336",
+  "issued": [
+   [
+    2026,
+    7
+   ]
+  ],
+  "publisher": "IEEE",
+  "xref_abstract": null,
+  "oa_abstract": "Grading using large language models (LLMs) can make short-answer assessments scalable, but responsible use requires validity evidence against human review and clear abstention policies. We present an audit framework for LLM grading of short-answer responses that distinguishes false passes from false fails and evaluates selective automation. Evaluating nine models-including a locally served open-weight model-we find that rubric-style guidance consistently increases grading strictness relative to the human review baseline, raising false fails (eight of nine prompt-pair differences are statistically significant). We show that two practical signals-self-reported confidence and cross-model agreement-can define selective automation policies that trade coverage for grading risk. These results provide initial validity and reliability evidence and highlight prompt updates as a risk that should trigger re-audits."
+ },
+ "10.1109/siu71813.2026.11636707": {
+  "doi": "10.1109/siu71813.2026.11636707",
+  "xref_status": "ok",
+  "title": "Intent Classification Under Label Noise: A Comparative Analysis of Fine-Tuned Transformers and Large Language Models",
+  "authors": [
+   "Yusuf Sali"
+  ],
+  "container": "2026 34th Signal Processing and Communications Applications Conference (SIU)",
+  "type": "proceedings-article",
+  "volume": null,
+  "issue": null,
+  "page": "1-4",
+  "issued": [
+   [
+    2026,
+    7
+   ]
+  ],
+  "publisher": "IEEE",
+  "xref_abstract": null,
+  "oa_abstract": "Label noise, which is frequently encountered in real-world data, is a critical problem that can directly degrade model performance. In this study, we systematically investigated the impact of label noise on intent classification by comparing the in-context learning (ICL) approach of large language models (LLMs) with fine-tuned transformer models. In the experiments conducted on the Banking77 dataset, we evaluated four LLMs and two transformer models under three different noise types and three different noise levels. We also tested the LLMs with different prompting strategies to examine the effect of taking precautions against potential noise on different LLMs. Our findings show that strong LLMs experience less than 2 percent loss in accuracy and F1 score even under the heaviest noise conditions, whereas in fine-tuned transformer models and relatively weaker LLMs, the drop can reach the 15-20 percent range."
+ },
+ "10.1109/ijcnn69854.2026.11730022": {
+  "doi": "10.1109/ijcnn69854.2026.11730022",
+  "xref_status": "ok",
+  "title": "Fault-Controlled Routing: Proactive Failure Avoidance for Cost-Effective and Robust LLM Reasoning",
+  "authors": [
+   "Chunlong Fan",
+   "Shanshan Chen"
+  ],
+  "container": "2026 International Joint Conference on Neural Networks (IJCNN)",
+  "type": "proceedings-article",
+  "volume": null,
+  "issue": null,
+  "page": "1-6",
+  "issued": [
+   [
+    2026,
+    6
+   ]
+  ],
+  "publisher": "IEEE",
+  "xref_abstract": null,
+  "oa_abstract": "Frameworks for complex reasoning tasks with Large Language Models (LLMs) are often bottlenecked by computational inefficiency, largely due to repeated exploration of invalid solution paths\u2014a cost we term the \"failure tax.\" To address this, we propose Fault-Controlled Routing (FCR), a framework that shifts the paradigm from reactive error correction to proactive failure avoidance. FCR combines a Risk Gate mechanism with Stratified Collaborative Representation (SCR) to enable real-time risk assessment of reasoning trajectories. Upon detecting high-recurrence failure patterns, it dynamically escalates to more robust strategies only when necessary, thereby minimizing redundant computation while maintaining strong performance. Extensive experiments on major coding benchmarks show that FCR outperforms leading baselines in accuracy and achieves substantially lower token consumption. These results demonstrate FCR\u2019s superior trade-off between performance and inference efficiency."
+ }
+}

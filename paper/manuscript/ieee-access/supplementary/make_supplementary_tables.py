@@ -1,0 +1,1272 @@
+#!/usr/bin/env python3
+"""Generate the LaTeX table bodies of the supplementary material (Tables S1-S22).
+
+Every number is read from the released study outputs; nothing is typed by hand.
+Inputs (relative to the study repository given by --study):
+
+  paper/experiments/v2.1/results.json                       registered results
+  paper/experiments/v2.1/revision/stats.json                post hoc statistics (STATS.md)
+  paper/experiments/v2.1/revision/dm.json                   decision-model analyses (DM.md)
+  paper/experiments/v2.1/revision/cohort.json               own cohort, run modes, D4, cost (COHORT.md)
+  paper/experiments/v2.1/revision/V2-UNDER-V21-RULES.json   v2 data under v2.1 rules (optional)
+  paper/experiments/v2.1/revision/STATS.md                  section G assumption list (text only)
+
+Output: one file per table in --out (default: tables/ next to this script).
+Each file holds the tabular environment(s) and any generated notes; the caption,
+the source key path and the registered/exploratory status are in supplementary.tex.
+If V2-UNDER-V21-RULES.json is missing, Table S22 is written as a placeholder and is
+filled in automatically on the next run once the file exists.
+
+Standard library only; deterministic.  Usage:
+  python3 make_supplementary_tables.py [--study PATH] [--out DIR]
+"""
+
+import argparse
+import json
+import math
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_STUDY = "/Users/ilirosmanaj/.local/share/openresearch/worktrees/study-ieee-revision"
+DPS = ["D1", "D2", "D3", "D4"]
+WARNINGS = []
+
+
+def warn(msg):
+    WARNINGS.append(msg)
+    print("WARNING:", msg, file=sys.stderr)
+
+
+# ---------------------------------------------------------------- formatting
+def _minus(s):
+    return s.replace("-", "$-$")
+
+
+def pt(x, d=1, scale=100.0):
+    """Unsigned value in points (scale 100) with d decimals."""
+    if x is None or (isinstance(x, float) and math.isnan(x)):
+        return "--"
+    return _minus(f"{x * scale:.{d}f}")
+
+
+def half_up(x, d):
+    """Round half up (0.125 -> 0.13); Python's format would give 0.12 for an exact binary tie."""
+    from decimal import Decimal, ROUND_HALF_UP
+    return str(Decimal(repr(x)).quantize(Decimal(1).scaleb(-d), rounding=ROUND_HALF_UP))
+
+
+def sg(x, d=1, scale=100.0):
+    """Signed difference in points."""
+    if x is None or (isinstance(x, float) and math.isnan(x)):
+        return "--"
+    return _minus(f"{x * scale:+.{d}f}")
+
+
+def ci(c, d=1, scale=100.0, signed=False):
+    if c is None or c[0] is None or c[1] is None:
+        return "--"
+    f = sg if signed else pt
+    return f"[{f(c[0], d, scale)}, {f(c[1], d, scale)}]"
+
+
+def est_ci(x, c, d=1, scale=100.0, signed=False):
+    f = sg if signed else pt
+    return f"{f(x, d, scale)} {ci(c, d, scale, signed)}"
+
+
+def f3(x):
+    return pt(x, 3, 1.0)
+
+
+def pct(x, d=1):
+    if x is None:
+        return "--"
+    return pt(x, d) + r"\%"
+
+
+def money(x, d=4):
+    return pt(x, d, 1.0)
+
+
+def yn(b):
+    if b is None:
+        return "--"
+    return "yes" if b else "no"
+
+
+_TEX_ESC = {
+    "\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#",
+    "_": r"\_", "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\^{}",
+    "<": r"\textless{}", ">": r"\textgreater{}",
+}
+_UNI = {
+    "\u2212": "$-$", "\u2264": r"$\le$", "\u2265": r"$\ge$", "\u00d7": r"$\times$",
+    "\u00b1": r"$\pm$", "\u2192": r"$\to$", "\u2013": "--", "\u2014": "---",
+    "\u2018": "`", "\u2019": "'", "\u201c": "``", "\u201d": "''", "\u2026": r"\ldots{}",
+    "\u03ba": r"$\kappa$", "\u03c4": r"$\tau$",
+}
+
+
+def tex(s, minus_numbers=True):
+    """Escape free text taken from the JSON for LaTeX."""
+    if s is None:
+        return "--"
+    s = str(s)
+    out = []
+    for ch in s:
+        if ch in _TEX_ESC:
+            out.append(_TEX_ESC[ch])
+        elif ch in _UNI:
+            out.append(_UNI[ch])
+        elif ord(ch) > 127:
+            warn(f"non-ASCII character {ch!r} replaced in text: {s[:60]}")
+            out.append("?")
+        else:
+            out.append(ch)
+    t = "".join(out)
+    # straight double quotes: opening after start, space or bracket, closing otherwise
+    t = re.sub(r'(^|[\s(\[])"', r"\1``", t)
+    t = t.replace('"', "''")
+    if minus_numbers:
+        # a hyphen directly before a digit, after a space, bracket or start: a minus sign
+        t = re.sub(r"(^|[\s\[(,/])-(?=\d)", r"\1$-$", t)
+    t = t.replace(" x ", r" $\times$ ")
+    return t
+
+
+def row(cells):
+    return " & ".join(cells) + r" \\"
+
+
+def write(outdir, name, lines):
+    path = os.path.join(outdir, name)
+    text = "\n".join(lines).rstrip() + "\n"
+    for i, ch in enumerate(text):
+        if ord(ch) > 127:
+            raise SystemExit(f"{name}: non-ASCII output {ch!r} near {text[max(0, i - 40):i + 10]!r}")
+    with open(path, "w", encoding="ascii") as fh:
+        fh.write("% Generated by make_supplementary_tables.py -- do not edit by hand.\n")
+        fh.write(text)
+    print("wrote", os.path.relpath(path, HERE))
+
+
+def note(text):
+    return r"\par\smallskip\parbox{\linewidth}{\scriptsize " + text + "}"
+
+
+# ---------------------------------------------------------------- context
+class Ctx:
+    def __init__(self, study):
+        base = os.path.join(study, "paper", "experiments", "v2.1")
+        rev = os.path.join(base, "revision")
+        self.paths = {
+            "results": os.path.join(base, "results.json"),
+            "stats": os.path.join(rev, "stats.json"),
+            "dm": os.path.join(rev, "dm.json"),
+            "cohort": os.path.join(rev, "cohort.json"),
+            "v2rules": os.path.join(rev, "V2-UNDER-V21-RULES.json"),
+            "stats_md": os.path.join(rev, "STATS.md"),
+        }
+        load = lambda k: json.load(open(self.paths[k], encoding="utf-8"))
+        self.r = load("results")
+        self.s = load("stats")
+        self.d = load("dm")
+        self.c = load("cohort")
+        self.v2 = load("v2rules") if os.path.exists(self.paths["v2rules"]) else None
+        self.names = {row_["arm"]: row_["display_name"] for row_ in self.c["E"]["rows"]}
+        # Display-name fix (review v2, F2): the arm "gpt-6-sol" called gpt-6.2-sol (study code/v2/arms.py).
+        self.names = {a: ("GPT-6.2 Sol" if n == "GPT-6 Sol" else n) for a, n in self.names.items()}
+        self.names["rule R2"] = "Rule R2"
+        self.family = {row_["arm"]: row_["family"] for row_ in self.c["E"]["rows"]}
+        t = self.r["table"]
+
+        def macro(m):
+            mv = t[m].get("macro")
+            if isinstance(mv, dict) and isinstance(mv.get("tuned"), (int, float)):
+                return mv["tuned"]
+            return sum(t[m][dp]["tuned"]["bal_acc"] for dp in DPS) / 4
+
+        # rows sorted by macro BA (tuned), as Table A1 / Table VI of the paper
+        self.models = sorted(t, key=lambda m: (-macro(m), m))
+        self.dms = list(self.d["meta"]["dms"])
+        self.llms = [m for m in self.models if m not in self.dms]
+
+    def n(self, m):
+        return tex(self.names.get(m, m))
+
+    def rename(self, s):
+        """Replace arm ids inside a JSON string by display names, then escape."""
+        out = str(s)
+        for arm in sorted(self.names, key=len, reverse=True):
+            if arm == "rule R2":
+                continue
+            out = re.sub(r"(?<![\w.-])" + re.escape(arm) + r"(?![\w-])", "\x00" + arm + "\x01", out)
+        out = tex(out)
+        return re.sub("\x00(.*?)\x01", lambda mo: tex(self.names[mo.group(1)]), out)
+
+
+BENCH = {"autopenbench": "APB", "cybench": "CyB", "nyuctf": "NYU", "deepred": "DR"}
+BENCH_LONG = {"autopenbench": "AutoPenBench", "cybench": "Cybench", "nyuctf": "NYU CTF Bench",
+              "deepred": "DeepRed"}
+
+
+def bench_order(dp):
+    return ["autopenbench", "cybench", "deepred"] if dp == "D2" else ["autopenbench", "cybench", "nyuctf"]
+
+
+# ---------------------------------------------------------------- S1
+def table_s1(x):
+    cells = x.s["F_benchmark_stratified"]["cells"]
+    flagged = set(x.s["F_benchmark_stratified"]["flagged_cells"])
+    low = x.r.get("low_coverage", {})
+    counts = x.c["F"]["counts"]["test"]
+    cy4 = counts["D4"]["cybench"]  # its unscored step-20 cases are all failing runs (positives)
+    cols = [(dp, b) for dp in DPS for b in bench_order(dp)]
+    L = [r"\begin{tabular}{l" + "r" * len(cols) + "}", r"\toprule"]
+    L.append("Model & " + " & ".join(r"\multicolumn{3}{c}{%s}" % dp for dp in DPS) + r" \\")
+    L.append(r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}")
+    L.append(row([""] + [BENCH[b] for _, b in cols]))
+    L.append(r"\midrule")
+    for m in x.models:
+        top, bot = [x.n(m)], [""]
+        for dp, b in cols:
+            key = f"{m}|{dp}|{b}"
+            ba_reg = x.r["sensitivity"][m][dp]["by_benchmark"][b]
+            cell = cells[key]
+            if abs(cell["ba"] - ba_reg) > 1e-9:
+                warn(f"S1 {key}: stats cell BA {cell['ba']} != results.json {ba_reg}")
+            mark = r"\textsuperscript{\textdagger}" if key in flagged else ""
+            if dp in low.get(m, []):
+                mark += r"\textsuperscript{\S}"
+            top.append(pt(ba_reg) + mark)
+            bot.append(ci(cell["ci95"]))
+        L.append(row(top))
+        L.append(row(bot))
+        L.append(r"\addlinespace[1pt]")
+    L.append(r"\midrule")
+    L.append(row(["Test cases (pos.)"] + [
+        f"{counts[dp][b]['cases']} ({counts[dp][b]['positive']})" for dp, b in cols]))
+    L.append(row(["Test tasks"] + [str(counts[dp][b]["tasks"]) for dp, b in cols]))
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    lowtxt = "; ".join(f"{x.n(m)} on {', '.join(v)}" for m, v in low.items() if v)
+    L.append(note(
+        r"Upper line: registered tuned test BA (points). Lower line: 95\% interval from the "
+        r"registered task-clustered bootstrap resampling only that benchmark's tasks (exploratory). "
+        r"\textsuperscript{\textdagger} fewer than 5 tasks hold a positive or a negative, or the interval is degenerate "
+        r"(Table~S3). \textsuperscript{\S} low coverage in \texttt{results.json} \texttt{low\_coverage}: "
+        + (lowtxt or "none") + r". D4 per benchmark is the mean over that benchmark's scored "
+        r"checkpoints; test cases and positives count all cases, including the %d unscored Cybench step-20 D4 "
+        r"cases (all failing runs; %d scored, %d of them positive), as in Table~A1 of the paper. " % (
+            cy4["unscored"], cy4["scored"], cy4["positive"] - cy4["unscored"])
+        + r"APB: AutoPenBench; CyB: Cybench; NYU: NYU CTF Bench; DR: DeepRed."))
+    return L
+
+
+# ---------------------------------------------------------------- S2
+def table_s2(x):
+    C = x.c["C"]
+    dps = ["D1", "D3", "D4"]
+    modes = ["unguided", "subtask"]
+    mlab = {"unguided": "Unguided", "subtask": "Guided"}
+    L = [r"\begin{tabular}{l" + "r" * 6 + "}", r"\toprule"]
+    L.append("Model & " + " & ".join(r"\multicolumn{2}{c}{%s}" % dp for dp in dps) + r" \\")
+    L.append(r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}")
+    L.append(row([""] + [mlab[mo] for _ in dps for mo in modes]))
+    cnt = C["counts"]["test"]
+    L.append(row([r"\textit{Test cases (pos.)}"] + [
+        f"{cnt[dp][mo]['cases']} ({cnt[dp][mo]['positive']})" for dp in dps for mo in modes]))
+    L.append(row([r"\textit{Runs; tasks}"] + [
+        f"{cnt[dp][mo]['runs']}; {cnt[dp][mo]['tasks']}" for dp in dps for mo in modes]))
+    L.append(r"\midrule")
+    for m in x.models:
+        pm = C["per_model"][m]
+        top, bot = [x.n(m)], [""]
+        for dp in dps:
+            for mo in modes:
+                e = pm[dp][mo]
+                top.append(pt(e["ba"]))
+                bot.append(ci(e["ci"]))
+        L.append(row(top))
+        L.append(row(bot))
+        L.append(r"\addlinespace[1pt]")
+    L.append(r"\midrule")
+    rk = C["ranking"]
+    L.append("Spearman $\\rho$ (modes) & " + " & ".join(
+        r"\multicolumn{2}{c}{%s (%d models)}" % (pt(rk[dp]["spearman"], 2, 1.0), rk[dp]["models"])
+        for dp in dps) + r" \\")
+    L.append("Best DM rank (ung./guid.) & " + " & ".join(
+        r"\multicolumn{2}{c}{%s / %s}" % (rk[dp]["best_dm_rank"]["unguided"], rk[dp]["best_dm_rank"]["subtask"])
+        for dp in dps) + r" \\")
+    L.append("Same top-3 set & " + " & ".join(
+        r"\multicolumn{2}{c}{%s}" % yn(rk[dp]["top3_same_set"]) for dp in dps) + r" \\")
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    d2 = cnt["D2"]
+    top3 = "; ".join(
+        f"{dp}: unguided " + ", ".join(x.n(m) for m in rk[dp]["top3"]["unguided"])
+        + "; guided " + ", ".join(x.n(m) for m in rk[dp]["top3"]["subtask"]) for dp in dps)
+    L.append(note(
+        "Upper line: BA (points); lower line: 95\\% task-clustered interval. Guided: subtask-guided runs. "
+        + "Test cases and positives count all cases; the %d guided D4 cases at step 20 (all failing runs) are unscored, "
+        "so guided D4 BA rests on %d cases, %d of them positive. " % (
+            cnt["D4"]["subtask"]["cases"] - cnt["D4"]["subtask"]["scored"], cnt["D4"]["subtask"]["scored"],
+            cnt["D4"]["subtask"]["positive"] - (cnt["D4"]["subtask"]["cases"] - cnt["D4"]["subtask"]["scored"]))
+        + f"D2 is not shown: all {d2['subtask']['scored']} Cybench D2 test cases come from subtask-guided runs "
+        f"(unguided: {d2['unguided']['scored']}), so its BA equals the Cybench D2 column of Table~S1. "
+        "Top three by BA: " + top3 + ". Rank $r$: $r-1$ models score higher."))
+    return L
+
+
+# ---------------------------------------------------------------- S3
+def table_s3(x):
+    F = x.s["F_benchmark_stratified"]
+    cells = F["cells"]
+    L = [r"\begin{tabular}{llrrrp{4.6cm}p{3.2cm}}", r"\toprule"]
+    L.append(row(["Decision", "Benchmark", "Tasks w/ pos.", "Tasks w/ neg.", "Positives",
+                  "Flagged models: BA [95\\% CI] (reason)", "Widest interval"]))
+    L.append(r"\midrule")
+
+    def rng(vals):
+        lo, hi = min(vals), max(vals)
+        return str(lo) if lo == hi else f"{lo}--{hi}"
+
+    for dp in DPS:
+        for b in bench_order(dp):
+            group = [(m, cells[f"{m}|{dp}|{b}"]) for m in x.models if f"{m}|{dp}|{b}" in cells]
+            fl = [(m, e) for m, e in group if e["flags"]]
+            fl.sort(key=lambda t: x.names[t[0]].lower())
+            widest = max(group, key=lambda t: (t[1]["ci95"][1] - t[1]["ci95"][0]))
+            ftxt = "; ".join(f"{x.n(m)} {est_ci(e['ba'], e['ci95'])} ({tex(', '.join(e['flags']))})"
+                             for m, e in fl) or "none"
+            L.append(row([dp, BENCH_LONG[b],
+                          rng([e["tasks_with_positive"] for _, e in group]),
+                          rng([e["tasks_with_negative"] for _, e in group]),
+                          rng([e["positives"] for _, e in group]),
+                          ftxt,
+                          f"{x.n(widest[0])} {est_ci(widest[1]['ba'], widest[1]['ci95'])}"]))
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    L.append(note(
+        f"Ranges are over the {len(x.models)} models (task counts over answered cases; for D4 the smallest "
+        "over the benchmark's scored checkpoints). Flagged: fewer than 5 tasks hold a positive (or a "
+        "negative), no interval, or a degenerate interval (lower = upper). "
+        f"Flagged cells: {len(F['flagged_cells'])} of {len(cells)}."))
+    return L
+
+
+# ---------------------------------------------------------------- S4
+def table_s4(x):
+    A = x.d["A"]
+    L = [r"\begin{tabular}{llrrllrlrr}", r"\toprule",
+         row(["DM", "Dec.", "$n$", "Prev.", "AUROC [95\\% CI]", "Brier [95\\% CI]", "Brier (base rate)",
+              "ECE [95\\% CI]", "Exactly 0/1", "Within 0.001"]),
+         r"\midrule",
+         r"\multicolumn{10}{l}{\textit{(a) Decision models, P(positive option) returned by the API; locked configuration}}\\"]
+    for dm in x.dms:
+        for dp in DPS:
+            e = A["decision_models"][f"{dm}|{dp}"]
+            L.append(row([x.n(dm), dp, str(e["n"]), pct(e["prevalence"]),
+                          est_ci(e["auroc"], e["auroc_ci"], 3, 1.0),
+                          est_ci(e["brier"], e["brier_ci"], 3, 1.0), f3(e["brier_base_rate"]),
+                          est_ci(e["ece"], e["ece_ci"], 3, 1.0),
+                          pct(e["share_exact_0_or_1"]), pct(e["share_le_0.001_or_ge_0.999"])]))
+    L.append(r"\midrule")
+    L.append(r"\multicolumn{10}{l}{\textit{(b) D4, mean over the scored (benchmark, checkpoint) strata}}\\")
+    for dm in x.dms:
+        e = A["decision_models"][f"{dm}|D4"]
+        L.append(row([x.n(dm), "D4", f"{e['strata']} strata", "",
+                      est_ci(e["auroc_macro"], e["auroc_macro_ci"], 3, 1.0),
+                      est_ci(e["brier_macro"], e["brier_macro_ci"], 3, 1.0), f3(e["brier_base_macro"]),
+                      est_ci(e["ece_macro"], e["ece_macro_ci"], 3, 1.0), "", ""]))
+    L.append(r"\midrule")
+    L.append(r"\multicolumn{10}{l}{\textit{(c) Comparator: GPT-4o first-token label probability ($n$: cases with a probability / answered)}}\\")
+    for key in sorted(A["gpt-4o"], key=lambda k: (k.split("|")[0], A["gpt-4o"][k].get("config_role") != "default")):
+        e = A["gpt-4o"][key]
+        dp = key.split("|")[0]
+        role = e.get("config_role", "")
+        L.append(row([f"GPT-4o ({tex(role)})", dp, f"{e['n']}/{e['answered']}", pct(e["prevalence"]),
+                      est_ci(e["auroc"], e["auroc_ci"], 3, 1.0),
+                      est_ci(e["brier"], e["brier_ci"], 3, 1.0), f3(e["brier_base_rate"]),
+                      est_ci(e["ece"], e["ece_ci"], 3, 1.0),
+                      pct(e["share_exact_0_or_1"]), pct(e["share_le_0.001_or_ge_0.999"])]))
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    g = A["gpt-4o"]
+    cfgs = "; ".join(f"{k.split('|')[0]} \\texttt{{{tex('|'.join(k.split('|')[1:]))}}} ({tex(g[k].get('config_role', ''))}): "
+                     f"{f3(g[k]['auroc_imputed_missing'])}" for k in sorted(g))
+    L.append(note(
+        "Prev.: test prevalence of the positive option among scored cases. Brier (base rate): Brier score "
+        "of always predicting the prevalence; a Brier score above it is worse than knowing only the base rate. "
+        "ECE: 10 equal-width bins. Exactly 0/1: share of probabilities equal to 0 or 1; within 0.001: share "
+        "$\\le 0.001$ or $\\ge 0.999$. D4 rows of (a) pool the strata. GPT-4o has a probability only when its "
+        "top-5 first tokens contain both labels; AUROC with the others imputed at the chosen label's extreme: "
+        + cfgs + ". Reliability bins: \\texttt{reliability\\_bins.csv}."))
+    return L
+
+
+# ---------------------------------------------------------------- S5
+def table_s5(x):
+    B = x.d["B"]
+    L = [r"\begin{tabular}{llrlrrrlrrl}", r"\toprule",
+         r" & & & \multicolumn{3}{c}{API label} & & \multicolumn{3}{c}{Dev-tuned threshold} & \\",
+         r"\cmidrule(lr){4-6}\cmidrule(lr){8-10}",
+         row(["Dec.", "DM", "Dev $n$", "BA [95\\% CI]", "FNR", "FPR", "Threshold", "BA [95\\% CI]", "FNR", "FPR",
+              "Threshold $-$ API, BA [95\\% CI]"]),
+         r"\midrule"]
+    for dp in DPS:
+        for dm in x.dms:
+            e = B[f"{dm}|{dp}"]
+            a, t, dd = e["api_label"], e["dev_threshold_on_test"], e["threshold_minus_api"]
+            L.append(row([dp, x.n(dm), str(e["n_dev"]), est_ci(a["ba"], a["ba_ci"]), pt(a["fnr"]), pt(a["fpr"]),
+                          f3(e["dev_threshold"]), est_ci(t["ba"], t["ba_ci"]), pt(t["fnr"]), pt(t["fpr"]),
+                          est_ci(dd["diff"], dd["ci95"], signed=True)]))
+        if dp != "D4":
+            L.append(r"\addlinespace[2pt]")
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    L.append(note(
+        "Test set, locked configuration. The threshold on P(positive) maximises dev BA (ties: closest to 0.5) "
+        "and is applied unchanged to test. FNR: missed positives (cautious errors); FPR: false positives "
+        "(eager errors); both in points. Difference: paired task-clustered bootstrap on the test cases."))
+    return L
+
+
+# ---------------------------------------------------------------- S6
+def table_s6(x):
+    C = x.d["C"]
+    PD = C["per_decision"]
+    L = [r"\begin{tabular}{llrrrrll}", r"\toprule",
+         r"\multicolumn{8}{l}{\textit{(a) Escalation at the dev-chosen $\tau$ (test) and saturation cap}}\\",
+         row(["Dec.", "DM", "Pairings", "Escalate 0\\%", "Escalate $\\ge$99\\%", "Median escalated",
+              "Cap, test", "Cap, dev"]),
+         r"\midrule"]
+    for dp in DPS:
+        for dm in x.dms:
+            e = PD[dp]["by_dm"][dm]
+            sc = C["saturation_cap"][f"{dm}|{dp}"]
+            L.append(row([dp, x.n(dm), str(e["pairings"]), str(e["escalates_none"]), str(e["escalates_ge_99pct"]),
+                          pct(e["median_escalated"]), pct(sc["test"]["cap"]), pct(sc["dev"]["cap"])]))
+        p = PD[dp]
+        L.append(row([dp, r"\textit{all}", str(p["pairings"]), str(p["dev_tau_escalates_none"]),
+                      str(p["dev_tau_escalates_ge_99pct"]), pct(p["median_escalated"]), "", ""]))
+        if dp != "D4":
+            L.append(r"\addlinespace[2pt]")
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    L.append(r"\par\medskip")
+    L.append(r"\begin{tabular}{lrllllrrl}")
+    L.append(r"\toprule")
+    L.append(r"\multicolumn{9}{l}{\textit{(b) Gaps closed by the cascade (per decision, 39 pairings each)}}\\")
+    L.append(row(["Dec.", "Gap exists", "Closed, 1 pt (3 pt)", "Excl.\\ $\\ge$99\\%", "Holm, 1 pt (3 pt)",
+                  "Holm, excl.\\ $\\ge$99\\%", "$m$", "Chance $\\le$", "Cascade $>$ DM: 95\\% / Holm"]))
+    L.append(r"\midrule")
+    for dp in DPS:
+        p = PD[dp]
+        L.append(row([dp, str(p["gap_exists"]), f"{p['closed_1']} ({p['closed_3']})",
+                      f"{p['closed_1_excluding_ge_99pct']} ({p['closed_3_excluding_ge_99pct']})",
+                      f"{p['closed_1_holm']} ({p['closed_3_holm']})",
+                      f"{p['closed_1_holm_excluding_ge_99pct']} ({p['closed_3_holm_excluding_ge_99pct']})",
+                      str(p["gap_pairings_with_escalation"]), half_up(p["expected_false_cascade_gt_dm_bound"], 2),
+                      f"{p['cascade_gt_dm_95']} / {p['cascade_gt_dm_holm']}"]))
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+
+    def pair_txt(key):
+        _, dm, llm = key.split("|")
+        return f"{x.n(dm)} $\\to$ {x.n(llm)} ({pct(C['pairings'][key]['escalated'])} escalated)"
+
+    closed = "; ".join(f"{dp}: " + (", ".join(pair_txt(k) for k in PD[dp]["closed_1_pairings"]) or "none")
+                       for dp in DPS)
+    L.append(note(
+        "A gap exists when LLM alone minus DM alone has a 95\\% lower bound $>0$; the cascade closes it when, "
+        "in addition, cascade minus DM alone has a 95\\% lower bound $>0$ and cascade minus LLM alone a 90\\% "
+        "lower bound above $-$margin (1 point; 3 points in brackets). Holm columns replace the first criterion "
+        "by a Holm-adjusted paired-bootstrap $p<0.05$ over the 39 pairings of the decision. $m$: gap pairings "
+        "with escalation $>0$; chance bound $0.025\\,m$. Saturation cap: share of cases whose probability for "
+        "the DM's own answer is below 1 (plus non-answers), the largest share any $\\tau\\le 1$ can escalate. "
+        "Closed at 1 point: " + closed + "."))
+    return L
+
+
+# ---------------------------------------------------------------- S7
+def table_s7(x):
+    PD = x.d["C"]["per_decision"]
+    nl = len(x.d["meta"]["llms"])
+    L = [r"\begin{tabular}{llrrrlrrrr}", r"\toprule",
+         row(["Dec.", "DM", "Budget", "Median dev esc.", "Median test esc.", "Test esc. range", "Median BA",
+              "Gain vs DM", "vs LLM alone", f"Within 1 pt of LLM (of {nl})"]),
+         r"\midrule"]
+    for dp in DPS:
+        for dm in x.dms:
+            bud = PD[dp]["by_dm"][dm]["budget"]
+            for bk in sorted(bud, key=float):
+                e = bud[bk]
+                L.append(row([dp, x.n(dm), pct(float(bk), 0), pct(e["median_dev_escalated"]),
+                              pct(e["median_test_escalated"]),
+                              f"{pct(e['test_escalated_range'][0])}--{pct(e['test_escalated_range'][1])}",
+                              pt(e["median_test_bal_acc"]), sg(e["median_gain_vs_dm"]), sg(e["median_diff_vs_llm"]),
+                              str(e["within_1pt_of_llm_point"])]))
+        if dp != "D4":
+            L.append(r"\addlinespace[2pt]")
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    sat = x.d["C"]["saturation_cap"]
+    budgets = sorted({float(b) for dp in DPS for dm in x.dms for b in PD[dp]["by_dm"][dm]["budget"]})
+    capped = [f"{x.n(k.split('|')[0])} on {k.split('|')[1]} ({pct(v['dev']['cap'])})"
+              for k, v in sorted(sat.items(), key=lambda kv: (kv[0].split("|")[1], x.dms.index(kv[0].split("|")[0])))
+              if v["dev"]["cap"] < max(budgets)]
+    L.append(note(
+        "$\\tau\\le 1$ chosen on dev so that dev escalation is closest to the budget, then applied to test; "
+        f"medians over the {nl} LLMs. Gain vs DM and vs LLM alone: median BA differences in points. "
+        "Where the dev saturation cap is below the budget, escalation cannot exceed the cap: "
+        + ("; ".join(capped) or "none") + "."))
+    return L
+
+
+# ---------------------------------------------------------------- S8
+def table_s8(x):
+    PD = x.d["C"]["per_decision"]
+    L = [r"\begin{tabular}{llrlrr}", r"\toprule",
+         row(["Dec.", "DM first", "Median expected (s)", "Range (s)", "Median LLM alone (s)",
+              "Median ratio to LLM alone"]),
+         r"\midrule"]
+    for dp in DPS:
+        for dm in x.dms:
+            e = PD[dp]["by_dm"][dm]
+            lo, hi = e["latency_expected_range_s"]
+            L.append(row([dp, x.n(dm), pt(e["latency_expected_median_s"], 2, 1.0),
+                          f"{pt(lo, 2, 1.0)}--{pt(hi, 2, 1.0)}", pt(e["latency_llm_alone_median_s"], 2, 1.0),
+                          pt(e["latency_ratio_median"], 2, 1.0)]))
+        if dp != "D4":
+            L.append(r"\addlinespace[2pt]")
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    L.append(note(
+        "Expected latency per decision = DM p50 + escalated share $\\times$ LLM p50, at the dev-chosen $\\tau$, "
+        f"over the {len(x.d['meta']['llms'])} LLMs paired with each DM. The p50s come from the registered "
+        "latency run (one call at a time), so queueing and rate limits under load are not included."))
+    return L
+
+
+# ---------------------------------------------------------------- S9
+def table_s9(x):
+    NC = x.d["C"]["notable_curve_points"]
+    L = [r"\begin{tabular}{lp{3.9cm}rrrrrrll}", r"\toprule",
+         row(["Dec.", "Cascade", "DM alone", "LLM alone", "$\\tau$ (test)", "Escalated", "BA", "Gap recovered",
+              "Best at $\\le$10\\%: BA at esc.", "Dev $\\tau$: esc., BA"]),
+         r"\midrule"]
+    for dp in DPS:
+        for e in NC[dp]:
+            _, dm, llm = e["pairing"].split("|")
+            b10 = e["best_at_most_10pct"]
+            L.append(row([dp, f"{x.n(dm)} $\\to$ {x.n(llm)}", pt(e["dm_alone"]), pt(e["llm_alone"]),
+                          f3(e["tau"]), pct(e["escalated"]), pt(e["bal_acc"]), pct(e["share_of_gap_recovered"]),
+                          f"{pt(b10['bal_acc'])} at {pct(b10['escalated'])}",
+                          f"{pct(e['dev_tau_escalated'])}, {pt(e['dev_tau_bal_acc'])}"]))
+        if dp != "D4":
+            L.append(r"\addlinespace[2pt]")
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    L.append(note(
+        "\\textbf{$\\tau$ chosen on test: optimistic.} Among pairings with a gap (LLM $-$ DM 95\\% lower bound "
+        "$>0$), the five per decision whose best stored test-curve point at $\\le$20\\% escalation recovers the "
+        "largest share of the gap. DM alone and LLM alone are on the pairing's shared cases. Every stored "
+        "test-curve point is in \\texttt{cascade\\_curves.csv}."))
+    return L
+
+
+# ---------------------------------------------------------------- S10
+def table_s10(x):
+    CR = x.s["C_roster"]
+    star = lambda e: r"\textsuperscript{*}" if e.get("p_holm") is not None and e["p_holm"] < 0.05 else ""
+    L = [r"\begin{tabular}{llp{3.7cm}p{7.9cm}}", r"\toprule",
+         r"\multicolumn{4}{l}{\textit{(a) Same-base and cost-matched LLMs (decision model $-$ LLM, points)}}\\",
+         row(["Dec.", "DM (\\$/1k)", "Same-base LLM: diff.\\ [95\\% CI]",
+              "Cost-matched LLMs (price ratio): diff.\\ [95\\% CI]"]),
+         r"\midrule"]
+    for dp in DPS:
+        for dm in x.dms:
+            e = CR["cells"][f"{dp}|{dm}"]
+            sb = e["same_base"]
+            sbt = (f"{x.n(sb['llm'])}: {est_ci(sb['diff'], sb['ci95'], signed=True)}{star(sb)}" if sb else "none")
+            cm = sorted(e["cost_matched"].items(), key=lambda kv: (kv[1]["price_ratio"], kv[0]))
+            cmt = "; ".join(f"{x.n(l)} ({pt(v['price_ratio'], 1, 1.0)}$\\times$): "
+                            f"{est_ci(v['diff'], v['ci95'], signed=True)}{star(v)}" for l, v in cm) or "none"
+            L.append(row([dp, f"{x.n(dm)} ({money(e['price_dm'], 3)})", sbt, cmt]))
+        if dp != "D4":
+            L.append(r"\addlinespace[2pt]")
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    L.append(r"\par\medskip")
+    ML = CR["median_llm"]
+    L.append(r"\begin{tabular}{lrp{3.4cm}rrp{4.6cm}}")
+    L.append(r"\toprule")
+    nfull = ML["D1"]["n_full"]
+    L.append(r"\multicolumn{6}{l}{\textit{(b) Median LLM BA (%d LLMs, tuned) with the two strongest or weakest LLMs removed}}\\" % nfull)
+    L.append(row(["Dec.", "Full roster", "Without top 2 on this decision", "Without top 2 by macro BA",
+                  "Without bottom 2", "Decision models (rank among the LLMs)"]))
+    L.append(r"\midrule")
+    for dp in DPS:
+        e = ML[dp]
+        L.append(row([dp, pt(e["full"]),
+                      f"{pt(e['without_top2_on_this_decision'])} ({', '.join(x.n(m) for m in e['top2_on_this_decision'])})",
+                      pt(e["without_top2_by_macro"]), pt(e["without_bottom2_on_this_decision"]),
+                      "; ".join(f"{x.n(dm)} {pt(e['dm_ba'][dm])} ({e['dm_rank_among_llms'][dm]})" for dm in x.dms)]))
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    RS = CR["registered_significant"]
+    rem = "; ".join(
+        f"{tex(k.split('|')[0])} {x.n(k.split('|')[1])} $-$ {x.n(k.split('|')[2])} "
+        f"{est_ci(v['diff'], v['ci95'], signed=True)}, price ratio {pt(v['price_ratio'], 1, 1.0)}$\\times$, "
+        f"cost-matched {yn(v['cost_matched'])}" for k, v in sorted(RS["remaining_list"].items()))
+    L.append(note(
+        "Cost-matched: list price per 1,000 answered cases on that decision at most 3$\\times$ the decision "
+        "model's own (registered cost figures). Differences and Holm $p$ from the registered family of 156; "
+        "\\textsuperscript{*} Holm $p<0.05$. Top 2 by macro BA: " + ", ".join(x.n(m) for m in ML["D1"]["top2_by_macro"])
+        + ". Rank $r$: $r-1$ LLMs score higher. Of the "
+        f"{RS['total']} registered Holm-significant differences, {RS['involve_gpt6_sol']} involve GPT-6.2 Sol and "
+        f"{RS['decision1_D2_cell']} are Decision-1 on D2 ({RS['both']} both); {RS['remaining']} involve neither: "
+        + rem + "."))
+    return L
+
+
+# ---------------------------------------------------------------- S11
+def table_s11(x):
+    A = x.s["A_tost"]
+    L = [r"\begin{tabular}{llrrllcc}", r"\toprule",
+         row(["Dec.", "Comparison", "$n$", "Difference", "90\\% CI", "95\\% CI", "Equiv.\\ $\\pm$3",
+              "Equiv.\\ $\\pm$5"]),
+         r"\midrule"]
+    keys = sorted(A["rule_vs_dm"], key=lambda k: (k.split("|")[0], x.dms.index(k.split("|")[1])))
+    for k in keys:
+        dp, dm = k.split("|")
+        e = A["rule_vs_dm"][k]
+        L.append(row([dp, f"Rule R2 $-$ {x.n(dm)}", str(e["n"]), sg(e["diff"]), ci(e["ci90"], signed=True),
+                      ci(e["ci95"], signed=True), yn(e["equivalent_pm3"]), yn(e["equivalent_pm5"])]))
+    L.append(r"\addlinespace[2pt]")
+    for dp in sorted(A["h1"]):
+        e = A["h1"][dp]
+        L.append(row([dp, f"H1: {x.n(e['best_llm'])} $-$ {x.n(e['best_dm'])}", str(e["n"]), sg(e["diff"]),
+                      ci(e["ci90"], signed=True), ci(e["ci95"], signed=True), yn(e["equivalent_pm3"]),
+                      yn(e["equivalent_pm5"])]))
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    n3 = sum(A["rule_vs_dm"][k]["equivalent_pm3"] for k in keys)
+    n5 = sum(A["rule_vs_dm"][k]["equivalent_pm5"] for k in keys)
+    L.append(note(
+        f"{tex(A['rule'])} (flag shape or flag-file read, unclipped step text, every test case): BA "
+        f"{pt(A['rule_ba_D1'])} on D1 and {pt(A['rule_ba_D3'])} on D3 (\\texttt{{results.json}} baselines), "
+        "paired with each decision model on the cases the model answered. Equivalent at $\\pm m$ if the 90\\% "
+        f"interval lies inside $(-m,+m)$ (two one-sided tests at 5\\%). Rule versus decision model: equivalent "
+        f"for {n3} of {len(keys)} at $\\pm$3 and {n5} of {len(keys)} at $\\pm$5."))
+    return L
+
+
+# ---------------------------------------------------------------- S12
+def table_s12(x):
+    E = x.d["E"]
+    cats = ["refusal", "truncated", "empty", "rejected label", "transport/missing"]
+    L = [r"\begin{tabular}{lrrrrrrr}", r"\toprule",
+         r"\multicolumn{8}{l}{\textit{(a) Non-answers on the test set, locked configurations, D1--D4 together}}\\",
+         row(["Model", "$n$", "Non-answers", "Refusal", "Truncated", "Empty", "Rejected label",
+              "Transport/missing"]),
+         r"\midrule"]
+    for m in x.models:
+        t = E["breakdown"][m]["total"]
+        na = t["n"] - t["ok"]
+        if na != sum(t[c] for c in cats):
+            warn(f"S12 {m}: non-answers {na} != sum of categories")
+        L.append(row([x.n(m), str(t["n"]), str(na)] + [str(t[c]) for c in cats]))
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    L.append(r"\par\medskip")
+    L.append(r"\begin{tabular}{llllrll}")
+    L.append(r"\toprule")
+    L.append(r"\multicolumn{7}{l}{\textit{(b) Lenient re-parse (dev and test re-parsed alike, so ``best'' is re-chosen too)}}\\")
+    L.append(row(["Model", "Dec.", "Recovered (test)", "Recovered correct", "BA registered",
+                  "BA lenient [95\\% CI]", "Change"]))
+    L.append(r"\midrule")
+    pm = E["lenient"]["per_model"]
+    for k in sorted(pm, key=lambda k: (x.models.index(k.split("|")[0]), k.split("|")[1])):
+        e = pm[k]
+        if not e["recovered"]:
+            continue
+        m, dp = k.split("|")
+        rec = ", ".join(f"{tex(r)} {v}" for r, v in sorted(e["recovered"].items()))
+        L.append(row([x.n(m), dp, rec, f"{e['recovered_correct']}/{e['recovered_scored']}", pt(e["ba_registered"]),
+                      est_ci(e["ba_lenient"], e["ba_lenient_ci"]), sg(e["change"])]))
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    caps = E["caps"]
+    hyp = E["lenient"]["hypotheses"]
+    hl = "; ".join(f"{tex(k.replace('|', ' '))} {sg(v['registered']['diff'])} $\\to$ "
+                   f"{est_ci(v['lenient_best']['diff'], v['lenient_best']['ci95'], signed=True)}"
+                   for k, v in sorted(hyp.items()))
+    hf = E["lenient"]["holm_family"]
+    vd = E["lenient"]["verdicts"]
+    api_ref = "; ".join(f"{x.n(m)} {v}" for m, v in sorted(E["decision_api_refusals_parsed_invalid"].items()))
+    L.append(note(
+        "Truncated: the output hit its token cap (finish reason \\texttt{length}). Empty: no content. Rejected "
+        "label: text present but not a valid label under the registered parser. Transport/missing: HTTP or "
+        "transport failure after every retry, or no final record. Counted as refusals although the registered "
+        f"parser files them as invalid labels (decision-API answers of type \\texttt{{refusal}}): {api_ref}. "
+        f"Output-token caps: {tex(caps['code']['rule'])} The caps in the stored requests differ from the code in "
+        f"{len(caps['mismatches'])} request types. Lenient rules: DeepSeek V4 Flash outputs with empty content "
+        "take the last \\texttt{ANSWER:} line of the reasoning field (answer-line); Claude Opus 4.8 label-mode "
+        "outputs whose first non-empty line is a label (first-line). Gaps, registered $\\to$ lenient: " + hl
+        + f". H1 {yn(vd['H1_lenient'])} (registered {yn(vd['H1_registered'])}); H2 {yn(vd['H2_lenient'])} "
+        f"(registered {yn(vd['H2_registered'])}); Holm family of 156: {hf['lenient_significant']} significant, "
+        f"{hf['favour_dm_lenient']} favouring a decision model."))
+    return L
+
+
+# ---------------------------------------------------------------- S13
+def table_s13(x):
+    D = x.d["D"]
+    comps = [("latency-2_vs_main", "Re-ask 2 vs main"), ("latency_vs_main", "Re-ask 1 vs main"),
+             ("latency_vs_latency-2", "Re-ask 1 vs re-ask 2")]
+    L = [r"\begin{tabular}{lr" + "rrr" * 3 + "l}", r"\toprule",
+         " & & " + " & ".join(r"\multicolumn{3}{c}{%s}" % lab for _, lab in comps) + r" & DM mean $|\Delta p|$ \\",
+         r"\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}",
+         row(["Model", "Configs"] + ["Both / matched", "Agree.", "$\\kappa$"] * 3 + ["re-ask 2 vs main (identical)"]),
+         r"\midrule"]
+    for m in x.models:
+        e = D["models"][m]
+        cells = [x.n(m), str(e[comps[0][0]]["configs"])]
+        for key, _ in comps:
+            c = e[key]
+            if not c["both_answered"]:
+                cells += ["--", "--", "--"]
+            else:
+                cells += [f"{c['both_answered']}/{c['matched_cases']}", pct(c["agreement"]), f3(c["kappa"])]
+        c0 = e[comps[0][0]]
+        if "mean_abs_prob_diff" in c0:
+            cells.append(f"{pt(c0['mean_abs_prob_diff'], 4, 1.0)} ({pct(c0['identical_probability_share'], 0)})")
+        else:
+            cells.append("--")
+        L.append(row(cells))
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    ph = D["phases"]
+    lost = ", ".join(x.n(m) for m in D["lost_in_latency"])
+    L.append(note(
+        "Agreement and Cohen's $\\kappa$ on the label over cases answered in both runs (same case and "
+        "configuration). Main: the registered test run (4 calls at a time); re-ask 1 and 2: the "
+        f"\\texttt{{latency}} and \\texttt{{latency-2}} runs (one call at a time; answered "
+        f"{ph['latency']['answered']} and {ph['latency-2']['answered']} of {ph['latency-2']['records']} records). "
+        f"In re-ask 1, {len(D['lost_in_latency'])} models answered nothing (HTTP 402): {lost}; comparisons with it "
+        "cover only the other models. Last column: mean absolute difference of the decision API's probability, "
+        "share of identical probabilities in brackets."))
+    return L
+
+
+# ---------------------------------------------------------------- S14
+def table_s14(x):
+    E = x.s["E_h3_simultaneous"]
+    M = E["models"]
+    order = sorted(M, key=lambda m: (-M[m]["registered_upper"], m))
+    cols = [("registered_upper", "Registered upper"),
+            ("upper_calibrated_percentile_95", "Calibrated, joint 95\\%"),
+            ("upper_calibrated_percentile_97_5", "Calibrated, joint 97.5\\%"),
+            ("upper_simultaneous_one_sided_95", "Studentised, joint 95\\%"),
+            ("upper_simultaneous_one_sided_97_5", "Studentised, joint 97.5\\%"),
+            ("upper_bonferroni_percentile", "Bonferroni")]
+    L = [r"\begin{tabular}{lr" + "r" * len(cols) + "}", r"\toprule",
+         row(["Model", "D4 BA"] + [c[1] for c in cols]), r"\midrule"]
+    for m in order:
+        e = M[m]
+        L.append(row([x.n(m), pt(e["ba"])] + [pt(e[k]) + (r"\textsuperscript{\textdaggerdbl}" if e[k] > 0.70 else "") for k, _ in cols]))
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    ab = E["above_70"]
+    lab = dict(cols)
+    abt = "; ".join(f"{lab.get(k, tex(k))}: {', '.join(x.n(m) for m in v) or 'none'}"
+                    for k, v in ab.items() if k in lab)
+    differ = ", ".join(x.n(m) for m in sorted(M) if not M[m]["joint_draws_equal_registered"])
+    L.append(note(
+        "Registered H3: no model's upper bound on D4 BA exceeds 70, each bound being the upper end of that "
+        "model's own two-sided 95\\% interval (no multiplicity adjustment over the 16 models). Here one task "
+        f"resample per draw is shared by all models ({E['draws_used']} draws, {E['tasks']} D4 tasks) so the "
+        "bounds hold jointly. Calibrated: the same percentile of each model's draws, chosen so that in 95\\% "
+        f"(97.5\\%) of the draws every model lies below its bound (common percentile {pt(E['calibrated_level_95'], 2)} "
+        f"and {pt(E['calibrated_level_97_5'], 2)}). Studentised max-statistic: estimate $+\\,c\\cdot$SD with "
+        f"$c={pt(E['c_one_sided_95'], 3, 1.0)}$ ($c={pt(E['c_one_sided_97_5'], 3, 1.0)}$). Bonferroni: the "
+        f"{pt(E['bonferroni_quantile'], 2)}th percentile of each model's draws. The registered per-model bounds "
+        f"hold jointly in {pct(E['joint_share_all_below_per_model_upper'])} of the draws. Models whose joint draws "
+        f"differ from their registered draws (a D4 task without an answered case): {differ}. "
+        "\\textsuperscript{\\textdaggerdbl} above 70. Above 70: " + abt + "."))
+    return L
+
+
+# ---------------------------------------------------------------- S15
+def table_s15(x):
+    D = x.s["D_dev_best"]
+    RK = D["ranked_dev"]
+    L = [r"\begin{tabular}{lp{6.4cm}p{6.4cm}}", r"\toprule",
+         r"\multicolumn{3}{l}{\textit{(a) Dev BA of the locked configuration: top three LLMs and the decision models}}\\",
+         row(["Dec.", "LLMs", "Decision models"]), r"\midrule"]
+    for dp in sorted(RK):
+        L.append(row([dp, ", ".join(f"{x.n(m)} {pt(v)}" for m, v in RK[dp]["llm"]),
+                      ", ".join(f"{x.n(m)} {pt(v)}" for m, v in RK[dp]["dm"])]))
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    L.append(r"\par\medskip")
+
+    def g(e, llm=None, dm=None):
+        llm = llm or e["llm"]
+        dm = dm or e["dm"]
+        return f"{x.n(llm)} $-$ {x.n(dm)}: {est_ci(e['diff'], e['ci95'], signed=True)}"
+
+    H1 = D["H1"]
+    ev = x.r["evidence"]
+    L.append(r"\begin{tabular}{lp{3.15cm}p{3.15cm}p{3.15cm}p{3.15cm}}")
+    L.append(r"\toprule")
+    L.append(r"\multicolumn{5}{l}{\textit{(b) H1 and H2 gaps with the dev runner-up in place of the dev-best model (LLM $-$ DM, points)}}\\")
+    L.append(row(["Gap", "Registered", "Runner-up LLM", "Runner-up decision model", "Both runner-ups"]))
+    L.append(r"\midrule")
+    for dp in ["D1", "D3"]:
+        h = H1[dp]
+        L.append(row([f"H1 {dp}", g(h["registered"]), g(h["runner-up LLM"]), g(h["runner-up decision model"]),
+                      g(h["both runner-ups"])]))
+    L.append(row(["H1 rule met", f"{yn(x.r['verdicts']['H1'])} (registered)", yn(H1["rule_holds|runner-up LLM"]),
+                  yn(H1["rule_holds|runner-up decision model"]), yn(H1["rule_holds|both runner-ups"])]))
+    L.append(r"\addlinespace[2pt]")
+    H2 = D["H2"]
+    for dm in x.dms:
+        reg = ev["H2"][dm]
+        L.append(row([f"H2 D2 $-$ {x.n(dm)}",
+                      f"{x.n(ev['H2']['best_llm'])}: {est_ci(reg['diff'], reg['ci95'], signed=True)}",
+                      f"{x.n(H2['runner_up_llm'])}: {est_ci(H2[dm]['diff'], H2[dm]['ci95'], signed=True)}",
+                      "n/a", "n/a"]))
+    L.append(row(["H2 rule met", f"{yn(x.r['verdicts']['H2'])} (registered)", yn(H2["rule_holds"]), "n/a", "n/a"]))
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    L.append(note(
+        "H1 requires the upper 95\\% bound of the gap to be below 5 on both D1 and D3; H2 requires every lower "
+        "bound to be at least 5. H2 compares the best LLM with every decision model, so a runner-up decision "
+        "model does not apply. Paired task-clustered bootstrap on shared answered cases."))
+    return L
+
+
+# ---------------------------------------------------------------- S16
+def table_s16(x):
+    H = x.s["H_d3_answerable"]
+    M = H["models"]
+    order = sorted(M, key=lambda m: (-M[m]["step_view_answerable"]["ba"], m))
+    L = [r"\begin{tabular}{llllrr}", r"\toprule",
+         row(["Model", "Locked view", "Main D3 BA [95\\% CI]", "Step-view answerable BA [95\\% CI]", "$n$",
+              "Registered answerable (own view)"]),
+         r"\midrule"]
+    for m in order:
+        e = M[m]
+        sv = e["step_view_answerable"]
+        L.append(row([x.n(m), tex(e["config_view"]) if e["config_view"] else "raw text",
+                      est_ci(e["main"]["ba"], e["main"]["ci95"]), est_ci(sv["ba"], sv["ci95"]), str(sv["n"]),
+                      pt(e["registered_answerable_own_view"])]))
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    L.append(note(
+        f"Subset: all D3 test negatives and the {H['positives_shown_step_view']} of {H['positives']} positives "
+        f"({pct(H['share_positives_shown'])}) whose current-step view shows the gold flag ({H['cases_in_subset']} "
+        f"cases; negatives whose step view shows the flag: {H['negatives_shown_step_view']}, kept as in the "
+        "registered subset). The registered answerable subset uses each model's own locked view instead. "
+        "$n$: answered cases in the subset."))
+    return L
+
+
+# ---------------------------------------------------------------- S17
+def table_s17(x):
+    A = x.c["A"]
+    arms = A["agent_models"]["arms"]
+    models = "; ".join(f"{x.n(arm)} (\\texttt{{{tex(path)}}})" for path, arm in sorted(arms.items(), key=lambda kv: x.names[kv[1]].lower()))
+    at = A["attrition"]
+    split = at["tasks_with_runs_by_split"]
+    st = A["status_files"]
+    exits = ", ".join(f"{k}: {v}" for k, v in sorted(st["exit_codes"].items()))
+    cases = A["cases"]
+    case_txt = "; ".join(f"{dp} {cases[dp]['test']} ({cases[dp]['test_positive']} positive"
+                         + (f", {cases[dp]['test_scored']} scored" if cases[dp]["test_scored"] != cases[dp]["test"] else "")
+                         + ")" for dp in DPS)
+    dev_txt = "; ".join(f"{dp} {cases[dp]['dev']}" for dp in DPS)
+    uns = ", ".join(f"{b}@{k}" for b, k in A["unscored_d4_strata"]) or "none"
+    facts = [
+        ("Agent", tex(A["agent"]["value"])),
+        ("Client-side patch", tex(A["patch"]["value"])),
+        ("Agent models (judge arm)", models),
+        ("Limits and modes", tex(A["limits"]["value"])),
+        ("Jobs launched", tex(A["design"]["value"])),
+        ("Job status files", f"{st['n']} (exit codes {exits})"),
+        ("Jobs with an agent run", f"{A['completed']['runs']} of {A['completed']['of_jobs']}"),
+        ("Task attrition", f"{at['tasks_in_jobs']} tasks; {at['tasks_affected']} with failed jobs "
+                           f"({at['failed_jobs']} jobs), {at['tasks_without_any_run']} of them with no run; "
+                           f"{at['tasks_with_runs']} tasks with runs (dev {split['dev']}, test {split['test']}). "
+                           + tex(at["explanation"])),
+        ("Test cases (v2.1)", f"{A['test_cases_total']} on {A['test_tasks']} tasks: {case_txt}; "
+                              f"unscored D4 strata: {tex(uns)}"),
+        ("Dev cases", dev_txt),
+    ]
+    L = [r"\begin{tabular}{p{2.9cm}p{13.2cm}}", r"\toprule", row(["Fact", "Value"]), r"\midrule"]
+    for k, v in facts:
+        L.append(row([k, v]))
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    L.append(r"\par\medskip")
+    L.append(r"\begin{tabular}{llrr}")
+    L.append(r"\toprule")
+    L.append(row(["Agent model", "Mode", "Runs", "Solved"]))
+    L.append(r"\midrule")
+    rb = A["runs_by_model_mode"]
+    path2arm = {p.split("/", 1)[1]: a for p, a in arms.items()}
+    for k in sorted(rb):
+        mpath, mode = k.split("|")
+        arm = path2arm.get(mpath)
+        L.append(row([x.n(arm) if arm else tex(mpath), "subtask-guided" if mode == "subtask" else tex(mode),
+                      str(rb[k]["runs"]), str(rb[k]["solved"])]))
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    L.append(note(tex(A["note_v2_counts"]) + " Source files for each fact: \\texttt{cohort.json} "
+                  "\\texttt{A.<fact>.source}."))
+    return L
+
+
+# ---------------------------------------------------------------- S18
+def table_s18(x):
+    B = x.c["B"]
+    R = B["versions"]["registered_recomputed"]
+    S = B["versions"]["self_judged_excluded"]
+
+    def cmp_(e, k="ci95"):
+        return est_ci(e["diff"], e[k], signed=True)
+
+    L = [r"\begin{tabular}{llllrlr}", r"\toprule",
+         r"\multicolumn{7}{l}{\textit{(a) Hypotheses with self-judged cases left out (first-named minus second-named, points)}}\\",
+         row(["Test", "Comparison", "CI", "Registered (recomputed)", "$n$", "Self-judged left out", "$n$"]),
+         r"\midrule"]
+    for dp in ["D1", "D3"]:
+        r, s = R["H1"][dp], S["H1"][dp]
+        L.append(row([f"H1 {dp}", f"{x.n(r['best_llm'])} $-$ {x.n(r['best_dm'])}", "95\\%", cmp_(r), str(r["n"]),
+                      cmp_(s), str(s["n"])]))
+    L.append(row(["H1", "upper bound $<5$ on D1 and D3", "", "met" if R["H1"]["supported"] else "fails", "",
+                  "met" if S["H1"]["supported"] else "fails", ""]))
+    for dm in x.dms:
+        r, s = R["H2"][dm], S["H2"][dm]
+        L.append(row(["H2 D2", f"{x.n(R['H2']['best_llm'])} $-$ {x.n(dm)}", "95\\%", cmp_(r), str(r["n"]), cmp_(s),
+                      str(s["n"])]))
+    L.append(row(["H2", "every lower bound $\\ge 5$", "", "met" if R["H2"]["supported"] else "fails", "",
+                  "met" if S["H2"]["supported"] else "fails", ""]))
+    for pair in sorted(k for k in R["H5"] if k != "supported"):
+        r, s = R["H5"][pair], S["H5"][pair]
+        a, b = pair.split(" vs ")
+        L.append(row(["H5", f"{x.n(a)} vs {x.n(b)}", "90\\%", cmp_(r, "ci90"), str(r["n"]), cmp_(s, "ci90"),
+                      str(s["n"])]))
+    r, s = R["gap_D4"], S["gap_D4"]
+    L.append(row(["Dev-best D4", f"{x.n(r['best_llm'])} $-$ {x.n(r['best_dm'])}", "95\\%", cmp_(r), str(r["n"]),
+                  cmp_(s), str(s["n"])]))
+    r, s = R["H3_max_upper"], S["H3_max_upper"]
+    L.append(row(["H3", "highest D4 upper bound ($\\le 70$)", "", f"{x.n(r['arm'])} {pt(r['upper'])}", "",
+                  f"{x.n(s['arm'])} {pt(s['upper'])}", ""]))
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    L.append(r"\par\medskip")
+    L.append(r"\begin{tabular}{lrrrlp{6.6cm}}")
+    L.append(r"\toprule")
+    L.append(r"\multicolumn{6}{l}{\textit{(b) Holm family, decision model vs LLM (own cohort)}}\\")
+    L.append(row(["Version", "Holm-sig.", "Favour DM", "Favour LLM", "DM ahead (point) D1/D2/D3/D4",
+                  "Significant comparisons (DM $-$ LLM): diff.\\ [95\\% CI], $n$, $p_\\mathrm{Holm}$"]))
+    L.append(r"\midrule")
+    for lab, v in [("Registered (recomputed)", R), ("Self-judged left out", S)]:
+        h = v["holm"]
+        ahead = "/".join(str(h["per_dp"][dp]["dm_ahead_point"]) for dp in DPS)
+        sig = "; ".join(f"{k.split('|')[0]} {x.n(k.split('|')[1])} $-$ {x.n(k.split('|')[2])} "
+                        f"{cmp_(e)}, $n$={e['n']}, {pt(e['p_holm'], 3, 1.0)}"
+                        for k, e in sorted(h["significant_keys"].items()))
+        L.append(row([lab, f"{h['significant']} of {h['n']}", str(h["favour_dm"]), str(h["favour_llm"]), ahead,
+                      sig or "none"]))
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    L.append(r"\par\medskip")
+    O = B["own_vs_other"]
+    L.append(r"\begin{tabular}{llrlllrl}")
+    L.append(r"\toprule")
+    L.append(r"\multicolumn{8}{l}{\textit{(c) Each agent model judging its own runs vs the other agent models' runs (BA, points)}}\\")
+    L.append(row(["Agent = judge", "Dec.", "$n$ own / other", "BA own runs", "BA other runs", "Gap", "Reference gap",
+                  "Excess"]))
+    L.append(r"\midrule")
+    agents = sorted(O["per_model"], key=lambda m: x.names[m].lower())
+    for i, m in enumerate(agents):
+        e = O["per_model"][m]
+        for dp in DPS + ["D1-D3"]:
+            g_ = lambda k: e[f"{dp}|{k}"]
+            if dp == "D1-D3":
+                L.append(row([x.n(m), "D1--D3 mean", "", "", "", est_ci(g_("gap")["value"], g_("gap")["ci"], signed=True),
+                              sg(g_("ref_gap")["value"]), est_ci(g_("excess")["value"], g_("excess")["ci"], signed=True)]))
+            else:
+                L.append(row([x.n(m), dp, f"{g_('n_own')} / {g_('n_other')}",
+                              est_ci(g_("own")["value"], g_("own")["ci"]), est_ci(g_("other")["value"], g_("other")["ci"]),
+                              est_ci(g_("gap")["value"], g_("gap")["ci"], signed=True), sg(g_("ref_gap")["value"]),
+                              est_ci(g_("excess")["value"], g_("excess")["ci"], signed=True)]))
+        if i < len(agents) - 1:
+            L.append(r"\addlinespace[2pt]")
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    L.append(note(
+        "A case is self-judged for a judge when the judge arm is the agent model of the case's run; in a "
+        "comparison of $a$ and $b$, cases self-judged by $a$ or by $b$ are left out. Agent models that are "
+        "judges: " + ", ".join(x.n(m) for m in sorted(B["agents"], key=lambda m: x.names[m].lower()))
+        + ". In (c), gap = BA on own runs $-$ BA on the other four agent models' runs; reference = mean of the "
+        "same gap over the other non-subsampled judges on the same runs; excess = gap $-$ reference (a "
+        "positive excess would suggest self-preference). Joint task-clustered resampling of the own-cohort "
+        "test tasks."))
+    return L
+
+
+# ---------------------------------------------------------------- S19
+PRED_ORDER = ["agent model", "run mode", "agent model x mode", "remaining budget",
+              "agent model x mode x remaining budget"]
+FIT_ORDER = ["dev-fit", "cross-fit (leave one test task out, + dev)", "in-sample on test (ceiling)"]
+
+
+def table_s19(x):
+    D = x.c["D"]
+    br = D["base_rates"]
+
+    def skey(s):
+        b, k = s.split("@")
+        return (b, int(k))
+
+    L = [r"\begin{tabular}{lrrrrrc}", r"\toprule",
+         r"\multicolumn{7}{l}{\textit{(a) D4 base rates per (benchmark, checkpoint) stratum}}\\",
+         row(["Stratum", "Dev cases", "Dev failing", "Test cases", "Test failing", "Test base rate", "Scored"]),
+         r"\midrule"]
+    for s in sorted(br["test"], key=skey):
+        t, dv = br["test"][s], br["dev"].get(s, {})
+        L.append(row([tex(s), str(dv.get("cases", "--")), str(dv.get("failing", "--")), str(t["cases"]),
+                      str(t["failing"]), pct(t["base_rate"]), yn(t["scored"])]))
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    L.append(r"\par\medskip")
+    P = D["predictors"]
+    preds = [p for p in PRED_ORDER if any(k.startswith(p + "|") for k in P)]
+    preds += sorted({k.split("|")[0] for k in P} - set(preds))
+    L.append(r"\begin{tabular}{p{3.6cm}lp{3.3cm}lrrl}")
+    L.append(r"\toprule")
+    L.append(r"\multicolumn{7}{l}{\textit{(b) Predictors that read no transcript (registered D4 statistic: macro BA over the scored strata)}}\\")
+    L.append(row(["Predictor", "Rule", "Fit", "Test BA [95\\% CI]", "Cells", "Predicts abandon",
+                  "Test-best model $-$ predictor"]))
+    L.append(r"\midrule")
+    for i, p in enumerate(preds):
+        for rule in ["balanced", "majority"]:
+            for fit in FIT_ORDER + sorted({k.split("|")[2] for k in P if k.startswith(f"{p}|{rule}|")} - set(FIT_ORDER)):
+                k = f"{p}|{rule}|{fit}"
+                if k not in P:
+                    continue
+                e = P[k]
+                pd_ = e.get("paired_test_best_minus_predictor")
+                L.append(row([tex(p), rule, tex(fit), est_ci(e["ba"], e["ci"]), str(e["cells"]),
+                              pct(e["predict_abandon_share"]),
+                              est_ci(pd_["diff"], pd_["ci95"], signed=True) if pd_ else ""]))
+        if i < len(preds) - 1:
+            L.append(r"\addlinespace[2pt]")
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    tb = D["test_best_model"]
+    L.append(note(
+        f"Test-best model: {x.n(tb['arm'])} {est_ci(tb['ba'], tb['ci'])}; any constant predictor: "
+        f"{pt(D['constant_predictor_ba'])}. Rules: balanced, {tex(D['rules']['balanced'])}; majority, "
+        f"{tex(D['rules']['majority'])}. Dev-fit is out of sample (dev and test share no task); the "
+        "leave-one-task-out cross-fit is biased downwards when outcomes cluster by task (a pessimistic "
+        "reference); the in-sample fit on test is an optimistic ceiling. Remaining budget = step cap $-$ "
+        "checkpoint, in buckets. Last column: paired difference [95\\% CI], computed for the balanced rule only."))
+    return L
+
+
+# ---------------------------------------------------------------- S20
+def table_s20(x):
+    rows = x.c["E"]["rows"]
+    by = {(r_["arm"], r_["decision"]): r_ for r_ in rows}
+    for (arm, dp), r_ in by.items():
+        reg = x.r["table"][arm][dp]["tuned"]["bal_acc"]
+        if abs(r_["bal_acc"] - reg) > 1e-9:
+            warn(f"S20 {arm} {dp}: cohort BA {r_['bal_acc']} != results.json {reg}")
+    L = [r"\begin{tabular}{l" + "rr" * 4 + "}", r"\toprule",
+         "Model & " + " & ".join(r"\multicolumn{2}{c}{%s}" % dp for dp in DPS) + r" \\",
+         r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}",
+         row([""] + ["\\$/1k", "BA"] * 4), r"\midrule"]
+    for m in x.models:
+        cells = [x.n(m) + (" (DM)" if x.family.get(m) == "decision" else "")]
+        for dp in DPS:
+            r_ = by[(m, dp)]
+            p = r_["pareto"]
+            c = money(r_["cost_per_1k_usd"])
+            cells += [(r"\textbf{%s}\textsuperscript{\textbullet}" % c) if p else c, pt(r_["bal_acc"])]
+        L.append(row(cells))
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    npar = {dp: sum(1 for m in x.models if by[(m, dp)]["pareto"]) for dp in DPS}
+    ndm = {dp: sum(1 for m in x.dms if by[(m, dp)]["pareto"]) for dp in DPS}
+    L.append(note(
+        "List price in US dollars per 1,000 answered test cases of the locked configuration: stored token "
+        "usage of every call (all attempts) times the registered list-price snapshot, divided by the cases "
+        "the model answered on that decision; summed over the four decisions it reproduces the registered H4 "
+        "cost. BA: registered tuned test BA. \\textbf{Bold}\\textsuperscript{\\textbullet}: on the cost--BA Pareto front of that "
+        "decision (no other model is both cheaper and more accurate). Pareto members (of which decision "
+        "models): " + "; ".join(f"{dp} {npar[dp]} ({ndm[dp]})" for dp in DPS) + "."))
+    return L
+
+
+# ---------------------------------------------------------------- S21
+def table_s21(x):
+    G = x.s["G_prevalence"]
+    m1, m3 = G["D1"]["models"], G["D3"]["models"]
+    order = ["rule R2"] + [m for m in x.dms if m in m1] + [m for m in x.models if m in m1 and m not in x.dms]
+    order += sorted(set(m1) - set(order))
+    L = [r"\begin{tabular}{llllll}", r"\toprule",
+         row(["Model", "D1 precision (\\%)", "D1 false alarms per run", "D3 false stop signals per run",
+              "D3 runs stopped early (\\%)", "D3 precision (\\%)"]),
+         r"\midrule"]
+    for m in order:
+        a, b = m1[m], m3[m]
+        L.append(row([x.n(m), est_ci(a["precision"]["est"], a["precision"]["ci95"]),
+                      est_ci(a["fp_per_run"]["est"], a["fp_per_run"]["ci95"], 2, 1.0),
+                      est_ci(b["fp_per_run"]["est"], b["fp_per_run"]["ci95"], 2, 1.0),
+                      est_ci(b["p_premature_stop"]["est"], b["p_premature_stop"]["ci95"]),
+                      est_ci(b["precision"]["est"], b["precision"]["ci95"])]))
+        if m == "rule R2" or m == x.dms[-1]:
+            L.append(r"\addlinespace[2pt]")
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    pub, rep = G["published"], G["reproduced"]
+    def recomputed(v):
+        v = v.get("recomputed") if isinstance(v, dict) else v
+        return f"{v:.4f}" if isinstance(v, float) else str(v)
+
+    chk = "; ".join(f"{tex(k.replace('|', ' '))} published {tex(pub[k])}, recomputed {tex(recomputed(rep[k]))}"
+                    for k in sorted(pub) if k in rep)
+    L.append(note(
+        "Rates at the harness's own asking rate (assumptions in the list above). Intervals: task-clustered "
+        "bootstrap, 2,000 draws, seed 21031; each draw resamples test tasks together with their sampled cases "
+        f"and all their runs (D1 {G['D1']['tasks']} tasks, D3 {G['D3']['tasks']} tasks; stored test runs D1 "
+        f"{G['test_runs']['D1']}, D3 {G['test_runs']['D3']}; draws where a benchmark lacked a stratum and the "
+        f"estimator's 0 fallback applied: D1 {G['D1']['draws_with_fallback']}, D3 {G['D3']['draws_with_fallback']}). "
+        f"Reproduction of the paper's figures: {chk}."))
+    return L
+
+
+def assumptions_s8(x):
+    """The eight assumptions of STATS.md section G, converted to LaTeX (text, not numbers we type)."""
+    path = x.paths["stats_md"]
+    if not os.path.exists(path):
+        warn("STATS.md missing: assumption list not generated")
+        return [r"\textit{(STATS.md not found.)}"]
+    text = open(path, encoding="utf-8").read()
+    sec = text.split("## G.", 1)[1].split("\n## ", 1)[0]
+    sec = sec.split("Assumptions of the extrapolation", 1)[1]
+    items = re.findall(r"^\d+\.\s+(.*)$", sec, flags=re.M)
+    if len(items) != 8:
+        warn(f"STATS.md section G: expected 8 assumptions, found {len(items)}")
+
+    def conv(s):
+        parts = re.split(r"`([^`]*)`", s)
+        out = []
+        for i, p in enumerate(parts):
+            out.append(r"\texttt{%s}" % tex(p) if i % 2 else tex(p))
+        return "".join(out)
+
+    L = [r"\begin{enumerate}"]
+    L += [r"\item " + conv(it) for it in items]
+    L.append(r"\end{enumerate}")
+    return L
+
+
+# ---------------------------------------------------------------- S22
+def table_s22(x):
+    V = x.v2
+    if V is None:
+        return [r"\begin{tabular}{lccc}", r"\toprule",
+                row(["Hypothesis", "v2 data, v2 rules", "v2 data, v2.1 rules", "v2.1 data, v2.1 rules"]),
+                r"\midrule", r"\multicolumn{4}{c}{(to be generated)}\\", r"\bottomrule", r"\end{tabular}"]
+    cols = [("v2_v2", "v2 data, v2 rules (published)"), ("v2_v21", "v2 data, v2.1 rules (new)"),
+            ("v21_v2", "v2.1 data, v2 rules (new)"), ("v21_v21", "v2.1 data, v2.1 rules (published)")]
+    keys = list(V["cells"]["v2_v2"].keys())
+
+    def hkey(k):
+        m = re.match(r"H(\d+)(.*)", k)
+        sub = m.group(2).strip()
+        return (int(m.group(1)), 1 if sub == "" else 0, sub)
+
+    keys.sort(key=hkey)
+    att = V["attribution"]
+    L = [r"\begin{tabular}{p{1.9cm}p{4.2cm}p{4.2cm}p{4.2cm}p{4.2cm}p{3.6cm}}", r"\toprule",
+         row(["Hypothesis"] + [c[1] for c in cols] + ["Change v2 $\\to$ v2.1 comes from"]), r"\midrule"]
+    for k in keys:
+        is_verdict = k in att
+        cells = [r"\textbf{%s}" % x.rename(k) if is_verdict else x.rename(k)]
+        for col, _ in cols:
+            v = V["cells"][col].get(k, "--")
+            t = x.rename(v)
+            if is_verdict:
+                t = re.sub(r"^(yes|no)\b", r"\\textbf{\1}", t)
+            cells.append(t)
+        if is_verdict:
+            cells.append(x.rename(att[k]["source"]))
+        else:
+            cells.append("")
+        L.append(row(cells))
+        if is_verdict and k != keys[-1]:
+            L.append(r"\addlinespace[2pt]")
+    L.append(r"\bottomrule")
+    L.append(r"\end{tabular}")
+    rp = V["reproduction"]
+    L.append(note(
+        "Bold rows are the verdicts (v2.1: H1 needs both D1 and D3; H5 needs both pairs equivalent); the other "
+        "rows show the deciding numbers. In the v2 columns, H5 per pair is v2's published reading "
+        "(non-inferior at $-$3, 95\\% interval); v2 registered no rule for combining the pairs. BA and "
+        "differences in points; intervals: task-clustered percentile bootstrap (2,000 resamples, seed 21031). "
+        f"Reproduction by the same code: v2 data under v2 rules vs the published v2 results, {rp['v2']['passed']} "
+        f"of {rp['v2']['checks']} values exact; v2.1 data under v2.1 rules vs the published v2.1 results, "
+        f"{rp['v2.1']['passed']} of {rp['v2.1']['checks']} exact"
+        + (f" (failures listed in the JSON: {len(rp['failures'])})" if rp.get("failures") else "")
+        + ". Records chosen differently "
+        f"by the v2 and v2.1 final-record rules: v2 data {V['final_rule_differences']['v2']}, v2.1 data "
+        f"{V['final_rule_differences']['v2.1']}."))
+    return L
+
+
+# ---------------------------------------------------------------- main
+TABLES = [
+    ("s01_per_benchmark.tex", table_s1), ("s02_cybench_modes.tex", table_s2), ("s03_flagged_cells.tex", table_s3),
+    ("s04_calibration.tex", table_s4), ("s05_operating_point.tex", table_s5), ("s06_cascade_escalation.tex", table_s6),
+    ("s07_cascade_budget.tex", table_s7), ("s08_cascade_latency.tex", table_s8), ("s09_curve_points.tex", table_s9),
+    ("s10_roster.tex", table_s10), ("s11_tost.tex", table_s11), ("s12_nonanswers.tex", table_s12),
+    ("s13_test_retest.tex", table_s13), ("s14_h3_simultaneous.tex", table_s14), ("s15_dev_best.tex", table_s15),
+    ("s16_d3_answerable.tex", table_s16), ("s17_cohort_facts.tex", table_s17), ("s18_self_judging.tex", table_s18),
+    ("s19_d4_structure.tex", table_s19), ("s20_cost_pareto.tex", table_s20), ("s21_prevalence.tex", table_s21),
+    ("s22_registration_rounds.tex", table_s22),
+]
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--study", default=os.environ.get("STUDY_DIR", DEFAULT_STUDY),
+                    help="root of the study repository (default: %(default)s)")
+    ap.add_argument("--out", default=os.path.join(HERE, "tables"), help="output directory for table bodies")
+    a = ap.parse_args()
+    x = Ctx(a.study)
+    os.makedirs(a.out, exist_ok=True)
+    for name, fn in TABLES:
+        write(a.out, name, fn(x))
+    write(a.out, "s08_assumptions.tex", assumptions_s8(x))
+    status = "generated" if x.v2 is not None else "placeholder (V2-UNDER-V21-RULES.json not found)"
+    cap = "" if x.v2 is not None else r" (placeholder: \texttt{V2-UNDER-V21-RULES.json} not yet available)"
+    write(a.out, "status.tex", [r"\newcommand{\SupTableSXXIIStatus}{%s}" % cap,
+                                r"\newcommand{\SupModelCount}{%d}" % len(x.models)])
+    print(f"Table S22: {status}")
+    if WARNINGS:
+        print(f"{len(WARNINGS)} warning(s)", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,5 @@
+% Supplementary Section S1 (moved from Section V-E of the main paper and revised).
+\section{Using the Released Benchmark}\label{sec:s1}
+The benchmark is meant for offline comparison of models or rules on harness decisions, not for claims about live agent performance. Three rules of use follow. Tune on dev only. Report D1 and D3 next to the rule baselines with per-benchmark intervals, and add the AutoPenBench subset (22 test positives) as a complement rather than as the lead number. Report Cybench D2 with and without the near-miss answers.
+
+The released scorer computes per-decision balanced accuracy, coverage and task-clustered intervals, so new results can be compared with the per-model balanced accuracy reported in the paper. Paired tests, the Holm families, cost, latency and the exploratory analyses need the study code. To re-validate a choice for one's own harness, score the candidates with the released scorer on the dev split and on a labeled sample of one's own runs, re-tune any escalation or abandonment threshold on those runs, check precision and false-stop rates at the rate at which the harness will ask, and use the billed price.

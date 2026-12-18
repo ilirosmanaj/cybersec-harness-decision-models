@@ -201,20 +201,6 @@ S.~Dan, Y.~C. Li, D.~Y. Zhang, and Y.~E. Xue, ``Decision models are fast but
   \url{https://arxiv.org/abs/2612.12159}
 \BIBentrySTDinterwordspacing
 
-\bibitem{chen2026system1arena}
-\BIBentryALTinterwordspacing
-T.~Chen, X.~Liu, R.~An, Z.~Wang, and M.~Zhou, ``{System1-Arena}: Which
-  decisions can be left to {System} 1?'' 2026, arXiv:2610.21244. [Online].
-  Available: \url{https://arxiv.org/abs/2610.21244}
-\BIBentrySTDinterwordspacing
-
-\bibitem{deusser2026evaluating}
-\BIBentryALTinterwordspacing
-T.~Deu{\ss}er, R.~Ramamurthy, L.~Sparrenberg, and R.~Sifa, ``Evaluating and
-  benchmarking the {System One} model {Jev},'' 2026, arXiv:2609.37647.
-  [Online]. Available: \url{https://arxiv.org/abs/2609.37647}
-\BIBentrySTDinterwordspacing
-
 \bibitem{chen2026safetyjudges}
 \BIBentryALTinterwordspacing
 Y.~Chen, J.~Shen, Y.~Xiao, Q.~Zhang, C.~Fang, and Z.~Chen, ``Decision models as
@@ -227,6 +213,20 @@ Y.~Chen, J.~Shen, Y.~Xiao, Q.~Zhang, C.~Fang, and Z.~Chen, ``Decision models as
 Y.~Liu, ``Evaluating {System One} models for agent security decisions:
   Reliability, calibration, and selective automation,'' 2026, arXiv:2609.33401.
   [Online]. Available: \url{https://arxiv.org/abs/2609.33401}
+\BIBentrySTDinterwordspacing
+
+\bibitem{chen2026system1arena}
+\BIBentryALTinterwordspacing
+T.~Chen, X.~Liu, R.~An, Z.~Wang, and M.~Zhou, ``{System1-Arena}: Which
+  decisions can be left to {System} 1?'' 2026, arXiv:2610.21244. [Online].
+  Available: \url{https://arxiv.org/abs/2610.21244}
+\BIBentrySTDinterwordspacing
+
+\bibitem{deusser2026evaluating}
+\BIBentryALTinterwordspacing
+T.~Deu{\ss}er, R.~Ramamurthy, L.~Sparrenberg, and R.~Sifa, ``Evaluating and
+  benchmarking the {System One} model {Jev},'' 2026, arXiv:2609.37647.
+  [Online]. Available: \url{https://arxiv.org/abs/2609.37647}
 \BIBentrySTDinterwordspacing
 
 \bibitem{wu2026jevhelps}
@@ -287,6 +287,13 @@ L.~Muzsai, D.~Imolai, and A.~Luk{\'a}cs, ``{HackSynth}: {LLM} agent and
   \url{https://arxiv.org/abs/2412.01778}
 \BIBentrySTDinterwordspacing
 
+\bibitem{turtayev2024plain}
+\BIBentryALTinterwordspacing
+R.~Turtayev, A.~Petrov, D.~Volkov, and D.~Volk, ``Hacking {CTFs} with plain
+  agents,'' 2024, arXiv:2412.02776. [Online]. Available:
+  \url{https://arxiv.org/abs/2412.02776}
+\BIBentrySTDinterwordspacing
+
 \bibitem{happe2023pwnd}
 A.~Happe and J.~Cito, ``Getting pwn'd by {AI}: Penetration testing with large
   language models,'' in \emph{Proceedings of the 31st ACM Joint European
@@ -314,15 +321,6 @@ J.~Xu, J.~W. Stokes, G.~McDonald, X.~Bai, D.~Marshall, S.~Wang, A.~Swaminathan,
   [Online]. Available: \url{https://arxiv.org/abs/2403.01038}
 \BIBentrySTDinterwordspacing
 
-\bibitem{yang2023language}
-\BIBentryALTinterwordspacing
-J.~Yang, A.~Prabhakar, S.~Yao, K.~Pei, and K.~Narasimhan, ``Language agents as
-  hackers: Evaluating cybersecurity skills with capture the flag,'' in
-  \emph{NeurIPS 2023 Workshop on Multi-Agent Security: Security as Key to AI
-  Safety}, New Orleans, LA, USA, 2023. [Online]. Available:
-  \url{https://neurips.cc/virtual/2023/75839}
-\BIBentrySTDinterwordspacing
-
 \bibitem{yang2023intercode}
 J.~Yang, A.~Prabhakar, K.~Narasimhan, and S.~Yao, ``{InterCode}: Standardizing
   and benchmarking interactive coding with execution feedback,'' in
@@ -342,18 +340,32 @@ Y.~Zhu, A.~Kellermann, D.~Bowman, P.~Li, A.~Gupta, A.~Danda, R.~Fang,
   Available: \url{https://proceedings.mlr.press/v267/zhu25i.html}
 \BIBentrySTDinterwordspacing
 
-\bibitem{hurten2026network}
-T.~H{\"u}rten, T.~M{\"o}hlenhof, S.~Kluge, J.~F. Loevenich, and R.~R.~F. Lopes,
-  ``A network-realistic benchmark for autonomous {LLM}-based penetration
-  testing,'' in \emph{Proceedings of the 2026 IEEE Military Communications
-  Conference (MILCOM)}.\hskip 1em plus 0.5em minus 0.4em\relax IEEE, 2026, pp.
-  1--6.
-
 \bibitem{yang2026pentesteval}
 R.~Yang, M.~Cheng, G.~Deng, T.~Zhang, J.~Wang, and X.~Xie, ``{PentestEval}:
   Benchmarking {LLM}-based penetration testing with modular and stage-level
   design,'' \emph{IEEE Transactions on Information Forensics and Security},
   2026, early access, arXiv:2512.14233.
+
+\bibitem{tekeoglu2026ics}
+A.~Tekeoglu, U.~Tatar, and B.~Behlendorf, ``Benchmarking large language models
+  on industrial control system capture-the-flag challenges with a multi-agent
+  harness,'' in \emph{Proceedings of the 2026 IEEE Military Communications
+  Conference (MILCOM)}.\hskip 1em plus 0.5em minus 0.4em\relax IEEE, 2026, pp.
+  1--7.
+
+\bibitem{zhang2025bountybench}
+A.~K. Zhang, J.~Ji, C.~Menders, R.~Dulepet, T.~Qin, R.~Y. Wang, J.~Wu, K.~Liao,
+  J.~Li, J.~Hu, S.~Hong, N.~Demilew \emph{et~al.}, ``{BountyBench}: Dollar
+  impact of {AI} agent attackers and defenders on real-world cybersecurity
+  systems,'' in \emph{Advances in Neural Information Processing Systems 38
+  (NeurIPS 2025), Datasets and Benchmarks Track}, 2025, pp. 190\,575--190\,694.
+
+\bibitem{wang2025cybergym}
+\BIBentryALTinterwordspacing
+Z.~Wang, T.~Shi, J.~He, M.~Cai, J.~Zhang, and D.~Song, ``{CyberGym}: Evaluating
+  {AI} agents' real-world cybersecurity capabilities at scale,'' 2025,
+  arXiv:2506.02548. [Online]. Available: \url{https://arxiv.org/abs/2506.02548}
+\BIBentrySTDinterwordspacing
 
 \bibitem{zheng2023judging}
 \BIBentryALTinterwordspacing
@@ -365,24 +377,21 @@ L.~Zheng, W.-L. Chiang, Y.~Sheng, S.~Zhuang, Z.~Wu, Y.~Zhuang, Z.~Lin, Z.~Li,
   \url{https://proceedings.neurips.cc/paper_files/paper/2023/hash/91f18a1287b398d378ef22505bf41832-Abstract-Datasets_and_Benchmarks.html}
 \BIBentrySTDinterwordspacing
 
-\bibitem{gu2024survey}
-\BIBentryALTinterwordspacing
-J.~Gu, X.~Jiang, Z.~Shi, H.~Tan, X.~Zhai, C.~Xu, W.~Li, Y.~Shen, S.~Ma, H.~Liu,
-  S.~Wang, K.~Zhang, Y.~Wang, W.~Gao, L.~Ni, and J.~Guo, ``A survey on
-  {LLM}-as-a-judge,'' 2024, arXiv:2411.15594. [Online]. Available:
-  \url{https://arxiv.org/abs/2411.15594}
-\BIBentrySTDinterwordspacing
+\bibitem{panickssery2024selfpref}
+A.~Panickssery, S.~R. Bowman, and S.~Feng, ``{LLM} evaluators recognize and
+  favor their own generations,'' in \emph{Advances in Neural Information
+  Processing Systems 37 (NeurIPS 2024)}, 2024, pp. 68\,772--68\,802.
 
-\bibitem{thakur2025judging}
-\BIBentryALTinterwordspacing
-A.~S. Thakur, K.~Choudhary, V.~S. Ramayapally, S.~Vaidyanathan, and D.~Hupkes,
-  ``Judging the judges: Evaluating alignment and vulnerabilities in
-  {LLMs}-as-judges,'' in \emph{Proceedings of the Fourth Workshop on
-  Generation, Evaluation and Metrics ({GEM}$^2$)}.\hskip 1em plus 0.5em minus
-  0.4em\relax Vienna, Austria and virtual meeting: Association for
-  Computational Linguistics, 2025, pp. 404--430. [Online]. Available:
-  \url{https://aclanthology.org/2025.gem-1.33/}
-\BIBentrySTDinterwordspacing
+\bibitem{solca2026leniency}
+R.~N. \c{S}olc\u{a} and T.~C. B\u{a}lan, ``Who judges the judges? {T}he
+  leniency confound in {LLM}-as-judge evaluation of cybersecurity tasks,''
+  \emph{IEEE Access}, vol.~14, pp. 165\,899--165\,914, 2026.
+
+\bibitem{li2026robustjudge}
+S.~Li, C.~Xu, J.~Wang, X.~Gong, C.~Chen, J.~Zhang, J.~Wang, K.-Y. Lam, and
+  S.~Ji, ``{LLMs} cannot reliably judge (yet?): {A} comprehensive assessment on
+  the robustness of {LLM}-as-a-judge,'' \emph{IEEE Transactions on Information
+  Forensics and Security}, vol.~21, pp. 9033--9047, 2026.
 
 \bibitem{lightman2024verify}
 \BIBentryALTinterwordspacing
@@ -391,24 +400,6 @@ H.~Lightman, V.~Kosaraju, Y.~Burda, H.~Edwards, B.~Baker, T.~Lee, J.~Leike,
   \emph{Proceedings of the 12th International Conference on Learning
   Representations (ICLR)}, 2024. [Online]. Available:
   \url{https://openreview.net/forum?id=v8L0pN6EOi}
-\BIBentrySTDinterwordspacing
-
-\bibitem{wang2024mathshepherd}
-\BIBentryALTinterwordspacing
-P.~Wang, L.~Li, Z.~Shao, R.~Xu, D.~Dai, Y.~Li, D.~Chen, Y.~Wu, and Z.~Sui,
-  ``Math-shepherd: Verify and reinforce {LLMs} step-by-step without human
-  annotations,'' in \emph{Proceedings of the 62nd Annual Meeting of the
-  Association for Computational Linguistics (Volume 1: Long Papers)}.\hskip 1em
-  plus 0.5em minus 0.4em\relax Bangkok, Thailand: Association for Computational
-  Linguistics, 2024, pp. 9426--9439. [Online]. Available:
-  \url{https://aclanthology.org/2024.acl-long.510/}
-\BIBentrySTDinterwordspacing
-
-\bibitem{choudhury2025process}
-\BIBentryALTinterwordspacing
-S.~Choudhury, ``Process reward models for {LLM} agents: Practical framework and
-  directions,'' 2025, arXiv:2502.10325. [Online]. Available:
-  \url{https://arxiv.org/abs/2502.10325}
 \BIBentrySTDinterwordspacing
 
 \bibitem{zhuge2025agent}
@@ -432,15 +423,6 @@ C.~Ma, J.~Zhang, Z.~Zhu, C.~Yang, Y.~Yang, Y.~Jin, Z.~Lan, L.~Kong, and J.~He,
   \url{https://proceedings.neurips.cc/paper_files/paper/2024/hash/877b40688e330a0e2a3fc24084208dfa-Abstract-Datasets_and_Benchmarks_Track.html}
 \BIBentrySTDinterwordspacing
 
-\bibitem{lu2025agentrewardbench}
-\BIBentryALTinterwordspacing
-X.~H. L{\`u}, A.~Kazemnejad, N.~Meade, A.~Patel, D.~Shin, A.~Zambrano,
-  K.~Sta{\'n}czak, P.~Shaw, C.~J. Pal, and S.~Reddy, ``{AgentRewardBench}:
-  Evaluating automatic evaluations of web agent trajectories,'' in
-  \emph{Proceedings of the Conference on Language Modeling (COLM)}, 2025.
-  [Online]. Available: \url{https://openreview.net/forum?id=fQcUZMPIvu}
-\BIBentrySTDinterwordspacing
-
 \bibitem{greenblatt2024control}
 \BIBentryALTinterwordspacing
 R.~Greenblatt, B.~Shlegeris, K.~Sachan, and F.~Roger, ``{AI} control: Improving
@@ -450,6 +432,13 @@ R.~Greenblatt, B.~Shlegeris, K.~Sachan, and F.~Roger, ``{AI} control: Improving
   PMLR, 2024, pp. 16\,295--16\,336. [Online]. Available:
   \url{https://proceedings.mlr.press/v235/greenblatt24a.html}
 \BIBentrySTDinterwordspacing
+
+\bibitem{cemri2025mas}
+M.~Cemri, M.~Z. Pan, S.~Yang, L.~A. Agrawal, B.~Chopra, R.~Tiwari, K.~Keutzer,
+  A.~Parameswaran, D.~Klein, K.~Ramchandran, M.~Zaharia, J.~E. Gonzalez
+  \emph{et~al.}, ``Why do multi-agent {LLM} systems fail?'' in \emph{Advances
+  in Neural Information Processing Systems 38 (NeurIPS 2025), Datasets and
+  Benchmarks Track}, 2025, pp. 135\,676--135\,729.
 
 \bibitem{shao2026ctfjudge}
 \BIBentryALTinterwordspacing
@@ -493,23 +482,6 @@ C.~Snell, J.~Lee, K.~Xu, and A.~Kumar, ``Scaling {LLM} test-time compute
   \url{https://openreview.net/forum?id=4FWAwZtd2n}
 \BIBentrySTDinterwordspacing
 
-\bibitem{brown2024monkeys}
-\BIBentryALTinterwordspacing
-B.~Brown, J.~Juravsky, R.~Ehrlich, R.~Clark, Q.~V. Le, C.~R{\'e}, and
-  A.~Mirhoseini, ``Large language monkeys: Scaling inference compute with
-  repeated sampling,'' 2024, arXiv:2407.21787. [Online]. Available:
-  \url{https://arxiv.org/abs/2407.21787}
-\BIBentrySTDinterwordspacing
-
-\bibitem{erol2026costofpass}
-\BIBentryALTinterwordspacing
-M.~H. Erol, B.~El, M.~Suzgun, M.~Yuksekgonul, and J.~Zou, ``Cost-of-pass: An
-  economic framework for evaluating language models,'' in \emph{Proceedings of
-  the 14th International Conference on Learning Representations (ICLR)}, 2026,
-  arXiv:2504.13359. [Online]. Available:
-  \url{https://openreview.net/forum?id=vC9S20zsgN}
-\BIBentrySTDinterwordspacing
-
 \bibitem{kapoor2026hal}
 \BIBentryALTinterwordspacing
 S.~Kapoor, B.~Stroebl, P.~Kirgis, N.~Nadgir, Z.~S. Siegel, B.~Wei, T.~Xue,
@@ -542,12 +514,6 @@ J.~Liang, X.~Ma, D.~Jiang, Y.~Zhang, P.~Nie, and W.~Chen, ``{StopLoss}:
   Teaching agents to predict failure and stop early,'' 2026, arXiv:2610.25525.
   [Online]. Available: \url{https://arxiv.org/abs/2610.25525}
 \BIBentrySTDinterwordspacing
-
-\bibitem{kim2026atropos}
-N.~Kim and S.~Yoo, ``Atropos: Improving cost-benefit trade-off of {LLM}-based
-  agents under self-consistency with early termination and model hotswap,''
-  \emph{Proceedings of the ACM on Software Engineering}, vol.~3, no. ISSTA, pp.
-  1492--1512, 2026.
 
 \bibitem{esfandyari2026disentangling}
 \BIBentryALTinterwordspacing
@@ -600,35 +566,11 @@ C.~Sarraute, O.~Buffet, and J.~Hoffmann, ``{POMDPs} make better hackers:
   the AAAI Conference on Artificial Intelligence}, vol.~26, no.~1, 2012, pp.
   1816--1824.
 
-\bibitem{hoffmann2015simulated}
-J.~Hoffmann, ``Simulated penetration testing: From ``{Dijkstra}'' to ``{Turing}
-  test++'','' in \emph{Proceedings of the International Conference on Automated
-  Planning and Scheduling (ICAPS)}, vol.~25, 2015, pp. 364--372.
-
 \bibitem{schwartz2020pomdp}
 J.~Schwartz, H.~Kurniawati, and E.~El-Mahassni, ``{POMDP} + information-decay:
   Incorporating defender's behaviour in autonomous penetration testing,'' in
   \emph{Proceedings of the International Conference on Automated Planning and
   Scheduling (ICAPS)}, vol.~30, 2020, pp. 235--243.
-
-\bibitem{enoch2024attackplanning}
-S.~Y. Enoch and D.~D. Kim, ``Model-based attack planning strategies for
-  automated penetration testing exercises,'' in \emph{Proceedings of the 2024
-  International Conference on Ubiquitous Computing and Communications
-  (IUCC)}.\hskip 1em plus 0.5em minus 0.4em\relax IEEE, 2024, pp. 115--122.
-
-\bibitem{li2024dynpen}
-Q.~Li, R.~Wang, D.~Li, F.~Shi, M.~Zhang, A.~Chattopadhyay, Y.~Shen, and Y.~Li,
-  ``{DynPen}: Automated penetration testing in dynamic network scenarios using
-  deep reinforcement learning,'' \emph{IEEE Transactions on Information
-  Forensics and Security}, vol.~19, pp. 8966--8981, 2024.
-
-\bibitem{orsdemir2026netdiscovery}
-\BIBentryALTinterwordspacing
-A.~{\"O}rsdemir, R.~X.~M. Santos, W.~S. Ong, M.~Caesar, and E.~Esiner, ``When
-  do decision models help {LLM}-driven network discovery?'' 2026,
-  arXiv:2611.23947. [Online]. Available: \url{https://arxiv.org/abs/2611.23947}
-\BIBentrySTDinterwordspacing
 
 \bibitem{tang2026audit}
 \BIBentryALTinterwordspacing
@@ -651,27 +593,6 @@ J.~Yao, Y.~Zhou, W.~Ye, Y.~Chen, J.~Liu, and Z.~Yang, ``Typed decision
   Available: \url{https://arxiv.org/abs/2611.40528}
 \BIBentrySTDinterwordspacing
 
-\bibitem{sifa2026trust}
-\BIBentryALTinterwordspacing
-R.~Sifa, R.~Ramamurthy, T.~Deu{\ss}er, and D.~Berghaus, ``When can you trust a
-  {Jev} probability? typed decision models as measurements,'' 2026,
-  arXiv:2612.07552. [Online]. Available: \url{https://arxiv.org/abs/2612.07552}
-\BIBentrySTDinterwordspacing
-
-\bibitem{yu2026looproute}
-\BIBentryALTinterwordspacing
-Z.~Yu, H.~Ma, Y.~Chen, Y.~Sun, P.~Hu, and Y.~Qin, ``Stop going in circles:
-  Loop-triggered routing for {System} 1 decision agents,'' 2026,
-  arXiv:2611.25363. [Online]. Available: \url{https://arxiv.org/abs/2611.25363}
-\BIBentrySTDinterwordspacing
-
-\bibitem{goldenits2026phishing}
-\BIBentryALTinterwordspacing
-G.~Goldenits, S.~Raubitzek, A.~Mohsin, H.~Janicke, and A.~Ekelhart, ``Efficient
-  phishing website detection with typed decision models,'' 2026,
-  arXiv:2612.16558. [Online]. Available: \url{https://arxiv.org/abs/2612.16558}
-\BIBentrySTDinterwordspacing
-
 \bibitem{chen2024frugalgpt}
 \BIBentryALTinterwordspacing
 L.~Chen, M.~Zaharia, and J.~Zou, ``{FrugalGPT}: How to use large language
@@ -687,31 +608,6 @@ I.~Ong, A.~Almahairi, V.~Wu, W.-L. Chiang, T.~Wu, J.~E. Gonzalez, M.~W. Kadous,
   in \emph{Proceedings of the Thirteenth International Conference on Learning
   Representations (ICLR)}, 2025. [Online]. Available:
   \url{https://openreview.net/forum?id=8sSqNntaMr}
-\BIBentrySTDinterwordspacing
-
-\bibitem{ding2024hybrid}
-\BIBentryALTinterwordspacing
-D.~Ding, A.~Mallick, C.~Wang, R.~Sim, S.~Mukherjee, V.~R{\"u}hle, L.~V.~S.
-  Lakshmanan, and A.~H. Awadallah, ``Hybrid {LLM}: Cost-efficient and
-  quality-aware query routing,'' in \emph{Proceedings of the Twelfth
-  International Conference on Learning Representations (ICLR)}, 2024. [Online].
-  Available: \url{https://openreview.net/forum?id=02f3mUtqnM}
-\BIBentrySTDinterwordspacing
-
-\bibitem{aggarwal2024automix}
-P.~Aggarwal, A.~Madaan, A.~Anand, S.~P. Potharaju, S.~Mishra, P.~Zhou,
-  A.~Gupta, D.~Rajagopal, K.~Kappaganthu, Y.~Yang, S.~Upadhyay, M.~Faruqui, and
-  {Mausam}, ``{AutoMix}: Automatically mixing language models,'' in
-  \emph{Advances in Neural Information Processing Systems}, vol.~37, 2024, pp.
-  131\,000--131\,034.
-
-\bibitem{nie2024online}
-\BIBentryALTinterwordspacing
-L.~Nie, Z.~Ding, E.~Hu, C.~Jermaine, and S.~Chaudhuri, ``Online cascade
-  learning for efficient inference over streams,'' in \emph{Proceedings of the
-  41st International Conference on Machine Learning (ICML)}, ser. Proceedings
-  of Machine Learning Research, vol. 235, 2024, pp. 38\,071--38\,090. [Online].
-  Available: \url{https://proceedings.mlr.press/v235/nie24a.html}
 \BIBentrySTDinterwordspacing
 
 \bibitem{varshney2022cascading}
@@ -765,47 +661,10 @@ K.~Tian, E.~Mitchell, A.~Zhou, A.~Sharma, R.~Rafailov, H.~Yao, C.~Finn, and
   feedback,'' in \emph{Proceedings of the 2023 Conference on Empirical Methods
   in Natural Language Processing (EMNLP)}, 2023, pp. 5433--5442.
 
-\bibitem{zhao2021calibrate}
-\BIBentryALTinterwordspacing
-Z.~Zhao, E.~Wallace, S.~Feng, D.~Klein, and S.~Singh, ``Calibrate before use:
-  Improving few-shot performance of language models,'' in \emph{Proceedings of
-  the 38th International Conference on Machine Learning (ICML)}, ser.
-  Proceedings of Machine Learning Research, vol. 139, 2021, pp.
-  12\,697--12\,706. [Online]. Available:
-  \url{https://proceedings.mlr.press/v139/zhao21c.html}
-\BIBentrySTDinterwordspacing
-
-\bibitem{guo2017calibration}
-\BIBentryALTinterwordspacing
-C.~Guo, G.~Pleiss, Y.~Sun, and K.~Q. Weinberger, ``On calibration of modern
-  neural networks,'' in \emph{Proceedings of the 34th International Conference
-  on Machine Learning (ICML)}, ser. Proceedings of Machine Learning Research,
-  vol.~70, 2017, pp. 1321--1330. [Online]. Available:
-  \url{https://proceedings.mlr.press/v70/guo17a.html}
-\BIBentrySTDinterwordspacing
-
 \bibitem{kamath2020selective}
 A.~Kamath, R.~Jia, and P.~Liang, ``Selective question answering under domain
   shift,'' in \emph{Proceedings of the 58th Annual Meeting of the Association
   for Computational Linguistics (ACL)}, 2020, pp. 5684--5696.
-
-\bibitem{bucher2024finetuned}
-\BIBentryALTinterwordspacing
-M.~J.~J. Bucher and M.~Martini, ``Fine-tuned `small' {LLMs} (still)
-  significantly outperform zero-shot generative {AI} models in text
-  classification,'' 2024, arXiv:2406.08660. [Online]. Available:
-  \url{https://arxiv.org/abs/2406.08660}
-\BIBentrySTDinterwordspacing
-
-\bibitem{edwards2024icl}
-\BIBentryALTinterwordspacing
-A.~Edwards and J.~Camacho-Collados, ``Language models for text classification:
-  Is in-context learning enough?'' in \emph{Proceedings of the 2024 Joint
-  International Conference on Computational Linguistics, Language Resources and
-  Evaluation (LREC-COLING 2024)}.\hskip 1em plus 0.5em minus 0.4em\relax Turin,
-  Italy: ELRA and ICCL, 2024, pp. 10\,058--10\,072. [Online]. Available:
-  \url{https://aclanthology.org/2024.lrec-main.879/}
-\BIBentrySTDinterwordspacing
 
 \bibitem{nosek2018preregistration}
 B.~A. Nosek, C.~R. Ebersole, A.~C. DeHaven, and D.~T. Mellor, ``The
@@ -819,29 +678,10 @@ J.~M. Hofman, A.~Chatzimparmpas, A.~Sharma, D.~J. Watts, and J.~Hullman,
   [Online]. Available: \url{https://arxiv.org/abs/2311.18807}
 \BIBentrySTDinterwordspacing
 
-\bibitem{bertinetto2021preregistration}
-\BIBentryALTinterwordspacing
-L.~Bertinetto, J.~F. Henriques, S.~Albanie, M.~Paganini, and G.~Varol,
-  ``Preface,'' in \emph{NeurIPS 2020 Workshop on Pre-registration in Machine
-  Learning}, ser. Proceedings of Machine Learning Research, vol. 148.\hskip 1em
-  plus 0.5em minus 0.4em\relax PMLR, 2021, p.~i. [Online]. Available:
-  \url{https://proceedings.mlr.press/v148/bertinetto21a.html}
-\BIBentrySTDinterwordspacing
-
 \bibitem{kapoor2023leakage}
 S.~Kapoor and A.~Narayanan, ``Leakage and the reproducibility crisis in
   machine-learning-based science,'' \emph{Patterns}, vol.~4, no.~9, p. 100804,
   Sep. 2023.
-
-\bibitem{pineau2021improving}
-\BIBentryALTinterwordspacing
-J.~Pineau, P.~Vincent-Lamarre, K.~Sinha, V.~Larivi{\`e}re, A.~Beygelzimer,
-  F.~d'Alch{\'e} Buc, E.~Fox, and H.~Larochelle, ``Improving reproducibility in
-  machine learning research (a report from the {NeurIPS} 2019 reproducibility
-  program),'' \emph{Journal of Machine Learning Research}, vol.~22, no. 164,
-  pp. 1--20, 2021. [Online]. Available:
-  \url{https://jmlr.org/papers/v22/20-303.html}
-\BIBentrySTDinterwordspacing
 
 \bibitem{biderman2024lessons}
 \BIBentryALTinterwordspacing
@@ -850,23 +690,6 @@ S.~Biderman, H.~Schoelkopf, L.~Sutawika, L.~Gao, J.~Tow, B.~Abbasi, A.~F. Aji,
   evaluation of language models,'' 2024, arXiv:2405.14782. [Online]. Available:
   \url{https://arxiv.org/abs/2405.14782}
 \BIBentrySTDinterwordspacing
-
-\bibitem{agarwal2021precipice}
-\BIBentryALTinterwordspacing
-R.~Agarwal, M.~Schwarzer, P.~S. Castro, A.~Courville, and M.~G. Bellemare,
-  ``Deep reinforcement learning at the edge of the statistical precipice,'' in
-  \emph{Advances in Neural Information Processing Systems}, vol.~34, 2021, pp.
-  29\,304--29\,320. [Online]. Available:
-  \url{https://proceedings.neurips.cc/paper/2021/hash/f514cec81cb148559cf475e7426eed5e-Abstract.html}
-\BIBentrySTDinterwordspacing
-
-\bibitem{dror2018hitchhiker}
-R.~Dror, G.~Baumer, S.~Shlomov, and R.~Reichart, ``The hitchhiker's guide to
-  testing statistical significance in natural language processing,'' in
-  \emph{Proceedings of the 56th Annual Meeting of the Association for
-  Computational Linguistics (Volume 1: Long Papers)}.\hskip 1em plus 0.5em
-  minus 0.4em\relax Association for Computational Linguistics, 2018, pp.
-  1383--1392.
 
 \bibitem{sainz2023nlp}
 O.~Sainz, J.~Campos, I.~Garc{\'i}a-Ferrero, J.~Etxaniz, O.~Lopez~de Lacalle,
@@ -931,6 +754,20 @@ D.~Card, P.~Henderson, U.~Khandelwal, R.~Jia, K.~Mahowald, and D.~Jurafsky,
 \bibitem{chen2024chatgpt}
 L.~Chen, M.~Zaharia, and J.~Zou, ``How is {ChatGPT}'s behavior changing over
   time?'' \emph{Harvard Data Science Review}, vol.~6, no.~2, Mar. 2024.
+
+\bibitem{anthropic2026claude}
+\BIBentryALTinterwordspacing
+{Anthropic}, ``{Claude Opus 5.5}, used through {Claude Code},'' Large language
+  model and agentic coding tool, 2026, {Accessed}: Dec. 17, 2026. [Online].
+  Available: \url{https://www.anthropic.com/claude}
+\BIBentrySTDinterwordspacing
+
+\bibitem{wu2026ars}
+\BIBentryALTinterwordspacing
+C.-I. Wu, ``Academic research skills for {Claude Code}, version 3.24.6,''
+  Software, 2026, {Accessed}: Dec. 17, 2026. [Online]. Available:
+  \url{https://github.com/Imbad0202/academic-research-skills}
+\BIBentrySTDinterwordspacing
 
 \bibitem{gebru2021datasheets}
 T.~Gebru, J.~Morgenstern, B.~Vecchione, J.~W. Vaughan, H.~Wallach,
