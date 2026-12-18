@@ -32,9 +32,9 @@ benchmark's own labels:
 - `paper/experiments/v2/` -- only the parts of the exploratory round that v2.1 uses: the raw-data
   pins (`RAW-MANIFEST.json`), the own-cohort run log, the audit that led to v2.1, and v2's results
   and stored calls, from which Supplementary Table S22 (v2 data under v2.1 rules) is recomputed.
-- `paper/manuscript/ieee-access/` -- the paper and supplementary material (LaTeX).
 
-Earlier pilots and retired studies are not part of this release; they remain in the git history.
+The paper's LaTeX source is kept in a separate repository. Earlier pilots and retired studies are not
+part of this release; they remain in the git history.
 
 ## Reproduce
 
