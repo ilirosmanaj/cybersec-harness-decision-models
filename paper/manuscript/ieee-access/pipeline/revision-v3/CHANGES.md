@@ -42,6 +42,12 @@ From the 26-page second version to the 20-page third version. Item numbers refer
 - New Fig. 2, "Results at a glance" (`figures/fig_glance.pdf`, `fig_glance()` in `make_figures.py`): per decision, test balanced accuracy of the three decision models, the 13 LLMs, the median LLM and the rule baseline. Values read from `results.json`; they match Table V. Later figures renumber by one (all references are `\ref`).
 - Still 20 pages; no text trimmed. trace_numbers: 1,127 numbers, 0 untraced. No verdict changes.
 
+## Revision 3c (2026-12-18): reference list cut from 100 to 50
+
+Asked by Ilir: "cut to around 50, not more". Kept every source the study design, results, threats and Table I rely on (benchmarks, decision-model documentation and prices, statistics, closest prior work, the AI-use disclosure). Removed 50 background citations, mostly from the related-work groupings and the introduction:
+kong2025vulnbot, shen2025pentestagent, singer2026incalmo, peng2026hackers, yu2026assistant, deusser2026evaluating, liu2026security, yang2024sweagent, muzsai2024hacksynth, happe2023pwnd, bakker2025autonomous, fang2024llm, xu2024autoattacker, yang2023intercode, yang2026pentesteval, tekeoglu2026ics, zhang2025bountybench, wang2025cybergym, solca2026leniency, li2026robustjudge, lightman2024verify, zhuge2025agent, ma2024agentboard, greenblatt2024control, cemri2025mas, shao2026ctfjudge, benkraouda2026reveree, naagarajan2026structural, snell2025scaling, kapoor2026hal, ruan2026doomed, srinivasan2026continue, li2026laststep, shao2026beyond, sarraute2012pomdps, schwartz2020pomdp, gondara2026dataselection, ong2025routellm, varshney2022cascading, gupta2024cascades, chow1970optimum, kadavath2022know, tian2023just, kamath2020selective, hofman2023preregistration, biderman2024lessons, balloccu2024leak, xu2024bdcsurvey, chen2024chatgpt, gebru2021datasheets.
+Sentences that carried only removed citations were deleted or reworded so that no claim is left without a source. No result, number from the study, hypothesis or verdict changed. Build: 0 errors, 18 pages; trace_numbers: 1,118 checked, 0 untraced. Unused entries stay in references.bib (BibTeX prints only cited ones).
+
 ## Study repository
 - `dedae20`: test-retest scores of both passes (no model calls).
 - `c1d978b`, `298c558`: probe design, then code, records and results ($14.44 of a $40 cap; study total $755.95).
